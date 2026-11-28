@@ -1,21 +1,13 @@
 {
- "generated": "2026-11-28T04:08:07.745Z",
+ "generated": "2026-11-28T19:22:06.568Z",
  "quotes": {
-  "us10y": {
-   "value": 4.936,
-   "prev": 4.848,
-   "change_pct": 1.82,
+  "gold": {
+   "value": 3639.6,
+   "prev": 3535.8,
+   "change_pct": 2.94,
    "date": "2026-11-27",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
-  "brent": {
-   "value": 90.84,
-   "prev": 94.61,
-   "change_pct": -3.98,
-   "date": "2026-11-27",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
   },
   "spx": {
    "value": 7297.49,
@@ -33,13 +25,21 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
-  "gold": {
-   "value": 3668.5,
-   "prev": 3535.8,
-   "change_pct": 3.75,
+  "brent": {
+   "value": 95.44,
+   "prev": 94.61,
+   "change_pct": 0.88,
    "date": "2026-11-27",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+  },
+  "us10y": {
+   "value": 4.936,
+   "prev": 4.848,
+   "change_pct": 1.82,
+   "date": "2026-11-27",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
   }
  },
  "inflation": {
@@ -56,20 +56,20 @@
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
   },
-  "sk": {
-   "value": 2.9,
-   "month": "2026-10",
-   "flash": false,
-   "status_flag": null,
-   "source": "Eurostat, HICP SK",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
-  },
   "ea": {
    "value": 4,
    "month": "2026-10",
    "flash": false,
    "status_flag": null,
    "source": "Eurostat, HICP euro area",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "sk": {
+   "value": 2.9,
+   "month": "2026-10",
+   "flash": false,
+   "status_flag": null,
+   "source": "Eurostat, HICP SK",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
@@ -94,11 +94,38 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 94,
+    "prob": 93,
     "meeting": "2026-12-09",
     "as_of": "2026-11-28",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
+   }
+  },
+  "boj": {
+   "rate": "1.25%",
+   "low": 1.25,
+   "high": 1.25,
+   "date": "2026-11-25",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-09-24",
+    "effective": true,
+    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+   },
+   "label": "Policy rate (overnight call rate target)",
+   "source": "Bank of Japan",
+   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
+   "next_meeting": "2026-12-18",
+   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "expects": {
+    "scenario": "Hike 25 bp",
+    "scenario_sk": "Zvýšenie o 25 bp",
+    "prob": 83,
+    "meeting": "2026-12-18",
+    "as_of": "2026-11-28",
+    "source": "Kalshi prediction market",
+    "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
   },
   "boe": {
@@ -126,33 +153,6 @@
     "as_of": "2026-11-28",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
-   }
-  },
-  "boj": {
-   "rate": "1.25%",
-   "low": 1.25,
-   "high": 1.25,
-   "date": "2026-11-25",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-09-24",
-    "effective": true,
-    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
-   },
-   "label": "Policy rate (overnight call rate target)",
-   "source": "Bank of Japan",
-   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
-   "next_meeting": "2026-12-18",
-   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "expects": {
-    "scenario": "Hike 25 bp",
-    "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 80,
-    "meeting": "2026-12-18",
-    "as_of": "2026-11-28",
-    "source": "Kalshi prediction market",
-    "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
   },
   "ecb": {
