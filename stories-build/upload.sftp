@@ -169,6 +169,7 @@
 -mkdir public_html/stories/virtuse-news-april
 -mkdir public_html/stories/virtuse-news-march
 -mkdir public_html/stories/western-union-suspends-transfers-to-afghanistan-cutting-off-support-for-suffering-population
+-mkdir public_html/stories/whales-buy-the-discount-while-etfs-bleed-billions
 -mkdir public_html/stories/what-elon-gets-wrong-about-bitcoins-carbon-footprint
 -mkdir public_html/stories/what-irans-collapse-teaches-us-about-the-future-of-the-dollar
 -mkdir public_html/stories/what-is-a-bitcoin-treasury
@@ -417,6 +418,7 @@
 -mkdir public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien
 -mkdir public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas
 -mkdir public_html/sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka
+-mkdir public_html/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy
 -mkdir public_html/sk/stories/visa-a-mastercard-pozastavuju-sluzby-ruskym-bankam
 -mkdir public_html/sk/stories/vsetko-co-potrebujete-vediet-o-dni-bitcoinovej-pizze
 -mkdir public_html/sk/stories/vsetko-dobre-zle-a-skarede-o-bitcoinovom-etf-ras-vasilisin
@@ -652,6 +654,7 @@ put sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprim
 put sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html
 put sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html
 put sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka/index.html public_html/sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka/index.html
+put sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/index.html public_html/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/index.html
 put sk/stories/visa-a-mastercard-pozastavuju-sluzby-ruskym-bankam/index.html public_html/sk/stories/visa-a-mastercard-pozastavuju-sluzby-ruskym-bankam/index.html
 put sk/stories/vsetko-co-potrebujete-vediet-o-dni-bitcoinovej-pizze/index.html public_html/sk/stories/vsetko-co-potrebujete-vediet-o-dni-bitcoinovej-pizze/index.html
 put sk/stories/vsetko-dobre-zle-a-skarede-o-bitcoinovom-etf-ras-vasilisin/index.html public_html/sk/stories/vsetko-dobre-zle-a-skarede-o-bitcoinovom-etf-ras-vasilisin/index.html
@@ -837,6 +840,7 @@ put stories/virtuse-exchange-slim-profiling/index.html public_html/stories/virtu
 put stories/virtuse-news-april/index.html public_html/stories/virtuse-news-april/index.html
 put stories/virtuse-news-march/index.html public_html/stories/virtuse-news-march/index.html
 put stories/western-union-suspends-transfers-to-afghanistan-cutting-off-support-for-suffering-population/index.html public_html/stories/western-union-suspends-transfers-to-afghanistan-cutting-off-support-for-suffering-population/index.html
+put stories/whales-buy-the-discount-while-etfs-bleed-billions/index.html public_html/stories/whales-buy-the-discount-while-etfs-bleed-billions/index.html
 put stories/what-elon-gets-wrong-about-bitcoins-carbon-footprint/index.html public_html/stories/what-elon-gets-wrong-about-bitcoins-carbon-footprint/index.html
 put stories/what-irans-collapse-teaches-us-about-the-future-of-the-dollar/index.html public_html/stories/what-irans-collapse-teaches-us-about-the-future-of-the-dollar/index.html
 put stories/what-is-a-bitcoin-treasury/index.html public_html/stories/what-is-a-bitcoin-treasury/index.html

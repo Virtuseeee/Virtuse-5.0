@@ -10826,7 +10826,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10866,7 +10866,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -11743,6 +11743,10 @@
     <lastmod>2026-04-04</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/visa-a-mastercard-pozastavuju-sluzby-ruskym-bankam/</loc>
     <lastmod>2022-03-04</lastmod>
   </url>
@@ -12499,6 +12503,10 @@
   <url>
     <loc>https://virtuse.com/stories/western-union-suspends-transfers-to-afghanistan-cutting-off-support-for-suffering-population/</loc>
     <lastmod>2021-08-24</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/whales-buy-the-discount-while-etfs-bleed-billions/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/what-elon-gets-wrong-about-bitcoins-carbon-footprint/</loc>
