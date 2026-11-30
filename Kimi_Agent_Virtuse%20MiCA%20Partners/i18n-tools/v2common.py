@@ -81,6 +81,8 @@ DAYS90 = {'en': '90 d', 'sk': '90 dní', 'cs': '90 dní', 'de': '90 Tage', 'fr':
 
 def brief(L, t, root, source, days=None, slug=None):
     cta = ''
+    # Slovak pages link the Slovak Brief: {root}news.html from /sk/... is the English /news.html (2026-11-29)
+    news = 'sk/news.html' if L == 'sk' else 'news.html'
     if L in ('en', 'sk'):
         label = 'Get the Brief' if L == 'en' else 'Odoberaj Brief'
         dek = ('Bitcoin-only, every Monday. No tokens. No PR.' if L == 'en'
@@ -99,10 +101,10 @@ def brief(L, t, root, source, days=None, slug=None):
             '    <aside class="brief-d-cta" aria-label="Virtuse Brief" style="margin:8px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)">\n'
             '      <p style="margin:0 0 6px;font-weight:700">{label}</p>\n'
             '      <p style="margin:0 0 14px;color:var(--muted)">{dek}</p>\n'
-            '      <a class="btn btn-ghost" href="{root}news.html?utm_source={src}&amp;utm_medium=cta&amp;utm_campaign=brief_d">{label}</a>\n'
+            '      <a class="btn btn-ghost" href="{root}{news}?utm_source={src}&amp;utm_medium=cta&amp;utm_campaign=brief_d">{label}</a>\n'
             '    </aside>\n'
             '    <!-- brief-d-cta:end -->'
-        ).format(label=label, dek=dek, root=root, src=src)
+        ).format(label=label, dek=dek, root=root, src=src, news=news)
     return '''<section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>{h2a} <span>{h2b}</span></h2></div></div>
     <div class="brief brief-slim">
@@ -129,13 +131,13 @@ def brief(L, t, root, source, days=None, slug=None):
           <button class="btn btn-ghost" type="submit">{btn}</button>
         </form>
         <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">{fine} <a href="{root}news.html?utm_source=brief&amp;utm_medium={source}" style="color:var(--muted)">{all}</a></div>
+        <div class="fine">{fine} <a href="{root}{news}?utm_source=brief&amp;utm_medium={source}" style="color:var(--muted)">{all}</a></div>
       </div>
     </div>{cta}
   </section>'''.format(h2a=t('b_h2_a'), h2b=t('b_h2_b'), root=root, latest=t('b_latest'),
                        note=(' (%s)' % B.BRIEF_EN[L]) if L != 'en' else '', read=t('b_read'), img_alt=t('b_img_alt'), gh=t('b_get_h'),
                        free=t('b_free'), gp=t('b_get_p'), email=t('email'), btn=t('b_btn'), fine=t('b_fine'), all=t('b_all'), source=source,
-                       days=days or DAYS90.get(L, '90 d'), cta=cta)
+                       days=days or DAYS90.get(L, '90 d'), cta=cta, news=news)
 
 
 def fix_links(L, out):

@@ -113,10 +113,21 @@ RELATED = [
 HUB_RELATED = [
     ('/ma-200w.html', 'Bitcoin 200-week moving average', "Bitcoin's long-term average price, updated daily."),
     ('/retirement-calculator.html', 'Bitcoin retirement calculator', 'How much Bitcoin a retirement plan might need.'),
-    ('/asset-returns.html', 'Asset returns', 'Bitcoin against stocks, bonds and gold, year by year.'),
-    ('/bitcoin-dca-calculator/', 'DCA calculator', 'What regular weekly or monthly buys would have returned.'),
-    ('/funds-vs-bitcoin.html', 'Funds vs Bitcoin', 'Slovak second-pillar pension funds next to Bitcoin, in euros.'),
+    ('/asset-returns.html', 'Asset class returns', 'Bitcoin against stocks, bonds and gold, year by year.'),
+    ('/rainbow-chart.html', 'Bitcoin Rainbow Chart', 'A long-term log chart of the Bitcoin price in coloured bands.'),
+    ('/bitcoin-glossary/', 'Bitcoin glossary', 'Plain definitions, EU rules, tax and macro, with sources.'),
     ('/bitcoin-vs-gold.html', 'Bitcoin vs gold', 'Returns against gold, silver and oil since 2016.'),
+]
+# 2026-11-29 (internal-linking handover): Rainbow Chart and glossary replace the DCA calculator and Funds vs
+# Bitcoin on the hub only (both stay linked from retirement, bitcoin-data and their own rows); the SK row is
+# written from HUB_RELATED_SK by build_hub_sk, in the same order.
+HUB_RELATED_SK = [
+    ('/sk/ma-200w.html', '200-týždňový kĺzavý priemer Bitcoinu', 'Dlhodobá priemerná cena Bitcoinu, aktualizovaná každý deň.'),
+    ('/sk/retirement-calculator.html', 'Dôchodková kalkulačka Bitcoinu', 'Koľko Bitcoinu by mohol potrebovať plán na dôchodok.'),
+    ('/sk/asset-returns.html', 'Výnosy tried aktív', 'Bitcoin oproti akciám, dlhopisom a zlatu, rok po roku.'),
+    ('/sk/rainbow-chart.html', 'Dúhový graf Bitcoinu', 'Dlhodobý logaritmický graf ceny Bitcoinu vo farebných pásmach.'),
+    ('/sk/bitcoin-slovnik/', 'Bitcoin slovník', 'Pojmy zrozumiteľne, pravidlá EÚ, dane a makro, so zdrojmi.'),
+    ('/sk/bitcoin-vs-gold.html', 'Bitcoin vs. zlato', 'Výnosy oproti zlatu, striebru a rope od roku 2016.'),
 ]
 HUB_SRC_SK = os.path.join(TOOLS, 'legacy', 'src', 'sk', HUB)
 MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -156,6 +167,14 @@ def related(items=RELATED):
     cards = ''.join('<a class="gcard" href="%s"><b>%s</b><span>%s</span></a>' % (u, esc(t), esc(p)) for u, t, p in items)
     return '''<section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Related <span>tools and data</span></h2></div></div>
+    <div class="gcards">%s</div>
+  </section>''' % cards
+
+
+def related_sk(items):
+    cards = ''.join('<a class="gcard" href="%s"><b>%s</b><span>%s</span></a>' % (u, esc(t), esc(p)) for u, t, p in items)
+    return '''<section id="related">
+    <div class="sec-head one"><div class="sec-copy"><h2>Súvisiace <span>nástroje a dáta</span></h2></div></div>
     <div class="gcards">%s</div>
   </section>''' % cards
 
@@ -530,6 +549,8 @@ def build_hub_sk(R, bw):
     s = re.sub(r'<!-- BTC-RETURNS-FAQ:START -->.*?<!-- BTC-RETURNS-FAQ:END -->\n', '', s, flags=re.S)
     s, n = re.subn(r'(<!-- V2:AFTER-LEGACY -->\n)', lambda m: m.group(1) + sec, s, count=1)
     assert n == 1, 'sk V2 slot'
+    s, n = re.subn(r'<section id="related">.*?</section>', lambda m: related_sk(HUB_RELATED_SK), s, count=1, flags=re.S)
+    assert n == 1, 'sk related'
     open(HUB_SRC_SK, 'w', encoding='utf-8').write(s)
     build_legacy.build('sk', HUB)
     print('%-48s (sk) title, meta, lead and FAQ' % ('sk/' + HUB))
