@@ -493,11 +493,11 @@ export function localizeStatic(html, lang, root, deskId) {
   h = h.replace(/(<a class="ov-alt" id="ovAlt" href=")[^"]*/, (m, a) => `${a}${root}${L.concierge ? L.dir : ''}concierge.html?utm_source=concierge&amp;utm_medium=article`);
   // Line of tool links under the Verdict card (internal linking, 2026-11-29): EN and SK only;
   // other languages have no glossary page, so the line is dropped there.
-  h = h.replace(/\n *<p class="ov-dek story-tools">[\s\S]*?<\/p>/, (m) => {
+  h = h.replace(/\n *(<p class="ov-dek story-tools"[^>]*>)[\s\S]*?<\/p>/, (m, open) => {
     const T = STORY_TOOLS[lang];
     if (!T) return '';
-    return m.replace(/<p class="ov-dek story-tools">[\s\S]*?<\/p>/, '<p class="ov-dek story-tools">' +
-      T.map(([href, label]) => `<a href="${root}${href}">${esc(label)}</a>`).join(' · ') + '</p>');
+    return m.replace(/<p class="ov-dek story-tools"[^>]*>[\s\S]*?<\/p>/, () => open +
+      T.map(([href, label]) => `<a href="${root}${href}" style="text-decoration:underline;text-underline-offset:3px">${esc(label)}</a>`).join(' · ') + '</p>');
   });
   return h;
 }
