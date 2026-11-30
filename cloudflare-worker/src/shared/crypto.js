@@ -59,3 +59,45 @@ export function byteLength(text) {
 export async function ipHash(ip, day, env) {
   return sha256Hex(`${env.UNSUB_SECRET || 'virtuse'}:${day}:${ip}`);
 }
+
+// RS256 signing for the Enable Banking JWT (infra/enable-banking.js). The PEM is
+// a Wrangler secret; the imported key is cached per isolate.
+const keyCache = new Map();
+
+function pemBody(pem) {
+  const bin = atob(pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function derLength(n) {
+  if (n < 0x80) return [n];
+  const bytes = [];
+  for (let v = n; v > 0; v >>= 8) bytes.unshift(v & 0xff);
+  return [0x80 | bytes.length, ...bytes];
+}
+const der = (tag, body) => new Uint8Array([tag, ...derLength(body.length), ...body]);
+
+// PKCS#1 RSAPrivateKey -> PKCS#8 PrivateKeyInfo (WebCrypto imports PKCS#8 only).
+export function pkcs1ToPkcs8(pkcs1) {
+  const version = new Uint8Array([0x02, 0x01, 0x00]);
+  const algo = new Uint8Array([0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
+  const octet = der(0x04, pkcs1);
+  return der(0x30, new Uint8Array([...version, ...algo, ...octet]));
+}
+
+async function rsaSigningKey(pem) {
+  if (keyCache.has(pem)) return keyCache.get(pem);
+  const raw = pemBody(pem);
+  const pkcs8 = /BEGIN RSA PRIVATE KEY/.test(pem) ? pkcs1ToPkcs8(raw) : raw;
+  const key = await crypto.subtle.importKey('pkcs8', pkcs8, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  keyCache.set(pem, key);
+  return key;
+}
+
+
+export async function rs256Sign(pem, text) {
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', await rsaSigningKey(pem), new TextEncoder().encode(text));
+  return new Uint8Array(sig);
+}

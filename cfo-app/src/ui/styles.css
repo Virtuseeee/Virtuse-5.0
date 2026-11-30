@@ -366,3 +366,8 @@ tbody tr:hover td { background: rgba(255,255,255,.02); }
 .cf-bars em { display: block; height: 100%; background: var(--c); border-radius: 999px; }
 .cf-bars b { font-variant-numeric: tabular-nums; font-weight: 600; }
 @media (max-width: 860px) { .dash-grid .span4 { grid-column: auto; } .cf-bars li { grid-template-columns: 100px 1fr auto; } }
+
+/* Bank connection (Data page) */
+.bank-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.bank-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bank-list li .row { margin: 0 0 0 auto; }

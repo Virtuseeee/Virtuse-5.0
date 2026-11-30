@@ -18,7 +18,8 @@ import { LineChart } from './Chart'
 import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
-import { BOOK, BrokersCard, CLASS_COLOR, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
+import { BankConnectBox, BOOK, BrokersCard, CLASS_COLOR, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
+import { mergeBanks } from '../core/bank-link'
 import { strings } from './strings'
 import { app, radarText, type Page } from './strings-app'
 
@@ -869,8 +870,12 @@ export function TransactionsPage({ lang, profile }: Ctx) {
 
 /* ------------------------------------------------------------- Data & privacy */
 
-export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved }: Ctx & {
+export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
   onBank: (a: BankAccount) => void
+  bankNote: string
+  pendingBanks: BankAccount[]
+  onBankUpdate: (a: BankAccount) => void
+  onBankRemove: (sessionId: string) => void
   onVaultSaved: () => void
   setPrice: (n: number) => void
   own: Profile
@@ -892,8 +897,10 @@ export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, on
         <>
           <ImportBox lang={lang} onTxs={(txs) => setOwn((p) => ({ ...p, txs }))} onBroker={onBroker} onBank={onBank} onNote={setNote} />
           {note && <p className="note" role="status">{note}</p>}
+          {bankNote && <p className="note" role="status">{bankNote}</p>}
+          <BankConnectBox lang={lang} accounts={own.banks ?? []} onUpdate={onBankUpdate} onRemove={onBankRemove} />
           <ManualBox lang={lang} profile={own} setProfile={setOwn} />
-          <VaultBox lang={lang} profile={own} onOpen={(p) => setOwn(() => p)} onSaved={onVaultSaved} />
+          <VaultBox lang={lang} profile={own} onOpen={(p) => setOwn(() => (pendingBanks.length ? { ...p, banks: mergeBanks(p.banks, pendingBanks) } : p))} onSaved={onVaultSaved} />
         </>
       )}
       <section className="card">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang } from '../core/format'
 import { mergeAccount } from '../core/brokers'
 import { emptyProfile, type Profile } from '../core/model'
@@ -6,6 +6,8 @@ import { overview } from '../core/portfolio'
 import { DEFAULT_RADAR, radarItems } from '../core/radar'
 import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
+import type { BankAccount } from '../core/bank'
+import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
 import { AskPage, DashboardPage, DataPage, GoalsPage, TaxPage, PortfolioPage, RadarPage, ResearchPage, TransactionsPage } from './pages'
 import { BOOK, startPrice, type Mode } from './parts'
 import { app, type Page } from './strings-app'
@@ -53,6 +55,11 @@ export function App() {
   const [demo, setDemo] = useState<Profile>(() => annaProfile())
   const [topics, setTopics] = useState<string[]>([])
   const [vaultSaved, setVaultSaved] = useState(false)
+  type AppText = ReturnType<typeof app>
+  const [bankNote, setBankNoteFn] = useState<((t: AppText) => string) | null>(null)
+  const setBankNote = (fn: (t: AppText) => string) => setBankNoteFn(() => fn)
+  // Accounts connected in this visit; merged into the vault when it is opened afterwards.
+  const linkedRef = useRef<BankAccount[]>([])
   const profile = mode === 'demo' ? demo : own
   const setProfile = (fn: (p: Profile) => Profile) => (mode === 'demo' ? setDemo(fn) : setOwn(fn))
   const o = useMemo(() => overview(profile, price, BOOK), [profile, price])
@@ -67,6 +74,35 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  // Back from the bank (Enable Banking redirect): ?code=…&state=… or ?error=…&state=…
+  useEffect(() => {
+    const ret = readReturn(location.search)
+    if (!ret) return
+    history.replaceState(null, '', location.pathname + '#data')
+    setMode('own')
+    setPageState('data')
+    const base = bankEndpoint(location.hostname)
+    const pending = ret.state ? takePending(ret.state) : null
+    if (ret.error) return setBankNote((t) => (ret.error === 'access_denied' ? t.bankCancelled : t.bankFail))
+    if (!pending || !ret.code || !base) return setBankNote((t) => t.bankStale)
+    const code = ret.code
+    setBankNote((t) => t.bankReturning)
+    void (async () => {
+      const s = await openSession(base, code)
+      if (!s.ok) return setBankNote((t) => (s.reason === 'limit' ? t.bankLimit : t.bankFail))
+      const eur = s.value.accounts.filter(isEur)
+      const accs: BankAccount[] = []
+      for (const acc of eur) {
+        const d = await accountData(base, s.value.session_id, acc.uid, undefined)
+        if (d.ok) accs.push(toBankAccount(s.value, acc, d.value))
+      }
+      if (!accs.length) return setBankNote((t) => t.bankFail)
+      linkedRef.current = mergeBanks(linkedRef.current, accs)
+      setOwn((p) => ({ ...p, banks: mergeBanks(p.banks, accs) }))
+      const skipped = s.value.accounts.length - eur.length
+      setBankNote((t) => t.bankDone(accs.length, skipped))
+    })()
+  }, [])
   // One net-worth snapshot a day for own data, kept in the profile (encrypted with it).
   useEffect(() => {
     if (mode !== 'own' || o.assetsEur <= 0) return
@@ -173,6 +209,13 @@ export function App() {
             own={own}
             setOwn={setOwn}
             onVaultSaved={() => setVaultSaved(true)}
+            bankNote={bankNote ? bankNote(a) : ''}
+            pendingBanks={linkedRef.current}
+            onBankUpdate={(acc) => setOwn((p) => ({ ...p, banks: mergeBanks(p.banks, [acc]) }))}
+            onBankRemove={(sid) => {
+              linkedRef.current = linkedRef.current.filter((b) => b.link?.sessionId !== sid)
+              setOwn((p) => ({ ...p, banks: (p.banks ?? []).filter((b) => b.link?.sessionId !== sid) }))
+            }}
             onBank={(acc) => setOwn((p) => ({ ...p, banks: [...(p.banks ?? []).filter((b) => b.name !== acc.name), acc] }))}
             onBroker={(acc) => setOwn((p) => ({ ...p, brokers: [...p.brokers.filter((b) => b.source !== acc.source), mergeAccount(p.brokers.find((b) => b.source === acc.source), acc)] }))}
           />
