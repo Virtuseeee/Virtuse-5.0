@@ -30,7 +30,7 @@
       "pages": {
         "en": {
           "title": "DAC8 in Germany: what your exchange reports (2026)",
-          "description": "Since 2026, EU exchanges record your trades for the tax office under DAC8. What is reported, when, and what German Bitcoin holders should do now.",
+          "description": "Since 2026, EU exchanges record your trades for the tax office under DAC8. What is reported, when, and how DAC8 relates to Bitcoin tax in Germany.",
           "h1": "Your exchange is reporting your Bitcoin trades: DAC8 in Germany",
           "answer": "Since 1 January 2026, crypto exchanges serving EU residents record your identity, tax ID and trades under DAC8. German providers report 2026 data to the Federal Central Tax Office (BZSt) by 31 July 2027; data from exchanges in other EU countries reaches Germany by 30 September 2027. Bitcoin held over one year stays tax-free.",
           "crumbs": [
@@ -455,7 +455,7 @@
           ]
         },
         "sk": {
-          "title": "DAC8: čo vaša kryptoburza hlási finančnej správe",
+          "title": "DAC8 na Slovensku 2026: čo burza hlási finančnej správe",
           "description": "Od roku 2026 kryptoburzy evidujú vaše obchody podľa DAC8. Čo sa hlási, termíny v roku 2027 a ako sa na Slovensku zdaňuje Bitcoin.",
           "h1": "Vaša burza hlási vaše obchody s Bitcoinom: DAC8 na Slovensku",
           "answer": "Od 1. januára 2026 kryptoburzy podľa smernice DAC8 evidujú totožnosť, daňové identifikačné číslo a obchody slovenských rezidentov. Daňové priznanie za rok 2026 podávate do 31. marca 2027, údaje zo všetkých búrz v EÚ však finančná správa dostane do 30. septembra 2027, teda po podaní priznania. Slovensko nemá oslobodenie podľa doby držby.",

@@ -517,7 +517,8 @@
       "gainTax": "15 % daň z príjmov (23 % nad stanovenou hranicou)",
       "exemption": "Bez dane po 3 rokoch držby (do 40 miliónov Kč ročne) alebo ak úhrn príjmov z predaja kryptoaktív v roku nepresiahne 100 000 Kč",
       "filing": "Ročné daňové priznanie fyzickej osoby",
-      "note": "Každý predaj alebo výmena (vrátane krypto za krypto) je zdaniteľná udalosť, preto si veďte úplnú evidenciu od prvého dňa."
+      "note": "Každý predaj alebo výmena (vrátane krypto za krypto) je zdaniteľná udalosť, preto si veďte úplnú evidenciu od prvého dňa.",
+      "titleHook": "15 % a 3 roky"
     },
     "sk": {
       "gainTax": "19 až 35 % daň z príjmov",
@@ -533,31 +534,36 @@
       "gainTax": "19 % jednotná daň z kapitálových výnosov",
       "exemption": "Bez oslobodenia podľa doby držby",
       "filing": "Ročné priznanie PIT-38",
-      "note": "Výmeny krypto za krypto sa nezdaňujú; zdaňuje sa len predaj za peniaze, tovar alebo služby. Pri každom predaji vypočítajte zisk v PLN."
+      "note": "Výmeny krypto za krypto sa nezdaňujú; zdaňuje sa len predaj za peniaze, tovar alebo služby. Pri každom predaji vypočítajte zisk v PLN.",
+      "titleHook": "19 % v PIT-38"
     },
     "at": {
       "gainTax": "27,5 % KESt (daň z kapitálových výnosov)",
       "exemption": "Po 1 roku bez dane len pri kryptomenách kúpených pred marcom 2021; neskoršie nákupy bez oslobodenia",
       "filing": "Ročné priznanie pri ziskoch cez zahraničné burzy; rakúski poskytovatelia daň zrážajú",
-      "note": "Výmeny krypto za krypto sú daňovo neutrálne. Príjmy z požičiavania a ťažby sa zdaňujú pri prijatí, odmeny zo stakingu a airdropy až pri predaji, s nulovou obstarávacou cenou."
+      "note": "Výmeny krypto za krypto sú daňovo neutrálne. Príjmy z požičiavania a ťažby sa zdaňujú pri prijatí, odmeny zo stakingu a airdropy až pri predaji, s nulovou obstarávacou cenou.",
+      "titleHook": "27,5 % KESt"
     },
     "de": {
       "gainTax": "Až 45 % daň z príjmov (progresívna)",
       "exemption": "0 % po 1-ročnej dobe držby; zisky spolu pod 1 000 € ročne sú bez dane",
       "filing": "Ročné daňové priznanie",
-      "note": "Výmena krypto za krypto je v prvom roku zdaniteľná. Kľúčová je evidencia metódou FIFO."
+      "note": "Výmena krypto za krypto je v prvom roku zdaniteľná. Kľúčová je evidencia metódou FIFO.",
+      "titleHook": "bez dane po roku"
     },
     "hu": {
       "gainTax": "15 % daň z príjmov z kryptoaktív",
       "exemption": "Bez oslobodenia podľa doby držby; malé transakcie, každá do 10 % minimálnej mzdy, sú bez dane (spolu najviac jedna minimálna mzda ročne)",
       "filing": "Ročné priznanie k dani z príjmov fyzickej osoby",
-      "note": "Zdaňuje sa len výmena za peniaze, tovar alebo služby; výmena krypto za krypto nie. Preukázateľné obstarávacie náklady sa dajú odpočítať a stratu vykázanú v priznaní možno započítať so ziskami z kryptoaktív z toho istého roka a z ktoréhokoľvek skoršieho roka; bývalý dvojročný limit od roku 2026 zrušili."
+      "note": "Zdaňuje sa len výmena za peniaze, tovar alebo služby; výmena krypto za krypto nie. Preukázateľné obstarávacie náklady sa dajú odpočítať a stratu vykázanú v priznaní možno započítať so ziskami z kryptoaktív z toho istého roka a z ktoréhokoľvek skoršieho roka; bývalý dvojročný limit od roku 2026 zrušili.",
+      "titleHook": "sadzba 15 %"
     },
     "si": {
       "gainTax": "Súkromné zisky z predaja sa nezdaňujú (podnikateľské obchodovanie áno)",
       "exemption": "Súkromné zisky sú bez dane",
       "filing": "Pri súkromných ziskoch žiadne; príjem z ťažby vyžaduje priznanie k preddavku dane do 15 dní; podnikateľské príjmy patria do daňového priznania z podnikania",
-      "note": "Ťažba sa zdaňuje ako ostatný príjem. Časté obchodovanie môže byť podnikaním. Daň 25 % zo ziskov z kryptoaktív bola navrhnutá v roku 2025, pred druhým čítaním ju však stiahli a s voľbami v roku 2026 návrh zanikol."
+      "note": "Ťažba sa zdaňuje ako ostatný príjem. Časté obchodovanie môže byť podnikaním. Daň 25 % zo ziskov z kryptoaktív bola navrhnutá v roku 2025, pred druhým čítaním ju však stiahli a s voľbami v roku 2026 návrh zanikol.",
+      "titleHook": "súkromne bez dane"
     },
     "hr": {
       "gainTax": "12 % zo ziskov z kryptomien (od roku 2024)",
@@ -579,25 +585,29 @@
       "gainTax": "10 % jednotná daň zo ziskov",
       "exemption": "Bez oslobodenia podľa doby držby",
       "filing": "Ročné daňové priznanie",
-      "note": "Nízka jednotná sadzba; uchovávajte si výpisy z búrz pre prípadnú kontrolu."
+      "note": "Nízka jednotná sadzba; uchovávajte si výpisy z búrz pre prípadnú kontrolu.",
+      "titleHook": "paušál 10 %"
     },
     "nl": {
       "gainTax": "Majetková daň Box 3 (približne 36 % z predpokladaného výnosu)",
       "exemption": "Nezdaniteľná časť (59 357 € na osobu, 2026)",
       "filing": "Ročné priznanie Box 3",
-      "note": "Klasická daň z kapitálových výnosov sa neuplatňuje: zdaňuje sa predpokladaný výnos z vášho majetku. Box 3 prechádza reformou; overte si pravidlá pre aktuálny rok."
+      "note": "Klasická daň z kapitálových výnosov sa neuplatňuje: zdaňuje sa predpokladaný výnos z vášho majetku. Box 3 prechádza reformou; overte si pravidlá pre aktuálny rok.",
+      "titleHook": "pravidlá boxu 3"
     },
     "fr": {
       "gainTax": "31,4 % paušálna daň (PFU: 12,8 % daň z príjmov + 18,6 % sociálne odvody, 2026)",
       "exemption": "Bez oslobodenia podľa doby držby; predaje spolu do 305 € ročne sú oslobodené",
       "filing": "Ročné priznanie s formulárom 2086; zahraničné účty na formulári 3916-bis",
-      "note": "Výmeny krypto za krypto sa nezdaňujú: zdaňuje sa len predaj za eurá, tovar alebo služby."
+      "note": "Výmeny krypto za krypto sa nezdaňujú: zdaňuje sa len predaj za eurá, tovar alebo služby.",
+      "titleHook": "paušál 31,4 %"
     },
     "es": {
       "gainTax": "19 až 30 % progresívna daň z kapitálových príjmov",
       "exemption": "Bez oslobodenia podľa doby držby",
       "filing": "Ročné priznanie IRPF; Modelo 721 pre kryptoaktíva u zahraničných správcov nad 50 000 €",
-      "note": "Výmeny krypto za krypto sú zdaniteľné prevody. Pri rovnakých minciach použite FIFO."
+      "note": "Výmeny krypto za krypto sú zdaniteľné prevody. Pri rovnakých minciach použite FIFO.",
+      "titleHook": "19 až 30 %"
     }
   },
   "inheritanceSk": [

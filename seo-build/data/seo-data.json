@@ -9,7 +9,9 @@
       "gainTax": "15% income tax (23% above threshold)",
       "exemption": "Tax-free after 3 years of holding (up to CZK 40 million a year), or if total crypto sale proceeds in the year are at most CZK 100,000",
       "filing": "Annual personal tax return",
-      "note": "Every disposal (including crypto-to-crypto swaps) is a taxable event, so keep complete records from day one."
+      "note": "Every disposal (including crypto-to-crypto swaps) is a taxable event, so keep complete records from day one.",
+      "titleHook": "15% and 3-Year Rule",
+      "seoDescription": "Czechia 2026: 15% income tax (23% above the threshold), tax-free after 3 years."
     },
     {
       "id": "sk",
@@ -37,7 +39,9 @@
       "gainTax": "19% flat capital gains tax",
       "exemption": "No holding-period exemption",
       "filing": "Annual PIT-38",
-      "note": "Crypto-to-crypto swaps are not taxed; only sales for money, goods or services are. Calculate each sale’s PLN gain or loss."
+      "note": "Crypto-to-crypto swaps are not taxed; only sales for money, goods or services are. Calculate each sale’s PLN gain or loss.",
+      "titleHook": "19% PIT-38 Rate",
+      "seoDescription": "Poland 2026: 19% flat capital gains tax on bitcoin sales, filed on PIT-38."
     },
     {
       "id": "at",
@@ -46,7 +50,9 @@
       "gainTax": "27.5% KESt (capital gains tax)",
       "exemption": "Tax-free after 1 year only for crypto bought before March 2021; later purchases have no exemption",
       "filing": "Annual return for gains via foreign exchanges; Austrian providers withhold the tax",
-      "note": "Crypto-to-crypto swaps are tax-neutral. Income from lending and mining is taxed on receipt; staking rewards and airdrops are taxed only when sold, with an acquisition cost of zero."
+      "note": "Crypto-to-crypto swaps are tax-neutral. Income from lending and mining is taxed on receipt; staking rewards and airdrops are taxed only when sold, with an acquisition cost of zero.",
+      "titleHook": "27.5% KESt Rate",
+      "seoDescription": "Austria 2026: 27.5% KESt on bitcoin gains; older coins may have a holding exemption."
     },
     {
       "id": "de",
@@ -55,7 +61,9 @@
       "gainTax": "Up to 45% income tax (progressive)",
       "exemption": "0% after a 1-year holding period; total gains under €1,000 a year are tax-free",
       "filing": "Annual tax return",
-      "note": "Crypto-to-crypto swaps are taxable within the first year. FIFO record-keeping is critical."
+      "note": "Crypto-to-crypto swaps are taxable within the first year. FIFO record-keeping is critical.",
+      "titleHook": "1-Year Exemption",
+      "seoDescription": "Germany 2026: gains can be tax-free after a 1-year holding period; otherwise up to 45%."
     },
     {
       "id": "hu",
@@ -64,7 +72,9 @@
       "gainTax": "15% personal income tax on crypto income",
       "exemption": "No holding-period exemption; small transactions up to 10% of the minimum wage each are tax-free (up to one minimum wage a year in total)",
       "filing": "Annual personal income tax return",
-      "note": "Only exchanges into money, goods or services are taxed; crypto-to-crypto swaps are not. Documented acquisition costs are deductible, and a loss declared in the tax return can be offset against crypto gains of the same year and of any earlier year; the former two-year limit was abolished from 2026."
+      "note": "Only exchanges into money, goods or services are taxed; crypto-to-crypto swaps are not. Documented acquisition costs are deductible, and a loss declared in the tax return can be offset against crypto gains of the same year and of any earlier year; the former two-year limit was abolished from 2026.",
+      "titleHook": "15% Crypto Rate",
+      "seoDescription": "Hungary 2026: 15% personal income tax on crypto income, no holding-period exemption."
     },
     {
       "id": "si",
@@ -73,7 +83,9 @@
       "gainTax": "No tax on private disposal gains (business trading is taxed)",
       "exemption": "Private gains are not taxed",
       "filing": "No return for private gains; mining income needs an advance-tax return within 15 days; business income goes on the business tax return",
-      "note": "Mining is taxed as other income. Frequent trading can count as a business activity. A 25% tax on crypto gains was proposed in 2025 but was withdrawn before the second reading, and the bill lapsed with the 2026 elections."
+      "note": "Mining is taxed as other income. Frequent trading can count as a business activity. A 25% tax on crypto gains was proposed in 2025 but was withdrawn before the second reading, and the bill lapsed with the 2026 elections.",
+      "titleHook": "0% on Private Gains",
+      "seoDescription": "Slovenia 2026: no tax on private disposal gains; business trading is taxed."
     },
     {
       "id": "hr",
@@ -116,7 +128,9 @@
       "gainTax": "10% flat tax on gains",
       "exemption": "No holding-period exemption",
       "filing": "Annual tax return",
-      "note": "Low flat rate; keep exchange statements so your records are audit-ready."
+      "note": "Low flat rate; keep exchange statements so your records are audit-ready.",
+      "titleHook": "10% Flat Rate",
+      "seoDescription": "Bulgaria 2026: 10% flat tax on crypto gains, no holding-period exemption."
     },
     {
       "id": "nl",
@@ -125,7 +139,9 @@
       "gainTax": "Box 3 wealth tax on a deemed return (about 36% of the assumed yield)",
       "exemption": "Tax-free allowance (€59,357 per person, 2026)",
       "filing": "Annual Box 3 declaration",
-      "note": "No capital gains tax as such: you are taxed on an assumed return on your holdings. Box 3 is being reformed, so check the current year’s rules."
+      "note": "No capital gains tax as such: you are taxed on an assumed return on your holdings. Box 3 is being reformed, so check the current year’s rules.",
+      "titleHook": "Box 3 Rules",
+      "seoDescription": "Netherlands 2026: Box 3 wealth tax on a deemed return, not a sale-by-sale gains tax."
     },
     {
       "id": "fr",
@@ -134,7 +150,9 @@
       "gainTax": "31.4% flat tax (PFU: 12.8% income tax + 18.6% social charges, 2026)",
       "exemption": "No holding-period exemption; total disposals up to €305 a year are exempt",
       "filing": "Annual return with form 2086; foreign accounts on form 3916-bis",
-      "note": "Crypto-to-crypto swaps are not taxed: only sales for euros, goods or services are."
+      "note": "Crypto-to-crypto swaps are not taxed: only sales for euros, goods or services are.",
+      "titleHook": "31.4% Flat PFU",
+      "seoDescription": "France 2026: 31.4% flat PFU on bitcoin gains, no holding-period exemption."
     },
     {
       "id": "es",
@@ -143,7 +161,9 @@
       "gainTax": "19 to 30% progressive tax on savings income",
       "exemption": "No holding-period exemption",
       "filing": "Annual IRPF return; Modelo 721 for crypto worth over €50,000 held with custodians abroad",
-      "note": "Crypto-to-crypto swaps are taxable disposals. Use FIFO for identical coins."
+      "note": "Crypto-to-crypto swaps are taxable disposals. Use FIFO for identical coins.",
+      "titleHook": "19-30% Savings Tax",
+      "seoDescription": "Spain 2026: 19 to 30% progressive tax on savings income, no holding-period exemption."
     }
   ],
   "feeSchedule": [
