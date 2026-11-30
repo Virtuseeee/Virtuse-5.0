@@ -61,6 +61,8 @@ TEXT = {
     "More charts:": "Ďalšie grafy:",
     "Bitcoin monthly returns": "Mesačné výnosy Bitcoinu",
     "Bitcoin 200-week moving average": "200-týždňový kĺzavý priemer Bitcoinu",
+    "Bitcoin Rainbow Chart": "Dúhový graf Bitcoinu",
+    "Bitcoin glossary": "Bitcoin slovník",
     "Bitcoin returns 2026 so far": "Výnosy Bitcoinu v roku 2026 (v angličtine)",
     "Bitcoin returns 2025": "Výnosy Bitcoinu v roku 2025 (v angličtine)",
     "The numbers we watch every week": "Čísla, ktoré sledujeme každý týždeň",
@@ -74,7 +76,7 @@ TEXT = {
     "Market": "Trh",
     "Network": "Sieť",
     "Supply": "Ponuka",
-    "All data": "Všetky dáta",
+    "All Bitcoin data": "Všetky dáta o Bitcoine",
     "Bitcoin price": "Cena Bitcoinu",
     "30 days, daily": "30 dní, denne",
     "30 days, daily average": "30 dní, denný priemer",
@@ -98,30 +100,28 @@ TEXT = {
     "Spending": "Výdavky",
     "Enter your BTC stack, savings and spending in euros, year by year, with growth and inflation.":
         "Zadaj zásobu BTC, úspory a výdavky v eurách. Rátame rok po roku, s rastom aj infláciou.",
-    "Open the calculator": "Otvoriť kalkulačku",
+    "Bitcoin retirement calculator": "Dôchodková kalkulačka Bitcoinu",
     "Score your Bitcoin plan": "Ohodnoť svoj bitcoinový plán",
     "Sample result": "Príklad výsledku",
     "Grade B": "Známka B",
     "The basics are in place, with gaps left. What is your score?": "Základy sú na mieste, ostávajú medzery. Aké je tvoje skóre?",
     "72/100 is a sample. Grade B starts at 70.": "72/100 je ukážka. Známka B od 70.",
     "An instant score with a letter grade and your 3 biggest gaps. Lite is free.": "Okamžité skóre so známkou a tvoje 3 najväčšie medzery. Lite zadarmo.",
-    "Get your score": "Zistiť svoje skóre",
     "Asset Class Returns": "Výnosy tried aktív",
     "Bitcoin against every asset class": "Bitcoin oproti všetkým triedam aktív",
     "Calendar-year returns in USD, %": "Ročné výnosy v USD, v %",
     "Yahoo Finance, USD total return.": "Yahoo Finance, total return v USD.",
     "Ten years of Bitcoin and the other asset classes. Best and worst each year.":
         "10 rokov Bitcoinu a ostatných tried aktív. Najlepšie a najhoršie v každom roku.",
-    "Compare returns": "Porovnať výnosy",
+    "Asset class returns": "Výnosy tried aktív",
     "Check your country’s rules": "Pozri pravidlá svojej krajiny",
     "Pick a country": "Vyber krajinu",
     "As of Q3 2026. Not tax advice.": "Stav k Q3 2026. Nie je to daňové poradenstvo.",
     "Bitcoin tax rules for 13 EU countries, and how ready it is for your heirs.":
         "Daňové pravidlá pre Bitcoin v 13 krajinách EÚ a kontrola pripravenosti pre dedičov.",
-    "See the rules": "Pozrieť pravidlá",
+    "Tax and Inheritance Agent": "Tax &amp; Inheritance Agent",
     "Virtuse Brief. Bitcoin and the macro that moves it. No tokens. No PR.": "Virtuse Brief. Bitcoin a makro, ktoré ním hýbe. Žiadne tokeny. Žiadne PR.",
     "Archive": "Archív",
-    "Glossary": "Slovník",
     "Privacy policy": "Ochrana osobných údajov",
     "Terms": "Podmienky",
     "Unsubscribe": "Odhlásiť sa",
@@ -162,7 +162,7 @@ HEAD = [
 SK_PAGES = {"news.html", "cfo.html", "how-we-earn.html", "lending.html", "operator.html", "privacy-policy.html",
             "terms-and-conditions.html", "bitcoin-data.html", "retirement-calculator.html", "verdict.html",
             "asset-returns.html", "tax-agent.html", "fear-greed.html", "btc-dominance.html",
-            "btc-monthly-returns.html", "ma-200w.html"}
+            "btc-monthly-returns.html", "ma-200w.html", "rainbow-chart.html"}
 
 def norm(t): return " ".join(t.split())
 
