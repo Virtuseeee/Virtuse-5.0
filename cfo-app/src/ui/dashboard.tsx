@@ -1,0 +1,502 @@
+// Overview in the CFO Silvia layout: greeting bar (period, Customize, + Add),
+// four headline tiles, then cards the user can hide and reorder. Facts from the
+// user's own numbers only: no forecasts, no buy/sell advice.
+
+import { useMemo, useState } from 'react'
+import { SUGGESTED } from '../core/ask'
+import { cashFlow, type Category } from '../core/bank'
+import * as F from '../core/format'
+import type { Lang } from '../core/format'
+import { dayMoveEur, portfolioRows } from '../core/holdings'
+import { btcHistory } from '../core/history'
+import { assetCategories, debtCategories, manualBtc, manualType } from '../core/manual'
+import { toEur } from '../core/prices'
+import { bandTax, SK_HEALTH_RATE, skTaxYears } from '../core/tax-sk'
+import type { AddTarget } from './add-asset'
+import { Spark, issueUrl, newsUrl, useIssues } from './brief'
+import { Fact, BOOK } from './parts'
+import { HistoryCard, RadarRow, SetupCard, dayClass, signed, type Ctx } from './pages'
+import { strings } from './strings'
+import { app } from './strings-app'
+import { ux } from './strings-ux'
+
+type Period = '1d' | '1m' | '1y' | 'all'
+export type WidgetId = 'setup' | 'radar' | 'ask' | 'assets' | 'debts' | 'tax' | 'movers' | 'market' | 'news' | 'recent' | 'upcoming' | 'runway' | 'spending' | 'watchlist' | 'history' | 'bitcoin'
+const ALL: WidgetId[] = ['setup', 'radar', 'ask', 'assets', 'debts', 'tax', 'movers', 'market', 'news', 'recent', 'upcoming', 'runway', 'spending', 'watchlist', 'history', 'bitcoin']
+const WIDE: WidgetId[] = ['history']
+const ACC: Record<WidgetId, string> = { setup: 'yellow', radar: 'pink', ask: 'purple', assets: 'orange', debts: 'indigo', tax: 'blue', movers: 'green', market: 'blue', news: 'orange', recent: 'teal', upcoming: 'yellow', runway: 'teal', spending: 'pink', watchlist: 'green', history: 'orange', bitcoin: 'orange' }
+const MARKET = ['BTC', 'SXR8', 'VWCE', 'IWDA', 'EQQQ', 'EIMI']
+const KEY = 'vcfo-dash'
+
+interface Layout { order: WidgetId[]; hidden: WidgetId[] }
+function readLayout(): Layout {
+  try {
+    const l = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Layout | null
+    if (l && Array.isArray(l.order)) return { order: [...l.order.filter((w) => ALL.includes(w)), ...ALL.filter((w) => !l.order.includes(w))], hidden: (l.hidden ?? []).filter((w) => ALL.includes(w)) }
+  } catch { /* storage blocked */ }
+  return { order: ALL, hidden: [] }
+}
+function saveLayout(l: Layout) {
+  try { localStorage.setItem(KEY, JSON.stringify(l)) } catch { /* storage blocked */ }
+}
+
+export type DashCtx = Ctx & {
+  onAsk: (q: string) => void
+  setup: { vault: boolean }
+  openAdd: (t: AddTarget) => void
+  openPortfolio: (tab: number) => void
+}
+
+export function DashboardPage(props: DashCtx) {
+  const { lang, profile, price, o, mode, go, openAdd } = props
+  const u = ux(lang)
+  const [period, setPeriod] = useState<Period>('1d')
+  const [layout, setLayoutState] = useState<Layout>(readLayout)
+  const [custom, setCustom] = useState(false)
+  const setLayout = (l: Layout) => { setLayoutState(l); saveLayout(l) }
+  const today = new Date().toISOString().slice(0, 10)
+
+  const rows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
+  const cats = useMemo(() => assetCategories(profile, price, BOOK, o.bitcoin.valueEur), [profile, price, o.bitcoin.valueEur])
+  const cash = cats.find((c) => c.key === 'cash')?.valueEur ?? 0
+  const assetCount = cats.reduce((s, c) => s + c.count, 0)
+
+  // Net worth line: Bitcoin at month-end prices, everything else at today's value.
+  // Daily snapshots of own data replace it once there are enough of them.
+  const series = useMemo(() => {
+    const snaps = profile.snapshots ?? []
+    if (mode === 'own' && snaps.length >= 2) return snaps.map((s) => ({ month: s.date.slice(0, 7), net: s.netWorthEur, assets: s.assetsEur }))
+    const pts = btcHistory(profile.txs, BOOK.btcMonthlyEur, today, profile.extraBtc + manualBtc(profile))
+    const otherAssets = o.assetsEur - o.bitcoin.valueEur
+    return pts.map((p) => ({ month: p.month, net: p.valueEur + otherAssets - o.liabilitiesEur, assets: p.valueEur + otherAssets }))
+  }, [profile, mode, o, today])
+  const change = (pick: 'net' | 'assets'): number | null => {
+    if (period === '1d') return rows.length ? rows.reduce((s, r) => s + dayMoveEur(r), 0) : null
+    if (series.length < 2) return null
+    const back = period === '1m' ? 1 : period === '1y' ? 12 : series.length - 1
+    const from = series[Math.max(0, series.length - 1 - back)]
+    const now = pick === 'net' ? o.netWorthEur : o.assetsEur
+    return now - from[pick]
+  }
+  const hasData = o.assetsEur > 0 || o.liabilitiesEur > 0
+
+  const visible = layout.order.filter((w) => !layout.hidden.includes(w) && !(w === 'setup' && mode !== 'own'))
+  return (
+    <>
+      <header className="dash-bar">
+        <h1 className="welcome">{u.welcome(mode === 'demo' ? 'Anna' : '')}</h1>
+        <div className="dash-actions">
+          <label className="sel">
+            <select aria-label={u.periodLabel} value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
+              {u.periods.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+          </label>
+          <button className="ghost" onClick={() => setCustom(true)}>{u.customize}</button>
+          <button onClick={() => openAdd({ side: 'asset' })}>+ {u.add}</button>
+        </div>
+      </header>
+      {mode === 'demo' && <p className="muted small demo-line">{strings(lang).demoBanner}</p>}
+
+      <section className="tiles4">
+        <HeadTile lang={lang} acc="orange" label={u.tiles.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
+        <HeadTile lang={lang} acc="blue" label={u.tiles.assets(assetCount)} value={o.assetsEur} change={change('assets')} spark={series.map((s) => s.assets)} onClick={() => props.openPortfolio(2)} />
+        <HeadTile lang={lang} acc="teal" label={u.tiles.cash} value={cash} change={null} onClick={() => props.openPortfolio(1)} />
+        <HeadTile lang={lang} acc="indigo" label={u.tiles.debts} value={o.liabilitiesEur} change={null} negative onClick={() => props.openPortfolio(3)} />
+      </section>
+      {!hasData && (
+        <section className="card onboard acc-orange">
+          <h2>{u.noAssets}</h2>
+          <p className="muted">{u.noAssetsLead}</p>
+          <div className="row"><button onClick={() => openAdd({ side: 'asset' })}>{u.addAsset}</button><button className="ghost" onClick={() => openAdd({ side: 'asset', type: 'bank' })}>{u.connect}</button></div>
+        </section>
+      )}
+      {mode === 'own' && hasData && <p className="muted small snap-note">{u.seriesNote}</p>}
+
+      <section className="dash2">
+        {visible.map((w) => {
+          const body = <Widget id={w} {...props} rows={rows} cats={cats} cash={cash} />
+          return body ? <div key={w} className={`w ${WIDE.includes(w) ? 'wide' : ''} acc-${ACC[w]}`}>{body}</div> : null
+        })}
+      </section>
+      <footer className="foot">{strings(lang).foot}</footer>
+      {custom && <Customize lang={lang} layout={layout} setLayout={setLayout} onClose={() => setCustom(false)} go={go} />}
+    </>
+  )
+}
+
+function HeadTile({ lang, label, value, change, spark, onClick, acc, negative }: { lang: Lang; label: string; value: number; change: number | null; spark?: number[]; onClick: () => void; acc: string; negative?: boolean }) {
+  const u = ux(lang)
+  const base = value - (change ?? 0)
+  const pctCh = change !== null && base !== 0 ? (change / Math.abs(base)) * 100 : null
+  return (
+    <button className={`kpi head-tile clickable acc-${acc}`} onClick={onClick}>
+      <span className="k">{label}</span>
+      <span className="v">{negative && value > 0 ? '−' : ''}{F.eur(value, lang)}</span>
+      {change !== null ? (
+        <span className={`s ${dayClass(change)}`}>{change > 0 ? '+' : change < 0 ? '−' : ''}{F.eur(Math.abs(change), lang)}{pctCh !== null && ` (${signed(pctCh, lang, 1)})`}</span>
+      ) : <span className="s dimmed" title={u.changeNone}>–</span>}
+      {spark && spark.length >= 2 && <Spark values={spark} h={40} />}
+    </button>
+  )
+}
+
+type WProps = DashCtx & { id: WidgetId; rows: ReturnType<typeof portfolioRows>; cats: ReturnType<typeof assetCategories>; cash: number }
+
+function Widget(p: WProps) {
+  const { id, lang, profile, o, go, radar, mode } = p
+  const a = app(lang)
+  const u = ux(lang)
+  const t = strings(lang)
+  switch (id) {
+    case 'setup':
+      return <SetupCard lang={lang} go={go} done={[profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0, profile.manualAssets.length > 0 || profile.liabilities.length > 0, (profile.chats ?? []).length > 0, (profile.rules ?? []).length > 0, (profile.goals ?? []).length > 0, p.setup.vault]} />
+    case 'radar':
+      return (
+        <section className="card">
+          <div className="card-head"><h2>{u.widgets.radar}</h2><button className="link" onClick={() => go('radar')}>{a.radarAll}</button></div>
+          {radar.length > 0 ? (
+            <ul className="radar-list">{radar.slice(0, 3).map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>
+          ) : (
+            <>
+              <h3 className="pitch">{u.radarPitch}</h3>
+              <ul className="checks">{u.radarPoints.map((x) => <li key={x}>{x}</li>)}</ul>
+              <button onClick={() => go('radar')}>{u.radarCreate}</button>
+            </>
+          )}
+        </section>
+      )
+    case 'ask':
+      return <AskCard {...p} />
+    case 'assets':
+      return (
+        <section className="card">
+          <h2>{u.widgets.assets}</h2>
+          {p.cats.length === 0 ? <EmptyW title={u.noAssets} lead={u.noAssetsLead} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset' })} /> : (
+            <>
+              <div className="lrow strong"><span>{a.allAssets}</span><b>{F.eur(o.assetsEur, lang)}</b></div>
+              <ul className="bars">{p.cats.map((c) => <BarRow key={c.key} lang={lang} label={u.categories[c.key]} value={c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(2)} />)}</ul>
+              <button className="link" onClick={() => p.openPortfolio(2)}>{u.viewAllAssets} →</button>
+            </>
+          )}
+        </section>
+      )
+    case 'debts': {
+      const d = debtCategories(profile)
+      return (
+        <section className="card">
+          <h2>{u.widgets.debts}</h2>
+          {d.length === 0 ? <EmptyW title={u.noDebts} lead={u.noDebtsLead} cta={u.addLiability} onClick={() => p.openAdd({ side: 'liability' })} /> : (
+            <>
+              <div className="lrow strong"><span>{a.allLiabilities}</span><b className="down">−{F.eur(o.liabilitiesEur, lang)}</b></div>
+              <ul className="bars">{d.map((c) => <BarRow key={c.key} lang={lang} label={u.debtTypes[c.key][0]} value={-c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(3)} />)}</ul>
+              <button className="link" onClick={() => p.openPortfolio(3)}>{u.viewAllDebts} →</button>
+            </>
+          )}
+        </section>
+      )
+    }
+    case 'tax':
+      return <TaxImpact {...p} />
+    case 'movers': {
+      const priced = p.rows.filter((r) => r.changePct !== undefined)
+      const top = priced.filter((r) => r.changePct! > 0).sort((x, y) => y.changePct! - x.changePct!).slice(0, 3)
+      const bottom = priced.filter((r) => r.changePct! < 0).sort((x, y) => x.changePct! - y.changePct!).slice(0, 3)
+      return (
+        <section className="card">
+          <h2>{u.widgets.movers}</h2>
+          {priced.length === 0 ? <EmptyW title={a.moversEmpty} lead={u.noMovers} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset', type: 'public' })} /> : (
+            <div className="movers2">
+              {([[u.topMovers, top], [u.bottomMovers, bottom]] as const).map(([h, list]) => (
+                <div key={h}>
+                  <span className="k">{h}</span>
+                  {list.length === 0 ? <p className="muted small">–</p> : (
+                    <ul className="items">{list.map((r) => (
+                      <li key={r.key} className="mover"><span>{r.symbol}<small className="basis">{r.name}</small></span><em className={dayClass(r.changePct)}>{signed(r.changePct!, lang)}</em><b className={dayClass(r.changePct)}>{F.eur(dayMoveEur(r), lang)}</b></li>
+                    ))}</ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="muted small">{a.pricesAsOf(F.date(BOOK.prices.instruments[0]?.date ?? BOOK.fx.date, lang))}</p>
+        </section>
+      )
+    }
+    case 'market': {
+      const list = MARKET.map((id) => BOOK.prices.instruments.find((i) => i.id === id)).filter((x): x is NonNullable<typeof x> => !!x)
+      return (
+        <section className="card">
+          <h2>{u.widgets.market}</h2>
+          <ul className="items market">{list.map((i) => (
+            <li key={i.id}><span><b>{i.id === 'SXR8' ? 'S&P 500' : i.id === 'EQQQ' ? 'Nasdaq-100' : i.id}</b><small className="basis">{i.name}</small></span><em>{F.money(i.price, i.currency, lang)}</em><b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}</b></li>
+          ))}</ul>
+          <p className="muted small">{u.marketUpdated(F.date(list[0]?.date ?? BOOK.fx.date, lang))}</p>
+        </section>
+      )
+    }
+    case 'news':
+      return <NewsCard lang={lang} />
+    case 'recent':
+      return <RecentCard {...p} />
+    case 'upcoming':
+      return <Upcoming {...p} />
+    case 'runway':
+      return <Runway {...p} />
+    case 'spending':
+      return <Spending {...p} />
+    case 'watchlist':
+      return <Watchlist {...p} />
+    case 'history':
+      return <HistoryCard lang={lang} profile={profile} mode={mode} />
+    case 'bitcoin':
+      if (o.bitcoin.btc <= 0) return null
+      return (
+        <section className="card">
+          <h2>{u.widgets.bitcoin}</h2>
+          <dl className="facts">
+            <Fact k={t.held} v={F.btc(o.bitcoin.btc, lang)} />
+            <Fact k={t.value} v={F.eur(o.bitcoin.valueEur, lang)} />
+            <Fact k={t.invested} v={F.eur(o.bitcoin.netInvestedEur, lang)} />
+            <Fact k={t.avg} v={o.bitcoin.avgBuyPrice ? F.eur(o.bitcoin.avgBuyPrice, lang) : '–'} />
+            <Fact k={t.fees} v={`${F.eur(o.bitcoin.feesEur, lang, 2)} · ${F.pct(o.bitcoin.feePct, lang, 2)} ${t.feePct}`} />
+          </dl>
+        </section>
+      )
+  }
+}
+
+function EmptyW({ title, lead, cta, onClick }: { title: string; lead: string; cta: string; onClick: () => void }) {
+  return (
+    <div className="empty-w">
+      <h3>{title}</h3>
+      <p className="muted small">{lead}</p>
+      <button className="ghost" onClick={onClick}>{cta}</button>
+    </div>
+  )
+}
+
+function BarRow({ lang, label, value, pct, onClick }: { lang: Lang; label: string; value: number; pct: number; onClick: () => void }) {
+  return (
+    <li>
+      <button className="bar-row" onClick={onClick}>
+        <span>{label}</span>
+        <b>{value < 0 ? '−' : ''}{F.eur(Math.abs(value), lang)}</b>
+        <em>{F.pct(pct, lang)}</em>
+        <i role="progressbar" aria-label={`${label} ${F.pct(pct, lang)}`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><s style={{ width: `${pct}%` }} /></i>
+      </button>
+    </li>
+  )
+}
+
+function AskCard({ lang, onAsk, go }: WProps) {
+  const u = ux(lang)
+  const a = app(lang)
+  const [q, setQ] = useState('')
+  return (
+    <section className="card ask-widget">
+      <div className="card-head"><h2>{u.widgets.ask}</h2><button className="link" onClick={() => go('ask')}>→</button></div>
+      <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) onAsk(q.trim()) }}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={a.askPlaceholder} aria-label={a.askTitle} />
+        <button type="submit">{a.askSend}</button>
+      </form>
+      <div className="chips">{SUGGESTED[lang].slice(0, 4).map((s) => <button key={s} className="chip" onClick={() => onAsk(s)}>{s}</button>)}</div>
+    </section>
+  )
+}
+
+function TaxImpact({ lang, o, profile, price }: WProps) {
+  const u = ux(lang)
+  const [why, setWhy] = useState(false)
+  // Gain only where the cost is known: imported buys, and typed-in wallets with a purchase price.
+  const typed = profile.manualAssets.filter((m) => manualType(m) === 'bitcoin')
+  const importedBtc = Math.max(0, o.bitcoin.btc - profile.extraBtc - manualBtc(profile))
+  const fromImports = profile.txs.length ? importedBtc * price - o.bitcoin.netInvestedEur : 0
+  const fromTyped = typed.reduce((s, m) => s + (m.costEur ? (m.btc ?? 0) * price * ((m.ownershipPct ?? 100) / 100) - m.costEur : 0), 0)
+  const gain = Math.max(0, fromImports + fromTyped)
+  const tax = gain > 0 ? bandTax(gain) + gain * (SK_HEALTH_RATE[2026] ?? 0.16) : 0
+  return (
+    <section className="card">
+      <div className="card-head"><h2>{u.widgets.tax}</h2><button className="link" onClick={() => setWhy((x) => !x)} aria-expanded={why}>{u.taxExplain}</button></div>
+      <div className="cf-tiles two">
+        <div><span className="k">{u.taxEst}</span><b>{F.eur(tax, lang)}</b></div>
+        <div><span className="k">{u.taxAdjusted}</span><b>{F.eur(o.netWorthEur - tax, lang)}</b></div>
+      </div>
+      <p className="muted small">{gain > 0 ? u.taxBasis(F.eur(gain, lang)) : u.taxNone}</p>
+      {why && <p className="muted small why">{u.taxWhy}</p>}
+    </section>
+  )
+}
+
+function NewsCard({ lang }: { lang: Lang }) {
+  const u = ux(lang)
+  const list = useIssues(lang)
+  return (
+    <section className="card">
+      <h2>{u.widgets.news}</h2>
+      <p className="muted small">{u.newsSub}</p>
+      {list === null ? <p className="muted small">…</p> : list.length === 0 ? <p className="muted small">{u.newsNone}</p> : (
+        <ul className="news">{list.slice(0, 4).map((i) => (
+          <li key={i.slug}><a href={issueUrl(i, lang)} target="_blank" rel="noopener"><span>{i.title}</span><small>Virtuse Brief · {F.date(i.date, lang)}</small></a></li>
+        ))}</ul>
+      )}
+      <a className="link-a" href={newsUrl(lang)} target="_blank" rel="noopener">{u.newsAll}</a>
+    </section>
+  )
+}
+
+function RecentCard({ lang, profile, go, openAdd }: WProps) {
+  const u = ux(lang)
+  const a = app(lang)
+  const list = [
+    ...(profile.banks ?? []).flatMap((b) => b.txs.map((x) => ({ date: x.date, label: x.description, amt: x.amountEur, cat: a.cats[x.category] }))),
+    ...profile.txs.map((x) => ({ date: x.time.slice(0, 10), label: `Bitcoin · ${a.txKinds[x.kind] ?? x.kind}`, amt: x.kind === 'buy' ? -x.eur : x.kind === 'sell' ? x.eur : 0, cat: 'Kraken' })),
+  ].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 6)
+  return (
+    <section className="card">
+      <div className="card-head"><h2>{u.widgets.recent}</h2><button className="link" onClick={() => go('transactions')}>{u.viewAllTx} →</button></div>
+      {list.length === 0 ? <EmptyW title={u.widgets.recent} lead={u.recentNone} cta={u.connect} onClick={() => openAdd({ side: 'asset', type: 'bank' })} /> : (
+        <ul className="items tx">{list.map((x, i) => (
+          <li key={i}><span className="d">{F.date(x.date, lang)}</span><span>{x.label}<small className="basis">{x.cat}</small></span><b className={x.amt > 0 ? 'up' : ''}>{x.amt ? F.eur(x.amt, lang, 2) : '–'}</b></li>
+        ))}</ul>
+      )}
+    </section>
+  )
+}
+
+function Upcoming({ lang, profile }: WProps) {
+  const u = ux(lang)
+  const today = new Date().toISOString().slice(0, 10)
+  const items: { date: string; label: string }[] = []
+  for (const y of skTaxYears(profile.txs)) if (y.dueDate >= today && y.sales.length) items.push({ date: y.dueDate, label: u.up_tax(y.year) })
+  for (const b of profile.banks ?? []) if (b.link?.validUntil && b.link.validUntil.slice(0, 10) >= today) items.push({ date: b.link.validUntil.slice(0, 10), label: u.up_bank(b.link.bank) })
+  for (const l of profile.liabilities) if (l.detail?.endDate && l.detail.endDate >= today) items.push({ date: l.detail.endDate, label: u.up_loan(l.name) })
+  for (const l of profile.liabilities) if (l.detail?.due && l.detail.due >= today) items.push({ date: l.detail.due, label: l.name })
+  const d = new Date()
+  d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7))
+  items.push({ date: d.toISOString().slice(0, 10), label: u.up_brief })
+  items.sort((x, y) => x.date.localeCompare(y.date))
+  return (
+    <section className="card">
+      <h2>{u.widgets.upcoming}</h2>
+      {items.length === 0 ? <p className="muted small">{u.upcomingNone}</p> : (
+        <ul className="items tx">{items.slice(0, 5).map((x, i) => <li key={i}><span className="d">{F.date(x.date, lang)}</span><span>{x.label}</span><b /></li>)}</ul>
+      )}
+    </section>
+  )
+}
+
+function Runway({ lang, profile, cash, openAdd }: WProps) {
+  const u = ux(lang)
+  const month = new Date().toISOString().slice(0, 7)
+  const full = cashFlow(profile.banks ?? []).filter((f) => f.month < month).slice(-3)
+  const burn = full.length ? full.reduce((s, f) => s + f.spendingEur, 0) / full.length : 0
+  return (
+    <section className="card">
+      <h2>{u.widgets.runway}</h2>
+      {!burn ? <EmptyW title={u.widgets.runway} lead={u.runwayNone} cta={u.connect} onClick={() => openAdd({ side: 'asset', type: 'bank' })} /> : (
+        <>
+          <p className="big-num">{F.qty(Math.floor((cash / burn) * 10) / 10, lang)} <span>{u.runwayMonths}</span></p>
+          <div className="cf-tiles two">
+            <div><span className="k">{u.runwayBurn}</span><b>{F.eur(burn, lang)}</b></div>
+            <div><span className="k">{u.runwayCash}</span><b>{F.eur(cash, lang)}</b></div>
+          </div>
+          <p className="muted small">{u.runwayNote(full.length)}</p>
+        </>
+      )}
+    </section>
+  )
+}
+
+function Spending({ lang, profile }: WProps) {
+  const u = ux(lang)
+  const a = app(lang)
+  const [dir, setDir] = useState<'out' | 'in'>('out')
+  const month = new Date().toISOString().slice(0, 7)
+  const txs = (profile.banks ?? []).flatMap((b) => b.txs)
+  const months = [...new Set(txs.map((x) => x.date.slice(0, 7)))].sort()
+  const m = months.filter((x) => x < month).pop() ?? months[months.length - 1]
+  const sums = new Map<Category, number>()
+  for (const x of txs) {
+    if (!m || x.date.slice(0, 7) !== m || x.category === 'transfers' || x.category === 'investing') continue
+    if (dir === 'out' ? x.amountEur < 0 : x.amountEur > 0) sums.set(x.category, (sums.get(x.category) ?? 0) + Math.abs(x.amountEur))
+  }
+  const list = [...sums.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6)
+  const max = Math.max(1, ...list.map((x) => x[1]))
+  return (
+    <section className="card">
+      <div className="card-head">
+        <h2>{u.widgets.spending}</h2>
+        <div className="seg small-seg" role="radiogroup">
+          <button role="radio" aria-checked={dir === 'out'} className={dir === 'out' ? 'on' : ''} onClick={() => setDir('out')}>{u.outgoing}</button>
+          <button role="radio" aria-checked={dir === 'in'} className={dir === 'in' ? 'on' : ''} onClick={() => setDir('in')}>{u.incoming}</button>
+        </div>
+      </div>
+      {list.length === 0 ? <p className="muted small">{u.spendNone}</p> : (
+        <>
+          <ul className="cf-bars">{list.map(([c, v]) => <li key={c}><span>{a.cats[c]}</span><i><em style={{ width: `${(v / max) * 100}%` }} /></i><b>{F.eur(v, lang)}</b></li>)}</ul>
+          <p className="muted small">{m}</p>
+        </>
+      )}
+    </section>
+  )
+}
+
+function Watchlist({ lang, profile, setProfile }: WProps) {
+  const u = ux(lang)
+  const [q, setQ] = useState('')
+  const ids = profile.watchlist ?? []
+  const all = BOOK.prices.instruments
+  const set = (fn: (w: string[]) => string[]) => setProfile((p) => ({ ...p, watchlist: fn(p.watchlist ?? []) }))
+  const norm = q.trim().toLowerCase()
+  const found = norm ? all.filter((i) => !ids.includes(i.id) && (i.id.toLowerCase().includes(norm) || i.name.toLowerCase().includes(norm) || i.aliases.some((x) => x.toLowerCase().includes(norm)) || (i.isin ?? '').toLowerCase().includes(norm))).slice(0, 6) : all.filter((i) => !ids.includes(i.id)).slice(0, 6)
+  const eurPrice = (i: (typeof all)[number]) => toEur(i.price, i.currency, BOOK)
+  return (
+    <section className="card">
+      <h2>{u.widgets.watchlist}</h2>
+      {ids.length === 0 && <><h3 className="pitch">{u.watchStart}</h3><p className="muted small">{u.watchLead}</p></>}
+      {ids.length > 0 && (
+        <ul className="items market">{ids.map((id) => all.find((i) => i.id === id)).filter((x): x is NonNullable<typeof x> => !!x).map((i) => (
+          <li key={i.id}>
+            <span><b>{i.id}</b><small className="basis">{i.name}</small></span>
+            <em>{F.money(i.price, i.currency, lang)}{i.currency !== 'EUR' && eurPrice(i) !== null ? <small className="basis">{F.eur(eurPrice(i)!, lang, 2)}</small> : null}</em>
+            <b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}<button className="link x-sm" aria-label={u.watchRemove(i.id)} onClick={() => set((w) => w.filter((x) => x !== i.id))}>×</button></b>
+          </li>
+        ))}</ul>
+      )}
+      <input className="watch-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={u.watchSearch} aria-label={u.watchSearch} />
+      {!norm && <span className="k">{u.watchPopular}</span>}
+      <div className="chips">{found.map((i) => <button key={i.id} className="chip" aria-label={u.watchAdd(i.id)} onClick={() => { set((w) => [...w, i.id]); setQ('') }}>+ {i.id} <small>{i.name}</small></button>)}</div>
+    </section>
+  )
+}
+
+function Customize({ lang, layout, setLayout, onClose }: { lang: Lang; layout: Layout; setLayout: (l: Layout) => void; onClose: () => void; go: unknown }) {
+  const u = ux(lang)
+  const move = (i: number, d: number) => {
+    const order = [...layout.order]
+    const j = i + d
+    if (j < 0 || j >= order.length) return
+    ;[order[i], order[j]] = [order[j], order[i]]
+    setLayout({ ...layout, order })
+  }
+  return (
+    <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div className="modal card" role="dialog" aria-modal="true" aria-label={u.customizeTitle}>
+        <div className="modal-head"><h2>{u.customizeTitle}</h2><button className="icon x" onClick={onClose} aria-label={u.done}>×</button></div>
+        <p className="muted small">{u.customizeLead}</p>
+        <ul className="cust">
+          {layout.order.map((w, i) => (
+            <li key={w}>
+              <label><input type="checkbox" checked={!layout.hidden.includes(w)} onChange={(e) => setLayout({ ...layout, hidden: e.target.checked ? layout.hidden.filter((x) => x !== w) : [...layout.hidden, w] })} /> {u.widgets[w]}</label>
+              <span>
+                <button className="link" aria-label={`${u.up}: ${u.widgets[w]}`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
+                <button className="link" aria-label={`${u.down}: ${u.widgets[w]}`} disabled={i === layout.order.length - 1} onClick={() => move(i, 1)}>↓</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="modal-foot"><button className="ghost" onClick={() => setLayout({ order: ALL, hidden: [] })}>{u.reset}</button><span className="grow" /><button onClick={onClose}>{u.done}</button></div>
+      </div>
+    </div>
+  )
+}

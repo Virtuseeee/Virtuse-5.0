@@ -48,19 +48,54 @@ export interface Tx {
   feeBtc: number
 }
 
+/** What kind of asset a hand-entered item is (the "Add asset" picker). */
+export type ManualType =
+  | 'bank'
+  | 'real_estate'
+  | 'vehicle'
+  | 'bitcoin'
+  | 'public'
+  | 'private'
+  | 'metals'
+  | 'collectibles'
+  | 'business'
+  | 'other'
+
 /** An asset the user types in by hand (savings, flat, pension, ETF account). */
 export interface ManualAsset {
   id: string
   name: string
-  assetClass: Exclude<AssetClass, 'bitcoin'>
+  assetClass: AssetClass
+  /** Full value in EUR (before the ownership share). Ignored for Bitcoin, which uses `btc`. */
   valueEur: number
+  /** Picker type. Older saved items have none; it is inferred from assetClass. */
+  type?: ManualType
+  /** Bitcoin held in this wallet or exchange (type 'bitcoin'). */
+  btc?: number
+  /** Ticker or ISIN for listed holdings; valued from the price file when it matches. */
+  symbol?: string
+  quantity?: number
+  /** Share the user owns, 0–100. Missing = 100. */
+  ownershipPct?: number
+  costEur?: number
+  /** YYYY-MM-DD */
+  boughtOn?: string
+  /** Free details from the form (property type, city, custody, …). Never uploaded. */
+  detail?: Record<string, string>
 }
+
+export type DebtType = 'credit_card' | 'mortgage_loan' | 'other'
 
 export interface Liability {
   id: string
   name: string
   kind: 'mortgage' | 'loan' | 'btc_loan'
   balanceEur: number
+  /** Picker type. Missing = mortgage_loan. */
+  type?: DebtType
+  ratePct?: number
+  monthlyEur?: number
+  detail?: Record<string, string>
 }
 
 /** Everything the app knows about one person. Kept only on the device. */
@@ -84,6 +119,8 @@ export interface Profile {
   banks?: BankAccount[]
   /** Ask-your-CFO chats, saved with the profile (encrypted). */
   chats?: Chat[]
+  /** Price-file instrument ids the user follows on the dashboard. */
+  watchlist?: string[]
 }
 
 export function emptyProfile(label = ''): Profile {
