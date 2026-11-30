@@ -136,6 +136,12 @@ const M = R.model(d, now);
 const out = { asOf: d.asOf, cy: M.cy, cm: M.cm, fy: M.fy, lastY: M.lastY, lastM: M.lastM, firstMonth: d.firstClose.month,
   months: [1,2,3,4,5,6,7,8,9,10,11,12].map(m => R.renderMonth(M, m)),
   years: M.yearList.map(y => R.renderYear(M, y)), hub: R.renderHub(M) };
+// raw month facts for the Slovak FAQ (same model as the English tiles and FAQ)
+const ly = M.fullYears[M.fullYears.length - 1];
+out.facts = { lastY: M.lastY, lastM: M.lastM, cy: M.cy, allPos: M.allPos, allN: M.allN,
+  months: M.months.map(o => ({ m: o.m, med: o.med, avg: o.avg, pos: o.pos, n: o.n, first: o.list[0].y, cur: !!o.cur,
+    best: { y: o.best.y, v: o.best.v }, worst: { y: o.worst.y, v: o.worst.v } })),
+  ly: ly, lyRet: M.years[ly].ret, fx0: M.fx[(ly - 1) + '-12'], fx1: M.fx[ly + '-12'] };
 process.stdout.write(JSON.stringify(out));
 '''
     r = subprocess.run(['node', '-e', js, os.path.join(SITE, 'btc-returns.js'), DATA_FILE], capture_output=True, text=True, check=True)
@@ -352,6 +358,7 @@ def build_hub(R):
         sys.exit('%s: em dash or unfilled placeholder in the returns block' % HUB)
     print('%-48s %6d bytes' % (HUB, len(out)))
     build_hub_sk(R, bw)
+    build_hub_de_title(R)
 
 
 def best_worst(H):
@@ -369,10 +376,123 @@ def sk_pct(v):
     return v.replace('.', ',').replace('%', '\u00a0%')
 
 
+def sk_pv(v):
+    """A raw return as Slovak text, rounded like pct() in btc-returns.js: '+8,5 %', '−37,0 %', '+451 %'."""
+    p = v * 100
+    a = abs(p)
+    if a < 0.05:
+        return '0,0\u00a0%'
+    t = '{:,}'.format(round(a)).replace(',', '\u00a0') if a >= 100 else ('%.1f' % a).replace('.', ',')
+    return ('+' if p > 0 else '\u2212') + t + '\u00a0%'
+
+
+def sk_from(n):
+    """'z' or 'zo' before a number, by how the Slovak number word starts: zo before s/š (zo 16, zo 4, zo 195), else z."""
+    d = str(n)
+    if 10 <= n <= 19:
+        return 'zo' if n in (14, 16, 17) else 'z'
+    return 'zo' if d[0] in ('1467' if n >= 100 else '467') else 'z'
+
+
+def sk_in(n):
+    """'v' or 'vo' before a number (vo štyroch, vo štrnástich)."""
+    lead = str(n)
+    if 10 <= n <= 19:
+        return 'vo' if n == 14 else 'v'
+    return 'vo' if lead[0] == '4' and len(lead) in (1, 2, 3) else 'v'
+
+
+MONTHS_SK_LOC = ['januári', 'februári', 'marci', 'apríli', 'máji', 'júni', 'júli', 'auguste', 'septembri', 'októbri', 'novembri', 'decembri']
+
+
+def faq_sk(R):
+    """The Slovak FAQ: the same eleven questions as the English hub, from the same model numbers (R['facts'])."""
+    F_ = R['facts']
+    Ms = F_['months']
+    nom = lambda o: MONTHS_SK[o['m'] - 1]
+    cap = lambda t: t[:1].upper() + t[1:]
+    by = lambda k, d: sorted(Ms, key=lambda o: d * -o[k])[0]
+    bm, wm, ba, wa = by('med', 1), by('med', -1), by('avg', 1), by('avg', -1)
+    # share of positive years; months with the same pos and n are a tie, as in btc-returns.js
+    shr = lambda o: o['pos'] / o['n']
+    bs = sorted(Ms, key=lambda o: -shr(o))[0]
+    ws = sorted(Ms, key=lambda o: shr(o))[0]
+    tie = lambda x: [MONTHS_SK[o['m'] - 1] for o in Ms if o['pos'] == x['pos'] and o['n'] == x['n']]
+    names = lambda t: t[0] if len(t) < 2 else ', '.join(t[:-1]) + ' a ' + t[-1]
+    yrs = lambda o: '%d %s %d rokov' % (o['pos'], sk_from(o['n']), o['n'])
+    tb, tw = tie(bs), tie(ws)
+    often = (('Najčastejšie skončili vyššie %s (každý %s)' if len(tb) > 1 else 'Najčastejšie skončil vyššie %s (%s)') % (names(tb), yrs(bs)) +
+             ', najmenej často %s (%d %s %d)' % (names(tw), ws['pos'], sk_from(ws['n']), ws['n']))
+    thru_gen = '%s %d' % (MONTHS_SK_GEN[F_['lastM'] - 1], F_['lastY'])
+    done = 'Započítané sú celé mesiace do konca %s.' % thru_gen
+    cur = '%s %d' % (MONTHS_SK[R['cm'] - 1], R['cy'])
+    higher = lambda o: '%s, vyššie skončil %s %d %s %d rokov' % (sk_pv(o['med']), sk_in(o['pos']), o['pos'], sk_from(o['n']), o['n'])
+
+    def season(o):
+        n = nom(o)
+        t = '%s mal od roku %d priemerný výnos %s (medián %s) a vyššie skončil %s %d %s %d rokov. ' % (
+            cap(n), o['first'], sk_pv(o['avg']), sk_pv(o['med']), sk_in(o['pos']), o['pos'], sk_from(o['n']), o['n'])
+        if o['m'] == ba['m'] and ba['m'] != bm['m']:
+            t += 'Je to najvyšší priemer zo všetkých mesiacov, najmä vďaka roku %d (%s). ' % (o['best']['y'], sk_pv(o['best']['v']))
+        else:
+            t += 'Najlepší %s bol v roku %d (%s). ' % (n, o['best']['y'], sk_pv(o['best']['v']))
+        t += 'Najhorší bol v roku %d (%s).' % (o['worst']['y'], sk_pv(o['worst']['v']))
+        if o['cur']:
+            t += ' %s %d ešte neskončil a nie je započítaný.' % (cap(n), F_['cy'])
+        return t + ' ' + done
+
+    gm = sorted(Ms, key=lambda o: -abs(o['avg'] - o['med']))[0]
+    gx = gm['best'] if gm['avg'] > gm['med'] else gm['worst']
+    med_avg = ('Priemer sčíta výnosy daného mesiaca za všetky roky a vydelí ich počtom rokov, takže jeden extrémny rok ho môže výrazne posunúť. '
+               'Medián je prostredný rok po zoradení, takže jeden odľahlý rok ho takmer nezmení. Rozdiel dobre ukazuje %s: priemer %s oproti '
+               'mediánu %s, pretože v roku %d bol výnos %s. Preto táto stránka zoraďuje mesiace podľa mediánu. %s' % (
+                   nom(gm), sk_pv(gm['avg']), sk_pv(gm['med']), gx['y'], sk_pv(gx['v']), done))
+    usd_eur = ('Tepelná mapa ukazuje oboje. Výnos v eurách je výnos v dolároch upravený o zmenu kurzu EUR/USD za rovnaké obdobie, podľa kurzu ECB '
+               'ku koncu každého mesiaca. Keď euro voči doláru posilní, výnosy v eurách vychádzajú nižšie ako v dolároch; keď oslabí, vychádzajú vyššie.')
+    if F_['fx0'] and F_['fx1'] and F_['lyRet'] is not None:
+        r, f0, f1 = F_['lyRet'], F_['fx0'], F_['fx1']
+        usd_eur += ' V roku %d mal Bitcoin výnos %s v dolároch a %s v eurách, kým kurz EUR/USD sa zmenil o %s.' % (
+            F_['ly'], sk_pv(r), sk_pv((1 + r) * f0 / f1 - 1), sk_pv(f1 / f0 - 1))
+    best_extra = ', najmä vďaka roku %d (%s)' % (ba['best']['y'], sk_pv(ba['best']['v'])) if ba['m'] != bm['m'] else ''
+    oct_, nov_ = Ms[9], Ms[10]
+    return [
+        ('Čo sú mesačné výnosy Bitcoinu?',
+         'Mesačný výnos Bitcoinu je zmena ceny za jeden kalendárny mesiac, od posledného denného uzavretia predchádzajúceho mesiaca po posledné '
+         'denné uzavretie daného mesiaca. Táto stránka ukazuje tento výnos pre každý mesiac od augusta 2010 v jednej tepelnej mape, v dolároch '
+         'alebo eurách, s priemerom, mediánom a tým, ako často daný mesiac skončil vyššie.'),
+        ('Kde nájdem mesačné výnosy Bitcoinu podľa mesiacov?',
+         'V tepelnej mape na začiatku tejto stránky: jeden riadok pre každý rok od roku 2010 a jeden stĺpec pre každý mesiac, v dolároch alebo '
+         'eurách, aj so štvrťročným pohľadom. Každý kalendárny mesiac má aj vlastnú stránku s výnosom za každý rok a každý rok má stránku so '
+         'svojimi dvanástimi mesiacmi (v angličtine). Dáta zahŕňajú aj %s a aktualizujú sa každý deň.' % cur),
+        ('Ktorý mesiac je pre Bitcoin najlepší?',
+         'Podľa mediánu výnosu bol najsilnejší %s (%s). Podľa priemeru vedie %s s výnosom %s%s. %s' % (
+             nom(bm), higher(bm), nom(ba), sk_pv(ba['avg']), best_extra, done)),
+        ('Ktorý mesiac je pre Bitcoin najslabší?',
+         'Podľa mediánu výnosu bol najslabší %s (%s). Podľa priemeru je posledný %s s výnosom %s. %s' % (
+             nom(wm), higher(wm), nom(wa), sk_pv(wa['avg']), done)),
+        ('Aký je priemerný výnos Bitcoinu v októbri?', season(oct_)),
+        ('Je november pre Bitcoin historicky dobrý mesiac?', season(nov_) + ' Minulé výnosy nepredpovedajú budúce výnosy.'),
+        ('Aký je rozdiel medzi mediánom a priemerným mesačným výnosom?', med_avg),
+        ('Líšia sa výnosy v eurách od výnosov v amerických dolároch?', usd_eur),
+        ('Ako často Bitcoin skončí mesiac vyššie?',
+         '%s %d celých mesiacov od augusta 2010 do konca %s skončil Bitcoin vyššie %s %d (%d\u00a0%%). %s.' % (
+             cap(sk_from(F_['allN'])), F_['allN'], thru_gen, sk_in(F_['allPos']), F_['allPos'], round(100 * F_['allPos'] / F_['allN']), often)),
+        ('Ako sa mesačné výnosy počítajú?',
+         'Od posledného denného uzavretia predchádzajúceho mesiaca po posledné denné uzavretie daného mesiaca, podľa referenčnej ceny Bitcoinu '
+         'v amerických dolároch od CoinMetrics. Pohľad v eurách delí cenu kurzom EUR/USD od ECB ku koncu každého mesiaca. Prebiehajúci mesiac '
+         'používa najnovšiu cenu a do priemerov sa nezapočítava.'),
+        ('Ako často sa dáta aktualizujú?',
+         'Každý deň. Tepelná mapa aj stránky mesiacov a rokov čítajú ten istý dátový súbor, ktorý sa denne obnovuje z CoinMetrics a ECB. '
+         'Minulé výnosy nepredpovedajú budúce výnosy. Toto nie je investičné odporúčanie.'),
+    ]
+
+
 def build_hub_sk(R, bw):
-    """The Slovak heatmap page: title, meta and the lead from the same tiles (2026-11-17). The SK page has no FAQ yet."""
+    """The Slovak heatmap page: title, meta and the lead from the same tiles (2026-11-17), plus the FAQ
+    (visible and FAQPage) with the same questions as the English hub (2026-11-30)."""
     s = open(HUB_SRC_SK, encoding='utf-8').read()
-    title = 'Mesačné výnosy Bitcoinu od roku %s | Virtuse' % R['firstMonth'][:4]
+    title = 'Mesačné výnosy Bitcoinu podľa mesiacov %s–%d | Virtuse' % (R['firstMonth'][:4], R['cy'])
+    assert len(title) <= 60, title
     nb = lambda m: MONTHS_SK[MONTHS_EN.index(m)]
     thru = '%s %d' % (MONTHS_SK[R['cm'] - 1], R['cy'])
     thru_gen = '%s %d' % (MONTHS_SK_GEN[R['cm'] - 1], R['cy'])
@@ -393,9 +513,44 @@ def build_hub_sk(R, bw):
         assert n == 1, name
     s, n = re.subn(r'<p class="hero-desc">.*?</p>', lambda m: '<p class="hero-desc">%s</p>' % esc(lead, False), s, count=1, flags=re.S)
     assert n == 1, 'sk hero-desc'
+    faq = faq_sk(R)
+    for q, a in faq:
+        if '\u2014' in q + a or '{' in q + a or '%' in (q + a).replace('\u00a0%', ''):
+            sys.exit('sk FAQ: em dash, placeholder or %% without a space: ' + q)
+    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'sk',
+          'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+    block = '<!-- BTC-RETURNS-LD:START -->\n<script type="application/ld+json">%s</script>\n<!-- BTC-RETURNS-LD:END -->\n' % json.dumps(ld, ensure_ascii=False, indent=2)
+    s = re.sub(r'<!-- BTC-RETURNS-LD:START -->.*?<!-- BTC-RETURNS-LD:END -->\n', '', s, flags=re.S)
+    s = s.replace('</head>', block + '</head>', 1)
+    items = '\n    '.join('<details%s><summary>%s</summary><p>%s</p></details>' % (' open' if i == 0 else '', esc(q, False), esc(a, False))
+                          for i, (q, a) in enumerate(faq))
+    sec = ('<!-- BTC-RETURNS-FAQ:START -->\n  <section id="faq" class="qa">\n'
+           '    <div class="sec-head one"><div class="sec-copy"><h2>Otázky <span>a odpovede</span></h2></div></div>\n'
+           '    %s\n  </section>\n<!-- BTC-RETURNS-FAQ:END -->\n' % items)
+    s = re.sub(r'<!-- BTC-RETURNS-FAQ:START -->.*?<!-- BTC-RETURNS-FAQ:END -->\n', '', s, flags=re.S)
+    s, n = re.subn(r'(<!-- V2:AFTER-LEGACY -->\n)', lambda m: m.group(1) + sec, s, count=1)
+    assert n == 1, 'sk V2 slot'
     open(HUB_SRC_SK, 'w', encoding='utf-8').write(s)
     build_legacy.build('sk', HUB)
-    print('%-48s (sk) title, meta and lead' % ('sk/' + HUB))
+    print('%-48s (sk) title, meta, lead and FAQ' % ('sk/' + HUB))
+
+
+def build_hub_de_title(R):
+    """The German heatmap page: only title, og:title and twitter:title, with the year range from the data
+    (2026-11-30). The three tags are set in the legacy source and in the built page alike, without running
+    build_legacy for German (that would bring the homepage chrome drift into the page). No German FAQ yet:
+    it needs German copy with a native check (follow-up)."""
+    title = 'Monatliche Bitcoin-Renditen nach Monat %s–%d | Virtuse' % (R['firstMonth'][:4], R['cy'])
+    assert len(title) <= 60, title
+    for path in (os.path.join(TOOLS, 'legacy', 'src', 'de', HUB), os.path.join(SITE, 'de', HUB)):
+        s = open(path, encoding='utf-8').read()
+        s, n = re.subn(r'<title>[^<]*</title>', '<title>%s</title>' % esc(title, False), s, count=1)
+        assert n == 1, path
+        for attr, prop in (('property', 'og:title'), ('name', 'twitter:title')):
+            s, n = re.subn(r'(<meta %s="%s" content=")[^"]*' % (attr, prop), lambda m: m.group(1) + esc(title), s, count=1)
+            assert n == 1, (path, prop)
+        open(path, 'w', encoding='utf-8').write(s)
+    print('%-48s (de) title' % ('de/' + HUB))
 
 
 # ---------------------------------------------------------------- sitemap
