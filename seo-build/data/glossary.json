@@ -56,7 +56,9 @@
       "sources": [{ "url": "https://www.coingecko.com/en/treasuries/bitcoin", "title": "CoinGecko public treasuries" }], "checked": "2026-11-26", "see": ["custodian"] },
     { "id": "fear-greed-index", "cat": "markets", "links": { "en": ["/fear-greed.html"], "sk": ["/sk/fear-greed.html"] },
       "sources": [{ "url": "https://alternative.me/crypto/fear-and-greed-index/", "title": "alternative.me Fear & Greed Index" }], "checked": "2026-11-26", "see": ["200-week-ma"] },
-    { "id": "200-week-ma", "cat": "markets", "links": { "en": ["/ma-200w.html"], "sk": ["/sk/ma-200w.html"] }, "see": ["drawdown"] },
+    { "id": "200-week-ma", "cat": "markets", "links": { "en": ["/ma-200w.html", "/rainbow-chart.html"], "sk": ["/sk/ma-200w.html", "/sk/rainbow-chart.html"] }, "see": ["drawdown"] },
+    { "id": "rainbow-chart", "cat": "markets", "links": { "en": ["/rainbow-chart.html"], "sk": ["/sk/rainbow-chart.html"] }, "see": ["200-week-ma", "drawdown"] },
+    { "id": "asset-class-returns", "cat": "markets", "links": { "en": ["/asset-returns.html"], "sk": ["/sk/asset-returns.html"] }, "see": ["drawdown", "dca"] },
     { "id": "bitcoin-dominance", "cat": "markets", "links": { "en": ["/btc-dominance.html"], "sk": ["/sk/btc-dominance.html"] }, "see": ["bitcoin-only"] },
     { "id": "bitcoin-backed-loan", "cat": "markets", "links": { "en": ["/loan.html", "/sell-vs-borrow-bitcoin/"], "sk": ["/sk/loan.html", "/sk/bitcoin-predat-alebo-pozicat/"] }, "see": ["drawdown"] },
 
