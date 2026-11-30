@@ -111,6 +111,13 @@ const LINKS = {
     concierge: ['concierge.html', 'Partner Finder', 'Partners that fit your criteria, in 60 seconds.'],
     news: ['news.html', 'Virtuse Brief', 'Everything that moves Bitcoin, in one place. Free.'],
     gold: ['bitcoin-vs-gold.html', 'Bitcoin vs gold, silver and commodities', 'Returns by year and the BTC/gold ratio, updated daily.'],
+    // Data and comparison pages, used by STORY_LINKS below (SEO quick wins, 30 Nov 2026)
+    monthly: ['btc-monthly-returns.html', 'Bitcoin monthly returns', 'Every month since 2010 in one table, in dollars or euros.'],
+    novemberReturns: ['bitcoin-returns/november/', 'Bitcoin Returns in November', 'Every November since 2010, with the average and the median.'],
+    rainbow: ['rainbow-chart.html', 'Bitcoin Rainbow Chart', 'A long-term log chart of the Bitcoin price in coloured bands.'],
+    bitcoinData: ['bitcoin-data.html', 'Bitcoin Data', 'Price, fees and network data, live.'],
+    custody: ['secure.html', 'Bitcoin custody compared', 'Hardware wallets, multisig and custody partners side by side.'],
+    verdict: ['verdict.html', 'Virtuse Verdict', 'Check for free what you left out of your decision. The CFO then tracks fees and risks.'],
   },
   sk: {
     taxGuide: ['sk/bitcoin-dane/', 'Dane z Bitcoinu v 13 krajinách EÚ', 'Sadzby, doba držania a podanie priznania podľa krajiny.'],
@@ -128,6 +135,12 @@ const LINKS = {
     concierge: ['sk/concierge.html', 'Partner Finder', 'Partneri podľa vašich kritérií za 60 sekúnd.'],
     news: ['sk/news.html', 'Virtuse Brief', 'Všetko, čo hýbe Bitcoinom, na jednom mieste. Zadarmo.'],
     gold: ['sk/bitcoin-vs-gold.html', 'Bitcoin vs. zlato, striebro a komodity', 'Výnosy po rokoch a pomer BTC/zlato, denne aktualizované.'],
+    monthly: ['sk/btc-monthly-returns.html', 'Mesačné výnosy Bitcoinu', 'Každý mesiac od roku 2010 v jednej tabuľke, v dolároch alebo eurách.'],
+    novemberReturns: ['bitcoin-returns/november/', 'Výnosy Bitcoinu v novembri (v angličtine)', 'Každý november od roku 2010, s priemerom a mediánom.'],
+    rainbow: ['sk/rainbow-chart.html', 'Dúhový graf Bitcoinu', 'Dlhodobý logaritmický graf ceny Bitcoinu vo farebných pásmach.'],
+    asset: ['sk/asset-returns.html', 'Výnosy tried aktív', 'Bitcoin vedľa akcií, dlhopisov a zlata, rok po roku.'],
+    ma200: ['sk/ma-200w.html', '200-týždňový kĺzavý priemer Bitcoinu', 'Dlhodobá priemerná cena Bitcoinu, aktualizovaná každý deň.'],
+    bitcoinData: ['sk/bitcoin-data.html', 'Bitcoin dáta', 'Cena, poplatky a dáta siete naživo.'],
   },
   ru: {
     taxGuide: ['ru/bitcoin-nalogi/', 'Налоги на Биткоин в 13 странах ЕС', 'Ставки, срок владения и порядок подачи по странам.'],
@@ -177,6 +190,14 @@ const TOPICS = [
       'nákup*', 'sporen*', 'купи*', 'покуп*', 'накоплен*', 'бирж*',
       'get started', 'beginner', 'beginners', 'first bitcoin', 'začiatočník*', 'новичк*'] },
 ];
+// Hand-picked related tools for stories whose topic the word lists cannot see (GSC 1-28 Nov 2026:
+// positions 4 to 10 with zero clicks). These replace the topic links for that one story.
+const STORY_LINKS = {
+  'stories/is-november-bitcoins-best-month/': ['monthly', 'novemberReturns', 'rainbow'],
+  'sk/stories/je-november-najlepsi-mesiac-pre-bitcoin/': ['monthly', 'novemberReturns', 'rainbow'],
+  'stories/binance-heist-who-pulled-it-off/': ['bitcoinData', 'custody', 'verdict'],
+  'sk/stories/damoklov-mec-nad-financnymi-trhmi/': ['asset', 'ma200', 'bitcoinData'],
+};
 const DESK_TOPIC = { mining: 'mining', treasury: 'treasury', custody: 'custody', policy: 'tax', macro: 'loan', markets: 'buy' };
 const DEFAULT_LINKS = ['concierge', 'news'];
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -283,7 +304,7 @@ export function applyStoryExtras(html, info, template) {
   h = must(h, /(<a class="text-link" href=")[^"]*(" id="moreAll")/, (m, a, b) => a + hub + b, 'moreAll');
   h = must(h, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"BreadcrumbList"[^<]*<\/script>/,
     () => storyCrumbsLd(lang, info.title, storyPath), 'BreadcrumbList');
-  const block = relatedHtml(lang, relatedKeys(info), root);
+  const block = relatedHtml(lang, STORY_LINKS[storyPath] || relatedKeys(info), root);
   if (h.includes(REL_START)) {
     h = h.replace(new RegExp(`${reEsc(REL_START)}[\\s\\S]*?${reEsc(REL_END)}`), () => block);
   } else {
