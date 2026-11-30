@@ -194,8 +194,8 @@ function statsHtml(l) {
 }
 
 const RELATED_HREF = {
-  en: ['/news.html?utm_source=glossary&utm_medium=related', '/verdict.html', '/tax-agent.html', '/bitcoin-data.html'],
-  sk: ['/sk/news.html?utm_source=glossary&utm_medium=related', '/sk/verdict.html', '/sk/tax-agent.html', '/sk/bitcoin-data.html']
+  en: ['/news.html?utm_source=glossary&utm_medium=related', '/verdict.html', '/rainbow-chart.html', '/bitcoin-data.html'],
+  sk: ['/sk/news.html?utm_source=glossary&utm_medium=related', '/sk/verdict.html', '/sk/rainbow-chart.html', '/sk/bitcoin-data.html']
 };
 function relatedHtml(l) {
   const s = S[l];

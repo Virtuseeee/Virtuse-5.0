@@ -41,7 +41,7 @@
   "related": [
     { "t": "Virtuse Brief", "d": "Všetko, čo hýbe Bitcoinom, na jednom mieste. Zadarmo." },
     { "t": "Verdict", "d": "Ohodnoťte svoje rozhodnutie o Bitcoine za päť minút, zadarmo." },
-    { "t": "Tax & Inheritance Agent", "d": "Daňové pravidlá podľa krajiny a kontrola pripravenosti na dedičstvo." },
+    { "t": "Dúhový graf Bitcoinu", "d": "Dlhodobý logaritmický graf ceny Bitcoinu vo farebných pásmach." },
     { "t": "Bitcoin dáta", "d": "Aktuálna cena, sieť a dlhodobé grafy." }
   ],
   "cats": {
@@ -87,7 +87,9 @@
     "bitcoin-etp": { "name": "Bitcoin ETP", "alt": ["ETN", "burzovo obchodovaný produkt"], "def": "Burzovo obchodovaný produkt, ktorý sleduje cenu bitcoinu a obchoduje sa na burze cenných papierov. Držíte cenný papier, nie bitcoin ani kľúče.", "linkLabels": ["Kúpiť Bitcoin"] },
     "treasury-company": { "name": "Firma s bitcoinovou pokladnicou", "alt": ["treasury firma"], "def": "Kótovaná firma, ktorá drží bitcoin v súvahe ako rezervné aktívum.", "linkLabels": ["Tabuľka firiem", "Treasury"] },
     "fear-greed-index": { "name": "Fear & Greed Index", "alt": ["index strachu a chamtivosti", "nálada trhu"], "def": "Ukazovateľ nálady na trhu s bitcoinom od 0 do 100: 0 znamená extrémny strach, 100 extrémnu chamtivosť.", "linkLabels": ["Graf Fear & Greed"] },
-    "200-week-ma": { "name": "200-týždňový kĺzavý priemer", "alt": ["200 WMA", "kĺzavý priemer"], "def": "Priemerná cena bitcoinu za posledných 200 týždňov, dlhodobá trendová čiara.", "linkLabels": ["Graf 200-týždňového priemeru"] },
+    "200-week-ma": { "name": "200-týždňový kĺzavý priemer", "alt": ["200 WMA", "kĺzavý priemer"], "def": "Priemerná cena bitcoinu za posledných 200 týždňov, dlhodobá trendová čiara.", "linkLabels": ["Graf 200-týždňového priemeru", "Dúhový graf Bitcoinu"] },
+    "rainbow-chart": { "name": "Dúhový graf Bitcoinu", "alt": ["rainbow chart", "logaritmický graf"], "def": "Dlhodobý logaritmický graf ceny Bitcoinu vo farebných pásmach, ktorý porovnáva dnešnú cenu s predchádzajúcimi cyklami. Pásma sú vizuálna pomôcka, nie predpoveď.", "linkLabels": ["Dúhový graf Bitcoinu"] },
+    "asset-class-returns": { "name": "Výnosy tried aktív", "alt": ["výnosy aktív", "porovnanie aktív"], "def": "Porovnanie výnosu Bitcoinu s akciami, dlhopismi, zlatom a ďalšími triedami aktív, rok po roku.", "linkLabels": ["Výnosy tried aktív"] },
     "bitcoin-dominance": { "name": "Dominancia Bitcoinu", "alt": ["dominancia"], "def": "Podiel Bitcoinu na celkovej trhovej hodnote všetkých kryptoaktív.", "linkLabels": ["Graf dominancie"] },
     "bitcoin-backed-loan": { "name": "Pôžička so zábezpekou v Bitcoine (LTV)", "alt": ["LTV", "zábezpeka", "likvidácia", "pôžička"], "def": "Požičiate si oproti bitcoinu namiesto toho, aby ste ho predali. LTV je výška úveru ako podiel zo zábezpeky; keď cena klesne dosť, zábezpeka sa môže predať (likvidácia).", "linkLabels": ["Loan Copilot", "Predať, alebo si požičať"] },
     "mica": { "name": "MiCA", "alt": ["Markets in Crypto-Assets", "nariadenie 2023/1114"], "def": "Nariadenie EÚ o trhoch s kryptoaktívami (EÚ) 2023/1114. Poskytovatelia služieb kryptoaktív potrebujú povolenie podľa práva EÚ; národné prechodné obdobia skončili najneskôr prvého júla 2026.", "linkLabels": ["Kúpiť Bitcoin", "Partner Finder"] },
