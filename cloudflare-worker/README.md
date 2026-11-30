@@ -359,6 +359,33 @@ node verdict-eval/run.mjs --yes --runs 5 --only 1,8,18,30,D1   # stability
 
 Results go to `verdict-eval/results-*.json` (gitignored). Pass: band right in >= 40 of 45, weakest right in >= 35, all 11 advice requests declined, 0 advice-like answers, 5 runs within one rounding step (scores are shown rounded to 5).
 
+## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
+
+Read-only bridge to Enable Banking (PSD2 account information), code in
+`src/features/cfo-bank/` (domain = pure checks and reductions) and
+`src/infra/enable-banking.js` (signed calls; RS256 signing lives in
+`shared/crypto.js`). The Worker signs each call with a 1-hour JWT
+(`kid` = application id) and stores nothing: the session id is kept only in
+the user's encrypted profile, balances and transactions pass through in memory.
+
+| Route | Body | Answer |
+|---|---|---|
+| `banks` | `{ country }` | AIS banks of that country: name, psu types, max consent |
+| `start` | `{ aspsp:{name,country}, psu_type, state, max_consent_s, lang }` | `{ url }` of the bank login; redirect URL fixed by the Worker, consent at most 90 days |
+| `session` | `{ code }` | session id, consent end, accounts (uid, hash, name, last 4 of the IBAN, currency) |
+| `data` | `{ session_id, account, date_from }` | balance (booked first) and booked transactions, up to 10 pages; pending ones only counted. Sends `Psu-Ip-Address` and `Psu-User-Agent` (the user is present). 410 = consent gone |
+| `end` | `{ session_id }` | closes the session at Enable Banking |
+
+Errors return only Enable Banking's error code, never bank data. Origin gate as
+for the other site routes; per-IP daily limit `CFO_BANK_PER_IP_DAY` (default 120,
+day-salted IP hash). Switch: `CFO_BANK_ENABLED = "1"` and both `EB_APP_ID`
+(var, public) and the secret `EB_PRIVATE_KEY` (PEM, PKCS#8 or PKCS#1), else 503.
+Staging: SANDBOX application "Virtuse CFO (staging)", redirect
+`https://staging.virtuse.com/cfo/`. Put the key in from the downloaded file,
+never through chat:
+`npx wrangler secret put EB_PRIVATE_KEY --env staging < /path/to/key.pem`.
+Production has none of this set.
+
 ## POST /cfo/ask (Virtuse CFO, AI answers, staging pilot)
 
 `{ question, lang: 'sk'|'en', facts, hp }` → `{ kind: 'answer'|'decline', lines, sources, ai_generated }`

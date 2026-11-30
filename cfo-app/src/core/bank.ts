@@ -1,6 +1,6 @@
 // Bank statements: a generic CSV import (date, description, amount) for EUR
 // accounts, keyword categories, and monthly cash flow. Read on the device.
-// The PSD2 sandbox (phase 2, later) will fill the same BankAccount shape.
+// Accounts connected through PSD2 (core/bank-link.ts) fill the same shape.
 
 export type Category =
   | 'income' | 'groceries' | 'housing' | 'transport' | 'eating_out' | 'subscriptions'
@@ -13,6 +13,18 @@ export interface BankTx {
   category: Category
 }
 
+/** Account read through PSD2 (Enable Banking). The session id lets the app refresh it. */
+export interface BankLink {
+  provider: 'enablebanking'
+  sessionId: string
+  accountUid: string
+  bank: string
+  country: string
+  /** Consent end (ISO), after which the user connects again. */
+  validUntil: string | null
+  refreshedAt: string
+}
+
 export interface BankAccount {
   id: string
   name: string
@@ -20,6 +32,8 @@ export interface BankAccount {
   /** Closing balance from the statement's balance column, if it has one. */
   balanceEur?: number
   period?: string
+  /** Set when the account comes from the bank connection, not from a CSV. */
+  link?: BankLink
 }
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

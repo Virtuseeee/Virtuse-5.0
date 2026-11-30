@@ -27,6 +27,7 @@ import { handleVerdict } from './features/verdict/handler.js';
 import { askClaude } from './features/verdict/model.js';
 import { handleCfoAsk } from './features/cfo-ask/handler.js';
 import { askCfoModel } from './features/cfo-ask/model.js';
+import { BANK_PREFIX, handleCfoBank } from './features/cfo-bank/handler.js';
 import { handleVersion } from './features/version/handler.js';
 import { handleVerdictStatus } from './features/verdict-pay/status.js';
 import { handleWaitlist } from './features/waitlist/handler.js';
@@ -122,6 +123,7 @@ const route = pipeline(
   on(['POST'], '/send', handleSend),
   on(['POST'], '/verdict', handleVerdict),
   on(['POST'], '/cfo/ask', handleCfoAsk),
+  on(['POST'], prefix(BANK_PREFIX), handleCfoBank),
   on(['POST'], '/verdict/checkout', handleCheckout),
   on(['POST'], '/verdict/report', handleReport),
   on(['POST'], '/verdict/withdraw', handleWithdraw),

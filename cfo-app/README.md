@@ -5,7 +5,7 @@ Local-first wealth overview for investor and partner demos. Not deployed anywher
 ```bash
 cd cfo-app
 npm ci
-npm test        # 67 tests: CSV, imports, prices/FX, portfolio math, upload summary, vault
+npm test        # 83 tests: CSV, imports, prices/FX, portfolio math, upload summary, vault
 npm run prices  # refresh src/data/prices.json (ECB rates + last closes)
 npm run dev     # http://localhost:5181
 npm run build   # dist/
@@ -76,6 +76,22 @@ The Data page shows that exact object under "When you ask the AI CFO".
 - `test/ai-contract.test.ts` checks that the categories, classes, goal and
   debt kinds equal the Worker's lists, which reject anything else.
 - Eval: `cloudflare-worker/cfo-eval/` (see the Worker README).
+
+## Bank connection (staging sandbox)
+
+Data page → "Pripojiť banku / Connect a bank" (`src/core/bank-link.ts`, `BankConnectBox` in `src/ui/parts.tsx`).
+The app asks the Worker (`/cfo/bank/*`, see the Worker README) for the bank list,
+sends the user to the bank's login through Enable Banking, and on the way back
+(`?code=…&state=…` on `/cfo/`, handled in `App.tsx`) reads the EUR accounts:
+balance and booked transactions of the last 90 days, in the same `BankAccount`
+shape as a CSV statement (`link` holds the session id for refresh). Before
+leaving, only a random state and the bank's name sit in `sessionStorage`
+(30 minutes). Accounts are kept in the in-memory profile and merged into the
+vault when it is opened; the user saves the vault to keep them. Refresh keeps
+older transactions; Disconnect closes the session and removes its accounts.
+Only `staging.virtuse.com` gets an endpoint (localhost shows a note). Data passes
+through Enable Banking and, in memory, the Virtuse Worker: the privacy text
+must say so before real accounts are connected (lawyer).
 
 ## Layout
 

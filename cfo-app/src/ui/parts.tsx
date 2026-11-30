@@ -12,6 +12,8 @@ import priceData from '../data/prices.json'
 import { btcPriceEur, revalue, type PriceBook } from '../core/prices'
 import { SAMPLES } from '../data/samples'
 import { strings } from './strings'
+import { app } from './strings-app'
+import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, toBankAccount, type BankInfo } from '../core/bank-link'
 
 export type Mode = 'demo' | 'own'
 export const CLASS_COLOR: Record<AssetClass, string> = {
@@ -273,6 +275,117 @@ export function VaultBox({ lang, profile, onOpen, onSaved }: { lang: Lang; profi
         }}>{t.openVault}</button>
         <button className="link" onClick={() => { forgetSealed(); setMsg(t.forgotten) }}>{t.forget}</button>
       </div>
+      {msg && <p className="note" role="status">{msg}</p>}
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ Bank connection */
+
+const BANK_COUNTRIES = ['SK', 'CZ', 'AT', 'DE', 'FI']
+
+export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: Lang; accounts: BankAccount[]; onUpdate: (acc: BankAccount) => void; onRemove: (sessionId: string) => void }) {
+  const a = app(lang)
+  const base = bankEndpoint(location.hostname)
+  const [country, setCountry] = useState('SK')
+  const [banks, setBanks] = useState<BankInfo[] | null>(null)
+  const [find, setFind] = useState('')
+  const [psu, setPsu] = useState<'personal' | 'business'>('personal')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const linked = accounts.filter((x) => x.link)
+  const fail = (r: { reason: string }) => setMsg(r.reason === 'off' ? a.bankOff : r.reason === 'limit' ? a.bankLimit : r.reason === 'expired' ? a.bankExpired : a.bankFail)
+
+  async function load() {
+    if (!base) return
+    setBusy(true); setMsg(''); setBanks(null)
+    const r = await listBanks(base, country)
+    setBusy(false)
+    if (r.ok) setBanks(r.value.banks)
+    else fail(r)
+  }
+  async function connect(bank: BankInfo) {
+    if (!base) return
+    const type = bank.psu_types.includes(psu) ? psu : bank.psu_types[0] ?? 'personal'
+    const state = newState()
+    setBusy(true); setMsg(a.bankLeaving)
+    const r = await startAuth(base, bank, type, state, lang)
+    if (!r.ok) { setBusy(false); return fail(r) }
+    savePending({ state, bank: bank.name, country: bank.country, at: Date.now() })
+    location.assign(r.value.url)
+  }
+  async function refresh(acc: BankAccount) {
+    if (!base || !acc.link) return
+    setBusy(true); setMsg('')
+    const r = await accountData(base, acc.link.sessionId, acc.link.accountUid, undefined)
+    setBusy(false)
+    if (!r.ok) return fail(r)
+    const session = { session_id: acc.link.sessionId, valid_until: acc.link.validUntil, aspsp: { name: acc.link.bank, country: acc.link.country }, accounts: [] }
+    const next = toBankAccount(session, { uid: acc.link.accountUid, key: acc.id.replace(/^eb:/, ''), name: acc.name.split(' · ').slice(1).join(' · '), iban_tail: null, currency: 'EUR' }, r.value, acc)
+    onUpdate(next)
+    setMsg(a.bankRefreshDone)
+  }
+  async function disconnect(sessionId: string) {
+    if (base) await endSession(base, sessionId)
+    onRemove(sessionId)
+    setMsg(a.bankDisconnected)
+  }
+
+  const shown = (banks ?? []).filter((b) => b.name.toLowerCase().includes(find.trim().toLowerCase()))
+  return (
+    <section className="card">
+      <h2>{a.bankTitle}</h2>
+      <p className="muted">{a.bankLead}</p>
+      <p className="muted small">{a.bankSandbox}</p>
+      {!base ? (
+        <p className="note">{a.bankOnlyStaging}</p>
+      ) : (
+        <>
+          <div className="row">
+            <select value={country} onChange={(e) => { setCountry(e.target.value); setBanks(null) }} aria-label={a.bankCountry}>
+              {BANK_COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <div className="seg" role="group">
+              <button className={psu === 'personal' ? 'on' : ''} onClick={() => setPsu('personal')}>{a.bankPersonal}</button>
+              <button className={psu === 'business' ? 'on' : ''} onClick={() => setPsu('business')}>{a.bankBusiness}</button>
+            </div>
+            <button onClick={load} disabled={busy}>{a.bankShow}</button>
+          </div>
+          {banks && (
+            <>
+              <input type="search" placeholder={a.bankFind} value={find} onChange={(e) => setFind(e.target.value)} aria-label={a.bankFind} />
+              {shown.length === 0 ? <p className="muted">{a.bankEmpty}</p> : (
+                <ul className="bank-list">
+                  {shown.slice(0, 40).map((b) => (
+                    <li key={`${b.country}-${b.name}`}>
+                      <button className="ghost" disabled={busy} onClick={() => connect(b)}>{a.bankGo(b.name)}</button>
+                      {b.beta && <span className="tag">beta</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </>
+      )}
+      {linked.length > 0 && (
+        <>
+          <h3>{a.bankLinked}</h3>
+          <ul className="bank-list">
+            {linked.map((x) => (
+              <li key={x.id}>
+                <b>{x.name}</b>
+                {x.balanceEur !== undefined && <span> {F.eur(x.balanceEur, lang, 2)}</span>}
+                <span className="muted small"> · {a.bankRefreshed(F.date(x.link!.refreshedAt, lang))}{x.link!.validUntil ? ` · ${a.bankValid(F.date(x.link!.validUntil, lang))}` : ''}</span>
+                <span className="row">
+                  <button className="ghost" disabled={busy || !base} onClick={() => refresh(x)}>{a.bankRefresh}</button>
+                  <button className="link" disabled={busy} onClick={() => disconnect(x.link!.sessionId)}>{a.bankDisconnect}</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {msg && <p className="note" role="status">{msg}</p>}
     </section>
   )
