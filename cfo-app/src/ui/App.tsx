@@ -11,26 +11,28 @@ import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, 
 import { AskPage, DataPage, GoalsPage, TaxPage, RadarPage, ResearchPage, TransactionsPage } from './pages'
 import { DashboardPage } from './dashboard'
 import { PortfolioPage } from './portfolio'
+import { VaultPage } from './vault'
 import { AddDialog, type AddTarget } from './add-asset'
 import { RoadmapDialog, SupportDialog } from './support'
 import { ux } from './strings-ux'
 import { BOOK, startPrice, type Mode } from './parts'
 import { app, type Page } from './strings-app'
 
-const PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'transactions', 'tax', 'goals', 'data']
+const PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
 const ICONS: Record<Page, string> = {
   dashboard: 'M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z',
   ask: 'M4 5h16v11H8l-4 4z',
   research: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
   radar: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 12l6-6',
   portfolio: 'M3 7h18v13H3zM8 7V4h8v3',
+  vault: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6',
   transactions: 'M4 7h13l-3-3M20 17H7l3 3',
-  tax: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+  tax: 'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',
   goals: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h.01',
   data: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
 }
 
-export const PAGE_ACC: Record<Page, string> = { dashboard: 'orange', ask: 'purple', research: 'blue', radar: 'pink', portfolio: 'green', transactions: 'teal', tax: 'blue', goals: 'yellow', data: 'gray' }
+export const PAGE_ACC: Record<Page, string> = { dashboard: 'orange', ask: 'purple', research: 'blue', radar: 'pink', portfolio: 'green', vault: 'indigo', transactions: 'teal', tax: 'blue', goals: 'yellow', data: 'gray' }
 const SPOT = '.card, .kpi, .tmpl, .type-card, .how3-card'
 
 function readPrefs(): typeof DEFAULT_RADAR {
@@ -226,6 +228,7 @@ export function App() {
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
         {page === 'portfolio' && <PortfolioPage {...ctx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
+        {page === 'vault' && <VaultPage lang={lang} />}
         {page === 'transactions' && <TransactionsPage {...ctx} />}
         {page === 'tax' && <TaxPage {...ctx} />}
         {page === 'goals' && <GoalsPage {...ctx} />}

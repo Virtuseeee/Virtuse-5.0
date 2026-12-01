@@ -2,12 +2,12 @@ import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import type { RadarItem } from '../core/radar'
 
-export type Page = 'dashboard' | 'ask' | 'research' | 'radar' | 'portfolio' | 'transactions' | 'tax' | 'goals' | 'data'
+export type Page = 'dashboard' | 'ask' | 'research' | 'radar' | 'portfolio' | 'vault' | 'transactions' | 'tax' | 'goals' | 'data'
 
 const SK = {
-  nav: { dashboard: 'Prehľad', ask: 'Opýtaj sa CFO', research: 'Analýzy', radar: 'Radar', portfolio: 'Portfólio', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
+  nav: { dashboard: 'Prehľad', ask: 'Opýtaj sa CFO', research: 'Analýzy', radar: 'Radar', portfolio: 'Portfólio', vault: 'Trezor', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
   hello: (name: string) => (name ? `Dobrý deň, ${name}` : 'Váš prehľad'),
-  titles: { dashboard: '', ask: 'Opýtajte sa na svoje čísla.', research: '', radar: 'Čo sa deje s vaším majetkom.', portfolio: 'Všetko, čo vlastníte, v dnešných cenách.', transactions: 'Každý pohyb vášho Bitcoinu.', tax: 'Čo ste predali a čo z toho plynie pre dane.', goals: 'Kam smerujete a kde ste dnes.', data: 'Vaše údaje zostávajú vo vašom zariadení.' } as Record<Page, string>,
+  titles: { dashboard: '', ask: 'Opýtajte sa na svoje čísla.', research: '', radar: 'Čo sa deje s vaším majetkom.', portfolio: 'Všetko, čo vlastníte, v dnešných cenách.', vault: '', transactions: 'Každý pohyb vášho Bitcoinu.', tax: 'Čo ste predali a čo z toho plynie pre dane.', goals: 'Kam smerujete a kde ste dnes.', data: 'Vaše údaje zostávajú vo vašom zariadení.' } as Record<Page, string>,
   helloSub: 'Tu je váš majetok dnes.',
   demoChip: 'Ukážka: Anna',
   ownChip: 'Vlastné údaje',
@@ -248,9 +248,9 @@ const SK = {
 type S = typeof SK
 
 const EN: S = {
-  nav: { dashboard: 'Overview', ask: 'Ask your CFO', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
+  nav: { dashboard: 'Overview', ask: 'Ask your CFO', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', vault: 'Vault', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
   hello: (name: string) => (name ? `Good day, ${name}` : 'Your overview'),
-  titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
+  titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', vault: '', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
   helloSub: 'Here is what you own today.',
   demoChip: 'Demo: Anna',
   ownChip: 'My data',

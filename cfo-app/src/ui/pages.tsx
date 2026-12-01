@@ -22,6 +22,8 @@ import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, t
 import { mergeBanks } from '../core/bank-link'
 import { manualBtc } from '../core/manual'
 import { strings } from './strings'
+import { Cube, type CubeVariant } from './cubes'
+import { ux } from './strings-ux'
 import { BriefPanel } from './brief'
 import { app, radarText, type Page } from './strings-app'
 
@@ -36,13 +38,13 @@ export interface Ctx {
   setProfile: (fn: (p: Profile) => Profile) => void
 }
 
-export function Head({ eyebrow, title, lead, right }: { eyebrow?: string; title: React.ReactNode; lead?: string; right?: React.ReactNode }) {
+export function Head({ title, lead, sub, right }: { title: React.ReactNode; lead?: string; sub?: string; right?: React.ReactNode }) {
   return (
     <header className="page-head">
       <div>
-        {eyebrow && <p className="eyebrow"><i />{eyebrow}</p>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
+        {sub && <p className="sub">{sub}</p>}
       </div>
       {right}
     </header>
@@ -423,59 +425,66 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
     ['concentrationPct', a.concTh, 5],
     ['cashPct', a.cashTh, 5],
   ]
+  const [tab, setTab] = useState<'ideas' | 'rules' | 'feed' | 'settings'>('ideas')
+  const cubes: CubeVariant[] = ['purpose', 'agents', 'speed']
+  const tabs: [typeof tab, string][] = [['ideas', a.suggested], ['rules', `${a.yourRules}${rules.length ? ` (${rules.length})` : ''}`], ['feed', `${a.autoFeed}${radar.length ? ` (${radar.length})` : ''}`], ['settings', a.settings]]
   return (
     <>
-      <Head eyebrow={a.radarTitle} title={a.titles.radar} lead={a.radarLead} right={<button onClick={() => onCreate('')}>{a.create} +</button>} />
+      <Head title={a.radarTitle} lead={a.titles.radar} sub={a.radarLead} right={<button onClick={() => onCreate('')}>{a.create} +</button>} />
       <section className="how3">
         {a.radarHow.map(([h, p], i) => (
           <div key={h} className="card how3-card">
-            <span className="step-n">{i + 1}</span>
-            <h3>{h}</h3>
-            <p className="muted small">{p}</p>
+            <div className="how3-art"><Cube variant={cubes[i]} /></div>
+            <div className="how3-text">
+              <h3>{h}</h3>
+              <p className="muted small">{p}</p>
+            </div>
           </div>
         ))}
       </section>
 
-      <section className="radar-layout">
-        <div>
-          <div className="card">
-            <h2>{a.yourRules}</h2>
-            {rules.length === 0 ? <p className="muted small">{a.noRules}</p> : (
-              <ul className="rule-list">
-                {rules.map((r) => {
-                  const own = hits.filter((h) => h.rule.id === r.id)
-                  return (
-                    <li key={r.id}>
-                      <div>
-                        <p>{r.text}</p>
-                        {own.map((h, i) => <p key={i} className="small hit">● {ruleLine(r, h.actual, h.symbol, lang)}</p>)}
-                      </div>
-                      <span className={`lvl ${own.length ? 'watch' : ''}`}>{own.length ? a.ruleHit : a.ruleQuiet}</span>
-                      <button className="link" onClick={() => setProfile((p) => ({ ...p, rules: (p.rules ?? []).filter((x) => x.id !== r.id) }))}>{a.remove}</button>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </div>
-          <div className="card">
-            <h2>{a.templates}</h2>
-            <div className="tmpl-grid">
-              {a.ruleTemplates.map(([k, text]) => (
-                <button key={text} className="tmpl" onClick={() => onCreate(text)}>
-                  <b>{k}</b>
-                  <span>{text}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="card">
-            <h2>{a.autoFeed}</h2>
-            {radar.length === 0 ? <p className="muted">{a.radarEmpty}</p> : <ul className="radar-list">{radar.map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>}
-          </div>
-        </div>
-        <aside className="card">
-          <h2>{a.settings}</h2>
+      <div className="seg tabs radar-tabs" role="tablist">
+        {tabs.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>)}
+      </div>
+
+      {tab === 'ideas' && (
+        <section className="sugg-grid">
+          {a.ruleTemplates.map(([k, text], i) => (
+            <button key={text} className="sugg" onClick={() => onCreate(text)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[i % SUGG_ICONS.length]} /></svg>
+              <span><b>{k}</b><span>{text}</span></span>
+            </button>
+          ))}
+        </section>
+      )}
+      {tab === 'rules' && (
+        <section className="card">
+          {rules.length === 0 ? <div className="empty-w"><h3>{a.noRules}</h3><button onClick={() => onCreate('')}>{a.create} +</button></div> : (
+            <ul className="rule-list">
+              {rules.map((r) => {
+                const own = hits.filter((h) => h.rule.id === r.id)
+                return (
+                  <li key={r.id}>
+                    <div>
+                      <p>{r.text}</p>
+                      {own.map((h, i) => <p key={i} className="small hit">● {ruleLine(r, h.actual, h.symbol, lang)}</p>)}
+                    </div>
+                    <span className={`lvl ${own.length ? 'watch' : ''}`}>{own.length ? a.ruleHit : a.ruleQuiet}</span>
+                    <button className="link" onClick={() => setProfile((p) => ({ ...p, rules: (p.rules ?? []).filter((x) => x.id !== r.id) }))}>{a.remove}</button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+      )}
+      {tab === 'feed' && (
+        <section className="card">
+          {radar.length === 0 ? <p className="muted">{a.radarEmpty}</p> : <ul className="radar-list">{radar.map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>}
+        </section>
+      )}
+      {tab === 'settings' && (
+        <section className="card settings-card">
           {fields.map(([k, label, step]) => (
             <label key={k} className="setting">
               <span>{label}</span>
@@ -486,11 +495,21 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
             </label>
           ))}
           <button className="link" onClick={() => setPrefs(DEFAULT_RADAR)}>Reset</button>
-        </aside>
-      </section>
+        </section>
+      )}
     </>
   )
 }
+
+const SUGG_ICONS = [
+  'M3 7h18v13H3zM8 7V4h8v3',
+  'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4',
+  'M3 17l6-6 4 4 8-8M15 7h6v6',
+  'M3 6h18v12H3zM3 10h18M7 15h4',
+  'M4 20V10M10 20V4M16 20v-8M22 20H2',
+  'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+]
 
 /* ------------------------------------------------------------- Tax */
 
@@ -504,7 +523,7 @@ export function TaxPage({ lang, profile, go }: Ctx) {
   const sources = [SK_SOURCES.rates, SK_SOURCES.crypto, SK_SOURCES.filing, SK_SOURCES.health]
   return (
     <>
-      <Head eyebrow={a.nav.tax} title={a.titles.tax} lead={a.taxLead} />
+      <Head title={a.nav.tax} lead={a.titles.tax} sub={a.taxLead} />
       {years.length === 0 ? (
         <div className="card empty-state"><p className="muted">{a.taxNoSales}</p><button onClick={() => go('data')}>{a.emptyCta}</button></div>
       ) : (
@@ -589,7 +608,7 @@ export function GoalsPage({ lang, profile, price, setProfile }: Ctx) {
   const fmt = (g: Goal, n: number) => (g.kind === 'btc' ? F.btc(n, lang) : F.eur(n, lang))
   return (
     <>
-      <Head eyebrow={a.nav.goals} title={a.titles.goals} lead={a.goalsLead} />
+      <Head title={a.nav.goals} lead={a.titles.goals} sub={a.goalsLead} />
       {progress.length === 0 ? <div className="card empty-state"><p className="muted">{a.noGoals}</p></div> : (
         <section className="goal-grid">
           {progress.map((p) => (
@@ -631,7 +650,21 @@ export function GoalsPage({ lang, profile, price, setProfile }: Ctx) {
 
 /* ------------------------------------------------------------- Transactions */
 
-export function TransactionsPage({ lang, profile }: Ctx) {
+/** Empty state in two equal panels, as in CFO Silvia's Transactions: connect on the left, import on the right. */
+function ConnectPanels({ lang, go, note }: { lang: Lang; go: (p: Page) => void; note: string }) {
+  const u = ux(lang)
+  return (
+    <>
+      <section className="two-panels">
+        <div className="card acc-teal"><h2>{u.bankConnect[0]}</h2><p className="muted">{u.bankConnect[1]}</p><button onClick={() => go('data')}>{u.connect}</button></div>
+        <div className="card acc-blue"><h2>{u.bankImport[0]}</h2><p className="muted">{u.bankImport[1]}</p><button className="ghost" onClick={() => go('data')}>{u.bankImport[0]}</button></div>
+      </section>
+      <p className="muted small">{note}</p>
+    </>
+  )
+}
+
+export function TransactionsPage({ lang, profile, go }: Ctx) {
   const a = app(lang)
   const [tab, setTab] = useState(profile.txs.length === 0 && (profile.banks ?? []).length ? 1 : 0)
   const [kind, setKind] = useState<string>('all')
@@ -642,9 +675,9 @@ export function TransactionsPage({ lang, profile }: Ctx) {
   const [cat, setCat] = useState('all')
   return (
     <>
-      <Head eyebrow={a.nav.transactions} title={a.titles.transactions} lead={a.txLead} />
+      <Head title={a.nav.transactions} lead={a.titles.transactions} sub={a.txLead} />
       <div className="tabs-line">{a.txTabs.map((x, i) => <button key={x} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>{x}</button>)}</div>
-      {tab === 0 && (profile.txs.length === 0 ? <div className="card"><p className="muted">{a.txNone}</p></div> : (
+      {tab === 0 && (profile.txs.length === 0 ? <ConnectPanels lang={lang} go={go} note={a.txNone} /> : (
         <section className="card table-card">
           <div className="seg wrap">
             {kinds.map((k) => <button key={k} className={k === kind ? 'on' : ''} onClick={() => setKind(k)}>{k === 'all' ? a.all : a.txKinds[k]}</button>)}
@@ -665,7 +698,7 @@ export function TransactionsPage({ lang, profile }: Ctx) {
           </table>
         </section>
       ))}
-      {tab === 1 && (bankTxs.length === 0 ? <div className="card"><p className="muted">{a.bankNone}</p></div> : (
+      {tab === 1 && (bankTxs.length === 0 ? <ConnectPanels lang={lang} go={go} note={a.bankNone} /> : (
         <section className="card table-card">
           <div className="seg wrap">
             {cats.map((k) => <button key={k} className={k === cat ? 'on' : ''} onClick={() => setCat(k)}>{k === 'all' ? a.all : a.cats[k]}</button>)}
@@ -710,7 +743,7 @@ export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, on
   const aiFacts = useMemo(() => buildAiContext(profile, price, BOOK, new Date().toISOString().slice(0, 10)), [profile, price])
   return (
     <>
-      <Head eyebrow={a.nav.data} title={a.titles.data} lead={a.dataLead} />
+      <Head title={a.nav.data} lead={a.titles.data} sub={a.dataLead} />
       <PriceBox lang={lang} price={price} setPrice={setPrice} book={BOOK} />
       {mode === 'demo' ? (
         <p className="card muted">{a.demoReadOnly}</p>
