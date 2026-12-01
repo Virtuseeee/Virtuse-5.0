@@ -59,6 +59,10 @@ not know; it records why things are the way they are. Do not paste session logs 
     optional date) and suggestions from the user's numbers (`goalIdeas`). The "per month" line
     is the gap divided by the months, no returns assumed (`perMonth`); keep it that way (MiCA).
     A goal's `note` and `due` are not sent to the model.
+  - Taxes (2026-12-01, `src/ui/tax.tsx`, `src/core/unrealized.ts`): first tab = gain if sold
+    today per asset (Silvia's Tax Impact breakdown), second tab = Bitcoin sales by year. A tax
+    figure is worked out for Bitcoin only; stocks, funds and other assets show the gain and "–".
+    The dashboard Tax card uses the same function. Still waits for the tax adviser.
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.

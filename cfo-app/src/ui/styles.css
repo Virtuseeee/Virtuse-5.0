@@ -891,3 +891,16 @@ button.sq:hover { background: var(--c); }
 .setup2 li.done span:last-child { color: #6b7280; }
 .setup2 button.link.plain { color: #0d0f12; }
 .setup2 button.link.plain:hover { color: #0d0f12; text-decoration-thickness: 2px; }
+
+/* ---- Taxes: estimate calculation (CFO Silvia's Tax Impact dialog) ---- */
+.tax-est > .muted { max-width: 780px; }
+.est-two { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 22px 0; margin: 18px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.est-two > div { display: grid; gap: 4px; }
+.est-two .r { text-align: right; justify-items: end; }
+.est-two b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tax-est h3 { font-size: 15px; margin-bottom: 12px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table.boxed { margin: 0; min-width: 620px; }
+table.boxed th, table.boxed td { padding-inline: 16px; }
+table.boxed tfoot td { border-top: 1px solid var(--line-strong); border-bottom: 0; }
+@media (max-width: 760px) { .est-two .r { text-align: left; justify-items: start; } }
