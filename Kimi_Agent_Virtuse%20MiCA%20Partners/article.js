@@ -351,6 +351,37 @@
     if (!a) return;
     a.href = (ROOT || '') + 'news.html?utm_source=' + encodeURIComponent(briefCampaignSource()) + '&utm_medium=cta&utm_campaign=brief_d';
   }
+
+  var HN_PROFILE = 'https://hackernoon.com/u/ras';
+  function applyAuthorCredential() {
+    var nameEl = document.querySelector('.author-box .name');
+    if (nameEl && nameEl.textContent.indexOf('10x HackerNoon Top Writer') === -1) {
+      nameEl.textContent = '';
+      nameEl.appendChild(document.createTextNode('Ras Vasilisin, '));
+      var badge = document.createElement('a');
+      badge.href = HN_PROFILE;
+      badge.rel = 'me noopener';
+      badge.target = '_blank';
+      badge.textContent = '10x HackerNoon Top Writer';
+      nameEl.appendChild(badge);
+    }
+    var links = document.querySelector('.author-box .author-links');
+    if (links && !document.getElementById('authorHackerNoon')) {
+      if (links.querySelector('a')) {
+        var sep = document.createElement('span');
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = ' · ';
+        links.appendChild(sep);
+      }
+      var a = document.createElement('a');
+      a.id = 'authorHackerNoon';
+      a.href = HN_PROFILE;
+      a.rel = 'me noopener';
+      a.target = '_blank';
+      a.textContent = 'HackerNoon';
+      links.appendChild(a);
+    }
+  }
   function localizeChrome() {
     document.documentElement.lang = langCode;
     if (L.ui.briefCtaBtn == null) L.ui.briefCtaBtn = L.ui.capBtn;
@@ -363,6 +394,7 @@
       if (v != null) n.textContent = v;
     });
     $('authorBio').textContent = L.ui.authorBio;
+    applyAuthorCredential();
     ['navBlog', 'footBlog'].forEach(function (id) { $(id).href = ROOT + L.listPage; });
     // Story pages: breadcrumb, back and "all stories" go to the story's own
     // language hub (stories/, sk/stories/, ru/stories/); article.html to its language's hub.

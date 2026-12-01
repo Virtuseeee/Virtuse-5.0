@@ -41,7 +41,10 @@ AUTHOR = {
     "@type": "Person",
     "name": "Rastislav Vasilisin",
     "url": BASE + "/about.html#founder",
-    "sameAs": ["https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/"],
+    "sameAs": [
+        "https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/",
+        "https://hackernoon.com/u/ras",
+    ],
 }
 ORG_SAME_AS = [
     "https://twitter.com/VirtuseExchange",

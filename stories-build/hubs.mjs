@@ -291,10 +291,16 @@ export function applyStoryExtras(html, info, template) {
   h = must(h, /(<a\b[^>]*\bid="briefCtaLink"[^>]*\bhref=")[^"]*/, (m, a) => a + ctaHref, 'briefCtaLink');
   if (!h.includes('id="authorLinkedIn"')) {
     h = must(h, /(<p class="bio" id="authorBio">[^<]*<\/p>)/,
-      (m, a) => `${a}\n              <p class="author-links"><a id="authorLinkedIn" href="${PROFILE_LI}" rel="me noopener" target="_blank">LinkedIn</a></p>`,
+      (m, a) => `${a}\n              <p class="author-links"><a id="authorLinkedIn" href="${PROFILE_LI}" rel="me noopener" target="_blank">LinkedIn</a><span aria-hidden="true"> · </span><a id="authorHackerNoon" href="${PROFILE_HN}" rel="me noopener" target="_blank">HackerNoon</a></p>`,
       'authorLinkedIn');
   }
+  if (h.includes('id="authorLinkedIn"') && !h.includes('id="authorHackerNoon"')) {
+    h = must(h, /(<a id="authorLinkedIn"[^>]*>LinkedIn<\/a>)/,
+      (m, a) => `${a}<span aria-hidden="true"> · </span><a id="authorHackerNoon" href="${PROFILE_HN}" rel="me noopener" target="_blank">HackerNoon</a>`,
+      'authorHackerNoon');
+  }
   if (h.includes(AUTHOR_OLD)) h = h.replaceAll(AUTHOR_OLD, AUTHOR_NEW);
+  if (h.includes(AUTHOR_LI_ONLY)) h = h.replaceAll(AUTHOR_LI_ONLY, AUTHOR_NEW);
   const follow = '<a href="https://www.linkedin.com/company/virtuse-exchange/?utm_source=virtuse&amp;utm_medium=footer&amp;utm_campaign=linkedin_follow" rel="noopener noreferrer" target="_blank" data-ui="followVirtuse">Follow Virtuse</a>';
   if (!h.includes('utm_campaign=linkedin_follow')) {
     h = must(h, /(<nav class="footer-links"[^>]*>[\s\S]*?)(<\/nav>)/,
@@ -493,8 +499,10 @@ function syncChrome(h, template, root) {
 }
 
 const PROFILE_LI = 'https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/';
+const PROFILE_HN = 'https://hackernoon.com/u/ras';
 const AUTHOR_OLD = '"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html"}';
-const AUTHOR_NEW = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}"]}`;
+const AUTHOR_LI_ONLY = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}"]}`;
+const AUTHOR_NEW = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}","${PROFILE_HN}"]}`;
 
 function briefCampaignSource(storyPath) {
   const parts = storyPath.split('/').filter(Boolean);

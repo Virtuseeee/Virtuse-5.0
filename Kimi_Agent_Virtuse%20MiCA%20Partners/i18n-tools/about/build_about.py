@@ -116,7 +116,7 @@ def build(L):
     date = F.date_str(AS_OF, L)
 
     alts = [(x, url(x)) for x in LANGS] + [('x-default', url('en'))]
-    person = {'@type': 'Person', 'name': 'Rastislav Vasilisin', 'alternateName': 'Ras Vasilisin', 'jobTitle': 'Founder',
+    person = {'@type': 'Person', 'name': 'Rastislav Vasilisin', 'alternateName': 'Ras Vasilisin', 'jobTitle': 'Founder, 10x HackerNoon Top Writer',
               'image': ORIGIN + PHOTO + '.webp', 'url': ORIGIN + page + '#founder', 'sameAs': [u for _, u in SAME_AS]}
     ld = {'@context': 'https://schema.org', '@graph': [
         F.crumbs_ld([(t['crumb_home'], '/' if L == 'en' else '/%s/' % L), (t['crumb_page'], page)]), person]}
