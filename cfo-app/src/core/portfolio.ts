@@ -4,6 +4,7 @@
 import { ASSET_CLASSES, type AssetClass, type Profile } from './model'
 import { revalue, type PriceBook } from './prices'
 import { bankBalance } from './bank'
+import { manualBtc, manualType, manualValueEur } from './manual'
 
 export interface BitcoinFacts {
   /** BTC held: bought − sold − BTC fees + typed-in BTC. */
@@ -52,7 +53,7 @@ export interface Overview {
 }
 
 export function bitcoinFacts(profile: Profile, priceEur: number): BitcoinFacts {
-  let btc = profile.extraBtc
+  let btc = profile.extraBtc + manualBtc(profile)
   let boughtEur = 0
   let boughtBtc = 0
   let soldEur = 0
@@ -104,7 +105,8 @@ export function overview(profile: Profile, priceEur: number, book: PriceBook | n
   const byClass = new Map<AssetClass, number>(ASSET_CLASSES.map((c) => [c, 0]))
   byClass.set('bitcoin', bitcoin.valueEur)
   for (const a of profile.manualAssets) {
-    byClass.set(a.assetClass, (byClass.get(a.assetClass) ?? 0) + Math.max(0, a.valueEur))
+    if (manualType(a) === 'bitcoin') continue // counted in bitcoinFacts
+    byClass.set(a.assetClass, (byClass.get(a.assetClass) ?? 0) + manualValueEur(a, priceEur, book))
   }
   const brokers: BrokerTotals = { investedValueEur: 0, cashEur: 0, feesEur: 0, dividendsEur: 0, unpriced: 0 }
   for (const raw of profile.brokers ?? []) {

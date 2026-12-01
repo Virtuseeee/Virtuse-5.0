@@ -2,12 +2,12 @@ import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import type { RadarItem } from '../core/radar'
 
-export type Page = 'dashboard' | 'ask' | 'research' | 'radar' | 'portfolio' | 'transactions' | 'tax' | 'goals' | 'data'
+export type Page = 'dashboard' | 'ask' | 'research' | 'radar' | 'portfolio' | 'vault' | 'transactions' | 'tax' | 'goals' | 'data'
 
 const SK = {
-  nav: { dashboard: 'Prehľad', ask: 'Opýtaj sa CFO', research: 'Výskum', radar: 'Radar', portfolio: 'Portfólio', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
+  nav: { dashboard: 'Prehľad', ask: 'Opýtaj sa CFO', research: 'Analýzy', radar: 'Radar', portfolio: 'Portfólio', vault: 'Trezor', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
   hello: (name: string) => (name ? `Dobrý deň, ${name}` : 'Váš prehľad'),
-  titles: { dashboard: '', ask: 'Opýtajte sa na svoje čísla.', research: '', radar: 'Čo sa deje s vaším majetkom.', portfolio: 'Všetko, čo vlastníte, v dnešných cenách.', transactions: 'Každý pohyb vášho Bitcoinu.', tax: 'Čo ste predali a čo z toho plynie pre dane.', goals: 'Kam smerujete a kde ste dnes.', data: 'Vaše údaje zostávajú vo vašom zariadení.' } as Record<Page, string>,
+  titles: { dashboard: '', ask: 'Opýtajte sa na svoje čísla.', research: '', radar: 'Čo sa deje s vaším majetkom.', portfolio: 'Všetko, čo vlastníte, v dnešných cenách.', vault: '', transactions: 'Každý pohyb vášho Bitcoinu.', tax: 'Čo ste predali a čo z toho plynie pre dane.', goals: 'Kam smerujete a kde ste dnes.', data: 'Vaše údaje zostávajú vo vašom zariadení.' } as Record<Page, string>,
   helloSub: 'Tu je váš majetok dnes.',
   demoChip: 'Ukážka: Anna',
   ownChip: 'Vlastné údaje',
@@ -99,9 +99,9 @@ const SK = {
     ['Bitcoin: predať, alebo si požičať', 'https://virtuse.com/sk/bitcoin-predat-alebo-pozicat/'],
     ['Virtuse Brief: týždenný prehľad', 'https://virtuse.com/sk/news.html'],
   ] as [string, string][],
-  newTopic: 'Nová téma na výskum',
+  newTopic: 'Nová téma na analýzu',
   newTopicPh: 'Napr. ako sa zdaňujú dividendy z írskych ETF na Slovensku',
-  newTopicNote: 'Výskum s citovanými zdrojmi (2–5 minút) pribudne vo fáze 3. Témy, ktoré sem zapíšete, si zatiaľ ukladáme len v tomto okne.',
+  newTopicNote: 'Analýza s citovanými zdrojmi (2–5 minút) pribudne vo fáze 3. Témy, ktoré sem zapíšete, si zatiaľ ukladáme len v tomto okne.',
   addTopic: 'Zapísať tému',
   queued: 'Čaká na fázu 3',
   // Radar
@@ -143,8 +143,8 @@ const SK = {
   history: 'História',
   search: 'Hľadať',
   noHistory: 'Zatiaľ žiadne rozhovory.',
-  researchHero: 'Čo mám preskúmať?',
-  researchSub: 'Výskum s citovanými zdrojmi pribudne vo fáze 3. Témy sa zatiaľ zapíšu do zoznamu.',
+  researchHero: 'Čo mám zanalyzovať?',
+  researchSub: 'Analýzy s citovanými zdrojmi pribudnú vo fáze 3. Témy sa zatiaľ zapíšu do zoznamu.',
   suggested: 'Návrhy',
   reports: 'Správy',
   noReports: 'Zatiaľ žiadne správy.',
@@ -248,9 +248,9 @@ const SK = {
 type S = typeof SK
 
 const EN: S = {
-  nav: { dashboard: 'Overview', ask: 'Ask your CFO', research: 'Research', radar: 'Radar', portfolio: 'Portfolio', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
+  nav: { dashboard: 'Overview', ask: 'Ask your CFO', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', vault: 'Vault', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
   hello: (name: string) => (name ? `Good day, ${name}` : 'Your overview'),
-  titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
+  titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', vault: '', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
   helloSub: 'Here is what you own today.',
   demoChip: 'Demo: Anna',
   ownChip: 'My data',
@@ -340,9 +340,9 @@ const EN: S = {
     ['Sell or borrow against Bitcoin', 'https://virtuse.com/sell-vs-borrow-bitcoin/'],
     ['Virtuse Brief: the weekly desk', 'https://virtuse.com/news.html'],
   ],
-  newTopic: 'New research topic',
+  newTopic: 'New analysis topic',
   newTopicPh: 'E.g. how dividends from Irish ETFs are taxed in Slovakia',
-  newTopicNote: 'Research with cited sources (2–5 minutes) comes in phase 3. Topics you add are kept in this window only for now.',
+  newTopicNote: 'An analysis with cited sources (2–5 minutes) comes in phase 3. Topics you add are kept in this window only for now.',
   addTopic: 'Add topic',
   queued: 'Waiting for phase 3',
   radarLead: 'Things worth a look, worked out from your data on this device. Facts only, no recommendations.',
@@ -380,8 +380,8 @@ const EN: S = {
   history: 'History',
   search: 'Search',
   noHistory: 'No chats yet.',
-  researchHero: 'What should I look into?',
-  researchSub: 'Research with cited sources comes in phase 3. Topics are added to a list for now.',
+  researchHero: 'What should I analyse?',
+  researchSub: 'Analyses with cited sources come in phase 3. Topics are added to a list for now.',
   suggested: 'Suggested',
   reports: 'Reports',
   noReports: 'No reports yet.',

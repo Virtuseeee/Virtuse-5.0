@@ -39,6 +39,7 @@
 -mkdir public_html/stories/bitcoin-best-month-down-16-percent
 -mkdir public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013
 -mkdir public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin
+-mkdir public_html/stories/bitcoin-etfs-record-november-outflows
 -mkdir public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms
 -mkdir public_html/stories/bitcoin-in-gold-not-dollars
 -mkdir public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin
@@ -253,6 +254,7 @@
 -mkdir public_html/sk/stories/bitcoin-ako-nova-firemna-pokladnica
 -mkdir public_html/sk/stories/bitcoin-ako-poistka-voci-chaosu
 -mkdir public_html/sk/stories/bitcoin-etf-ako-chvost-ktory-vrti-psom-dufajme-ze-nie
+-mkdir public_html/sk/stories/bitcoin-etf-rekordny-odliv-november
 -mkdir public_html/sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog
 -mkdir public_html/sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete
 -mkdir public_html/sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole
@@ -329,6 +331,7 @@
 -mkdir public_html/sk/stories/kto-ma-skutocnu-kontrolu-nad-tvojimi-peniazmi
 -mkdir public_html/sk/stories/kto-naozaj-zatriasol-trhom-nehladajte-fed-ale-binance
 -mkdir public_html/sk/stories/kto-vlastni-web3
+-mkdir public_html/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci
 -mkdir public_html/sk/stories/kym-sa-hadate-o-ficovi-a-simeckovi-vo-frankfurte-vam-potichu-zatvaraju-financnu-pascu
 -mkdir public_html/sk/stories/last-chance-to-buy-tesla
 -mkdir public_html/sk/stories/luciferov-efekt-si-skutocne-dobry-alebo-len-netestovany
@@ -489,6 +492,7 @@ put sk/stories/bitcoin-a-zlato-proti-krize/index.html public_html/sk/stories/bit
 put sk/stories/bitcoin-ako-nova-firemna-pokladnica/index.html public_html/sk/stories/bitcoin-ako-nova-firemna-pokladnica/index.html
 put sk/stories/bitcoin-ako-poistka-voci-chaosu/index.html public_html/sk/stories/bitcoin-ako-poistka-voci-chaosu/index.html
 put sk/stories/bitcoin-etf-ako-chvost-ktory-vrti-psom-dufajme-ze-nie/index.html public_html/sk/stories/bitcoin-etf-ako-chvost-ktory-vrti-psom-dufajme-ze-nie/index.html
+put sk/stories/bitcoin-etf-rekordny-odliv-november/index.html public_html/sk/stories/bitcoin-etf-rekordny-odliv-november/index.html
 put sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog/index.html public_html/sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog/index.html
 put sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete/index.html public_html/sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete/index.html
 put sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole/index.html public_html/sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole/index.html
@@ -565,6 +569,7 @@ put sk/stories/kryptoburza-gemini-ma-problemy-caka-nas-dalsi-dominovy-efekt/inde
 put sk/stories/kto-ma-skutocnu-kontrolu-nad-tvojimi-peniazmi/index.html public_html/sk/stories/kto-ma-skutocnu-kontrolu-nad-tvojimi-peniazmi/index.html
 put sk/stories/kto-naozaj-zatriasol-trhom-nehladajte-fed-ale-binance/index.html public_html/sk/stories/kto-naozaj-zatriasol-trhom-nehladajte-fed-ale-binance/index.html
 put sk/stories/kto-vlastni-web3/index.html public_html/sk/stories/kto-vlastni-web3/index.html
+put sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/index.html public_html/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/index.html
 put sk/stories/kym-sa-hadate-o-ficovi-a-simeckovi-vo-frankfurte-vam-potichu-zatvaraju-financnu-pascu/index.html public_html/sk/stories/kym-sa-hadate-o-ficovi-a-simeckovi-vo-frankfurte-vam-potichu-zatvaraju-financnu-pascu/index.html
 put sk/stories/last-chance-to-buy-tesla/index.html public_html/sk/stories/last-chance-to-buy-tesla/index.html
 put sk/stories/luciferov-efekt-si-skutocne-dobry-alebo-len-netestovany/index.html public_html/sk/stories/luciferov-efekt-si-skutocne-dobry-alebo-len-netestovany/index.html
@@ -710,6 +715,7 @@ put stories/bitcoin-beat-the-war-november-still-gets-a-vote/index.html public_ht
 put stories/bitcoin-best-month-down-16-percent/index.html public_html/stories/bitcoin-best-month-down-16-percent/index.html
 put stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html
 put stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html
+put stories/bitcoin-etfs-record-november-outflows/index.html public_html/stories/bitcoin-etfs-record-november-outflows/index.html
 put stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html
 put stories/bitcoin-in-gold-not-dollars/index.html public_html/stories/bitcoin-in-gold-not-dollars/index.html
 put stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html
