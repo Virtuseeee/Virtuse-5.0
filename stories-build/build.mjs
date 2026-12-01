@@ -472,7 +472,7 @@ function render(template, feed, post, inferDesk) {
     datePublished: published, dateModified: modified,
     mainEntityOfPage: url, url,
     image: ogImg.url,
-    author: { '@type': 'Person', name: 'Ras Vasilisin', url: ORIGIN + '/about.html', sameAs: ['https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/'] },
+    author: { '@type': 'Person', name: 'Ras Vasilisin', url: ORIGIN + '/about.html', sameAs: ['https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/', 'https://hackernoon.com/u/ras'] },
     publisher: { '@type': 'Organization', name: 'Virtuse', url: ORIGIN + '/', logo: { '@type': 'ImageObject', url: ORIGIN + '/news/brief-nav-logo.png' } },
   };
   const alts = alternates(feed, post, storyPath);
