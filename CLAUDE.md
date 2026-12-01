@@ -31,6 +31,23 @@ not know; it records why things are the way they are. Do not paste session logs 
   build`), built to staging.virtuse.com/cfo. Local-first: the profile is encrypted on the device
   (`src/core/vault.ts`), only rounded totals may leave it (`src/core/upload.ts`,
   `buildAiContext`). See `cfo-app/README.md`.
+  - Screens follow the layout of CFO Silvia (cfosilvia.com; Ras has a free account, open it in
+    his Chrome to compare) in our own design: short title, one-line lead, action on the right.
+    PR #227 (2026-11-30): assets and liabilities typed in by hand (`src/core/manual.ts`,
+    `src/ui/add-asset.tsx`), overview (`dashboard.tsx`), portfolios (`portfolio.tsx`),
+    Research renamed Analyses with the hub's Brief panel (`brief.tsx`), Support and Roadmap
+    (`support.tsx`). PR #228 (2026-12-01): overview in two equal columns of equal-height cards,
+    news from Brief Pulse (`/pulse.json` on the production Worker; the dev server proxies it,
+    because the Worker allows only virtuse.com origins), document vault (`vault.tsx`,
+    `src/core/docs.ts`), Radar with the hub's "What we promise" cubes (`cubes.tsx`).
+  - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
+    AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
+    reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.
+  - No support backend and no Brief sign-up form inside the app (staging `/subscribe` needs
+    Turnstile): Support opens the user's email app, the Brief button links to virtuse.com.
+  - Staging: copy `cfo-app/dist/index.html` + `assets/` into `cfo/` on gh-pages, built on a
+    fresh fetch of gh-pages (other sessions push there often). Never overwrite
+    `cfo/prices.json` (an Action updates it). Ras pushes over SSH (`~/.ssh/virtuse_mac`).
 - **Tool modules**: `layer2-src/` (React + Vite) builds Partner Finder, Stacking, Loan and
   Tax Agent into `concierge-assets/` plus 40 page shells.
 - **Generators**: `seo-build/` (tax, fee index, DCA, DAC8, ecosystem pages), `stories-build/`
