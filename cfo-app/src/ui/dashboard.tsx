@@ -9,9 +9,10 @@ import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import { dayMoveEur, portfolioRows } from '../core/holdings'
 import { btcHistory } from '../core/history'
-import { assetCategories, debtCategories, manualBtc, manualType } from '../core/manual'
+import { assetCategories, debtCategories, manualBtc } from '../core/manual'
 import { toEur } from '../core/prices'
-import { bandTax, SK_HEALTH_RATE, skTaxYears } from '../core/tax-sk'
+import { skTaxYears } from '../core/tax-sk'
+import { unrealized } from '../core/unrealized'
 import type { AddTarget } from './add-asset'
 import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
 import { Fact, BOOK } from './parts'
@@ -393,25 +394,21 @@ function AskCard({ lang, onAsk, go }: WProps) {
   )
 }
 
-function TaxImpact({ lang, o, profile, price }: WProps) {
+function TaxImpact({ lang, o, profile, price, go }: WProps) {
   const u = ux(lang)
   const [why, setWhy] = useState(false)
-  // Gain only where the cost is known: imported buys, and typed-in wallets with a purchase price.
-  const typed = profile.manualAssets.filter((m) => manualType(m) === 'bitcoin')
-  const importedBtc = Math.max(0, o.bitcoin.btc - profile.extraBtc - manualBtc(profile))
-  const fromImports = profile.txs.length ? importedBtc * price - o.bitcoin.netInvestedEur : 0
-  const fromTyped = typed.reduce((s, m) => s + (m.costEur ? (m.btc ?? 0) * price * ((m.ownershipPct ?? 100) / 100) - m.costEur : 0), 0)
-  const gain = Math.max(0, fromImports + fromTyped)
-  const tax = gain > 0 ? bandTax(gain) + gain * (SK_HEALTH_RATE[2026] ?? 0.16) : 0
+  // Same calculation as the Taxes page: gain only where the purchase cost is known.
+  const est = useMemo(() => unrealized(profile, price, BOOK, o), [profile, price, o])
   return (
     <section className="card">
       <div className="card-head"><h2>{u.widgets.tax}</h2><button className="link" onClick={() => setWhy((x) => !x)} aria-expanded={why}>{u.taxExplain}</button></div>
       <div className="cf-tiles two">
-        <div><span className="k">{u.taxEst}</span><b>{F.eur(tax, lang)}</b></div>
-        <div><span className="k">{u.taxAdjusted}</span><b>{F.eur(o.netWorthEur - tax, lang)}</b></div>
+        <div><span className="k">{u.taxEst}</span><b>{F.eur(est.taxEur, lang)}</b></div>
+        <div><span className="k">{u.taxAdjusted}</span><b>{F.eur(est.adjustedNetWorthEur, lang)}</b></div>
       </div>
-      <p className="muted small">{gain > 0 ? u.taxBasis(F.eur(gain, lang)) : u.taxNone}</p>
+      <p className="muted small">{est.btcGainEur > 0 ? u.taxBasis(F.eur(est.btcGainEur, lang)) : u.taxNone}</p>
       {why && <p className="muted small why">{u.taxWhy}</p>}
+      <button className="link" onClick={() => go('tax')}>{u.taxp.byAsset} →</button>
     </section>
   )
 }

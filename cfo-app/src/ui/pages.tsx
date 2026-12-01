@@ -12,7 +12,6 @@ import { findInstrument } from '../core/prices'
 import { DEFAULT_RADAR, type RadarItem } from '../core/radar'
 import { checkRules, parseRule, type Rule } from '../core/rules'
 import { btcHistory, cutRange, type Range } from '../core/history'
-import { SK_SOURCES, skTaxYears } from '../core/tax-sk'
 import { LineChart } from './Chart'
 import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
@@ -556,89 +555,6 @@ const SUGG_ICONS = [
 ]
 
 /* ------------------------------------------------------------- Tax */
-
-export function TaxPage({ lang, profile, go }: Ctx) {
-  const a = app(lang)
-  const years = useMemo(() => skTaxYears(profile.txs), [profile.txs])
-  const [sel, setSel] = useState(0)
-  const y = years[Math.min(sel, Math.max(0, years.length - 1))]
-  const withheld = profile.brokers.filter((b) => b.taxWithheldEur > 0)
-  const eur2 = (n: number) => F.eur(n, lang, 2)
-  const sources = [SK_SOURCES.rates, SK_SOURCES.crypto, SK_SOURCES.filing, SK_SOURCES.health]
-  return (
-    <>
-      <Head title={a.nav.tax} lead={a.titles.tax} sub={a.taxLead} />
-      {years.length === 0 ? (
-        <div className="card empty-state"><p className="muted">{a.taxNoSales}</p><button onClick={() => go('data')}>{a.emptyCta}</button></div>
-      ) : (
-        <>
-          {years.length > 1 && (
-            <div className="seg tabs-years">
-              {years.map((x, i) => <button key={x.year} className={i === sel ? 'on' : ''} onClick={() => setSel(i)}>{x.year}</button>)}
-            </div>
-          )}
-          <section className="kpis">
-            <div className="kpi acc-blue"><span className="k">{a.taxProceeds} {y.year}</span><span className="v">{F.eur(y.proceedsEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxCost}</span><span className="v">{F.eur(y.costEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxNet}</span><span className={`v ${y.netEur < 0 ? 'down' : ''}`}>{F.eur(y.netEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxBase}</span><span className="v">{F.eur(y.baseEur, lang)}</span><span className="s">{a.taxBaseSub}</span></div>
-          </section>
-          <section className="dash-grid">
-            <div className="card span2 acc-blue">
-              <h2>{a.taxTotal}</h2>
-              {y.incomeTaxEur !== null ? (
-                <>
-                  <div className="lrow"><span>{a.taxIncome}</span><b>{eur2(y.incomeTaxEur)}</b></div>
-                  {y.healthEur !== null && <div className="lrow"><span>{a.taxHealth(F.pct((y.healthRate ?? 0) * 100, lang, 0))}</span><b>{eur2(y.healthEur)}</b></div>}
-                  <div className="lrow strong total"><span>{a.taxTotal}</span><b>{eur2(y.incomeTaxEur + (y.healthEur ?? 0))}</b></div>
-                  <p className="muted small">{a.taxBandsNote}</p>
-                </>
-              ) : (
-                <>
-                  {y.healthEur !== null && <div className="lrow"><span>{a.taxHealth(F.pct((y.healthRate ?? 0) * 100, lang, 0))}</span><b>{eur2(y.healthEur)}</b></div>}
-                  <p className="muted small">{a.taxNoBands}</p>
-                </>
-              )}
-              <p className="due">{a.taxDue(F.date(y.dueDate, lang))}</p>
-            </div>
-            <div className="card span2 acc-yellow">
-              <h2>{a.taxAssumptions}</h2>
-              <ul className="assume">{a.taxAssumptionList.map((x) => <li key={x}>{x}</li>)}</ul>
-              {y.uncoveredBtc > 1e-9 && <p className="warn-line">{a.taxUncovered(F.btc(y.uncoveredBtc, lang))}</p>}
-            </div>
-          </section>
-          <section className="card table-card acc-blue" style={{ marginTop: 14 }}>
-            <h2>{a.taxSales} {y.year}</h2>
-            <table>
-              <thead><tr><th>{a.colDate}</th><th className="r">BTC</th><th className="r">{a.colProceeds}</th><th className="r">{a.colCost}</th><th className="r">{a.colGain}</th></tr></thead>
-              <tbody>
-                {y.sales.map((x) => (
-                  <tr key={x.time}>
-                    <td>{F.date(x.time, lang)}</td>
-                    <td className="r">{F.btc(x.btc, lang).replace(' BTC', '')}</td>
-                    <td className="r">{eur2(x.proceedsEur)}</td>
-                    <td className="r">{eur2(x.costEur)}</td>
-                    <td className={`r ${x.gainEur < 0 ? 'down' : 'up'}`}>{eur2(x.gainEur)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        </>
-      )}
-      {withheld.length > 0 && (
-        <section className="card acc-blue">
-          <h2>{a.taxWithheld}</h2>
-          <ul className="items">{withheld.map((b) => <li key={b.source} className="two"><span>{b.source.toUpperCase()}{b.period && <small className="basis">{b.period}</small>}</span><b>{eur2(b.taxWithheldEur)}</b></li>)}</ul>
-        </section>
-      )}
-      <section className="card acc-blue">
-        <h2>{a.taxSources}</h2>
-        <ul className="guides">{sources.map((u, i) => <li key={u}><a href={u} target="_blank" rel="noopener">{a.taxSourceLabels[i]} ↗</a></li>)}</ul>
-      </section>
-    </>
-  )
-}
 
 /* ------------------------------------------------------------- Goals */
 

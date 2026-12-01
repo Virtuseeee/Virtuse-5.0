@@ -8,7 +8,8 @@ import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
 import type { BankAccount } from '../core/bank'
 import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
-import { AskPage, DataPage, TaxPage, RadarPage, ResearchPage } from './pages'
+import { AskPage, DataPage, RadarPage, ResearchPage } from './pages'
+import { TaxPage } from './tax'
 import { GoalsPage } from './goals'
 import { TransactionsPage } from './transactions'
 import { DashboardPage } from './dashboard'
@@ -273,7 +274,7 @@ export function App() {
             onBroker={(acc) => setOwn((p) => ({ ...p, brokers: [...p.brokers.filter((b) => b.source !== acc.source), mergeAccount(p.brokers.find((b) => b.source === acc.source), acc)] }))}
           />
         )}
-        {page === 'tax' && <TaxPage {...ctx} />}
+        {page === 'tax' && <TaxPage {...ctx} openAdd={openAdd} />}
         {page === 'goals' && <GoalsPage {...ctx} />}
         {page === 'data' && (
           <DataPage
