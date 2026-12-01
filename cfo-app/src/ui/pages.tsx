@@ -330,8 +330,11 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
 
 /* ------------------------------------------------------------- Research */
 
-export function ResearchPage({ lang, profile, price, o, topics, setTopics }: Ctx & { topics: string[]; setTopics: (fn: (t: string[]) => string[]) => void }) {
+export function ResearchPage({ lang, profile, price, o, topics, setTopics, openAdd }: Ctx & { topics: string[]; setTopics: (fn: (t: string[]) => string[]) => void; openAdd: () => void }) {
   const a = app(lang)
+  const ur = ux(lang).res
+  const items = profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length + (profile.txs.length ? 1 : 0)
+  const list = useRef<HTMLDivElement>(null)
   const rows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
   const priced = rows
     .map((r) => ({ r, ins: r.symbol === 'BTC' ? BOOK.prices.instruments.find((i) => i.id === 'BTC') ?? null : findInstrument({ symbol: r.symbol }, BOOK) }))
@@ -344,20 +347,30 @@ export function ResearchPage({ lang, profile, price, o, topics, setTopics }: Ctx
 
   return (
     <>
+      <div className="res-top"><p className="eyebrow"><i />{a.nav.research}</p><button className="ghost" onClick={() => { setTab('reports'); list.current?.scrollIntoView({ block: 'center' }) }}>{ur.history}{topics.length ? ` (${topics.length})` : ''}</button></div>
       <section className="research-hero">
-        <p className="eyebrow"><i />{a.nav.research}</p>
         <h1>{a.researchHero}</h1>
         <p className="muted">{a.researchSub}</p>
         <Composer lang={lang} onSend={(q) => add(q)} mode={mode} setMode={setMode} modes={['chat']} placeholder={a.newTopicPh} />
-        <div className="seg tabs">
-          <button className={tab === 'ideas' ? 'on' : ''} onClick={() => setTab('ideas')}>{a.suggested}</button>
-          <button className={tab === 'reports' ? 'on' : ''} onClick={() => setTab('reports')}>{a.reports}{topics.length ? ` (${topics.length})` : ''}</button>
+        <div className="tabs-line res-tabs" role="tablist" ref={list}>
+          <button role="tab" aria-selected={tab === 'ideas'} className={tab === 'ideas' ? 'on' : ''} onClick={() => setTab('ideas')}>{a.suggested}</button>
+          <button role="tab" aria-selected={tab === 'reports'} className={tab === 'reports' ? 'on' : ''} onClick={() => setTab('reports')}>{a.reports}{topics.length ? ` (${topics.length})` : ''}</button>
         </div>
         {tab === 'ideas' ? (
-          <ul className="idea-list">{a.researchIdeas.map((x) => <li key={x}><button className="plain-row" onClick={() => add(x)}>{x}</button></li>)}</ul>
+          <ul className="idea-list">{[...a.researchIdeas, ...ur.more].map((x) => <li key={x}><button className="plain-row" onClick={() => add(x)}>{x}</button></li>)}</ul>
         ) : topics.length === 0 ? <p className="muted small">{a.noReports}</p> : (
           <ul className="idea-list">{topics.map((x, i) => <li key={i} className="report-row"><span>{x}</span><em>{a.queued}</em></li>)}</ul>
         )}
+        {items < 2 && (
+          <div className="low-data">
+            <div className="row between"><b className="warn-h">⚠ {ur.lowTitle}</b><button onClick={openAdd}>{ur.lowCta}</button></div>
+            <div className="low-body"><b>{ur.lowHead}</b><p>{ur.lowText}</p></div>
+          </div>
+        )}
+        <details className="how-use" open>
+          <summary>{ur.howTitle}</summary>
+          <div><p>{ur.how1}</p><b>{ur.howQ}</b><p>{ur.how2}</p></div>
+        </details>
       </section>
       {priced.length > 0 && (
         <section className="research">

@@ -256,7 +256,7 @@ export function App() {
         )}
         {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={{ vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
         {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} />}
-        {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} />}
+        {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} openAdd={() => openAdd({ side: 'asset' })} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
         {page === 'portfolio' && <PortfolioPage {...ctx} {...pfCtx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
         {page === 'vault' && <VaultPage lang={lang} />}
