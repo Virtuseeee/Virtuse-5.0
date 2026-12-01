@@ -51,6 +51,10 @@ not know; it records why things are the way they are. Do not paste session logs 
     (the "How to use" block says so). Radar tab "Podľa vašich čísel" proposes rules from the
     user's own numbers (`src/core/radar-ideas.ts`); a test checks every proposed text against
     `parseRule`. `numberIn` ignores digits inside a ticker (SXR8).
+  - Transactions (2026-12-01, `src/ui/transactions.tsx`, `src/core/activity.ts`): one list of
+    bank and Bitcoin movements with filters, totals, months and categories. Totals count bank
+    rows only, without transfers, investing and Bitcoin trades (same rule as `cashFlow`). The
+    empty state reads CSV files itself (`importTexts` in parts.tsx); no PDF statements.
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.

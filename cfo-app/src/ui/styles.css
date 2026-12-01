@@ -808,3 +808,51 @@ button.sq:hover { background: var(--c); }
 .sugg:disabled { opacity: .55; cursor: default; }
 .sugg:disabled:hover { background: none; }
 .sugg .has { font: 500 10px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--green); font-style: normal; margin-left: 8px; }
+
+/* ---- Transactions in the CFO Silvia layout ---- */
+.tx-filters { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin: -8px 0 14px; }
+.tx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; margin-bottom: 14px; }
+.tx-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.tx-main > *, .tx-layout > .card { margin: 0; }
+.tx-kpis { margin: 0; }
+.tx-cats { align-self: stretch; }
+.tx-cats .bar-row.on { background: var(--card-hover); outline: 1px solid var(--line-strong); }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; margin-left: 10px; }
+.legend i.in, .mbar i.in { background: var(--green); }
+.legend i.out, .mbar i.out { background: var(--pink); }
+.mbars { display: flex; align-items: flex-end; gap: 8px; height: 190px; padding-top: 6px; margin-bottom: 12px; }
+.mbar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.mbar .pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; border-bottom: 1px solid var(--line); }
+.mbar i { width: min(18px, 42%); min-height: 2px; border-radius: 3px 3px 0 0; opacity: .85; }
+.mbar span { font: 500 10px/1 var(--mono); color: var(--dim); white-space: nowrap; }
+.tx-list .card-head { flex-wrap: wrap; gap: 10px; }
+.tx-list input[type=search] { border-radius: 999px; padding: 8px 14px; min-width: 200px; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.pager button { padding: 6px 14px; font-size: 13px; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.connect2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 26px; padding: 26px; }
+.c2-side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.c2-side h2 { margin: 0; font-size: 20px; }
+.c2-side h2::before { display: none; }
+.c2-side .pf-select select { border-radius: 12px; padding: 11px 14px; width: 100%; }
+.c2-or { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.c2-or::before, .c2-or::after { content: ""; flex: 1; border-left: 1px dashed var(--line-strong); }
+.drop2 { border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 28px 20px; display: grid; gap: 8px; justify-items: center; text-align: center; transition: border-color .15s, background .15s; }
+.drop2.over { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, transparent); }
+.drop2.off { opacity: .6; }
+.drop2 .ty-ico { width: 30px; height: 30px; color: var(--muted); }
+.drop2 button { margin-top: 6px; }
+.fmt { margin: 0; }
+@media (max-width: 1000px) {
+  .tx-layout { grid-template-columns: 1fr; }
+  .connect2 { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
+  .c2-or { flex-direction: row; }
+  .c2-or::before, .c2-or::after { border-left: 0; border-top: 1px dashed var(--line-strong); }
+}
+@media (max-width: 760px) {
+  .tx-filters { justify-content: stretch; margin-top: 0; }
+  .tx-filters .sel, .tx-filters select { flex: 1; width: 100%; }
+  .tx-kpis { grid-template-columns: 1fr; }
+  .mbars { height: 150px; gap: 4px; }
+}

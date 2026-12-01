@@ -86,10 +86,12 @@ export function PriceBox({ lang, price, setPrice, book }: { lang: Lang; price: n
   )
 }
 
-export function ImportBox({ lang, onTxs, onBroker, onBank, onNote }: { lang: Lang; onTxs: (txs: Profile['txs']) => void; onBroker: (a: BrokerAccount) => void; onBank: (a: BankAccount) => void; onNote: (m: string) => void }) {
+export interface ImportHandlers { onTxs: (txs: Profile['txs']) => void; onBroker: (a: BrokerAccount) => void; onBank: (a: BankAccount) => void }
+
+/** Reads CSV texts on the device, hands the result to the handlers and returns the note to show. */
+export function importTexts(texts: string[], lang: Lang, { onTxs, onBroker, onBank }: ImportHandlers): string {
   const t = strings(lang)
-  const input = useRef<HTMLInputElement>(null)
-  function handle(texts: string[]) {
+  {
     const msgs: string[] = []
     for (const text of texts) {
       try {
@@ -108,8 +110,14 @@ export function ImportBox({ lang, onTxs, onBroker, onBank, onNote }: { lang: Lan
         msgs.push(e instanceof UnknownFormatError ? t.unknownFormat : e instanceof ForeignCurrencyError ? t.bankCurrency(e.currency) : t.readError)
       }
     }
-    onNote(msgs.join(' '))
+    return msgs.join(' ')
   }
+}
+
+export function ImportBox({ lang, onTxs, onBroker, onBank, onNote }: ImportHandlers & { lang: Lang; onNote: (m: string) => void }) {
+  const t = strings(lang)
+  const input = useRef<HTMLInputElement>(null)
+  const handle = (texts: string[]) => onNote(importTexts(texts, lang, { onTxs, onBroker, onBank }))
   const samples: [string, string[]][] = [
     ['Kraken', [annaKrakenCsv()]],
     ['XTB', [SAMPLES.xtbPositions, SAMPLES.xtbCash]],
