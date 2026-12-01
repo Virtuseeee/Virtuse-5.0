@@ -10826,7 +10826,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10866,7 +10866,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -11120,6 +11120,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-etf-ako-chvost-ktory-vrti-psom-dufajme-ze-nie/</loc>
     <lastmod>2020-06-15</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-etf-rekordny-odliv-november/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog/</loc>
@@ -11403,6 +11407,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/follow-the-money-binance-crash/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/kto-naozaj-zatriasol-trhom-nehladajte-fed-ale-binance/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/follow-the-money-binance-crash/"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/kym-sa-hadate-o-ficovi-a-simeckovi-vo-frankfurte-vam-potichu-zatvaraju-financnu-pascu/</loc>
@@ -11965,6 +11973,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/</loc>
     <lastmod>2026-10-08</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/</loc>

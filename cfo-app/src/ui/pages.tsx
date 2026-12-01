@@ -5,7 +5,7 @@ import { cashFlow, type BankAccount } from '../core/bank'
 import type { BrokerAccount } from '../core/brokers'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
-import { dayMoveEur, portfolioRows, type PortfolioRow } from '../core/holdings'
+import { portfolioRows } from '../core/holdings'
 import type { Profile } from '../core/model'
 import type { Overview } from '../core/portfolio'
 import { findInstrument } from '../core/prices'
@@ -18,12 +18,16 @@ import { LineChart } from './Chart'
 import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
-import { BankConnectBox, BOOK, BrokersCard, CLASS_COLOR, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
+import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
 import { mergeBanks } from '../core/bank-link'
+import { manualBtc } from '../core/manual'
 import { strings } from './strings'
+import { Cube, type CubeVariant } from './cubes'
+import { ux } from './strings-ux'
+import { BriefPanel } from './brief'
 import { app, radarText, type Page } from './strings-app'
 
-interface Ctx {
+export interface Ctx {
   lang: Lang
   profile: Profile
   price: number
@@ -34,20 +38,20 @@ interface Ctx {
   setProfile: (fn: (p: Profile) => Profile) => void
 }
 
-function Head({ eyebrow, title, lead, right }: { eyebrow?: string; title: React.ReactNode; lead?: string; right?: React.ReactNode }) {
+export function Head({ title, lead, sub, right }: { title: React.ReactNode; lead?: string; sub?: string; right?: React.ReactNode }) {
   return (
     <header className="page-head">
       <div>
-        {eyebrow && <p className="eyebrow"><i />{eyebrow}</p>}
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
+        {sub && <p className="sub">{sub}</p>}
       </div>
       {right}
     </header>
   )
 }
 
-function Empty({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
+export function Empty({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   const a = app(lang)
   return (
     <div className="card empty-state">
@@ -58,121 +62,10 @@ function Empty({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   )
 }
 
-const signed = (n: number, lang: Lang, d = 2) => `${n > 0 ? '+' : ''}${F.pct(n, lang, d)}`
-const dayClass = (n?: number) => (n === undefined ? '' : n > 0 ? 'up' : n < 0 ? 'down' : '')
+export const signed = (n: number, lang: Lang, d = 2) => `${n > 0 ? '+' : ''}${F.pct(n, lang, d)}`
+export const dayClass = (n?: number) => (n === undefined ? '' : n > 0 ? 'up' : n < 0 ? 'down' : '')
 
-/* ------------------------------------------------------------- Dashboard */
-
-export function DashboardPage({ lang, profile, price, o, radar, go, mode, onAsk, setup }: Ctx & { onAsk: (q: string) => void; setup: { vault: boolean } }) {
-  const a = app(lang)
-  const t = strings(lang)
-  const [q, setQ] = useState('')
-  const rows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
-  const movers = rows.filter((r) => r.changePct !== undefined).sort((x, y) => Math.abs(dayMoveEur(y)) - Math.abs(dayMoveEur(x))).slice(0, 5)
-  const cash = o.allocation.find((s) => s.assetClass === 'cash')?.valueEur ?? 0
-  const invest = o.bitcoin.valueEur + o.brokers.investedValueEur
-  const hasData = o.assetsEur > 0
-
-  return (
-    <>
-      <Head eyebrow={a.nav.dashboard} title={mode === 'demo' ? <>{a.hello('Anna').replace('Anna', '')}<span className="grad">Anna</span></> : a.hello('')} lead={mode === 'demo' ? `${a.helloSub} ${t.demoBanner}` : a.helloSub} />
-      {mode === 'own' && <SetupCard lang={lang} go={go} done={[profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0, profile.manualAssets.length > 0 || profile.liabilities.length > 0, (profile.chats ?? []).length > 0, (profile.rules ?? []).length > 0, (profile.goals ?? []).length > 0, setup.vault]} />}
-      {!hasData ? (
-        <Empty lang={lang} go={go} />
-      ) : (
-        <>
-          <section className="kpis">
-            <Tile acc="orange" label={t.netWorth} value={F.eur(o.netWorthEur, lang)} onClick={() => go('portfolio')} />
-            <Tile acc="blue" label={a.investments} value={F.eur(invest, lang)} sub={a.investmentsSub} onClick={() => go('portfolio')} />
-            <Tile acc="teal" label={a.cash} value={F.eur(cash, lang)} />
-            <Tile acc="purple" label={a.liabilities} value={F.eur(o.liabilitiesEur, lang)} onClick={() => go('data')} />
-          </section>
-          <HistoryCard lang={lang} profile={profile} mode={mode} />
-          <section className="dash-grid">
-            <div className="card acc-orange">
-              <h2>{a.assets}</h2>
-              <div className="bar" aria-hidden="true">
-                {o.allocation.map((s) => <span key={s.assetClass} style={{ width: `${s.pct}%`, background: CLASS_COLOR[s.assetClass] }} />)}
-              </div>
-              <div className="lrow strong"><span>{a.allAssets}</span><b>{F.eur(o.assetsEur, lang)}</b></div>
-              <ul className="legend">
-                {o.allocation.map((s) => (
-                  <li key={s.assetClass}>
-                    <i style={{ background: CLASS_COLOR[s.assetClass] }} />
-                    <span>{t.classes[s.assetClass]}</span>
-                    <b>{F.pct(s.pct, lang)}</b>
-                    <em>{F.eur(s.valueEur, lang)}</em>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="card acc-green">
-              <h2>{a.movers}</h2>
-              {movers.length === 0 ? <p className="muted small">{a.moversEmpty}</p> : (
-                <ul className="items">
-                  {movers.map((r) => (
-                    <li key={r.key} className="mover">
-                      <span>{r.symbol}<small className="basis">{r.where}</small></span>
-                      <em className={dayClass(r.changePct)}>{signed(r.changePct!, lang)}</em>
-                      <b className={dayClass(r.changePct)}>{F.eur(dayMoveEur(r), lang)}</b>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="muted small">{a.pricesAsOf(F.date(BOOK.prices.instruments[0]?.date ?? BOOK.fx.date, lang))}</p>
-            </div>
-
-            <div className="card ask-widget acc-purple">
-              <h2>{a.askTitle}</h2>
-              <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) onAsk(q.trim()) }}>
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={a.askPlaceholder} aria-label={a.askTitle} />
-                <button type="submit">{a.askSend}</button>
-              </form>
-              <div className="chips">
-                {SUGGESTED[lang].slice(0, 4).map((s) => <button key={s} className="chip" onClick={() => onAsk(s)}>{s}</button>)}
-              </div>
-            </div>
-
-            <div className="card acc-indigo">
-              <h2>{a.liabilities}</h2>
-              <div className="lrow strong"><span>{a.allLiabilities}</span><b>{F.eur(o.liabilitiesEur, lang)}</b></div>
-              <ul className="items">
-                {profile.liabilities.map((l) => (
-                  <li key={l.id} className="two"><span>{l.name}</span><b className="down">−{F.eur(l.balanceEur, lang)}</b></li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="card span4 acc-pink">
-              <div className="card-head"><h2>{a.radarTitle}</h2><button className="link" onClick={() => go('radar')}>{a.radarAll}</button></div>
-              {radar.length === 0 ? <p className="muted small">{a.radarEmpty}</p> : (
-                <ul className="radar-list">
-                  {radar.slice(0, 4).map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}
-                </ul>
-              )}
-            </div>
-
-            <CashFlowCard lang={lang} banks={profile.banks ?? []} go={go} />
-            <div className="card span2 acc-orange">
-              <h2>{t.btcTitle}</h2>
-              <dl className="facts">
-                <Fact k={t.held} v={F.btc(o.bitcoin.btc, lang)} />
-                <Fact k={t.value} v={F.eur(o.bitcoin.valueEur, lang)} />
-                <Fact k={t.invested} v={F.eur(o.bitcoin.netInvestedEur, lang)} />
-                <Fact k={t.avg} v={o.bitcoin.avgBuyPrice ? F.eur(o.bitcoin.avgBuyPrice, lang) : '–'} />
-                <Fact k={t.fees} v={`${F.eur(o.bitcoin.feesEur, lang, 2)} · ${F.pct(o.bitcoin.feePct, lang, 2)} ${t.feePct}`} />
-              </dl>
-            </div>
-          </section>
-        </>
-      )}
-      <footer className="foot">{t.foot}</footer>
-    </>
-  )
-}
-
-function CashFlowCard({ lang, banks, go }: { lang: Lang; banks: BankAccount[]; go: (p: Page) => void }) {
+export function CashFlowCard({ lang, banks, go }: { lang: Lang; banks: BankAccount[]; go: (p: Page) => void }) {
   const a = app(lang)
   const flows = useMemo(() => cashFlow(banks), [banks])
   const now = new Date().toISOString().slice(0, 7)
@@ -198,11 +91,11 @@ function CashFlowCard({ lang, banks, go }: { lang: Lang; banks: BankAccount[]; g
   )
 }
 
-function HistoryCard({ lang, profile, mode }: { lang: Lang; profile: Profile; mode: Mode }) {
+export function HistoryCard({ lang, profile, mode }: { lang: Lang; profile: Profile; mode: Mode }) {
   const a = app(lang)
   const [range, setRange] = useState<Range>('1y')
   const today = new Date().toISOString().slice(0, 10)
-  const pts = useMemo(() => btcHistory(profile.txs, BOOK.btcMonthlyEur, today, profile.extraBtc), [profile.txs, profile.extraBtc, today])
+  const pts = useMemo(() => btcHistory(profile.txs, BOOK.btcMonthlyEur, today, profile.extraBtc + manualBtc(profile)), [profile, today])
   const shown = cutRange(pts, range, today)
   const snaps = profile.snapshots ?? []
   if (pts.length < 2 && snaps.length < 2) return mode === 'own' ? <p className="muted small snap-note">{a.snapNote(snaps.length)}</p> : null
@@ -232,7 +125,7 @@ function HistoryCard({ lang, profile, mode }: { lang: Lang; profile: Profile; mo
   )
 }
 
-function Tile({ label, value, sub, onClick, acc }: { label: string; value: string; sub?: string; onClick?: () => void; acc: string }) {
+export function Tile({ label, value, sub, onClick, acc }: { label: string; value: string; sub?: string; onClick?: () => void; acc: string }) {
   const inner = (
     <>
       <span className="k">{label}</span>
@@ -243,7 +136,7 @@ function Tile({ label, value, sub, onClick, acc }: { label: string; value: strin
   return onClick ? <button className={`kpi clickable acc-${acc}`} onClick={onClick}>{inner}</button> : <div className={`kpi acc-${acc}`}>{inner}</div>
 }
 
-function RadarRow({ item, lang }: { item: RadarItem; lang: Lang }) {
+export function RadarRow({ item, lang }: { item: RadarItem; lang: Lang }) {
   const a = app(lang)
   const { title, why } = radarText(item, lang)
   return (
@@ -258,7 +151,7 @@ function RadarRow({ item, lang }: { item: RadarItem; lang: Lang }) {
   )
 }
 
-function SetupCard({ lang, go, done }: { lang: Lang; go: (p: Page) => void; done: boolean[] }) {
+export function SetupCard({ lang, go, done }: { lang: Lang; go: (p: Page) => void; done: boolean[] }) {
   const a = app(lang)
   const pct = Math.round((done.filter(Boolean).length / done.length) * 100)
   if (pct === 100) return null
@@ -502,6 +395,7 @@ export function ResearchPage({ lang, profile, price, o, topics, setTopics }: Ctx
           </div>
         </section>
       )}
+      <BriefPanel lang={lang} />
     </>
   )
 }
@@ -531,59 +425,66 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
     ['concentrationPct', a.concTh, 5],
     ['cashPct', a.cashTh, 5],
   ]
+  const [tab, setTab] = useState<'ideas' | 'rules' | 'feed' | 'settings'>('ideas')
+  const cubes: CubeVariant[] = ['purpose', 'agents', 'speed']
+  const tabs: [typeof tab, string][] = [['ideas', a.suggested], ['rules', `${a.yourRules}${rules.length ? ` (${rules.length})` : ''}`], ['feed', `${a.autoFeed}${radar.length ? ` (${radar.length})` : ''}`], ['settings', a.settings]]
   return (
     <>
-      <Head eyebrow={a.radarTitle} title={a.titles.radar} lead={a.radarLead} right={<button onClick={() => onCreate('')}>{a.create} +</button>} />
+      <Head title={a.radarTitle} lead={a.titles.radar} sub={a.radarLead} right={<button onClick={() => onCreate('')}>{a.create} +</button>} />
       <section className="how3">
         {a.radarHow.map(([h, p], i) => (
           <div key={h} className="card how3-card">
-            <span className="step-n">{i + 1}</span>
-            <h3>{h}</h3>
-            <p className="muted small">{p}</p>
+            <div className="how3-art"><Cube variant={cubes[i]} /></div>
+            <div className="how3-text">
+              <h3>{h}</h3>
+              <p className="muted small">{p}</p>
+            </div>
           </div>
         ))}
       </section>
 
-      <section className="radar-layout">
-        <div>
-          <div className="card">
-            <h2>{a.yourRules}</h2>
-            {rules.length === 0 ? <p className="muted small">{a.noRules}</p> : (
-              <ul className="rule-list">
-                {rules.map((r) => {
-                  const own = hits.filter((h) => h.rule.id === r.id)
-                  return (
-                    <li key={r.id}>
-                      <div>
-                        <p>{r.text}</p>
-                        {own.map((h, i) => <p key={i} className="small hit">● {ruleLine(r, h.actual, h.symbol, lang)}</p>)}
-                      </div>
-                      <span className={`lvl ${own.length ? 'watch' : ''}`}>{own.length ? a.ruleHit : a.ruleQuiet}</span>
-                      <button className="link" onClick={() => setProfile((p) => ({ ...p, rules: (p.rules ?? []).filter((x) => x.id !== r.id) }))}>{a.remove}</button>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </div>
-          <div className="card">
-            <h2>{a.templates}</h2>
-            <div className="tmpl-grid">
-              {a.ruleTemplates.map(([k, text]) => (
-                <button key={text} className="tmpl" onClick={() => onCreate(text)}>
-                  <b>{k}</b>
-                  <span>{text}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="card">
-            <h2>{a.autoFeed}</h2>
-            {radar.length === 0 ? <p className="muted">{a.radarEmpty}</p> : <ul className="radar-list">{radar.map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>}
-          </div>
-        </div>
-        <aside className="card">
-          <h2>{a.settings}</h2>
+      <div className="seg tabs radar-tabs" role="tablist">
+        {tabs.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>)}
+      </div>
+
+      {tab === 'ideas' && (
+        <section className="sugg-grid">
+          {a.ruleTemplates.map(([k, text], i) => (
+            <button key={text} className="sugg" onClick={() => onCreate(text)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[i % SUGG_ICONS.length]} /></svg>
+              <span><b>{k}</b><span>{text}</span></span>
+            </button>
+          ))}
+        </section>
+      )}
+      {tab === 'rules' && (
+        <section className="card">
+          {rules.length === 0 ? <div className="empty-w"><h3>{a.noRules}</h3><button onClick={() => onCreate('')}>{a.create} +</button></div> : (
+            <ul className="rule-list">
+              {rules.map((r) => {
+                const own = hits.filter((h) => h.rule.id === r.id)
+                return (
+                  <li key={r.id}>
+                    <div>
+                      <p>{r.text}</p>
+                      {own.map((h, i) => <p key={i} className="small hit">● {ruleLine(r, h.actual, h.symbol, lang)}</p>)}
+                    </div>
+                    <span className={`lvl ${own.length ? 'watch' : ''}`}>{own.length ? a.ruleHit : a.ruleQuiet}</span>
+                    <button className="link" onClick={() => setProfile((p) => ({ ...p, rules: (p.rules ?? []).filter((x) => x.id !== r.id) }))}>{a.remove}</button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+      )}
+      {tab === 'feed' && (
+        <section className="card">
+          {radar.length === 0 ? <p className="muted">{a.radarEmpty}</p> : <ul className="radar-list">{radar.map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>}
+        </section>
+      )}
+      {tab === 'settings' && (
+        <section className="card settings-card">
           {fields.map(([k, label, step]) => (
             <label key={k} className="setting">
               <span>{label}</span>
@@ -594,82 +495,21 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
             </label>
           ))}
           <button className="link" onClick={() => setPrefs(DEFAULT_RADAR)}>Reset</button>
-        </aside>
-      </section>
-    </>
-  )
-}
-
-/* ------------------------------------------------------------- Portfolio */
-
-export function PortfolioPage({ lang, profile, price, o, go }: Ctx) {
-  const a = app(lang)
-  const t = strings(lang)
-  const [tab, setTab] = useState(0)
-  const rows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
-  const basisLabel = (r: PortfolioRow) => (r.basis === 'btc' ? a.basisBtc : t.basis[r.basis])
-  return (
-    <>
-      <Head eyebrow={a.nav.portfolio} title={a.titles.portfolio} lead={a.portfolioLead} right={<button onClick={() => go('data')}>+ {a.addAssetType}</button>} />
-      <div className="tabs-line">
-        {a.tabsPortfolio.map((x, i) => <button key={x} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>{x}</button>)}
-      </div>
-      {tab === 0 && (rows.length === 0 ? <Empty lang={lang} go={go} /> : (
-        <section className="card table-card">
-          <table>
-            <thead>
-              <tr><th>{a.colName}</th><th>{a.colWhere}</th><th className="r">{a.colQty}</th><th className="r">{a.colValue}</th><th className="r">{a.colShare}</th><th className="r">{a.colDay}</th><th>{a.colBasis}</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.key}>
-                  <td><b>{r.symbol}</b>{r.name && <small className="basis">{r.name}</small>}</td>
-                  <td>{r.where}</td>
-                  <td className="r">{r.symbol === 'BTC' ? F.btc(r.quantity, lang) : F.qty(r.quantity, lang)}</td>
-                  <td className="r"><b>{F.eur(r.valueEur, lang)}</b></td>
-                  <td className="r">{F.pct(r.sharePct, lang)}</td>
-                  <td className={`r ${dayClass(r.changePct)}`}>{r.changePct === undefined ? '–' : signed(r.changePct, lang)}</td>
-                  <td><small className={`basis b-${r.basis}`}>{basisLabel(r)}</small></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      ))}
-      {tab === 1 && (profile.brokers.length > 0 ? <BrokersCard lang={lang} accounts={profile.brokers} book={BOOK} /> : <Empty lang={lang} go={go} />)}
-      {tab === 2 && (
-        <>
-          <section className="card">
-            {profile.manualAssets.length === 0 ? <p className="muted small">{a.noManual}</p> : (
-              <ul className="items">
-                {profile.manualAssets.map((m) => <li key={m.id} className="two"><span>{m.name}<small className="basis">{t.classes[m.assetClass]}</small></span><b>{F.eur(m.valueEur, lang)}</b></li>)}
-              </ul>
-            )}
-          </section>
-          <section className="card">
-            <h2>{a.addAssetType}</h2>
-            <div className="type-grid">
-              {a.assetTypes.map(([h, p]) => (
-                <button key={h} className="type-card" onClick={() => go('data')}>
-                  <b>{h}</b>
-                  <span>{p}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
-      {tab === 3 && (
-        <section className="card">
-          <div className="lrow strong"><span>{a.allLiabilities}</span><b>{F.eur(o.liabilitiesEur, lang)}</b></div>
-          <ul className="items">
-            {profile.liabilities.map((l) => <li key={l.id} className="two"><span>{l.name}<small className="basis">{t.debtKinds[l.kind]}</small></span><b className="down">−{F.eur(l.balanceEur, lang)}</b></li>)}
-          </ul>
         </section>
       )}
     </>
   )
 }
+
+const SUGG_ICONS = [
+  'M3 7h18v13H3zM8 7V4h8v3',
+  'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4',
+  'M3 17l6-6 4 4 8-8M15 7h6v6',
+  'M3 6h18v12H3zM3 10h18M7 15h4',
+  'M4 20V10M10 20V4M16 20v-8M22 20H2',
+  'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+]
 
 /* ------------------------------------------------------------- Tax */
 
@@ -683,7 +523,7 @@ export function TaxPage({ lang, profile, go }: Ctx) {
   const sources = [SK_SOURCES.rates, SK_SOURCES.crypto, SK_SOURCES.filing, SK_SOURCES.health]
   return (
     <>
-      <Head eyebrow={a.nav.tax} title={a.titles.tax} lead={a.taxLead} />
+      <Head title={a.nav.tax} lead={a.titles.tax} sub={a.taxLead} />
       {years.length === 0 ? (
         <div className="card empty-state"><p className="muted">{a.taxNoSales}</p><button onClick={() => go('data')}>{a.emptyCta}</button></div>
       ) : (
@@ -768,7 +608,7 @@ export function GoalsPage({ lang, profile, price, setProfile }: Ctx) {
   const fmt = (g: Goal, n: number) => (g.kind === 'btc' ? F.btc(n, lang) : F.eur(n, lang))
   return (
     <>
-      <Head eyebrow={a.nav.goals} title={a.titles.goals} lead={a.goalsLead} />
+      <Head title={a.nav.goals} lead={a.titles.goals} sub={a.goalsLead} />
       {progress.length === 0 ? <div className="card empty-state"><p className="muted">{a.noGoals}</p></div> : (
         <section className="goal-grid">
           {progress.map((p) => (
@@ -810,7 +650,21 @@ export function GoalsPage({ lang, profile, price, setProfile }: Ctx) {
 
 /* ------------------------------------------------------------- Transactions */
 
-export function TransactionsPage({ lang, profile }: Ctx) {
+/** Empty state in two equal panels, as in CFO Silvia's Transactions: connect on the left, import on the right. */
+function ConnectPanels({ lang, go, note }: { lang: Lang; go: (p: Page) => void; note: string }) {
+  const u = ux(lang)
+  return (
+    <>
+      <section className="two-panels">
+        <div className="card acc-teal"><h2>{u.bankConnect[0]}</h2><p className="muted">{u.bankConnect[1]}</p><button onClick={() => go('data')}>{u.connect}</button></div>
+        <div className="card acc-blue"><h2>{u.bankImport[0]}</h2><p className="muted">{u.bankImport[1]}</p><button className="ghost" onClick={() => go('data')}>{u.bankImport[0]}</button></div>
+      </section>
+      <p className="muted small">{note}</p>
+    </>
+  )
+}
+
+export function TransactionsPage({ lang, profile, go }: Ctx) {
   const a = app(lang)
   const [tab, setTab] = useState(profile.txs.length === 0 && (profile.banks ?? []).length ? 1 : 0)
   const [kind, setKind] = useState<string>('all')
@@ -821,9 +675,9 @@ export function TransactionsPage({ lang, profile }: Ctx) {
   const [cat, setCat] = useState('all')
   return (
     <>
-      <Head eyebrow={a.nav.transactions} title={a.titles.transactions} lead={a.txLead} />
+      <Head title={a.nav.transactions} lead={a.titles.transactions} sub={a.txLead} />
       <div className="tabs-line">{a.txTabs.map((x, i) => <button key={x} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>{x}</button>)}</div>
-      {tab === 0 && (profile.txs.length === 0 ? <div className="card"><p className="muted">{a.txNone}</p></div> : (
+      {tab === 0 && (profile.txs.length === 0 ? <ConnectPanels lang={lang} go={go} note={a.txNone} /> : (
         <section className="card table-card">
           <div className="seg wrap">
             {kinds.map((k) => <button key={k} className={k === kind ? 'on' : ''} onClick={() => setKind(k)}>{k === 'all' ? a.all : a.txKinds[k]}</button>)}
@@ -844,7 +698,7 @@ export function TransactionsPage({ lang, profile }: Ctx) {
           </table>
         </section>
       ))}
-      {tab === 1 && (bankTxs.length === 0 ? <div className="card"><p className="muted">{a.bankNone}</p></div> : (
+      {tab === 1 && (bankTxs.length === 0 ? <ConnectPanels lang={lang} go={go} note={a.bankNone} /> : (
         <section className="card table-card">
           <div className="seg wrap">
             {cats.map((k) => <button key={k} className={k === cat ? 'on' : ''} onClick={() => setCat(k)}>{k === 'all' ? a.all : a.cats[k]}</button>)}
@@ -889,7 +743,7 @@ export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, on
   const aiFacts = useMemo(() => buildAiContext(profile, price, BOOK, new Date().toISOString().slice(0, 10)), [profile, price])
   return (
     <>
-      <Head eyebrow={a.nav.data} title={a.titles.data} lead={a.dataLead} />
+      <Head title={a.nav.data} lead={a.titles.data} sub={a.dataLead} />
       <PriceBox lang={lang} price={price} setPrice={setPrice} book={BOOK} />
       {mode === 'demo' ? (
         <p className="card muted">{a.demoReadOnly}</p>

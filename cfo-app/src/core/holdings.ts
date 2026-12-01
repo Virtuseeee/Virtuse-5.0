@@ -5,13 +5,14 @@ import { BROKER_NAMES, type BrokerSource } from './brokers'
 import type { Profile } from './model'
 import { bitcoinFacts } from './portfolio'
 import { revalue, type PriceBook, type ValueBasis } from './prices'
+import { manualInstrument, manualType, manualValueEur } from './manual'
 
 export interface PortfolioRow {
   key: string
   symbol: string
   name?: string
   where: string
-  source: BrokerSource | 'kraken'
+  source: BrokerSource | 'kraken' | 'manual'
   quantity: number
   valueEur: number
   /** Share of all assets (the overview's total), in percent. */
@@ -28,7 +29,7 @@ export function portfolioRows(profile: Profile, priceEur: number, book: PriceBoo
       key: 'btc',
       symbol: 'BTC',
       name: 'Bitcoin',
-      where: profile.txs.length ? 'Kraken' : '—',
+      where: [profile.txs.length ? 'Kraken' : '', ...profile.manualAssets.filter((a) => manualType(a) === 'bitcoin').map((a) => a.name)].filter(Boolean).join(', ') || '—',
       source: 'kraken',
       quantity: btc.btc,
       valueEur: btc.valueEur,
@@ -52,6 +53,24 @@ export function portfolioRows(profile: Profile, priceEur: number, book: PriceBoo
         basis: h.basis,
       })
     }
+  }
+  // Listed holdings typed in by hand that the price file knows.
+  for (const a of profile.manualAssets) {
+    if (manualType(a) !== 'public' || !a.quantity) continue
+    const ins = manualInstrument(a, book)
+    if (!ins) continue
+    rows.push({
+      key: `manual:${a.id}`,
+      symbol: ins.id,
+      name: ins.name,
+      where: a.name,
+      source: 'manual',
+      quantity: a.quantity,
+      valueEur: manualValueEur(a, priceEur, book),
+      sharePct: 0,
+      changePct: ins.changePct,
+      basis: 'price',
+    })
   }
   for (const r of rows) r.sharePct = assetsEur > 0 ? (r.valueEur / assetsEur) * 100 : 0
   return rows.sort((a, b) => b.valueEur - a.valueEur)
