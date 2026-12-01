@@ -51,20 +51,20 @@ export function radarItems(profile: Profile, priceEur: number, book: PriceBook |
 
   const top = rows[0]
   if (top && top.sharePct >= opts.concentrationPct) {
-    items.push({ id: `conc:${top.key}`, kind: 'concentration', level: 'info', code: 'concentration', vars: { symbol: top.symbol, pct: Math.round(top.sharePct) } })
+    items.push({ id: `conc:${top.key}`, kind: 'concentration', level: 'info', code: 'concentration', vars: { symbol: top.symbol, pct: Math.round(top.sharePct * 10) / 10 } })
   }
   const realEstate = o.allocation.find((s) => s.assetClass === 'real_estate')
   if (realEstate && realEstate.pct >= 50) {
-    items.push({ id: 'conc:real_estate', kind: 'concentration', level: 'info', code: 'real_estate', vars: { pct: Math.round(realEstate.pct) } })
+    items.push({ id: 'conc:real_estate', kind: 'concentration', level: 'info', code: 'real_estate', vars: { pct: Math.round(realEstate.pct * 10) / 10 } })
   }
 
   if (o.liabilitiesEur > 0 && o.assetsEur > 0) {
-    items.push({ id: 'debt', kind: 'debt', level: 'info', code: 'debt_ratio', vars: { pct: Math.round((o.liabilitiesEur / o.assetsEur) * 100), eur: Math.round(o.liabilitiesEur) } })
+    items.push({ id: 'debt', kind: 'debt', level: 'info', code: 'debt_ratio', vars: { pct: Math.round((o.liabilitiesEur / o.assetsEur) * 1000) / 10, eur: Math.round(o.liabilitiesEur) } })
   }
 
   const cash = o.allocation.find((s) => s.assetClass === 'cash')
   if (cash && cash.pct >= opts.cashPct) {
-    items.push({ id: 'cash', kind: 'cash', level: 'info', code: 'cash_share', vars: { pct: Math.round(cash.pct), eur: Math.round(cash.valueEur) } })
+    items.push({ id: 'cash', kind: 'cash', level: 'info', code: 'cash_share', vars: { pct: Math.round(cash.pct * 10) / 10, eur: Math.round(cash.valueEur) } })
   }
 
   const withdrawals = profile.txs.filter((t) => t.kind === 'withdrawal').length

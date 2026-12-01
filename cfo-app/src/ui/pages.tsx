@@ -16,7 +16,7 @@ import { LineChart } from './Chart'
 import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
-import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
+import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, importTexts, priceLabel, type ImportHandlers, type Mode, type PriceSrc } from './parts'
 import { mergeBanks } from '../core/bank-link'
 import { assetCategories, manualBtc } from '../core/manual'
 import { radarIdeas } from '../core/radar-ideas'
@@ -30,6 +30,8 @@ export interface Ctx {
   lang: Lang
   profile: Profile
   price: number
+  /** Where `price` comes from (live, last close, typed). */
+  priceSrc: PriceSrc
   o: Overview
   radar: RadarItem[]
   go: (p: Page) => void
@@ -61,7 +63,10 @@ export function Empty({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
   )
 }
 
-export const signed = (n: number, lang: Lang, d = 2) => `${n > 0 ? '+' : ''}${F.pct(n, lang, d)}`
+export const signed = (n: number, lang: Lang, d = 2) => {
+  const r = Number(n.toFixed(d))
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${F.pct(Math.abs(r), lang, d)}`
+}
 export const dayClass = (n?: number) => (n === undefined ? '' : n > 0 ? 'up' : n < 0 ? 'down' : '')
 
 export function CashFlowCard({ lang, banks, go }: { lang: Lang; banks: BankAccount[]; go: (p: Page) => void }) {
@@ -154,7 +159,7 @@ export function RadarRow({ item, lang }: { item: RadarItem; lang: Lang }) {
 
 type ComposerMode = 'chat' | 'radar'
 
-function Composer({ lang, onSend, mode, setMode, modes = ['chat', 'radar'], placeholder }: { lang: Lang; onSend: (q: string, m: ComposerMode) => void; mode: ComposerMode; setMode: (m: ComposerMode) => void; modes?: ComposerMode[]; placeholder?: string }) {
+function Composer({ lang, onSend, mode, setMode, modes = ['chat', 'radar'], placeholder, above, left }: { lang: Lang; onSend: (q: string, m: ComposerMode) => void; mode: ComposerMode; setMode: (m: ComposerMode) => void; modes?: ComposerMode[]; placeholder?: string; above?: React.ReactNode; left?: React.ReactNode }) {
   const a = app(lang)
   const [q, setQ] = useState('')
   return (
@@ -167,7 +172,9 @@ function Composer({ lang, onSend, mode, setMode, modes = ['chat', 'radar'], plac
         placeholder={placeholder ?? (mode === 'radar' ? a.radarPh : a.askPlaceholder)}
         aria-label={a.askTitle}
       />
+      {above}
       <div className="composer-bar">
+        {left}
         {modes.length > 1 ? (
           <div className="seg small-seg" role="group">
             {modes.map((m) => <button type="button" key={m} className={m === mode ? 'on' : ''} onClick={() => setMode(m)}>{m === 'chat' ? a.modeChat : a.modeRadar}</button>)}
@@ -182,8 +189,10 @@ function Composer({ lang, onSend, mode, setMode, modes = ['chat', 'radar'], plac
 /* ------------------------------------------------------------- Ask */
 
 export type { Chat, ChatMsg } from '../core/chat'
+import { artifacts, type ChatFile } from '../core/chat'
+import type { DocMeta, DocVault } from '../core/docs'
 
-export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pending, pendingMode, clearPending }: Ctx & { pending: string; pendingMode: ComposerMode; clearPending: () => void }) {
+export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go, pending, pendingMode, clearPending, vault, openAdd, importers }: Ctx & { pending: string; pendingMode: ComposerMode; clearPending: () => void; vault: DocVault | null; openAdd: () => void; importers: ImportHandlers }) {
   const chats = profile.chats ?? []
   const setChats = (fn: (c: Chat[]) => Chat[]) => setProfile((p) => ({ ...p, chats: fn(p.chats ?? []) }))
   const a = app(lang)
@@ -192,6 +201,29 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
   const [mode, setMode] = useState<ComposerMode>(pendingMode)
   const [filter, setFilter] = useState('')
   const [hist, setHist] = useState(true)
+  const [histTab, setHistTab] = useState<'chat' | 'art'>('chat')
+  // Files picked for the next question. Only CSV statements and exports are read (on this device); nothing is uploaded.
+  const [picked, setPicked] = useState<{ file: ChatFile; text?: string }[]>([])
+  const [menu, setMenu] = useState(false)
+  const [vaultDocs, setVaultDocs] = useState<DocMeta[] | null>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
+  const arts = useMemo(() => artifacts(chats), [chats])
+  const items = profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length + (profile.txs.length ? 1 : 0)
+  const pickFiles = async (files: File[]) => {
+    const next: { file: ChatFile; text?: string }[] = []
+    for (const f of files.slice(0, 5)) next.push({ file: { name: f.name, size: f.size, from: 'device' }, text: /\.csv$/i.test(f.name) ? await f.text() : undefined })
+    setPicked((x) => [...x, ...next].slice(0, 5))
+    setMenu(false)
+  }
+  const openVaultList = async () => { if (vault) setVaultDocs(await vault.list()) }
+  const download = (name: string, text: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+    const el = document.createElement('a')
+    el.href = url
+    el.download = name
+    el.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   const [sTab, setSTab] = useState(0)
   const ub = ux(lang).askBox
   const end = useRef<HTMLDivElement>(null)
@@ -216,7 +248,14 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
     if (!question || waiting) return
     const local = reply(question, m)
     const useAi = m === 'chat' && local.kind === 'unknown' && !!endpoint
-    const msgs: ChatMsg[] = [{ role: 'user', text: question }, { role: 'cfo', text: '', answer: useAi ? { kind: 'answer', lines: [a.aiThinking], sources: [], ai: true } : local }]
+    const files = picked.map((x) => x.file)
+    const csv = picked.filter((x) => x.text !== undefined)
+    // CSV attachments are read like on the import page; other files stay a reference.
+    const importNote = csv.length ? (appMode === 'own' ? importTexts(csv.map((x) => x.text!), lang, importers) : ub.attachDemo) : ''
+    const fileNote = files.length ? [importNote, files.some((f) => !/\.csv$/i.test(f.name)) ? ub.attachKept : ''].filter(Boolean).join(' ') : ''
+    if (fileNote) local.lines = [...local.lines, fileNote]
+    setPicked([])
+    const msgs: ChatMsg[] = [{ role: 'user', text: question, files: files.length ? files : undefined }, { role: 'cfo', text: '', answer: useAi ? { kind: 'answer', lines: [a.aiThinking], sources: [], ai: true } : local }]
     const chatId = active?.id ?? `c${Date.now()}`
     if (active) {
       setChats((cs) => cs.map((c) => (c.id === chatId ? { ...c, msgs: [...c.msgs, ...msgs] } : c)))
@@ -252,6 +291,43 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
 
   const shown = chats.filter((c) => !filter || c.title.toLowerCase().includes(filter.toLowerCase()))
 
+  const artList = arts.length === 0 ? <p className="muted small">{ub.noArtifacts}</p> : (
+    <ul className="art-list">
+      {arts.map((x, k) => (
+        <li key={k}>
+          <button className="art-open" onClick={() => setActiveId(x.chatId)}><b>{x.title}</b><small className="basis">{x.kind === 'file' ? `${ub.artFile} · ${x.file!.from === 'vault' ? ub.fromVault : ub.fromDevice}` : ub.artAnswer}</small></button>
+          {x.kind === 'answer' && <button className="link" onClick={() => download(`virtuse-cfo-${x.chatId}-${x.index}.txt`, `${x.title}\n\n${x.text}\n`)}>{ub.download}</button>}
+        </li>
+      ))}
+    </ul>
+  )
+  const composer = (
+    <Composer
+      lang={lang}
+      onSend={send}
+      mode={mode}
+      setMode={setMode}
+      above={picked.length > 0 && <div className="att-row">{picked.map((x, k) => <span key={k} className="att">{x.file.name}<button type="button" aria-label={ux(lang).remove} onClick={() => setPicked((l) => l.filter((_, j) => j !== k))}>×</button></span>)}</div>}
+      left={
+        <span className="att-menu">
+          <button type="button" className="plus" aria-label={ub.attach} aria-expanded={menu} onClick={() => { setMenu((x) => !x); setVaultDocs(null) }}>+</button>
+          <input ref={fileInput} type="file" multiple hidden onChange={async (e) => { await pickFiles([...(e.target.files ?? [])]); e.target.value = '' }} />
+          {menu && (
+            <span className="att-pop" role="menu">
+              <button type="button" role="menuitem" onClick={() => fileInput.current?.click()}>{ub.attachDevice}</button>
+              {vault ? (
+                vaultDocs === null ? <button type="button" role="menuitem" onClick={openVaultList}>{ub.attachVault}</button> : vaultDocs.length === 0 ? <span className="muted small">{ub.vaultEmpty}</span> : vaultDocs.slice(0, 8).map((d) => (
+                  <button type="button" role="menuitem" key={d.id} onClick={() => { setPicked((l) => [...l, { file: { name: d.name, size: d.size, from: 'vault' as const } }].slice(0, 5)); setMenu(false) }}>{d.name}</button>
+                ))
+              ) : <button type="button" role="menuitem" onClick={() => go('vault')}>{ub.unlockVault}</button>}
+              <span className="muted small">{ub.attachNote}</span>
+            </span>
+          )}
+        </span>
+      }
+    />
+  )
+
   return (
     <section className={`ask-layout2 ${hist ? '' : 'no-hist'}`}>
       <div className={`chat2 ${active ? '' : 'fresh'}`}>
@@ -265,15 +341,22 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
         {!active ? (
           <div className="chat-hero">
             <h1>{ub.hello(new Date().getHours())}</h1>
-            <Composer lang={lang} onSend={send} mode={mode} setMode={setMode} />
+            {composer}
+            {items < 2 && (
+              <div className="low-data">
+                <div className="row between"><b className="warn-h">⚠ {ux(lang).res.lowTitle}</b><button onClick={openAdd}>{ux(lang).res.lowCta}</button></div>
+                <div className="low-body"><b>{ux(lang).res.lowHead}</b><p>{ub.lowText}</p></div>
+              </div>
+            )}
             <div className="ask-sugg">
               <div className="tabs-line" role="tablist">
                 <button role="tab" aria-selected={sTab === 0} className={sTab === 0 ? 'on' : ''} onClick={() => setSTab(0)}>{ub.suggested}</button>
                 <button role="tab" aria-selected={sTab === 1} className={sTab === 1 ? 'on' : ''} onClick={() => setSTab(1)}>{ub.recent}</button>
+                <button role="tab" aria-selected={sTab === 2} className={sTab === 2 ? 'on' : ''} onClick={() => setSTab(2)}>{ub.artifacts}{arts.length ? ` (${arts.length})` : ''}</button>
               </div>
               {sTab === 0 ? (
                 <ul className="sugg-list">{SUGGESTED[lang].map((x) => <li key={x}><button onClick={() => send(x, 'chat')}>{x}</button></li>)}</ul>
-              ) : chats.length === 0 ? <p className="muted small">{ub.noRecent}</p> : (
+              ) : sTab === 2 ? artList : chats.length === 0 ? <p className="muted small">{ub.noRecent}</p> : (
                 <ul className="sugg-list">{chats.slice(0, 6).map((c) => <li key={c.id}><button onClick={() => setActiveId(c.id)}>{c.title || a.untitled}</button></li>)}</ul>
               )}
             </div>
@@ -284,7 +367,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
             <div className="msgs">
               {active.msgs.map((m, i) =>
                 m.role === 'user' ? (
-                  <div key={i} className="msg user">{m.text}</div>
+                  <div key={i} className="msg user">{m.text}{m.files && <span className="att-row">{m.files.map((f) => <span key={f.name} className="att">{f.name}</span>)}</span>}</div>
                 ) : (
                   <div key={i} className={`msg cfo ${m.answer?.kind}`}>
                     {m.answer?.kind === 'advice' && <span className="tag warn">{a.adviceTag}</span>}
@@ -296,12 +379,13 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
                         {m.answer.sources.map((s) => <em key={s}>{m.answer?.ai ? a.aiSources[s] ?? s : s}</em>)}
                       </div>
                     )}
+                    <button className="link keep" aria-pressed={!!m.saved} onClick={() => setChats((cs) => cs.map((c) => (c.id === active.id ? { ...c, msgs: c.msgs.map((x, k) => (k === i ? { ...x, saved: !x.saved } : x)) } : c)))}>{m.saved ? ub.kept : ub.keep}</button>
                   </div>
                 ),
               )}
               <div ref={end} />
             </div>
-            <Composer lang={lang} onSend={send} mode={mode} setMode={setMode} />
+            {composer}
             <p className="disclaimer">{a.disclaimer}</p>
           </>
         )}
@@ -309,6 +393,11 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
       {hist && (
         <aside className="history">
           <div className="row between"><h2>{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
+          <div className="seg full" role="tablist">
+            <button role="tab" aria-selected={histTab === 'chat'} className={histTab === 'chat' ? 'on' : ''} onClick={() => setHistTab('chat')}>{a.modeChat}</button>
+            <button role="tab" aria-selected={histTab === 'art'} className={histTab === 'art' ? 'on' : ''} onClick={() => setHistTab('art')}>{ub.artifacts}</button>
+          </div>
+          {histTab === 'art' ? artList : <>
           <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={a.search} aria-label={a.search} />
           {shown.length === 0 ? <p className="muted small">{a.noHistory}</p> : (
             <ul>
@@ -320,6 +409,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
               ))}
             </ul>
           )}
+          </>}
           <p className="muted small">{appMode === 'own' ? a.chatsSaved : a.chatsNotSaved}</p>
         </aside>
       )}
@@ -329,7 +419,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
 
 /* ------------------------------------------------------------- Research */
 
-export function ResearchPage({ lang, profile, price, o, topics, setTopics, openAdd }: Ctx & { topics: string[]; setTopics: (fn: (t: string[]) => string[]) => void; openAdd: () => void }) {
+export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTopics, openAdd }: Ctx & { topics: string[]; setTopics: (fn: (t: string[]) => string[]) => void; openAdd: () => void }) {
   const a = app(lang)
   const ur = ux(lang).res
   const items = profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length + (profile.txs.length ? 1 : 0)
@@ -392,6 +482,7 @@ export function ResearchPage({ lang, profile, price, o, topics, setTopics, openA
             <dl className="facts">
               {cur.ins!.isin && <Fact k={a.isin} v={cur.ins!.isin} />}
               <Fact k={a.lastClose} v={`${F.money(cur.ins!.price, cur.ins!.currency, lang)} · ${F.date(cur.ins!.date, lang)}`} />
+              {cur.r.symbol === 'BTC' && <Fact k={a.priceUsed} v={`${F.eur(price, lang)} · ${priceLabel(priceSrc, lang)}`} />}
               {cur.ins!.changePct !== undefined && <Fact k={a.dayMove} v={signed(cur.ins!.changePct, lang)} />}
               <Fact k={a.yourPosition} v={`${F.qty(cur.r.quantity, lang)} · ${F.eur(cur.r.valueEur, lang)}`} />
               <Fact k={a.share} v={F.pct(cur.r.sharePct, lang)} />
@@ -410,6 +501,9 @@ export function ResearchPage({ lang, profile, price, o, topics, setTopics, openA
 }
 
 /* ------------------------------------------------------------- Radar */
+
+const TOPICS = ['all', 'portfolio', 'tax', 'market', 'spending', 'cash'] as const
+type Topic = (typeof TOPICS)[number]
 
 function ruleLine(rule: Rule, actual: number | undefined, symbol: string | undefined, lang: Lang): string {
   if (actual === undefined) return rule.text
@@ -451,6 +545,17 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
   }, [profile, price, o, lang])
   const groups = (['portfolio', 'cash', 'bitcoin'] as const).map((g) => [g, ideas.filter((i) => i.group === g)] as const).filter(([, l]) => l.length)
   const have = new Set(rules.map((r) => r.text))
+  // Topic filter for the suggestions: ready-made rules, rules from the user's numbers and Radar's own notes.
+  const [topic, setTopic] = useState<Topic>('all')
+  const TEMPLATE_TOPIC: Topic[] = ['market', 'market', 'portfolio', 'portfolio', 'cash', 'portfolio', 'spending']
+  const IDEA_TOPIC: Record<string, Topic> = { move: 'market', share: 'portfolio', networth: 'portfolio', fee: 'portfolio', cash: 'cash', expense: 'spending' }
+  const IDEA_ICON: Record<string, number> = { move: 2, share: 4, networth: 0, cash: 3, expense: 6, fee: 5 }
+  const NOTE_TOPIC: Record<string, Topic> = { move: 'market', tax: 'tax', spending: 'spending', cash: 'cash', fees: 'portfolio', concentration: 'portfolio', debt: 'portfolio', custody: 'portfolio', data: 'portfolio' }
+  const sugg = [
+    ...a.ruleTemplates.map(([k, text], i) => ({ title: k, text, icon: i, topic: TEMPLATE_TOPIC[i] ?? 'portfolio' })),
+    ...(topic === 'all' ? [] : ideas.map((x) => ({ title: `${ur.titles[x.key.split(':')[0]]}${x.symbol ? ` · ${x.symbol}` : ''}`, text: x.text, icon: IDEA_ICON[x.key.split(':')[0]] ?? 0, topic: IDEA_TOPIC[x.key.split(':')[0]] ?? 'portfolio' }))),
+  ].filter((x, i, all) => (topic === 'all' || x.topic === topic) && all.findIndex((y) => y.text === x.text) === i)
+  const notes = radar.filter((r) => NOTE_TOPIC[r.kind] === topic)
   const cubes: CubeVariant[] = ['purpose', 'agents', 'speed']
   const tabs: [typeof tab, string][] = [['ideas', a.suggested], ['mine', ur.mine], ['rules', `${a.yourRules}${rules.length ? ` (${rules.length})` : ''}`], ['feed', `${a.autoFeed}${radar.length ? ` (${radar.length})` : ''}`], ['settings', a.settings]]
   return (
@@ -473,14 +578,27 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
       </div>
 
       {tab === 'ideas' && (
-        <section className="sugg-grid">
-          {a.ruleTemplates.map(([k, text], i) => (
-            <button key={text} className="sugg" onClick={() => onCreate(text)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[i % SUGG_ICONS.length]} /></svg>
-              <span><b>{k}</b><span>{text}</span></span>
-            </button>
-          ))}
-        </section>
+        <>
+          <div className="chips topic-chips" role="group" aria-label={ur.topicsLabel}>
+            {TOPICS.map((k) => <button key={k} className={`chip ${topic === k ? 'on' : ''}`} aria-pressed={topic === k} onClick={() => setTopic(k)}>{ur.topics[k]}</button>)}
+          </div>
+          {sugg.length > 0 && (
+            <section className="sugg-grid">
+              {sugg.map((x) => (
+                <button key={x.text} className="sugg" disabled={have.has(x.text)} onClick={() => onCreate(x.text)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[x.icon % SUGG_ICONS.length]} /></svg>
+                  <span><b>{x.title}{have.has(x.text) && <em className="has">{ur.has}</em>}</b><span>{x.text}</span></span>
+                </button>
+              ))}
+            </section>
+          )}
+          {topic !== 'all' && (
+            <section className="card topic-notes">
+              <h3 className="grp">{ur.notesFor(ur.topics[topic])} <span>{notes.length}</span></h3>
+              {notes.length === 0 ? <p className="muted small">{sugg.length ? ur.noNotes : ur.noTopic}</p> : <ul className="radar-list">{notes.map((r) => <RadarRow key={r.id} item={r} lang={lang} />)}</ul>}
+            </section>
+          )}
+        </>
       )}
       {tab === 'mine' && (
         <section className="mine">
@@ -563,14 +681,14 @@ const SUGG_ICONS = [
 /** Empty state in two equal panels, as in CFO Silvia's Transactions: connect on the left, import on the right. */
 /* ------------------------------------------------------------- Data & privacy */
 
-export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
+export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
   onBank: (a: BankAccount) => void
   bankNote: string
   pendingBanks: BankAccount[]
   onBankUpdate: (a: BankAccount) => void
   onBankRemove: (sessionId: string) => void
   onVaultSaved: () => void
-  setPrice: (n: number) => void
+  setPrice: (n: number, src?: PriceSrc) => void
   own: Profile
   setOwn: (fn: (p: Profile) => Profile) => void
   onBroker: (a: BrokerAccount) => void
@@ -583,7 +701,7 @@ export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, on
   return (
     <>
       <Head title={a.nav.data} lead={a.titles.data} sub={a.dataLead} />
-      <PriceBox lang={lang} price={price} setPrice={setPrice} book={BOOK} />
+      <PriceBox lang={lang} price={price} setPrice={setPrice} book={BOOK} src={priceSrc} />
       {mode === 'demo' ? (
         <p className="card muted">{a.demoReadOnly}</p>
       ) : (
@@ -600,6 +718,7 @@ export function DataPage({ lang, profile, price, mode, setPrice, own, setOwn, on
         <h2>{t.leaves}</h2>
         <p className="muted">{t.leavesLead}</p>
         <pre className="payload">{JSON.stringify(summary, null, 2)}</pre>
+        <p className="muted small">{ux(lang).feesExact(F.eur(o.bitcoin.feesEur, lang, 2), F.eur(o.brokers.feesEur, lang, 2))}</p>
         <p className="muted small">{t.stays}</p>
         <h3>{a.aiLeavesTitle}</h3>
         <p className="muted">{a.aiLeavesLead}</p>

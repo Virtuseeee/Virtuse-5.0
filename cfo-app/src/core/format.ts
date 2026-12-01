@@ -29,10 +29,11 @@ export function pct(n: number, lang: Lang, digits = 1): string {
   return lang === 'sk' ? `${s} %` : `${s}%`
 }
 
+/** "30. novembra 2026" / "30 Nov 2026": Slovak dates name the month in full. */
 export function date(iso: string, lang: Lang): string {
   return new Intl.DateTimeFormat(LOCALE[lang], {
     day: 'numeric',
-    month: 'short',
+    month: lang === 'sk' ? 'long' : 'short',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(iso))
@@ -53,4 +54,13 @@ export function qty(n: number, lang: Lang): string {
 /** Compact euro for chart axes: "75 tis. €" / "€75k". */
 export function eurShort(n: number, lang: Lang): string {
   return new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 0 }).format(n)
+}
+
+/** "1 mesiac", "3 mesiace", "5 mesiacov", "21,3 mesiaca" / "1 month", "21.3 months". */
+export function months(n: number, lang: Lang, digits = 1): string {
+  const s = new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: digits }).format(n)
+  const whole = Number.isInteger(Number(n.toFixed(digits)))
+  const v = Number(n.toFixed(digits))
+  if (lang === 'en') return `${s} ${v === 1 ? 'month' : 'months'}`
+  return `${s} ${!whole ? 'mesiaca' : v === 1 ? 'mesiac' : v >= 2 && v <= 4 ? 'mesiace' : 'mesiacov'}`
 }

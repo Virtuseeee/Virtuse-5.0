@@ -904,3 +904,34 @@ table.boxed { margin: 0; min-width: 620px; }
 table.boxed th, table.boxed td { padding-inline: 16px; }
 table.boxed tfoot td { border-top: 1px solid var(--line-strong); border-bottom: 0; }
 @media (max-width: 760px) { .est-two .r { text-align: left; justify-items: start; } }
+
+/* ---- QA round 1 Dec: attachments, artifacts, topic chips ---- */
+.att-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.att { display: inline-flex; align-items: center; gap: 6px; background: var(--card-hover); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--text); }
+.att button { background: none; color: var(--muted); padding: 0 2px; font-size: 14px; line-height: 1; }
+.msg.user .att-row { margin-top: 8px; }
+.att-menu { position: relative; display: inline-flex; margin-right: 8px; }
+.att-menu .plus { background: none; color: var(--muted); border: 1px solid var(--line-strong); width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; }
+.att-menu .plus:hover { color: var(--text); border-color: var(--muted); background: none; }
+.att-pop { position: absolute; left: 0; bottom: 40px; z-index: 5; width: min(320px, 78vw); display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; padding: 8px; box-shadow: 0 20px 50px -20px #000; }
+.att-pop button { background: none; color: var(--text); font-weight: 400; text-align: left; border-radius: 8px; padding: 8px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.att-pop button:hover { background: var(--card-hover); }
+.att-pop > span { padding: 6px 10px; }
+.composer2 { overflow: visible; }
+.composer-bar { display: flex; align-items: center; }
+.composer-bar .send { margin-left: auto; }
+.keep { font-size: 12px; margin-top: 6px; }
+.keep[aria-pressed="true"] { color: var(--green); text-decoration: none; }
+.art-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.art-list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.art-open { flex: 1; min-width: 0; text-align: left; background: none; color: var(--text); font-weight: 400; border-radius: 8px; padding: 10px 6px; display: grid; gap: 2px; }
+.art-open:hover { background: var(--card); }
+.art-open b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history .seg.full { margin-bottom: 12px; }
+.chat-hero .low-data { margin-top: 0; }
+.topic-chips { margin: 0 0 14px; }
+.chip.on { background: var(--text); color: var(--dark); border-color: var(--text); }
+.topic-notes { margin-top: 14px; }
+.topic-notes .grp { margin-left: 0 !important; }
+.dash-actions button { white-space: nowrap; }
+.composer2::before { clip-path: inset(120px 0 0 0); max-width: 100%; }

@@ -49,7 +49,8 @@ export function TransactionsPage(p: TCtx) {
   const months = sum.months.slice(-12)
   const peak = Math.max(1, ...months.map((m) => Math.max(m.incomeEur, m.spendingEur)))
   const catLabel = (c: string) => (c === 'bitcoin' ? t.bitcoin : a.cats[c] ?? c)
-  const describe = (r: Activity) => (r.source === 'btc' ? `${a.txKinds[r.txKind ?? 'other']} · ${F.btc(r.btc ?? 0, lang)}` : r.description)
+  const clean = (x: string) => x.replace(/\s+/g, ' ').trim()
+  const describe = (r: Activity) => (r.source === 'btc' ? `${a.txKinds[r.txKind ?? 'other']} · ${F.btc(r.btc ?? 0, lang)}` : clean(r.description))
 
   if (all.length === 0) return (<><Head title={a.nav.transactions} lead={t.lead} /><ConnectCard {...p} /></>)
 
@@ -113,12 +114,13 @@ export function TransactionsPage(p: TCtx) {
         </div>
         {shown.length === 0 ? <p className="muted">{t.none} <button className="link" onClick={() => { setCategory('all'); setSearch(''); setPeriod('all'); setAccount('all'); reset() }}>{t.clear}</button></p> : (
           <table>
-            <thead><tr><th>{a.colDate}</th><th>{a.colDesc}</th><th>{a.colCat}</th><th className="r">{a.colAmount}</th></tr></thead>
+            <thead><tr><th>{a.colDate}</th><th>{a.colDesc}</th><th>{t.colAccount}</th><th>{a.colCat}</th><th className="r">{a.colAmount}</th></tr></thead>
             <tbody>
               {shown.map((r) => (
                 <tr key={r.id}>
                   <td>{F.date(r.date, lang)}</td>
-                  <td>{describe(r)}<small className="basis">{r.account}</small></td>
+                  <td>{describe(r)}</td>
+                  <td>{clean(r.account)}</td>
                   <td><small className={`basis ${r.source === 'btc' ? 'b-btc' : ''}`}>{catLabel(r.category)}</small></td>
                   <td className={`r ${r.amountEur > 0 ? 'up' : ''}`}>{r.amountEur === 0 ? '–' : F.eur(r.amountEur, lang, 2)}</td>
                 </tr>

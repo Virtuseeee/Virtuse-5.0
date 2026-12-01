@@ -15,13 +15,15 @@ import { skTaxYears } from '../core/tax-sk'
 import { unrealized } from '../core/unrealized'
 import type { AddTarget } from './add-asset'
 import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
-import { Fact, BOOK } from './parts'
+import { Fact, BOOK, priceLabel, type PriceSrc } from './parts'
 import { HistoryCard, RadarRow, dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
 import { app } from './strings-app'
 import { ux } from './strings-ux'
 
-type Period = '1d' | '1m' | '1y' | 'all'
+import { changeOver, monthEnd, type Period } from '../core/periods'
+import { SETUP_STEPS, setupDone } from '../core/setup'
+import { useEscape } from './hooks'
 export type WidgetId = 'setup' | 'radar' | 'ask' | 'assets' | 'debts' | 'tax' | 'movers' | 'market' | 'news' | 'recent' | 'upcoming' | 'runway' | 'spending' | 'watchlist' | 'history' | 'bitcoin'
 const ALL: WidgetId[] = ['setup', 'radar', 'ask', 'assets', 'debts', 'tax', 'movers', 'market', 'news', 'recent', 'upcoming', 'runway', 'spending', 'watchlist', 'history', 'bitcoin']
 const WIDE: WidgetId[] = ['setup', 'radar', 'history']
@@ -67,18 +69,15 @@ export function DashboardPage(props: DashCtx) {
   // Daily snapshots of own data replace it once there are enough of them.
   const series = useMemo(() => {
     const snaps = profile.snapshots ?? []
-    if (mode === 'own' && snaps.length >= 2) return snaps.map((s) => ({ month: s.date.slice(0, 7), net: s.netWorthEur, assets: s.assetsEur }))
+    if (mode === 'own' && snaps.length >= 2) return snaps.map((s) => ({ date: s.date, net: s.netWorthEur, assets: s.assetsEur }))
     const pts = btcHistory(profile.txs, BOOK.btcMonthlyEur, today, profile.extraBtc + manualBtc(profile))
     const otherAssets = o.assetsEur - o.bitcoin.valueEur
-    return pts.map((p) => ({ month: p.month, net: p.valueEur + otherAssets - o.liabilitiesEur, assets: p.valueEur + otherAssets }))
+    return pts.map((p) => ({ date: monthEnd(p.month, today), net: p.valueEur + otherAssets - o.liabilitiesEur, assets: p.valueEur + otherAssets }))
   }, [profile, mode, o, today])
   const change = (pick: 'net' | 'assets'): number | null => {
     if (period === '1d') return rows.length ? rows.reduce((s, r) => s + dayMoveEur(r), 0) : null
-    if (series.length < 2) return null
-    const back = period === '1m' ? 1 : period === '1y' ? 12 : series.length - 1
-    const from = series[Math.max(0, series.length - 1 - back)]
-    const now = pick === 'net' ? o.netWorthEur : o.assetsEur
-    return now - from[pick]
+    // Longer periods: today's total against the dated point nearest to the start of the period.
+    return changeOver(series.map((s) => ({ date: s.date, value: s[pick] })), pick === 'net' ? o.netWorthEur : o.assetsEur, period, today)
   }
   const hasData = o.assetsEur > 0 || o.liabilitiesEur > 0
 
@@ -104,7 +103,8 @@ export function DashboardPage(props: DashCtx) {
             </select>
           </label>
           <button className="ghost" onClick={() => setCustom(true)}>{u.customize}</button>
-          <button onClick={() => openAdd({ side: 'asset' })}>+ {u.add}</button>
+          <button onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button>
+          <button className="ghost" onClick={() => openAdd({ side: 'liability' })}>+ {u.addLiability}</button>
         </div>
       </header>
       {mode === 'demo' && <p className="muted small demo-line">{strings(lang).demoBanner}</p>}
@@ -112,8 +112,8 @@ export function DashboardPage(props: DashCtx) {
       <div className={`veil-wrap ${hasData ? '' : 'veiled'}`}>
         {hasData ? (
           <section className="tiles4">
-            <HeadTile lang={lang} acc="orange" label={u.tiles.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
-            <HeadTile lang={lang} acc="blue" label={u.tiles.assets(assetCount)} value={o.assetsEur} change={change('assets')} spark={series.map((s) => s.assets)} onClick={() => props.openPortfolio(2)} />
+            <HeadTile lang={lang} acc="orange" label={u.tiles.net} of={u.pctOf.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
+            <HeadTile lang={lang} acc="blue" label={u.tiles.assets(assetCount)} of={u.pctOf.assets} value={o.assetsEur} change={change('assets')} spark={series.map((s) => s.assets)} onClick={() => props.openPortfolio(2)} />
             <HeadTile lang={lang} acc="teal" label={u.tiles.cash} value={cash} change={null} onClick={() => props.openPortfolio(1)} />
             <HeadTile lang={lang} acc="indigo" label={u.tiles.debts} value={o.liabilitiesEur} change={null} negative onClick={() => props.openPortfolio(3)} />
           </section>
@@ -137,7 +137,7 @@ export function DashboardPage(props: DashCtx) {
           </>
         )}
       </div>
-      {mode === 'own' && hasData && <p className="muted small snap-note">{u.seriesNote}</p>}
+      {hasData && <p className="muted small snap-note">{u.changeNote} {u.seriesNote}</p>}
 
       <section className="dash2">
         {visible.map((w) => {
@@ -150,7 +150,7 @@ export function DashboardPage(props: DashCtx) {
   )
 }
 
-function HeadTile({ lang, label, value, change, spark, onClick, acc, negative }: { lang: Lang; label: string; value: number; change: number | null; spark?: number[]; onClick: () => void; acc: string; negative?: boolean }) {
+function HeadTile({ lang, label, value, change, spark, onClick, acc, negative, of }: { lang: Lang; label: string; value: number; change: number | null; spark?: number[]; onClick: () => void; acc: string; negative?: boolean; of?: string }) {
   const u = ux(lang)
   const base = value - (change ?? 0)
   const pctCh = change !== null && base !== 0 ? (change / Math.abs(base)) * 100 : null
@@ -159,7 +159,7 @@ function HeadTile({ lang, label, value, change, spark, onClick, acc, negative }:
       <span className="k">{label}</span>
       <span className="v">{negative && value > 0 ? '−' : ''}{F.eur(value, lang)}</span>
       {change !== null ? (
-        <span className={`s ${dayClass(change)}`}>{change > 0 ? '+' : change < 0 ? '−' : ''}{F.eur(Math.abs(change), lang)}{pctCh !== null && ` (${signed(pctCh, lang, 1)})`}</span>
+        <span className={`s ${dayClass(change)}`}>{change > 0 ? '+' : change < 0 ? '−' : ''}{F.eur(Math.abs(change), lang)}{pctCh !== null && ` (${signed(pctCh, lang, 1)}${of ? ` ${of}` : ''})`}</span>
       ) : <span className="s dimmed" title={u.changeNone}>–</span>}
       {spark && spark.length >= 2 && <Spark values={spark} h={40} />}
     </button>
@@ -251,7 +251,7 @@ function Widget(p: WProps) {
       )
     }
     case 'market':
-      return <MarketCard lang={lang} />
+      return <MarketCard lang={lang} price={p.price} priceSrc={p.priceSrc} />
     case 'news':
       return <NewsCard lang={lang} />
     case 'recent':
@@ -330,16 +330,8 @@ interface Step { label: string; done: boolean; act: () => void }
 function setupSteps(p: DashCtx): Step[] {
   const { profile, go } = p
   const l = ux(p.lang).setup2.steps
-  const done = [
-    profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0 || profile.manualAssets.length > 0,
-    (profile.chats ?? []).length > 0,
-    (profile.rules ?? []).length > 0,
-    (profile.goals ?? []).length > 0,
-    p.setup.docs,
-    p.setup.research,
-    p.setup.vault,
-    p.setup.wrote,
-  ]
+  const flags = setupDone(profile, p.setup)
+  const done = SETUP_STEPS.map((s) => flags[s])
   const act = [() => p.openAdd({ side: 'asset', type: 'bank' }), () => go('ask'), () => go('radar'), () => go('goals'), () => go('vault'), () => go('research'), () => go('data'), p.openSupport]
   return l.map((label, i) => ({ label, done: done[i], act: act[i] }))
 }
@@ -399,13 +391,18 @@ function TaxImpact({ lang, o, profile, price, go }: WProps) {
   const [why, setWhy] = useState(false)
   // Same calculation as the Taxes page: gain only where the purchase cost is known.
   const est = useMemo(() => unrealized(profile, price, BOOK, o), [profile, price, o])
+  const year = new Date().getFullYear()
+  const sold = useMemo(() => skTaxYears(profile.txs).find((y) => y.year === year), [profile.txs, year])
+  const soldTax = sold && sold.incomeTaxEur !== null ? sold.incomeTaxEur + (sold.healthEur ?? 0) : null
   return (
     <section className="card">
       <div className="card-head"><h2>{u.widgets.tax}</h2><button className="link" onClick={() => setWhy((x) => !x)} aria-expanded={why}>{u.taxExplain}</button></div>
       <div className="cf-tiles two">
-        <div><span className="k">{u.taxEst}</span><b>{F.eur(est.taxEur, lang)}</b></div>
-        <div><span className="k">{u.taxAdjusted}</span><b>{F.eur(est.adjustedNetWorthEur, lang)}</b></div>
+        {soldTax !== null && <div><span className="k">{u.taxRealized(year)}</span><b>{F.eur(soldTax, lang, 2)}</b></div>}
+        <div><span className="k">{u.taxEst}</span><b>{F.eur(est.taxEur, lang, 2)}</b></div>
+        {soldTax === null && <div><span className="k">{u.taxAdjusted}</span><b>{F.eur(est.adjustedNetWorthEur, lang)}</b></div>}
       </div>
+      {soldTax !== null && sold && <p className="muted small">{u.taxRealizedNote(year, F.eur(sold.baseEur, lang, 2))}</p>}
       <p className="muted small">{est.btcGainEur > 0 ? u.taxBasis(F.eur(est.btcGainEur, lang)) : u.taxNone}</p>
       {why && <p className="muted small why">{u.taxWhy}</p>}
       <button className="link" onClick={() => go('tax')}>{u.taxp.byAsset} →</button>
@@ -422,7 +419,7 @@ function ago(iso: string | undefined, lang: Lang): string {
   return lang === 'sk' ? `pred ${d} d` : `${d} d ago`
 }
 
-function MarketCard({ lang }: { lang: Lang }) {
+function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; priceSrc: PriceSrc }) {
   const u = ux(lang)
   const btc = useBtc90()
   const pulse = usePulse()
@@ -432,9 +429,9 @@ function MarketCard({ lang }: { lang: Lang }) {
   return (
     <section className="card">
       <h2>{u.widgets.market}</h2>
+      <div className="lrow"><span className="k">BTC / EUR · {priceLabel(priceSrc, lang)}</span><b>{F.eur(price, lang)}</b></div>
       {btc && (
         <>
-          <div className="lrow"><span className="k">BTC / EUR</span><b>{F.eur(btc[btc.length - 1], lang)}</b></div>
           <div className="mk-tiles">
             {spans.map(([label, n]) => {
               const cut = btc.slice(-Math.min(n, btc.length))
@@ -467,9 +464,9 @@ function NewsCard({ lang }: { lang: Lang }) {
     <section className="card">
       <div className="card-head"><h2>{u.widgets.news}</h2><a className="link-a" href={newsUrl(lang, '#pulse')} target="_blank" rel="noopener">{u.newsAll}</a></div>
       <p className="muted small">{u.newsSub}</p>
-      {pulse === undefined ? <p className="muted small">…</p> : pulse ? (
+      {pulse === undefined ? <p className="muted small" role="status">{u.newsLoading}</p> : pulse ? (
         <ul className="news">{pulse.items.slice(0, 3).map((i) => (
-          <li key={i.url}><a href={i.url} target="_blank" rel="noopener noreferrer"><span>{lang === 'sk' ? i.title_sk ?? i.title : i.title}</span><small>{i.source}{i.tag ? ` · ${i.tag}` : ''}{i.published ? ` · ${ago(i.published, lang)}` : ''}</small></a></li>
+          <li key={i.url}><a href={i.url} target="_blank" rel="noopener noreferrer"><span>{lang === 'sk' ? i.title_sk ?? i.title : i.title}</span><small>{lang === 'sk' && !i.title_sk ? `${u.enTag} · ` : ''}{i.source}{i.tag ? ` · ${i.tag}` : ''}{i.published ? ` · ${ago(i.published, lang)}` : ''}</small></a></li>
         ))}</ul>
       ) : issues && issues.length > 0 ? (
         <ul className="news">{issues.slice(0, 4).map((i) => (
@@ -532,7 +529,7 @@ function Runway({ lang, profile, cash, openAdd }: WProps) {
       <h2>{u.widgets.runway}</h2>
       {!burn ? <EmptyW title={u.widgets.runway} lead={u.runwayNone} cta={u.connect} onClick={() => openAdd({ side: 'asset', type: 'bank' })} /> : (
         <>
-          <p className="big-num">{F.qty(Math.floor((cash / burn) * 10) / 10, lang)} <span>{u.runwayMonths}</span></p>
+          <p className="big-num">{F.months(Math.floor((cash / burn) * 10) / 10, lang)}</p>
           <div className="cf-tiles two">
             <div><span className="k">{u.runwayBurn}</span><b>{F.eur(burn, lang)}</b></div>
             <div><span className="k">{u.runwayCash}</span><b>{F.eur(cash, lang)}</b></div>
@@ -609,6 +606,7 @@ function Watchlist({ lang, profile, setProfile }: WProps) {
 
 function Customize({ lang, layout, setLayout, onClose }: { lang: Lang; layout: Layout; setLayout: (l: Layout) => void; onClose: () => void; go: unknown }) {
   const u = ux(lang)
+  useEscape(onClose)
   const move = (i: number, d: number) => {
     const order = [...layout.order]
     const j = i + d

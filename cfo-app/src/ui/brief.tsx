@@ -13,7 +13,7 @@ const SITE = 'https://virtuse.com'
 const cache: Partial<Record<Lang, Promise<Issue[]>>> = {}
 
 export function loadIssues(lang: Lang): Promise<Issue[]> {
-  cache[lang] ??= fetch(lang === 'sk' ? '/news/issues-sk.json' : '/news/issues.json', { cache: 'no-cache' })
+  cache[lang] ??= fetch(lang === 'sk' ? '/news/issues-sk.json' : '/news/issues.json', { cache: 'no-cache', signal: AbortSignal.timeout(8000) })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status))
       return r.json()
@@ -80,7 +80,8 @@ let pulseCache: Promise<Pulse | null> | null = null
 export function loadPulse(): Promise<Pulse | null> {
   // The Worker allows virtuse.com origins only; the dev server proxies /pulse.json.
   const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-  pulseCache ??= fetch(local ? '/pulse.json' : PULSE_URL)
+  // A hung request counts as a failure after 8 seconds, so the card falls back instead of waiting.
+  pulseCache ??= fetch(local ? '/pulse.json' : PULSE_URL, { signal: AbortSignal.timeout(8000) })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status))
       return r.json()
