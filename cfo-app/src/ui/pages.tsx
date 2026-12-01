@@ -11,7 +11,6 @@ import type { Overview } from '../core/portfolio'
 import { findInstrument } from '../core/prices'
 import { DEFAULT_RADAR, type RadarItem } from '../core/radar'
 import { checkRules, parseRule, type Rule } from '../core/rules'
-import { goalProgress, type Goal } from '../core/goals'
 import { btcHistory, cutRange, type Range } from '../core/history'
 import { SK_SOURCES, skTaxYears } from '../core/tax-sk'
 import { LineChart } from './Chart'
@@ -642,56 +641,6 @@ export function TaxPage({ lang, profile, go }: Ctx) {
 }
 
 /* ------------------------------------------------------------- Goals */
-
-export function GoalsPage({ lang, profile, price, setProfile }: Ctx) {
-  const a = app(lang)
-  const goals = profile.goals ?? []
-  const progress = useMemo(() => goalProgress(goals, profile, price, BOOK), [goals, profile, price])
-  const [name, setName] = useState('')
-  const [kind, setKind] = useState<Goal['kind']>('net_worth')
-  const [target, setTarget] = useState('')
-  const fmt = (g: Goal, n: number) => (g.kind === 'btc' ? F.btc(n, lang) : F.eur(n, lang))
-  return (
-    <>
-      <Head title={a.nav.goals} lead={a.titles.goals} sub={a.goalsLead} />
-      {progress.length === 0 ? <div className="card empty-state"><p className="muted">{a.noGoals}</p></div> : (
-        <section className="goal-grid">
-          {progress.map((p) => (
-            <div key={p.goal.id} className="card goal">
-              <div className="card-head">
-                <h2>{p.goal.name}</h2>
-                <button className="link" onClick={() => setProfile((x) => ({ ...x, goals: (x.goals ?? []).filter((g) => g.id !== p.goal.id) }))}>{a.remove}</button>
-              </div>
-              <p className="muted small">{a.goalKinds[p.goal.kind]}</p>
-              <div className="progress"><span style={{ width: `${p.pct}%` }} /></div>
-              <div className="lrow">
-                <span>{p.goal.kind === 'debt_free' ? `${fmt(p.goal, p.current)}` : `${fmt(p.goal, p.current)} ${a.goalOf} ${fmt(p.goal, p.target)}`}</span>
-                <b>{p.done ? a.goalDone : F.pct(p.pct, lang, 0)}</b>
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-      <section className="card">
-        <h2>{a.addGoal}</h2>
-        <form className="row" onSubmit={(e) => {
-          e.preventDefault()
-          const v = Number(target)
-          if (!name.trim() || (kind !== 'debt_free' && !(v > 0))) return
-          setProfile((p) => ({ ...p, goals: [...(p.goals ?? []), { id: `g${Date.now()}`, name: name.trim(), kind, target: kind === 'debt_free' ? 0 : v, startDebt: kind === 'debt_free' ? p.liabilities.reduce((s, l) => s + l.balanceEur, 0) : undefined }] }))
-          setName(''); setTarget('')
-        }}>
-          <input placeholder={a.goalName} value={name} onChange={(e) => setName(e.target.value)} aria-label={a.goalName} />
-          <select value={kind} onChange={(e) => setKind(e.target.value as Goal['kind'])} aria-label={a.goalTarget}>
-            {Object.entries(a.goalKinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-          {kind !== 'debt_free' && <input type="number" min={0} step="any" placeholder={a.goalTarget} value={target} onChange={(e) => setTarget(e.target.value)} aria-label={a.goalTarget} />}
-          <button type="submit">{a.addGoal}</button>
-        </form>
-      </section>
-    </>
-  )
-}
 
 /* ------------------------------------------------------------- Transactions */
 

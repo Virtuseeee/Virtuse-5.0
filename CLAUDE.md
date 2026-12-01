@@ -55,6 +55,10 @@ not know; it records why things are the way they are. Do not paste session logs 
     bank and Bitcoin movements with filters, totals, months and categories. Totals count bank
     rows only, without transfers, investing and Bitcoin trades (same rule as `cashFlow`). The
     empty state reads CSV files itself (`importTexts` in parts.tsx); no PDF statements.
+  - Goals (2026-12-01, `src/ui/goals.tsx`): empty card + dialog (name, note, kind, target,
+    optional date) and suggestions from the user's numbers (`goalIdeas`). The "per month" line
+    is the gap divided by the months, no returns assumed (`perMonth`); keep it that way (MiCA).
+    A goal's `note` and `due` are not sent to the model.
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.
