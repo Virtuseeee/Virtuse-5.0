@@ -773,3 +773,25 @@ button.sq:hover { background: var(--c); }
   .dash2 .w > .ask-stack { height: auto; }
   .veil-wrap.veiled .tiles4 > :nth-child(n+3) { display: none; }
 }
+
+/* ---- Analyses in the CFO Silvia layout ---- */
+.res-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.res-top .eyebrow { margin: 0; }
+.research-hero { margin-top: 5vh; }
+.research-hero h1 { font-weight: 500; }
+.res-tabs { margin: 34px 0 0; border-bottom: 0; }
+.research-hero .idea-list { border-top-color: var(--line); }
+.low-data { margin-top: 22px; text-align: left; background: color-mix(in srgb, var(--orange) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--orange) 22%, transparent); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.low-data .row { align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 4px; }
+.low-data .row button { padding: 6px 14px; font-size: 13px; }
+.warn-h { color: var(--orange); font-weight: 500; }
+.low-body { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+.low-body p { color: var(--muted); margin-top: 4px; }
+.how-use { margin-top: 22px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.how-use summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-weight: 500; }
+.how-use summary::-webkit-details-marker { display: none; }
+.how-use summary::after { content: "+"; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--card-hover); color: var(--muted); }
+.how-use[open] summary { border-bottom: 1px dashed var(--line-strong); }
+.how-use[open] summary::after { content: "−"; }
+.how-use > div { padding: 16px 22px 18px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+.how-use > div b { color: var(--text); }

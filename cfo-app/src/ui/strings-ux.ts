@@ -9,6 +9,18 @@ export type Opt = [value: string, label: string]
 
 const SK = {
   add: 'Pridať',
+  res: {
+    history: 'História',
+    lowTitle: 'Málo údajov',
+    lowHead: 'Chýba majetok a záväzky.',
+    lowText: 'Bez vašich čísel sa analýza nemá o čo oprieť a ostane všeobecná. Pridajte majetok a záväzky, aby pracovala s vašou situáciou.',
+    lowCta: 'Pridať majetok alebo záväzok',
+    howTitle: 'Ako používať Analýzy',
+    how1: 'Analýza je hlbší rozbor jednej témy: scenár, porovnanie alebo otázka o daniach a poplatkoch, s uvedenými zdrojmi.',
+    howQ: 'Čo sa stane, ak…?',
+    how2: 'Napíšte tému alebo vyberte návrh. Prototyp si zatiaľ témy len zapisuje do zoznamu Správy; hotové správy s citovanými zdrojmi pribudnú vo fáze 3. Analýzy ukazujú fakty a výpočty, nehovoria, čo kúpiť, predať alebo držať.',
+    more: ['Čo sa stane s mojím čistým majetkom, ak akcie klesnú o 20 %?', 'Porovnaj moje výdavky tento rok a minulý rok.'],
+  },
   pf: {
     mine: 'Moje portfólio',
     addTo: 'Pridať do portfólia',
@@ -352,6 +364,18 @@ const SK = {
 
 const EN: typeof SK = {
   add: 'Add',
+  res: {
+    history: 'History',
+    lowTitle: 'Low data warning',
+    lowHead: 'Not enough assets and liabilities.',
+    lowText: 'Without your numbers an analysis has nothing to build on and stays general. Add assets and liabilities so it can work with your situation.',
+    lowCta: 'Add asset or liability',
+    howTitle: 'How to use Analyses',
+    how1: 'An analysis is a deeper look at one topic: a scenario, a comparison, or a question about taxes and fees, with its sources listed.',
+    howQ: 'What happens if…?',
+    how2: 'Type a topic or pick a suggestion. For now the prototype only adds topics to the Reports list; finished reports with cited sources come in phase 3. Analyses show facts and calculations, they do not say what to buy, sell or hold.',
+    more: ['What happens to my net worth if stocks fall 20%?', 'Compare my spending this year with last year.'],
+  },
   pf: {
     mine: 'My portfolio',
     addTo: 'Add to portfolio',
