@@ -795,3 +795,16 @@ button.sq:hover { background: var(--c); }
 .how-use[open] summary::after { content: "−"; }
 .how-use > div { padding: 16px 22px 18px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
 .how-use > div b { color: var(--text); }
+
+/* ---- Radar: cards light up in turn, rules from your numbers ---- */
+.how3.cycle .how3-card { transition: opacity .5s, border-color .5s, background-color .5s; }
+.how3.cycle .how3-card:not(.on) { opacity: .5; }
+.how3.cycle .how3-card:not(.on) .cube, .how3.cycle .how3-card:not(.on) .cube-scan, .how3.cycle .how3-card:not(.on) .cube-node { animation-play-state: paused; }
+.how3.cycle .how3-card.on { border-color: var(--line-strong); background-color: var(--card-hover); }
+.mine { display: grid; gap: 6px; }
+.mine > p { margin-bottom: 6px; }
+.grp { font: 500 11px/1.5 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 14px 0 2px 12px !important; }
+.grp span { margin-left: 6px; color: var(--muted); }
+.sugg:disabled { opacity: .55; cursor: default; }
+.sugg:disabled:hover { background: none; }
+.sugg .has { font: 500 10px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--green); font-style: normal; margin-left: 8px; }

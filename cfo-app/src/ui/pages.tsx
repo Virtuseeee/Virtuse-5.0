@@ -20,7 +20,8 @@ import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
 import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, type Mode } from './parts'
 import { mergeBanks } from '../core/bank-link'
-import { manualBtc } from '../core/manual'
+import { assetCategories, manualBtc } from '../core/manual'
+import { radarIdeas } from '../core/radar-ideas'
 import { strings } from './strings'
 import { Cube, type CubeVariant } from './cubes'
 import { ux } from './strings-ux'
@@ -425,7 +426,7 @@ function ruleLine(rule: Rule, actual: number | undefined, symbol: string | undef
   }
 }
 
-export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setProfile, onCreate }: Ctx & { prefs: typeof DEFAULT_RADAR; setPrefs: (p: typeof DEFAULT_RADAR) => void; onCreate: (q: string) => void }) {
+export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, setProfile, onCreate }: Ctx & { prefs: typeof DEFAULT_RADAR; setPrefs: (p: typeof DEFAULT_RADAR) => void; onCreate: (q: string) => void }) {
   const a = app(lang)
   const rules = profile.rules ?? []
   const hits = useMemo(() => checkRules(rules, profile, price, BOOK), [rules, profile, price])
@@ -435,15 +436,31 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
     ['concentrationPct', a.concTh, 5],
     ['cashPct', a.cashTh, 5],
   ]
-  const [tab, setTab] = useState<'ideas' | 'rules' | 'feed' | 'settings'>('ideas')
+  const [tab, setTab] = useState<'ideas' | 'mine' | 'rules' | 'feed' | 'settings'>('ideas')
+  const ur = ux(lang).rad
+  // The three cards light up in turn, as in CFO Silvia. Off with reduced motion.
+  const [step, setStep] = useState(0)
+  const [still] = useState(() => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    if (still) return
+    const id = setInterval(() => setStep((s) => (s + 1) % 3), 3500)
+    return () => clearInterval(id)
+  }, [still])
+  const ideas = useMemo(() => {
+    const rows = portfolioRows(profile, price, BOOK, o.assetsEur)
+    const cash = assetCategories(profile, price, BOOK, o.bitcoin.valueEur).find((c) => c.key === 'cash')?.valueEur ?? 0
+    return radarIdeas(profile, { rows, netWorthEur: o.netWorthEur, cashEur: cash, btcFeePct: o.bitcoin.feePct }, lang)
+  }, [profile, price, o, lang])
+  const groups = (['portfolio', 'cash', 'bitcoin'] as const).map((g) => [g, ideas.filter((i) => i.group === g)] as const).filter(([, l]) => l.length)
+  const have = new Set(rules.map((r) => r.text))
   const cubes: CubeVariant[] = ['purpose', 'agents', 'speed']
-  const tabs: [typeof tab, string][] = [['ideas', a.suggested], ['rules', `${a.yourRules}${rules.length ? ` (${rules.length})` : ''}`], ['feed', `${a.autoFeed}${radar.length ? ` (${radar.length})` : ''}`], ['settings', a.settings]]
+  const tabs: [typeof tab, string][] = [['ideas', a.suggested], ['mine', ur.mine], ['rules', `${a.yourRules}${rules.length ? ` (${rules.length})` : ''}`], ['feed', `${a.autoFeed}${radar.length ? ` (${radar.length})` : ''}`], ['settings', a.settings]]
   return (
     <>
       <Head title={a.radarTitle} lead={a.titles.radar} sub={a.radarLead} right={<button onClick={() => onCreate('')}>{a.create} +</button>} />
-      <section className="how3">
+      <section className={`how3 ${still ? '' : 'cycle'}`}>
         {a.radarHow.map(([h, p], i) => (
-          <div key={h} className="card how3-card">
+          <div key={h} className={`card how3-card ${i === step ? 'on' : ''}`} onMouseEnter={() => setStep(i)}>
             <div className="how3-art"><Cube variant={cubes[i]} /></div>
             <div className="how3-text">
               <h3>{h}</h3>
@@ -464,6 +481,24 @@ export function RadarPage({ lang, profile, price, radar, prefs, setPrefs, setPro
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[i % SUGG_ICONS.length]} /></svg>
               <span><b>{k}</b><span>{text}</span></span>
             </button>
+          ))}
+        </section>
+      )}
+      {tab === 'mine' && (
+        <section className="mine">
+          <p className="muted small">{groups.length ? ur.mineLead : ur.mineEmpty}</p>
+          {groups.map(([g, list]) => (
+            <div key={g}>
+              <h3 className="grp">{ur.groups[g]} <span>{list.length}</span></h3>
+              <div className="sugg-grid">
+                {list.map((x) => (
+                  <button key={x.key} className="sugg" disabled={have.has(x.text)} onClick={() => onCreate(x.text)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[{ move: 2, share: 4, networth: 0, cash: 3, expense: 6, fee: 5 }[x.key.split(':')[0]] ?? 0]} /></svg>
+                    <span><b>{ur.titles[x.key.split(':')[0]]}{x.symbol ? ` · ${x.symbol}` : ''}{have.has(x.text) && <em className="has">{ur.has}</em>}</b><span>{x.text}</span></span>
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </section>
       )}

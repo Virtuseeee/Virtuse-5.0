@@ -47,6 +47,10 @@ not know; it records why things are the way they are. Do not paste session logs 
     portfolios together. "Add account" (bank type) shows the sources + Manual; the empty
     dashboard blurs sample tiles and the Assets / Liabilities cards (made-up figures, `aria-hidden`).
     Ask page opens on the greeting; the setup list has 8 steps with their own actions.
+  - Analyses and Radar (PR #231 + Radar round, 2026-12-01): Analyses still only queues topics
+    (the "How to use" block says so). Radar tab "Podľa vašich čísel" proposes rules from the
+    user's own numbers (`src/core/radar-ideas.ts`); a test checks every proposed text against
+    `parseRule`. `numberIn` ignores digits inside a ticker (SXR8).
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.
