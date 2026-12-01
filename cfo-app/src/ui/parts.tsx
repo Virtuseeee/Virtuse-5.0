@@ -32,6 +32,15 @@ export let BOOK = priceData as PriceBook
 export function setBook(b: PriceBook): void {
   BOOK = b
 }
+export type PriceSrc = 'live' | 'close' | 'manual'
+
+/** One line saying which Bitcoin price the app is using. */
+export function priceLabel(src: PriceSrc, lang: Lang): string {
+  const u = app(lang)
+  const d = BOOK.prices.instruments.find((i) => i.id === 'BTC')?.date
+  return src === 'live' ? u.priceLive : src === 'manual' ? u.priceManual : u.priceClose(d ? F.date(d, lang) : '')
+}
+
 export function startPrice(): number {
   return Math.round(btcPriceEur(BOOK) ?? DEMO_PRICE_EUR)
 }
@@ -59,7 +68,7 @@ export function Fact({ k, v }: { k: string; v: string }) {
   )
 }
 
-export function PriceBox({ lang, price, setPrice, book }: { lang: Lang; price: number; setPrice: (n: number) => void; book: PriceBook }) {
+export function PriceBox({ lang, price, setPrice, book, src }: { lang: Lang; price: number; setPrice: (n: number, src?: PriceSrc) => void; book: PriceBook; src: PriceSrc }) {
   const t = strings(lang)
   const [err, setErr] = useState(false)
   async function load() {
@@ -68,7 +77,7 @@ export function PriceBox({ lang, price, setPrice, book }: { lang: Lang; price: n
       const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur')
       const j = (await r.json()) as { bitcoin?: { eur?: number } }
       if (!j.bitcoin?.eur) throw new Error('no price')
-      setPrice(Math.round(j.bitcoin.eur))
+      setPrice(Math.round(j.bitcoin.eur), 'live')
     } catch {
       setErr(true)
     }
@@ -80,7 +89,7 @@ export function PriceBox({ lang, price, setPrice, book }: { lang: Lang; price: n
         <input type="number" min={1} step={100} value={price} onChange={(e) => setPrice(Math.max(1, Number(e.target.value) || 1))} />
       </label>
       <button className="ghost" onClick={load}>{t.loadPrice}</button>
-      <span className="muted small">{err ? t.priceFail : t.priceHint}</span>
+      <span className="muted small">{err ? t.priceFail : `${priceLabel(src, lang)}. ${t.priceHint}`}</span>
       <p className="muted small sources">{t.sources(F.date(book.fx.date, lang), F.date(book.prices.instruments[0]?.date ?? book.fx.date, lang), book.prices.instruments.length)}</p>
     </section>
   )

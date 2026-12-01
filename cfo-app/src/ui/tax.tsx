@@ -19,6 +19,9 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
   const [tab, setTab] = useState(0)
   const u = useMemo(() => unrealized(profile, price, BOOK, o), [profile, price, o])
   const eur2 = (n: number) => F.eur(n, lang, 2)
+  const year = new Date().getFullYear()
+  const sold = useMemo(() => skTaxYears(profile.txs).find((y) => y.year === year), [profile.txs, year])
+  const soldTax = sold && sold.incomeTaxEur !== null ? sold.incomeTaxEur + (sold.healthEur ?? 0) : null
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${F.eur(Math.abs(n), lang)}`
   return (
     <>
@@ -35,6 +38,7 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
               <div><span className="k">{t.adjusted}</span><b>{F.eur(u.adjustedNetWorthEur, lang)}</b><small className="muted">{t.adjustedSub(F.eur(o.netWorthEur, lang))}</small></div>
               <div className="r"><span className="k">{t.total}</span><b>{eur2(u.taxEur)}</b><small className="muted">{u.btcGainEur > 0 ? t.totalSub(F.eur(u.btcGainEur, lang)) : t.totalNone}</small></div>
             </div>
+            {soldTax !== null && sold && <p className="note small">{ux(lang).taxRealizedNote(year, eur2(sold.baseEur))} {ux(lang).taxRealized(year)}: <b>{eur2(soldTax)}</b>. <button className="link" onClick={() => setTab(1)}>{t.tabs[1]} →</button></p>}
             <h3>{t.byAsset}</h3>
             {u.rows.length === 0 ? (
               <div className="empty-w"><h3>{t.noCost}</h3><p className="muted small">{t.noCostLead}</p><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{ux(lang).addAsset}</button></div>
@@ -100,10 +104,10 @@ function SalesTab({ lang, profile, go }: Ctx) {
             </div>
           )}
           <section className="kpis">
-            <div className="kpi acc-blue"><span className="k">{a.taxProceeds} {y.year}</span><span className="v">{F.eur(y.proceedsEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxCost}</span><span className="v">{F.eur(y.costEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxNet}</span><span className={`v ${y.netEur < 0 ? 'down' : ''}`}>{F.eur(y.netEur, lang)}</span></div>
-            <div className="kpi acc-blue"><span className="k">{a.taxBase}</span><span className="v">{F.eur(y.baseEur, lang)}</span><span className="s">{a.taxBaseSub}</span></div>
+            <div className="kpi acc-blue"><span className="k">{a.taxProceeds} {y.year}</span><span className="v">{eur2(y.proceedsEur)}</span></div>
+            <div className="kpi acc-blue"><span className="k">{a.taxCost}</span><span className="v">{eur2(y.costEur)}</span></div>
+            <div className="kpi acc-blue"><span className="k">{a.taxNet}</span><span className={`v ${y.netEur < 0 ? 'down' : ''}`}>{eur2(y.netEur)}</span></div>
+            <div className="kpi acc-blue"><span className="k">{a.taxBase}</span><span className="v">{eur2(y.baseEur)}</span><span className="s">{a.taxBaseSub}</span></div>
           </section>
           <section className="dash-grid">
             <div className="card span2 acc-blue">

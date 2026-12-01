@@ -63,6 +63,17 @@ not know; it records why things are the way they are. Do not paste session logs 
     today per asset (Silvia's Tax Impact breakdown), second tab = Bitcoin sales by year. A tax
     figure is worked out for Bitcoin only; stocks, funds and other assets show the gain and "–".
     The dashboard Tax card uses the same function. Still waits for the tax adviser.
+  - QA handover 1 Dec 2026 (`claude-handover-cfo-20261201.md`, branch `fix/cfo-qa-20261201`):
+    - One Bitcoin price for every page: `price` + `priceSrc` in App (live from CoinGecko, else the
+      last close of the price file, or typed); `priceLabel()` says which. Never hardcode a price.
+    - Dashboard periods (`src/core/periods.ts`): 1 day = day moves; longer = today against the
+      nearest dated point within half the period, else "–". No invented daily points.
+    - Slovak dates name the month (`F.date`), months decline (`F.months`); EN uses "Liabilities"
+      and sentence case; the demo persona's labels are translated by `src/data/demo-en.ts`.
+    - Ask: attachments keep only name and size (CSV is read on the device, other files are a
+      reference), kept answers and attachments are "Artefakty"; the unlocked vault handle lives
+      in App. Radar suggestions have topic chips. Setup predicates: `src/core/setup.ts`.
+    - Every modal closes on Escape (`useEscape` in `src/ui/hooks.ts`).
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.

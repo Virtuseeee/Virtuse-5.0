@@ -6,6 +6,7 @@ import { overview } from '../core/portfolio'
 import { DEFAULT_RADAR, radarItems } from '../core/radar'
 import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
+import { demoInEnglish } from '../data/demo-en'
 import type { BankAccount } from '../core/bank'
 import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
 import { AskPage, DataPage, RadarPage, ResearchPage } from './pages'
@@ -16,12 +17,12 @@ import { DashboardPage } from './dashboard'
 import { PortfolioPage } from './portfolio'
 import { VaultPage } from './vault'
 import { MAIN, portfolios, scopeProfile, type Scope } from '../core/portfolios'
-import { vaultExists } from '../core/docs'
+import { vaultExists, type DocVault } from '../core/docs'
 import { PortfolioDialog, PortfolioSelect, pfName } from './portfolios'
 import { AddDialog, type AddTarget } from './add-asset'
 import { RoadmapDialog, SupportDialog } from './support'
 import { ux } from './strings-ux'
-import { BOOK, startPrice, type Mode } from './parts'
+import { BOOK, startPrice, type Mode, type PriceSrc } from './parts'
 import { app, type Page } from './strings-app'
 
 const PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
@@ -61,7 +62,28 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('demo')
   const [own, setOwn] = useState<Profile>(() => emptyProfile())
-  const [price, setPrice] = useState(startPrice)
+  const [price, setPriceState] = useState(startPrice)
+  // Where the Bitcoin price every page uses comes from: the last close in the price file, the live price, or typed by hand.
+  const [priceSrc, setPriceSrc] = useState<PriceSrc>('close')
+  const setPrice = (n: number, src: PriceSrc = 'manual') => { setPriceState(n); setPriceSrc(src) }
+  useEffect(() => {
+    let live = true
+    const KEY = 'vcfo-btceur'
+    const use = (n: number) => { if (live) { setPriceState(Math.round(n)); setPriceSrc('live') } }
+    try {
+      const sv = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as { t: number; p: number } | null
+      if (sv && Date.now() - sv.t < 300_000 && sv.p > 0) { use(sv.p); return }
+    } catch { /* storage blocked */ }
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur', { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { bitcoin?: { eur?: number } } | null) => {
+        if (!j?.bitcoin?.eur) return
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), p: j.bitcoin.eur })) } catch { /* ignore */ }
+        use(j.bitcoin.eur)
+      })
+      .catch(() => { /* the last close from the price file stays */ })
+    return () => { live = false }
+  }, [])
   const [prefs, setPrefsState] = useState(readPrefs)
   const [pendingQuestion, setPendingQuestion] = useState('')
   const [pendingMode, setPendingMode] = useState<'chat' | 'radar'>('chat')
@@ -72,13 +94,16 @@ export function App() {
   const [portTab, setPortTab] = useState(0)
   const [dialog, setDialog] = useState<'support' | 'roadmap' | null>(null)
   const [toast, setToast] = useState('')
+  // The unlocked document vault lives here so the chat can list its files; it locks again on reload.
+  const [docVault, setDocVault] = useState<DocVault | null>(null)
   const u = ux(lang)
   type AppText = ReturnType<typeof app>
   const [bankNote, setBankNoteFn] = useState<((t: AppText) => string) | null>(null)
   const setBankNote = (fn: (t: AppText) => string) => setBankNoteFn(() => fn)
   // Accounts connected in this visit; merged into the vault when it is opened afterwards.
   const linkedRef = useRef<BankAccount[]>([])
-  const full = mode === 'demo' ? demo : own
+  // The demo persona's labels are Slovak data; the English UI shows them translated.
+  const full = useMemo(() => (mode === 'demo' ? (lang === 'en' ? demoInEnglish(demo) : demo) : own), [mode, lang, demo, own])
   const [scopeRaw, setScope] = useState<Scope>('all')
   const pfs = portfolios(full)
   const scope: Scope = scopeRaw !== 'all' && pfs.length > 1 && pfs.some((x) => x.id === scopeRaw) ? scopeRaw : 'all'
@@ -178,7 +203,7 @@ export function App() {
     setMode(m)
   }
 
-  const ctx = { lang, profile, price, o, radar, go, mode, setProfile }
+  const ctx = { lang, profile, price, priceSrc, o, radar, go, mode, setProfile }
   const pfCtx = { full, scope, setScope, newPortfolio: () => setPfDialog({}), editPortfolio: (id: string) => setPfDialog({ editId: id }) }
   const openSupport = () => {
     setMenuOpen(false)
@@ -192,6 +217,11 @@ export function App() {
     vaultExists().then((x) => { if (live) setHasDocs(x) }).catch(() => {})
     return () => { live = false }
   }, [page])
+  const importers = {
+    onTxs: (txs: Profile['txs']) => setOwn((p) => ({ ...p, txs })),
+    onBank: (acc: BankAccount) => setOwn((p) => ({ ...p, banks: [...(p.banks ?? []).filter((b) => b.name !== acc.name), acc] })),
+    onBroker: (acc: Parameters<typeof mergeAccount>[1]) => setOwn((p) => ({ ...p, brokers: [...p.brokers.filter((b) => b.source !== acc.source), mergeAccount(p.brokers.find((b) => b.source === acc.source), acc)] })),
+  }
   const openAdd = (t: AddTarget) => { setMenuOpen(false); setAddTarget(t) }
   const openPortfolio = (tab: number) => { setPortTab(tab); go('portfolio') }
   useEffect(() => {
@@ -258,20 +288,18 @@ export function App() {
           <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
         )}
         {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={{ vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
-        {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} />}
+        {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} vault={docVault} openAdd={() => openAdd({ side: 'asset' })} importers={importers} />}
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} openAdd={() => openAdd({ side: 'asset' })} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
         {page === 'portfolio' && <PortfolioPage {...ctx} {...pfCtx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
-        {page === 'vault' && <VaultPage lang={lang} />}
+        {page === 'vault' && <VaultPage lang={lang} vault={docVault} setVault={setDocVault} />}
         {page === 'transactions' && (
           <TransactionsPage
             {...ctx}
             full={full}
             scope={scope}
             openAdd={openAdd}
-            onTxs={(txs) => setOwn((p) => ({ ...p, txs }))}
-            onBank={(acc) => setOwn((p) => ({ ...p, banks: [...(p.banks ?? []).filter((b) => b.name !== acc.name), acc] }))}
-            onBroker={(acc) => setOwn((p) => ({ ...p, brokers: [...p.brokers.filter((b) => b.source !== acc.source), mergeAccount(p.brokers.find((b) => b.source === acc.source), acc)] }))}
+            {...importers}
           />
         )}
         {page === 'tax' && <TaxPage {...ctx} openAdd={openAdd} />}

@@ -90,10 +90,10 @@ function GoalCard({ p, lang, today, amount, onEdit }: { p: GoalProgress; lang: F
         <button className="link" onClick={onEdit}>{ux(lang).edit}</button>
       </div>
       <p className="muted small">{a.goalKinds[k]}{p.goal.note ? ` · ${p.goal.note}` : ''}</p>
-      <div className="goal-num"><b>{p.done ? a.goalDone : F.pct(p.pct, lang, 0)}</b><span className="muted">{k === 'debt_free' ? amount(k, p.current) : `${amount(k, p.current)} ${a.goalOf} ${amount(k, p.target)}`}</span></div>
+      <div className="goal-num"><b>{p.done ? a.goalDone : F.pct(p.pct, lang, 0)}</b><span className="muted">{k === 'debt_free' ? g.debtLeft(amount(k, p.current), amount(k, Math.max(p.goal.startDebt ?? p.current, p.current))) : `${amount(k, p.current)} ${a.goalOf} ${amount(k, p.target)}`}</span></div>
       <div className="progress" role="progressbar" aria-label={p.goal.name} aria-valuenow={Math.round(p.pct)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${p.pct}%` }} /></div>
       <div className="goal-foot muted small">
-        <span>{p.done ? '' : g.left(amount(k, left))}</span>
+        <span>{p.done ? '' : k === 'debt_free' ? g.paid(amount(k, Math.max(0, (p.goal.startDebt ?? p.current) - p.current))) : g.left(amount(k, left))}</span>
         {p.goal.due && <span>{g.by(F.date(p.goal.due, lang))}{!p.done && (pm !== null ? ` · ${g.perMonthShort(amount(k, pm))}` : p.goal.due <= today ? ` · ${g.late}` : '')}</span>}
       </div>
     </div>

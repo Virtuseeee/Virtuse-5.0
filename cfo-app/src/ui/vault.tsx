@@ -13,9 +13,8 @@ import { ux } from './strings-ux'
 
 const size = (n: number, lang: Lang) => (n < 1024 * 1024 ? `${F.qty(Math.max(1, Math.round(n / 1024)), lang)} kB` : `${F.qty(Math.round((n / 1024 / 1024) * 10) / 10, lang)} MB`)
 
-export function VaultPage({ lang }: { lang: Lang }) {
+export function VaultPage({ lang, vault, setVault }: { lang: Lang; vault: DocVault | null; setVault: (v: DocVault | null) => void }) {
   const v = ux(lang).v
-  const [vault, setVault] = useState<DocVault | null>(null)
   const [exists, setExists] = useState<boolean | null>(null)
   const [docs, setDocs] = useState<DocMeta[]>([])
   const [pass, setPass] = useState('')
@@ -30,7 +29,9 @@ export function VaultPage({ lang }: { lang: Lang }) {
   const [wipeAsk, setWipeAsk] = useState(false)
   const input = useRef<HTMLInputElement>(null)
 
-  useEffect(() => { vaultExists().then(setExists) }, [])
+  useEffect(() => { vaultExists().then(setExists).catch(() => setExists(false)) }, [])
+  // Already unlocked earlier in this visit: show its documents straight away.
+  useEffect(() => { if (vault) void vault.list().then(setDocs) }, [vault])
 
   const unlock = async (e: React.FormEvent) => {
     e.preventDefault()

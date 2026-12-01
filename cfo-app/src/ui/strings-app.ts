@@ -87,6 +87,10 @@ const SK = {
   noInstruments: 'Zatiaľ žiadne nástroje s cenou. Načítajte export brokera.',
   isin: 'ISIN',
   lastClose: 'Posledná uzatváracia cena',
+  priceLive: 'živá cena',
+  priceManual: 'cena zadaná ručne',
+  priceClose: (d: string) => `posledná uzatváracia cena${d ? ` (${d})` : ''}`,
+  priceUsed: 'Cena použitá v aplikácii',
   dayMove: 'Zmena za deň',
   yourPosition: 'Vaša pozícia',
   heldAt: 'Kde',
@@ -227,7 +231,7 @@ const SK = {
     'Akcie a ETF: pravidlá pre cenné papiere zatiaľ nemáme overené, preto ich prehľad nezahŕňa.',
   ],
   taxSources: 'Zdroje',
-  taxSourceLabels: ['Finančná správa: sadzby dane 2026', 'Finančná správa: príjmy z predaja kryptoaktív', 'Finančná správa: povinnosť podať priznanie za rok 2026', 'VšZP: zmeny od 1. 1. 2026 (16 %)'],
+  taxSourceLabels: ['Finančná správa: sadzby dane 2026', 'Finančná správa: príjmy z predaja kryptoaktív', 'Finančná správa: povinnosť podať priznanie za rok 2026', 'Všeobecná zdravotná poisťovňa: zmeny od 1. januára 2026 (16 %)'],
   taxWithheld: 'Zrazená daň z dividend u brokerov',
   cashflowTitle: 'Príjmy a výdavky',
   cashIncome: 'Príjmy',
@@ -272,7 +276,7 @@ const EN: S = {
   askSend: 'Ask',
   radarTitle: 'Radar',
   radarAll: 'Open Radar →',
-  radarEmpty: 'Nothing new. Radar watches moves, fees, debts and missing data.',
+  radarEmpty: 'Nothing new. Radar watches moves, fees, liabilities and missing data.',
   emptyTitle: 'Nothing here yet',
   emptyLead: 'Load an exchange or broker export, or add assets by hand.',
   emptyCta: 'Add data',
@@ -328,6 +332,10 @@ const EN: S = {
   noInstruments: 'No priced instruments yet. Load a broker export.',
   isin: 'ISIN',
   lastClose: 'Last close',
+  priceLive: 'live price',
+  priceManual: 'price typed by hand',
+  priceClose: (d: string) => `last close${d ? ` (${d})` : ''}`,
+  priceUsed: 'Price used in the app',
   dayMove: 'Day’s move',
   yourPosition: 'Your position',
   heldAt: 'Held at',
@@ -353,7 +361,7 @@ const EN: S = {
   feeTh: 'Bitcoin fees from',
   concTh: 'One holding is at least',
   cashTh: 'Cash is at least',
-  kinds: { move: 'Moves', fees: 'Fees', concentration: 'Mix', debt: 'Debts', cash: 'Cash', data: 'Data', custody: 'Custody', tax: 'Tax', spending: 'Spending' },
+  kinds: { move: 'Moves', fees: 'Fees', concentration: 'Mix', debt: 'Liabilities', cash: 'Cash', data: 'Data', custody: 'Custody', tax: 'Tax', spending: 'Spending' },
   portfolioLead: 'Everything with a market price: Bitcoin and broker positions.',
   colName: 'Instrument',
   colWhere: 'Where',
@@ -408,7 +416,7 @@ const EN: S = {
     ['Spending', 'Tell me about any expense above 500 €'],
   ],
   remove: 'Remove',
-  tabsPortfolio: ['Overview', 'Accounts', 'Assets', 'Debts'],
+  tabsPortfolio: ['Overview', 'Accounts', 'Assets', 'Liabilities'],
   addAssetType: 'Add an asset',
   assetTypes: [
     ['Exchanges and brokers', 'Kraken, XTB, IBKR, Trading 212 (CSV export)'],
@@ -424,12 +432,12 @@ const EN: S = {
   addGoal: 'Add goal',
   goalName: 'Name',
   goalTarget: 'Target',
-  goalKinds: { net_worth: 'Net worth (€)', btc: 'Bitcoin (BTC)', cash: 'Cash (€)', debt_free: 'Pay off debts' },
+  goalKinds: { net_worth: 'Net worth (€)', btc: 'Bitcoin (BTC)', cash: 'Cash (€)', debt_free: 'Pay off liabilities' },
   goalDone: 'Done',
   goalOf: 'of',
   setupTitle: (p: number) => `Setup is ${p}% complete`,
   setupLead: 'These steps show the app at its best.',
-  setupSteps: ['Load an exchange or broker export', 'Add another asset or debt', 'Ask your CFO', 'Set a Radar rule', 'Set your first goal', 'Save your data encrypted'],
+  setupSteps: ['Load an exchange or broker export', 'Add another asset or liability', 'Ask your CFO', 'Set a Radar rule', 'Set your first goal', 'Save your data encrypted'],
   chartTitle: 'Your Bitcoin over time',
   chartValue: 'Value',
   chartInvested: 'Put in',
@@ -464,7 +472,7 @@ const EN: S = {
     'Stocks and ETFs: the app has no checked rules for securities yet, so they are left out.',
   ],
   taxSources: 'Sources',
-  taxSourceLabels: ['Slovak tax office: 2026 tax rates', 'Slovak tax office: income from selling crypto-assets', 'Slovak tax office: filing duty for 2026', 'VšZP: changes from 1 Jan 2026 (16 %)'],
+  taxSourceLabels: ['Slovak tax office: 2026 tax rates', 'Slovak tax office: income from selling crypto-assets', 'Slovak tax office: filing duty for 2026', 'Všeobecná zdravotná poisťovňa (Slovak health insurer): changes from 1 January 2026 (16%)'],
   taxWithheld: 'Tax withheld on dividends at brokers',
   cashflowTitle: 'Income and spending',
   cashIncome: 'Income',
@@ -506,13 +514,13 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'fees_brokers':
       return { title: sk ? `Poplatky u brokerov: ${eur(v.eur, 2)}.` : `Broker fees: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet z vašich exportov za obdobia, ktoré pokrývajú.' : 'Total from your exports over the periods they cover.' }
     case 'concentration':
-      return { title: sk ? `${v.symbol} tvorí ${pct(v.pct)} vášho majetku.` : `${v.symbol} is ${pct(v.pct)} of your assets.`, why: sk ? 'Najväčšia pozícia prekročila prah, ktorý ste nastavili.' : 'Your largest holding crossed the threshold you set.' }
+      return { title: sk ? `${v.symbol} tvorí ${pct(v.pct, 1)} vášho majetku.` : `${v.symbol} is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Najväčšia pozícia prekročila prah, ktorý ste nastavili.' : 'Your largest holding crossed the threshold you set.' }
     case 'real_estate':
-      return { title: sk ? `Nehnuteľnosti tvoria ${pct(v.pct)} vášho majetku.` : `Property is ${pct(v.pct)} of your assets.`, why: sk ? 'Viac ako polovica majetku je v jednej triede.' : 'More than half of your assets are in one class.' }
+      return { title: sk ? `Nehnuteľnosti tvoria ${pct(v.pct, 1)} vášho majetku.` : `Property is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Viac ako polovica majetku je v jednej triede.' : 'More than half of your assets are in one class.' }
     case 'debt_ratio':
-      return { title: sk ? `Záväzky ${eur(v.eur)} zodpovedajú ${pct(v.pct)} vášho majetku.` : `Debts of ${eur(v.eur)} equal ${pct(v.pct)} of your assets.`, why: sk ? 'Počítané zo záväzkov, ktoré ste zadali.' : 'From the debts you entered.' }
+      return { title: sk ? `Záväzky ${eur(v.eur)} zodpovedajú ${pct(v.pct, 1)} vášho majetku.` : `Liabilities of ${eur(v.eur)} equal ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Počítané zo záväzkov, ktoré ste zadali.' : 'From the liabilities you entered.' }
     case 'cash_share':
-      return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct)} of your assets.`, why: sk ? 'Podiel hotovosti prekročil prah, ktorý ste nastavili.' : 'The cash share crossed the threshold you set.' }
+      return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Podiel hotovosti prekročil prah, ktorý ste nastavili.' : 'The cash share crossed the threshold you set.' }
     case 'own_wallet':
       return { title: sk ? `Bitcoin ste ${v.n}× vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':
