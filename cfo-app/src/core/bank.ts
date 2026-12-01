@@ -34,6 +34,8 @@ export interface BankAccount {
   period?: string
   /** Set when the account comes from the bank connection, not from a CSV. */
   link?: BankLink
+  /** Portfolio it belongs to. Missing = the main one. */
+  portfolioId?: string
 }
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

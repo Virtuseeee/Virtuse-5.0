@@ -10,6 +10,7 @@ import type { Rule } from './rules'
 import type { Snapshot } from './history'
 import type { BankAccount } from './bank'
 import type { Chat } from './chat'
+import type { Portfolio } from './portfolios'
 
 export type AssetClass =
   | 'bitcoin'
@@ -82,6 +83,8 @@ export interface ManualAsset {
   boughtOn?: string
   /** Free details from the form (property type, city, custody, …). Never uploaded. */
   detail?: Record<string, string>
+  /** Portfolio it belongs to. Missing = the main one. */
+  portfolioId?: string
 }
 
 export type DebtType = 'credit_card' | 'mortgage_loan' | 'other'
@@ -96,6 +99,7 @@ export interface Liability {
   ratePct?: number
   monthlyEur?: number
   detail?: Record<string, string>
+  portfolioId?: string
 }
 
 /** Everything the app knows about one person. Kept only on the device. */
@@ -121,6 +125,8 @@ export interface Profile {
   chats?: Chat[]
   /** Price-file instrument ids the user follows on the dashboard. */
   watchlist?: string[]
+  /** Portfolios (a person or an entity). Missing = one main portfolio. */
+  portfolios?: Portfolio[]
 }
 
 export function emptyProfile(label = ''): Profile {

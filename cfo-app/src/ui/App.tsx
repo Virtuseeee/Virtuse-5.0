@@ -12,6 +12,9 @@ import { AskPage, DataPage, GoalsPage, TaxPage, RadarPage, ResearchPage, Transac
 import { DashboardPage } from './dashboard'
 import { PortfolioPage } from './portfolio'
 import { VaultPage } from './vault'
+import { MAIN, portfolios, scopeProfile, type Scope } from '../core/portfolios'
+import { vaultExists } from '../core/docs'
+import { PortfolioDialog, PortfolioSelect, pfName } from './portfolios'
 import { AddDialog, type AddTarget } from './add-asset'
 import { RoadmapDialog, SupportDialog } from './support'
 import { ux } from './strings-ux'
@@ -72,9 +75,18 @@ export function App() {
   const setBankNote = (fn: (t: AppText) => string) => setBankNoteFn(() => fn)
   // Accounts connected in this visit; merged into the vault when it is opened afterwards.
   const linkedRef = useRef<BankAccount[]>([])
-  const profile = mode === 'demo' ? demo : own
+  const full = mode === 'demo' ? demo : own
+  const [scopeRaw, setScope] = useState<Scope>('all')
+  const pfs = portfolios(full)
+  const scope: Scope = scopeRaw !== 'all' && pfs.length > 1 && pfs.some((x) => x.id === scopeRaw) ? scopeRaw : 'all'
+  const [pfDialog, setPfDialog] = useState<{ editId?: string } | null>(null)
+  const [hasDocs, setHasDocs] = useState(false)
+  const [wrote, setWrote] = useState(() => { try { return localStorage.getItem('vcfo-wrote') === '1' } catch { return false } })
+  // What every page sees: all portfolios together, or the one that is selected.
+  const profile = useMemo(() => scopeProfile(full, scope), [full, scope])
   const setProfile = (fn: (p: Profile) => Profile) => (mode === 'demo' ? setDemo(fn) : setOwn(fn))
   const o = useMemo(() => overview(profile, price, BOOK), [profile, price])
+  const oAll = useMemo(() => (profile === full ? o : overview(full, price, BOOK)), [profile, full, o, price])
   const radar = useMemo(() => radarItems(profile, price, BOOK, { ...prefs, today: new Date().toISOString().slice(0, 10) }), [profile, price, prefs])
   const watchCount = radar.filter((r) => r.level === 'watch').length
 
@@ -117,13 +129,13 @@ export function App() {
   }, [])
   // One net-worth snapshot a day for own data, kept in the profile (encrypted with it).
   useEffect(() => {
-    if (mode !== 'own' || o.assetsEur <= 0) return
-    const snap = { date: new Date().toISOString().slice(0, 10), netWorthEur: Math.round(o.netWorthEur), assetsEur: Math.round(o.assetsEur), liabilitiesEur: Math.round(o.liabilitiesEur) }
+    if (mode !== 'own' || oAll.assetsEur <= 0) return
+    const snap = { date: new Date().toISOString().slice(0, 10), netWorthEur: Math.round(oAll.netWorthEur), assetsEur: Math.round(oAll.assetsEur), liabilitiesEur: Math.round(oAll.liabilitiesEur) }
     setOwn((p) => {
       const next = upsertSnapshot(p.snapshots, snap)
       return next === p.snapshots ? p : { ...p, snapshots: next }
     })
-  }, [mode, o.netWorthEur, o.assetsEur, o.liabilitiesEur])
+  }, [mode, oAll.netWorthEur, oAll.assetsEur, oAll.liabilitiesEur])
   // Cursor spotlight on cards, as on virtuse.com (site-v2.js): .pm only once the pointer really moved.
   useEffect(() => {
     let raf = 0
@@ -164,6 +176,19 @@ export function App() {
   }
 
   const ctx = { lang, profile, price, o, radar, go, mode, setProfile }
+  const pfCtx = { full, scope, setScope, newPortfolio: () => setPfDialog({}), editPortfolio: (id: string) => setPfDialog({ editId: id }) }
+  const openSupport = () => {
+    setMenuOpen(false)
+    setDialog('support')
+    setWrote(true)
+    try { localStorage.setItem('vcfo-wrote', '1') } catch { /* storage blocked */ }
+  }
+  // A document vault on this device counts as "uploaded a document" in the setup list.
+  useEffect(() => {
+    let live = true
+    vaultExists().then((x) => { if (live) setHasDocs(x) }).catch(() => {})
+    return () => { live = false }
+  }, [page])
   const openAdd = (t: AddTarget) => { setMenuOpen(false); setAddTarget(t) }
   const openPortfolio = (tab: number) => { setPortTab(tab); go('portfolio') }
   useEffect(() => {
@@ -182,6 +207,9 @@ export function App() {
           </div>
           <button className="icon close-menu" onClick={() => setMenuOpen(false)} aria-label={a.close}>×</button>
         </div>
+        <div className="side-pf">
+          <PortfolioSelect lang={lang} profile={full} value={scope} onChange={setScope} onNew={() => { setMenuOpen(false); setPfDialog({}) }} all />
+        </div>
         <nav>
           {PAGES.map((p) => (
             <a key={p} href={`#${p}`} className={`acc-${PAGE_ACC[p]} ${p === page ? 'on' : ''}`} onClick={(e) => { e.preventDefault(); go(p) }}>
@@ -192,7 +220,7 @@ export function App() {
           ))}
         </nav>
         <div className="side-extra">
-          <button className="side-btn" onClick={() => { setMenuOpen(false); setDialog('support') }}>
+          <button className="side-btn" onClick={openSupport}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6" /></svg>
             <span>{u.support}</span>
           </button>
@@ -223,11 +251,14 @@ export function App() {
           <span className="brand"><span className="logo">Virtuse</span> <span className="muted">CFO</span></span>
           <span className="tag">{mode === 'demo' ? a.demoChip : a.ownChip}</span>
         </header>
-        {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={{ vault: vaultSaved }} openAdd={openAdd} openPortfolio={openPortfolio} />}
+        {scope !== 'all' && (
+          <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
+        )}
+        {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={{ vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
         {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} />}
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
-        {page === 'portfolio' && <PortfolioPage {...ctx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
+        {page === 'portfolio' && <PortfolioPage {...ctx} {...pfCtx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
         {page === 'vault' && <VaultPage lang={lang} />}
         {page === 'transactions' && <TransactionsPage {...ctx} />}
         {page === 'tax' && <TaxPage {...ctx} />}
@@ -255,14 +286,16 @@ export function App() {
         <AddDialog
           key={`${addTarget.side}${addTarget.type ?? ''}${addTarget.editId ?? ''}`}
           lang={lang}
-          profile={profile}
+          profile={full}
           setProfile={setProfile}
+          scope={scope}
           target={addTarget}
           demo={mode === 'demo'}
           go={go}
           onClose={(note) => { setAddTarget(null); if (note) setToast(note) }}
         />
       )}
+      {pfDialog && <PortfolioDialog lang={lang} profile={full} setProfile={setProfile} editId={pfDialog.editId} onClose={(made) => { setPfDialog(null); if (made && !pfDialog.editId) { setScope(made.id); setToast(u.pf.created(made.name)) } }} />}
       {dialog === 'support' && <SupportDialog lang={lang} onClose={() => setDialog(null)} />}
       {dialog === 'roadmap' && <RoadmapDialog lang={lang} onClose={() => setDialog(null)} />}
       {toast && <div className="toast" role="status">{toast}</div>}

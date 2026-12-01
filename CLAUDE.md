@@ -40,6 +40,13 @@ not know; it records why things are the way they are. Do not paste session logs 
     news from Brief Pulse (`/pulse.json` on the production Worker; the dev server proxies it,
     because the Worker allows only virtuse.com origins), document vault (`vault.tsx`,
     `src/core/docs.ts`), Radar with the hub's "What we promise" cubes (`cubes.tsx`).
+  - Portfolios (2026-12-01, `src/core/portfolios.ts`, `src/ui/portfolios.tsx`): a person or an
+    entity (company); every hand-entered item, bank and broker has an optional `portfolioId`,
+    missing = the main portfolio. Imported Kraken trades and `extraBtc` always belong to the main
+    one. The sidebar selector scopes every page (`scopeProfile`); daily snapshots stay for all
+    portfolios together. "Add account" (bank type) shows the sources + Manual; the empty
+    dashboard blurs sample tiles and the Assets / Liabilities cards (made-up figures, `aria-hidden`).
+    Ask page opens on the greeting; the setup list has 8 steps with their own actions.
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.

@@ -162,7 +162,9 @@ export function toBankAccount(session: SessionInfo, acc: LinkedAccountInfo, data
 /** Replaces accounts with the same id and keeps the rest. */
 export function mergeBanks(current: BankAccount[] | undefined, incoming: BankAccount[]): BankAccount[] {
   const ids = new Set(incoming.map((a) => a.id))
-  return [...(current ?? []).filter((a) => !ids.has(a.id)), ...incoming]
+  const kept = new Map((current ?? []).map((a) => [a.id, a.portfolioId]))
+  // A refreshed account stays in the portfolio the user put it in.
+  return [...(current ?? []).filter((a) => !ids.has(a.id)), ...incoming.map((a) => (kept.get(a.id) && !a.portfolioId ? { ...a, portfolioId: kept.get(a.id) } : a))]
 }
 
 export const isEur = (acc: LinkedAccountInfo) => !acc.currency || acc.currency === 'EUR'
