@@ -47,7 +47,7 @@ const cover = (i: Issue) => {
 }
 
 /** BTC/EUR daily closes for 90 days from CoinGecko, one request per 10 minutes. */
-function useBtc90(): number[] | null {
+export function useBtc90(): number[] | null {
   const [c, setC] = useState<number[] | null>(null)
   useEffect(() => {
     const KEY = 'vcfo-btceur90'
@@ -68,6 +68,44 @@ function useBtc90(): number[] | null {
     return () => { live = false }
   }, [])
   return c
+}
+
+/** Virtuse Brief Pulse: today's Bitcoin and macro headlines (the same public feed as the Brief page). */
+export interface PulseItem { title: string; title_sk?: string; excerpt?: string; excerpt_sk?: string; source: string; tag?: string; url: string; published?: string }
+export interface Pulse { updated: string; items: PulseItem[]; what_moved?: string; what_moved_sk?: string }
+
+const PULSE_URL = 'https://virtuse-newsletter.virtuse-ai.workers.dev/pulse.json'
+let pulseCache: Promise<Pulse | null> | null = null
+
+export function loadPulse(): Promise<Pulse | null> {
+  // The Worker allows virtuse.com origins only; the dev server proxies /pulse.json.
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+  pulseCache ??= fetch(local ? '/pulse.json' : PULSE_URL)
+    .then((r) => {
+      if (!r.ok) throw new Error(String(r.status))
+      return r.json()
+    })
+    .then((d: Pulse & { archive?: { items?: PulseItem[] } }) => {
+      const ok = (x: PulseItem) => x && typeof x.title === 'string' && /^https:\/\//.test(x.url ?? '')
+      const items = [...(d.items ?? []), ...(d.archive?.items ?? [])].filter(ok)
+      return items.length ? { updated: d.updated, items, what_moved: d.what_moved, what_moved_sk: d.what_moved_sk } : null
+    })
+    .catch(() => {
+      pulseCache = null
+      return null
+    })
+  return pulseCache
+}
+
+/** undefined while loading, null when the feed is not available. */
+export function usePulse(): Pulse | null | undefined {
+  const [p, setP] = useState<Pulse | null | undefined>(undefined)
+  useEffect(() => {
+    let live = true
+    loadPulse().then((x) => { if (live) setP(x) })
+    return () => { live = false }
+  }, [])
+  return p
 }
 
 export function Spark({ values, color = 'var(--c)', h = 56, fill = true }: { values: number[]; color?: string; h?: number; fill?: boolean }) {

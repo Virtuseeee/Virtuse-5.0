@@ -13,7 +13,7 @@ import { assetCategories, debtCategories, manualBtc, manualType } from '../core/
 import { toEur } from '../core/prices'
 import { bandTax, SK_HEALTH_RATE, skTaxYears } from '../core/tax-sk'
 import type { AddTarget } from './add-asset'
-import { Spark, issueUrl, newsUrl, useIssues } from './brief'
+import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
 import { Fact, BOOK } from './parts'
 import { HistoryCard, RadarRow, SetupCard, dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
@@ -23,7 +23,7 @@ import { ux } from './strings-ux'
 type Period = '1d' | '1m' | '1y' | 'all'
 export type WidgetId = 'setup' | 'radar' | 'ask' | 'assets' | 'debts' | 'tax' | 'movers' | 'market' | 'news' | 'recent' | 'upcoming' | 'runway' | 'spending' | 'watchlist' | 'history' | 'bitcoin'
 const ALL: WidgetId[] = ['setup', 'radar', 'ask', 'assets', 'debts', 'tax', 'movers', 'market', 'news', 'recent', 'upcoming', 'runway', 'spending', 'watchlist', 'history', 'bitcoin']
-const WIDE: WidgetId[] = ['history']
+const WIDE: WidgetId[] = ['setup', 'radar', 'history']
 const ACC: Record<WidgetId, string> = { setup: 'yellow', radar: 'pink', ask: 'purple', assets: 'orange', debts: 'indigo', tax: 'blue', movers: 'green', market: 'blue', news: 'orange', recent: 'teal', upcoming: 'yellow', runway: 'teal', spending: 'pink', watchlist: 'green', history: 'orange', bitcoin: 'orange' }
 const MARKET = ['BTC', 'SXR8', 'VWCE', 'IWDA', 'EQQQ', 'EIMI']
 const KEY = 'vcfo-dash'
@@ -80,7 +80,17 @@ export function DashboardPage(props: DashCtx) {
   }
   const hasData = o.assetsEur > 0 || o.liabilitiesEur > 0
 
-  const visible = layout.order.filter((w) => !layout.hidden.includes(w) && !(w === 'setup' && mode !== 'own'))
+  const setupDone = [profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0, profile.manualAssets.length > 0 || profile.liabilities.length > 0, (profile.chats ?? []).length > 0, (profile.rules ?? []).length > 0, (profile.goals ?? []).length > 0, props.setup.vault]
+  const empty = (w: WidgetId) => (w === 'setup' && (mode !== 'own' || setupDone.every(Boolean))) || (w === 'bitcoin' && o.bitcoin.btc <= 0)
+  const visible = layout.order.filter((w) => !layout.hidden.includes(w) && !empty(w))
+  // Two equal columns like CFO Silvia: cards pair up, and one left alone takes the full row.
+  const full = new Set<WidgetId>()
+  let open: WidgetId | null = null
+  for (const w of visible) {
+    if (WIDE.includes(w)) { full.add(w); if (open) full.add(open); open = null } else if (open) open = null
+    else open = w
+  }
+  if (open) full.add(open)
   return (
     <>
       <header className="dash-bar">
@@ -114,8 +124,7 @@ export function DashboardPage(props: DashCtx) {
 
       <section className="dash2">
         {visible.map((w) => {
-          const body = <Widget id={w} {...props} rows={rows} cats={cats} cash={cash} />
-          return body ? <div key={w} className={`w ${WIDE.includes(w) ? 'wide' : ''} acc-${ACC[w]}`}>{body}</div> : null
+          return <div key={w} className={`w ${full.has(w) ? 'wide' : ''} ${full.has(w) ? 'auto' : ''} acc-${ACC[w]}`}><Widget id={w} {...props} rows={rows} cats={cats} cash={cash} /></div>
         })}
       </section>
       <footer className="foot">{strings(lang).foot}</footer>
@@ -222,18 +231,8 @@ function Widget(p: WProps) {
         </section>
       )
     }
-    case 'market': {
-      const list = MARKET.map((id) => BOOK.prices.instruments.find((i) => i.id === id)).filter((x): x is NonNullable<typeof x> => !!x)
-      return (
-        <section className="card">
-          <h2>{u.widgets.market}</h2>
-          <ul className="items market">{list.map((i) => (
-            <li key={i.id}><span><b>{i.id === 'SXR8' ? 'S&P 500' : i.id === 'EQQQ' ? 'Nasdaq-100' : i.id}</b><small className="basis">{i.name}</small></span><em>{F.money(i.price, i.currency, lang)}</em><b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}</b></li>
-          ))}</ul>
-          <p className="muted small">{u.marketUpdated(F.date(list[0]?.date ?? BOOK.fx.date, lang))}</p>
-        </section>
-      )
-    }
+    case 'market':
+      return <MarketCard lang={lang} />
     case 'news':
       return <NewsCard lang={lang} />
     case 'recent':
@@ -327,19 +326,70 @@ function TaxImpact({ lang, o, profile, price }: WProps) {
   )
 }
 
-function NewsCard({ lang }: { lang: Lang }) {
+function ago(iso: string | undefined, lang: Lang): string {
+  if (!iso) return ''
+  const h = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 3_600_000))
+  if (h < 1) return lang === 'sk' ? 'práve teraz' : 'just now'
+  if (h < 24) return lang === 'sk' ? `pred ${h} h` : `${h} h ago`
+  const d = Math.round(h / 24)
+  return lang === 'sk' ? `pred ${d} d` : `${d} d ago`
+}
+
+function MarketCard({ lang }: { lang: Lang }) {
   const u = ux(lang)
-  const list = useIssues(lang)
+  const btc = useBtc90()
+  const pulse = usePulse()
+  const list = MARKET.filter((id) => id !== 'BTC').map((id) => BOOK.prices.instruments.find((i) => i.id === id)).filter((x): x is NonNullable<typeof x> => !!x).slice(0, 3)
+  const spans: [string, number][] = [['1D', 2], ['30D', 31], ['90D', 91]]
+  const moved = lang === 'sk' ? pulse?.what_moved_sk ?? pulse?.what_moved : pulse?.what_moved
   return (
     <section className="card">
-      <h2>{u.widgets.news}</h2>
+      <h2>{u.widgets.market}</h2>
+      {btc && (
+        <>
+          <div className="lrow"><span className="k">BTC / EUR</span><b>{F.eur(btc[btc.length - 1], lang)}</b></div>
+          <div className="mk-tiles">
+            {spans.map(([label, n]) => {
+              const cut = btc.slice(-Math.min(n, btc.length))
+              const chg = (cut[cut.length - 1] / cut[0] - 1) * 100
+              return (
+                <div key={label}>
+                  <span className="k">{label}</span><em className={dayClass(chg)}>{chg >= 0 ? '↑' : '↓'} {F.pct(Math.abs(chg), lang, 2)}</em>
+                  <Spark values={cut.length > 2 ? cut : btc.slice(-8)} h={34} fill={false} color={chg >= 0 ? 'var(--green)' : 'var(--red)'} />
+                </div>
+              )
+            })}
+          </div>
+        </>
+      )}
+      {moved && <p className="mk-text">{moved}</p>}
+      <ul className="items market">{list.map((i) => (
+        <li key={i.id}><span><b>{i.id === 'SXR8' ? 'S&P 500' : i.id === 'EQQQ' ? 'Nasdaq-100' : i.id}</b><small className="basis">{i.name}</small></span><em>{F.money(i.price, i.currency, lang)}</em><b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}</b></li>
+      ))}</ul>
+      <p className="muted small">{u.marketUpdated(F.date(list[0]?.date ?? BOOK.fx.date, lang))}{pulse ? ` · Virtuse Brief Pulse ${ago(pulse.updated, lang)}` : ''}</p>
+    </section>
+  )
+}
+
+function NewsCard({ lang }: { lang: Lang }) {
+  const u = ux(lang)
+  const pulse = usePulse()
+  const issues = useIssues(lang)
+  const latest = issues?.[0]
+  return (
+    <section className="card">
+      <div className="card-head"><h2>{u.widgets.news}</h2><a className="link-a" href={newsUrl(lang, '#pulse')} target="_blank" rel="noopener">{u.newsAll}</a></div>
       <p className="muted small">{u.newsSub}</p>
-      {list === null ? <p className="muted small">…</p> : list.length === 0 ? <p className="muted small">{u.newsNone}</p> : (
-        <ul className="news">{list.slice(0, 4).map((i) => (
+      {pulse === undefined ? <p className="muted small">…</p> : pulse ? (
+        <ul className="news">{pulse.items.slice(0, 3).map((i) => (
+          <li key={i.url}><a href={i.url} target="_blank" rel="noopener noreferrer"><span>{lang === 'sk' ? i.title_sk ?? i.title : i.title}</span><small>{i.source}{i.tag ? ` · ${i.tag}` : ''}{i.published ? ` · ${ago(i.published, lang)}` : ''}</small></a></li>
+        ))}</ul>
+      ) : issues && issues.length > 0 ? (
+        <ul className="news">{issues.slice(0, 4).map((i) => (
           <li key={i.slug}><a href={issueUrl(i, lang)} target="_blank" rel="noopener"><span>{i.title}</span><small>Virtuse Brief · {F.date(i.date, lang)}</small></a></li>
         ))}</ul>
-      )}
-      <a className="link-a" href={newsUrl(lang)} target="_blank" rel="noopener">{u.newsAll}</a>
+      ) : <p className="muted small">{u.newsNone}</p>}
+      {pulse && latest && <a className="brief-line" href={issueUrl(latest, lang)} target="_blank" rel="noopener"><span className="k">{u.briefLatest(F.date(latest.date, lang), latest.read_min ?? 3)}</span><b>{latest.title}</b></a>}
     </section>
   )
 }

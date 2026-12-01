@@ -48,7 +48,7 @@ export function PortfolioPage(p: PCtx) {
   return (
     <>
       <header className="page-head">
-        <div><p className="eyebrow"><i />{a.nav.portfolio}</p><h1>{u.portfolios}</h1></div>
+        <div><h1>{u.portfolios}</h1><p className="lead">{a.titles.portfolio}</p></div>
         <button className="ghost" onClick={() => go('data')}>{u.manage}</button>
       </header>
       <div className="tabs-line" role="tablist">
