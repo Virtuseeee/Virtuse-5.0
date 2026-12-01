@@ -115,6 +115,9 @@ const LINKS = {
     bitcoinData: ['bitcoin-data.html', 'Bitcoin Data', 'Price, fees and network data, live.'],
     custody: ['secure.html', 'Bitcoin custody compared', 'Hardware wallets, multisig and custody partners side by side.'],
     verdict: ['verdict.html', 'Virtuse Verdict', 'Check for free what you left out of your decision. The CFO then tracks fees and risks.'],
+    // Internal linking, 29 Nov 2026 (the 'charts' topic below)
+    asset: ['asset-returns.html', 'Asset class returns', 'Bitcoin against stocks, bonds and gold, year by year.'],
+    glossary: ['bitcoin-glossary/', 'Bitcoin glossary', 'Plain definitions, EU rules, tax and macro, with sources.'],
   },
   sk: {
     taxGuide: ['sk/bitcoin-dane/', 'Dane z Bitcoinu v 13 krajinách EÚ', 'Sadzby, doba držania a podanie priznania podľa krajiny.'],
@@ -138,6 +141,7 @@ const LINKS = {
     asset: ['sk/asset-returns.html', 'Výnosy tried aktív', 'Bitcoin vedľa akcií, dlhopisov a zlata, rok po roku.'],
     ma200: ['sk/ma-200w.html', '200-týždňový kĺzavý priemer Bitcoinu', 'Dlhodobá priemerná cena Bitcoinu, aktualizovaná každý deň.'],
     bitcoinData: ['sk/bitcoin-data.html', 'Bitcoin dáta', 'Cena, poplatky a dáta siete naživo.'],
+    glossary: ['sk/bitcoin-slovnik/', 'Bitcoin slovník', 'Pojmy zrozumiteľne, pravidlá EÚ, dane a makro, so zdrojmi.'],
   },
   ru: {
     taxGuide: ['ru/bitcoin-nalogi/', 'Налоги на Биткоин в 13 странах ЕС', 'Ставки, срок владения и порядок подачи по странам.'],
@@ -182,6 +186,12 @@ const TOPICS = [
   { id: 'gold', links: ['gold'], titleOnly: true, extra: true,
     words: ['gold', 'silver', 'commodity', 'commodities', 'precious metal', 'precious metals', 'zlat*', 'striebr*', 'komodit*',
       'золот*', 'серебр*', 'сырьев*', 'сырь*'] },
+  // charts: returns, drawdowns and long-term charts (internal linking, 29 Nov 2026). EN and SK keys only;
+  // relatedHtml skips keys a language does not have (RU). No bare 'november' or 'crash' (too many false hits).
+  { id: 'charts', links: ['monthly', 'rainbow', 'glossary'],
+    words: ['rainbow', 'drawdown', 'drawdowns', 'bottomed', 'lowest since', 'cycle low*', 'monthly return*', 'heatmap', 'heat map', 'asset class', '200-week', '200 week',
+      'dúhov*', 'mesačné výnos*', 'mesačných výnos*', 'mesačný výnos*', 'tried aktív', 'tepelnej map*', 'tepelná map*', 'tepelnú map*',
+      '200-týžd*', 'prepad*'] },
   { id: 'buy', links: ['stacking', 'feeIndex', 'buy'],
     words: ['buy', 'buying', 'dca', 'dollar-cost', 'stacking', 'stack sats', 'accumulat*', 'exchange', 'exchanges', 'kúp*', 'nakup*',
       'nákup*', 'sporen*', 'купи*', 'покуп*', 'накоплен*', 'бирж*',
@@ -231,7 +241,7 @@ function baseKeys(info) {
 
 export function relatedHtml(lang, keys, root) {
   const L = LINKS[lang], S = STRINGS[lang];
-  const items = keys.map((k) => {
+  const items = keys.filter((k) => L[k]).map((k) => {
     const [href, title, dek] = L[k];
     return `            <li><a href="${root}${href}"><span class="rl-title">${esc(title)}</span><span class="rl-dek">${esc(dek)}</span></a></li>`;
   });
@@ -481,8 +491,20 @@ export function localizeStatic(html, lang, root, deskId) {
       `<a class="btn" id="ovCta" href="${root}${L.dir}${DESK_HREF[deskId]}?utm_source=brief&amp;utm_medium=article&amp;utm_content=${deskId}">${esc(s[2])}`);
   }
   h = h.replace(/(<a class="ov-alt" id="ovAlt" href=")[^"]*/, (m, a) => `${a}${root}${L.concierge ? L.dir : ''}concierge.html?utm_source=concierge&amp;utm_medium=article`);
+  // Line of tool links under the Verdict card (internal linking, 2026-11-29): EN and SK only;
+  // other languages have no glossary page, so the line is dropped there.
+  h = h.replace(/\n *(<p class="ov-dek story-tools"[^>]*>)[\s\S]*?<\/p>/, (m, open) => {
+    const T = STORY_TOOLS[lang];
+    if (!T) return '';
+    return m.replace(/<p class="ov-dek story-tools"[^>]*>[\s\S]*?<\/p>/, () => open +
+      T.map(([href, label]) => `<a href="${root}${href}" style="text-decoration:underline;text-underline-offset:3px">${esc(label)}</a>`).join(' · ') + '</p>');
+  });
   return h;
 }
+const STORY_TOOLS = {
+  en: [['bitcoin-glossary/', 'Bitcoin glossary'], ['btc-monthly-returns.html', 'Bitcoin monthly returns'], ['rainbow-chart.html', 'Bitcoin Rainbow Chart']],
+  sk: [['sk/bitcoin-slovnik/', 'Bitcoin slovník'], ['sk/btc-monthly-returns.html', 'Mesačné výnosy Bitcoinu'], ['sk/rainbow-chart.html', 'Dúhový graf Bitcoinu']],
+};
 
 /** Header pieces and the end-of-story CFO card from article.html (rootified). */
 function syncChrome(h, template, root) {

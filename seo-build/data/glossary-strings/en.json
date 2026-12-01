@@ -41,7 +41,7 @@
   "related": [
     { "t": "Virtuse Brief", "d": "Everything that moves Bitcoin, in one place. Free." },
     { "t": "Verdict", "d": "Rate your Bitcoin decision in five minutes, free." },
-    { "t": "Tax & Inheritance Agent", "d": "Tax rules by country and an inheritance readiness check." },
+    { "t": "Bitcoin Rainbow Chart", "d": "A long-term log chart of the Bitcoin price in coloured bands." },
     { "t": "Bitcoin Data", "d": "Live price, network and the long-term charts." }
   ],
   "cats": {
@@ -87,7 +87,9 @@
     "bitcoin-etp": { "name": "Bitcoin ETP", "alt": ["ETN", "exchange-traded product"], "def": "An exchange-traded product that tracks the price of bitcoin and trades on a stock exchange. You hold a security, not bitcoin or keys.", "linkLabels": ["Buy Bitcoin"] },
     "treasury-company": { "name": "Bitcoin treasury company", "alt": ["corporate treasury"], "def": "A listed company that holds bitcoin on its balance sheet as a reserve asset.", "linkLabels": ["Treasury table", "Treasury"] },
     "fear-greed-index": { "name": "Fear & Greed Index", "alt": ["sentiment"], "def": "A sentiment gauge for bitcoin from 0 to 100: 0 means extreme fear, 100 extreme greed.", "linkLabels": ["Fear & Greed chart"] },
-    "200-week-ma": { "name": "200-week moving average", "alt": ["200 WMA", "moving average"], "def": "Bitcoin's average price over the last 200 weeks, a long-term trend line.", "linkLabels": ["200-week MA chart"] },
+    "200-week-ma": { "name": "200-week moving average", "alt": ["200 WMA", "moving average"], "def": "Bitcoin's average price over the last 200 weeks, a long-term trend line.", "linkLabels": ["200-week MA chart", "Bitcoin Rainbow Chart"] },
+    "rainbow-chart": { "name": "Bitcoin Rainbow Chart", "alt": ["rainbow chart", "log chart"], "def": "A long-term logarithmic chart of the Bitcoin price drawn in coloured bands, used to compare today's price with earlier cycles. The bands are a visual guide, not a forecast.", "linkLabels": ["Bitcoin Rainbow Chart"] },
+    "asset-class-returns": { "name": "Asset class returns", "alt": ["asset returns", "returns by asset class"], "def": "A year-by-year comparison of Bitcoin's return with stocks, bonds, gold and other asset classes, side by side.", "linkLabels": ["Asset class returns"] },
     "bitcoin-dominance": { "name": "Bitcoin dominance", "alt": ["dominance"], "def": "Bitcoin's share of the total market value of all crypto-assets.", "linkLabels": ["Dominance chart"] },
     "bitcoin-backed-loan": { "name": "Bitcoin-backed loan (LTV)", "alt": ["loan-to-value", "LTV", "collateral", "liquidation"], "def": "Borrowing against bitcoin instead of selling it. LTV (loan-to-value) is the loan as a share of the collateral; if the price falls far enough, the collateral can be sold off (liquidation).", "linkLabels": ["Loan Copilot", "Sell vs borrow"] },
     "mica": { "name": "MiCA", "alt": ["Markets in Crypto-Assets", "Regulation 2023/1114"], "def": "The EU's Markets in Crypto-Assets Regulation (EU) 2023/1114. Crypto-asset service providers need an EU authorisation; the national transition periods ended on 1 July 2026 at the latest.", "linkLabels": ["Buy Bitcoin", "Partner Finder"] },
