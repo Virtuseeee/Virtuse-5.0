@@ -9,6 +9,14 @@ export type Opt = [value: string, label: string]
 
 const SK = {
   add: 'Pridať',
+  rad: {
+    mine: 'Podľa vašich čísel',
+    mineLead: 'Pravidlá s prahmi vypočítanými z vášho dnešného majetku, hotovosti a výdavkov. Kliknutím pravidlo vytvoríte, prah potom môžete zmeniť.',
+    mineEmpty: 'Pridajte majetok alebo načítajte export a Radar navrhne pravidlá s vašimi číslami.',
+    groups: { portfolio: 'Portfólio', cash: 'Hotovosť a výdavky', bitcoin: 'Bitcoin' } as Record<string, string>,
+    titles: { move: 'Denný pohyb', share: 'Podiel na majetku', networth: 'Čistý majetok', cash: 'Hotovosť', expense: 'Veľký výdavok', fee: 'Poplatky' } as Record<string, string>,
+    has: 'Už máte',
+  },
   res: {
     history: 'História',
     lowTitle: 'Málo údajov',
@@ -364,6 +372,14 @@ const SK = {
 
 const EN: typeof SK = {
   add: 'Add',
+  rad: {
+    mine: 'From your numbers',
+    mineLead: 'Rules with thresholds worked out from your assets, cash and spending today. Click to create a rule; you can change the threshold afterwards.',
+    mineEmpty: 'Add assets or load an export and Radar will propose rules with your numbers.',
+    groups: { portfolio: 'Portfolio', cash: 'Cash and spending', bitcoin: 'Bitcoin' } as Record<string, string>,
+    titles: { move: 'Daily move', share: 'Share of assets', networth: 'Net worth', cash: 'Cash', expense: 'Large expense', fee: 'Fees' } as Record<string, string>,
+    has: 'You have it',
+  },
   res: {
     history: 'History',
     lowTitle: 'Low data warning',

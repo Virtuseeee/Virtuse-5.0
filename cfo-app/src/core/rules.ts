@@ -28,7 +28,8 @@ export interface RuleHit {
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 function numberIn(q: string): number | null {
-  const m = /(\d[\d\s.,]*)\s*(k|tis|000)?/.exec(q.replace(/(\d)\s(?=\d{3}\b)/g, '$1'))
+  // A digit inside a ticker (SXR8, 3M) is not the threshold.
+  const m = /(?<![a-z0-9])(\d[\d\s.,]*)\s*(k|tis|000)?/.exec(q.replace(/(\d)\s(?=\d{3}\b)/g, '$1'))
   if (!m) return null
   let n = Number(m[1].replace(/\s/g, '').replace(',', '.'))
   if (!Number.isFinite(n)) return null
@@ -39,9 +40,9 @@ function numberIn(q: string): number | null {
 /** Reads a sentence into a rule. Returns null when it is not understood. */
 export function parseRule(text: string, knownSymbols: string[]): Rule | null {
   const q = fold(text)
-  const n = numberIn(q)
-  if (n === null) return null
   const sym = knownSymbols.find((s) => new RegExp(`\\b${s.toLowerCase().replace('.', '\\.')}\\b`).test(q)) ?? (/\b(bitcoin|btc)\b/.test(q) ? 'BTC' : undefined)
+  const n = numberIn(sym && sym !== 'BTC' ? q.replace(sym.toLowerCase(), ' ') : q)
+  if (n === null) return null
   const base = { id: `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, text: text.trim() }
   if (/vydav|platb|expense|spend|payment/.test(q)) return { ...base, kind: 'expense_above', value: n }
   if (/poplat|fee/.test(q)) return { ...base, kind: 'btc_fee_above', value: n }
