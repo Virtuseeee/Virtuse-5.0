@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyProfile, type Profile } from '../src/core/model'
-import { itemCount, MAIN, portfolioOf, portfolios, removePortfolio, savePortfolio, scopeProfile } from '../src/core/portfolios'
+import { itemCount, itemsIn, MAIN, matches, moveItems, portfolioOf, portfolios, removePortfolio, savePortfolio, scopeProfile } from '../src/core/portfolios'
 
 const base = (): Profile => ({
   ...emptyProfile(),
@@ -52,5 +52,31 @@ describe('portfolios', () => {
     expect(p.manualAssets.every((a) => portfolioOf(a, p) === MAIN)).toBe(true)
     expect(p.liabilities[0].portfolioId).toBeUndefined()
     expect(removePortfolio(p, MAIN)).toBe(p)
+  })
+})
+
+describe('moving items between portfolios', () => {
+  it('lists what sits in a portfolio', () => {
+    const p = base()
+    expect(itemsIn(p, 'co').map((i) => i.key)).toEqual(['asset:b', 'liability:l'])
+    expect(itemsIn(p, MAIN).map((i) => i.key)).toEqual(['asset:a', 'asset:c'])
+  })
+  it('moves only the chosen items and keeps the totals of everything together', () => {
+    const p = base()
+    const q = moveItems(moveItems(p, ['asset:a'], 'co'), ['liability:l'], MAIN)
+    expect(itemsIn(q, 'co').map((i) => i.key)).toEqual(['asset:a', 'asset:b'])
+    expect(itemsIn(q, MAIN).map((i) => i.key)).toEqual(['asset:c', 'liability:l'])
+    expect(q.manualAssets.length + q.liabilities.length).toBe(p.manualAssets.length + p.liabilities.length)
+    expect(q.liabilities[0].portfolioId).toBeUndefined()
+  })
+  it('does nothing for a portfolio that does not exist', () => {
+    const p = base()
+    expect(moveItems(p, ['asset:a'], 'nope')).toBe(p)
+  })
+  it('searches without case and accents', () => {
+    expect(matches('ucet', 'Bežný účet')).toBe(true)
+    expect(matches(' TATRA ', undefined, 'Tatra banka')).toBe(true)
+    expect(matches('', 'anything')).toBe(true)
+    expect(matches('xtb', 'Kraken')).toBe(false)
   })
 })
