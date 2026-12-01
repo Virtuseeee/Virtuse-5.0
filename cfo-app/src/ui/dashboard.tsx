@@ -82,7 +82,7 @@ export function DashboardPage(props: DashCtx) {
   const hasData = o.assetsEur > 0 || o.liabilitiesEur > 0
 
   const steps = setupSteps(props)
-  const empty = (w: WidgetId) => (w === 'setup' && (mode !== 'own' || steps.every((x) => x.done))) || (w === 'bitcoin' && o.bitcoin.btc <= 0)
+  const empty = (w: WidgetId) => (w === 'setup' && steps.every((x) => x.done)) || (w === 'bitcoin' && o.bitcoin.btc <= 0)
   const visible = layout.order.filter((w) => !layout.hidden.includes(w) && !empty(w))
   // Two equal columns like CFO Silvia: cards pair up, and one left alone takes the full row.
   const full = new Set<WidgetId>()

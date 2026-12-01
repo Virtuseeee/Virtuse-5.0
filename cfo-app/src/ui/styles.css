@@ -874,3 +874,20 @@ button.sq:hover { background: var(--c); }
 .ro { display: block; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .two-flds { grid-template-columns: 1fr; } }
 .two-flds .fld { grid-column: auto; }
+
+/* ---- Setup list as a white card (CFO Silvia) ---- */
+.card.setup2 { background: #fff; color: #0d0f12; border-color: #fff; padding: 28px 30px; }
+.card.setup2::before { display: none; }
+.card.setup2.spot::after { display: none; }
+.card.setup2.spot.pm:hover { border-color: #fff; box-shadow: 0 18px 50px -28px rgba(255,255,255,.5); }
+.setup2 h2 { color: #0d0f12; font-size: 19px; }
+.setup2 h2::before { display: none; }
+.setup2 .muted { color: #4b5563; font-size: 15px; }
+.setup2 .ring { background: conic-gradient(#0d0f12 calc(var(--p) * 1%), #e5e7eb 0); width: 64px; height: 64px; }
+.setup2 .ring span { background: #fff; color: #0d0f12; width: 52px; height: 52px; }
+.setup2 ul { margin-top: 20px; }
+.setup2 .tick { background: none; border: 1.5px solid #0d0f12; color: #0d0f12; border-radius: 50%; display: grid; place-items: center; font-size: 15px; line-height: 1; }
+.setup2 li.done .tick { background: none; border-color: transparent; color: #0d0f12; font-size: 17px; }
+.setup2 li.done span:last-child { color: #6b7280; }
+.setup2 button.link.plain { color: #0d0f12; }
+.setup2 button.link.plain:hover { color: #0d0f12; text-decoration-thickness: 2px; }
