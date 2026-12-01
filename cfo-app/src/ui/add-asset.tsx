@@ -6,7 +6,9 @@ import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import type { DebtType, Liability, ManualAsset, ManualType, Profile } from '../core/model'
 import { classFor, DEBT_TYPES, debtType, kindFor, MANUAL_TYPES, manualInstrument, manualType } from '../core/manual'
+import { MAIN, portfolioOf, type Scope } from '../core/portfolios'
 import { BOOK } from './parts'
+import { PortfolioDialog, PortfolioSelect } from './portfolios'
 import { ux, type Opt } from './strings-ux'
 import type { Page } from './strings-app'
 
@@ -33,6 +35,7 @@ const I: Record<string, string> = {
   mortgage_loan: 'M3 20h18M4 6l5 6 4-3 7 8',
   debt_other: 'M3 14h4l4 2h5a2 2 0 0 0 0-4h-4M3 20h4l9-1 5-4M15 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
 }
+const SAFE = ['M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', 'M15 7a4 4 0 1 1-3.9 5H8v3H5v3H2v-3l7.1-7.1A4 4 0 0 1 15 7zM16 8h.01', 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', 'M9 4H5v16h4M14 8l4 4-4 4M9 12h9']
 export const typeIcon = (side: Side, t: string) => I[side === 'liability' && t === 'other' ? 'debt_other' : t]
 
 export function Icon({ d }: { d: string }) {
@@ -145,7 +148,7 @@ function debtToValues(l: Liability): Record<string, string> {
 let seq = 0
 const newId = (p: string) => `${p}${Date.now().toString(36)}${seq++}`
 
-function buildAsset(type: ManualType, v: Record<string, string>, fields: Field[], id: string): ManualAsset {
+function buildAsset(type: ManualType, v: Record<string, string>, fields: Field[], id: string, pf: string): ManualAsset {
   const detail: Record<string, string> = {}
   for (const fl of fields) if (!ASSET_CORE.includes(fl.key) && v[fl.key]) detail[fl.key] = v[fl.key]
   return {
@@ -161,18 +164,19 @@ function buildAsset(type: ManualType, v: Record<string, string>, fields: Field[]
     costEur: num(v.costEur),
     boughtOn: v.boughtOn || undefined,
     detail,
+    portfolioId: pf === MAIN ? undefined : pf,
   }
 }
 
-function buildDebt(type: DebtType, v: Record<string, string>, fields: Field[], id: string): Liability {
+function buildDebt(type: DebtType, v: Record<string, string>, fields: Field[], id: string, pf: string): Liability {
   const detail: Record<string, string> = {}
   for (const fl of fields) if (!DEBT_CORE.includes(fl.key) && v[fl.key]) detail[fl.key] = v[fl.key]
-  return { id, name: v.name.trim(), type, kind: kindFor(type, v.loanKind), balanceEur: num(v.balance) ?? 0, ratePct: num(v.ratePct), monthlyEur: num(v.monthlyEur), detail }
+  return { id, name: v.name.trim(), type, kind: kindFor(type, v.loanKind), balanceEur: num(v.balance) ?? 0, ratePct: num(v.ratePct), monthlyEur: num(v.monthlyEur), detail, portfolioId: pf === MAIN ? undefined : pf }
 }
 
 /* ------------------------------------------------------------- dialog */
 
-export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo }: { lang: Lang; profile: Profile; setProfile: (fn: (p: Profile) => Profile) => void; target: AddTarget; onClose: (note?: string) => void; go: (p: Page) => void; demo: boolean }) {
+export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo, scope }: { lang: Lang; profile: Profile; setProfile: (fn: (p: Profile) => Profile) => void; target: AddTarget; onClose: (note?: string) => void; go: (p: Page) => void; demo: boolean; scope: Scope }) {
   const u = ux(lang)
   const editAsset = target.editId ? profile.manualAssets.find((a) => a.id === target.editId) : undefined
   const editDebt = target.editId ? profile.liabilities.find((l) => l.id === target.editId) : undefined
@@ -182,6 +186,10 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
   const [bankStep, setBankStep] = useState(!target.editId && target.side === 'asset' && startType === 'bank')
   const [values, setValues] = useState<Record<string, string>>(() => (editAsset ? assetToValues(editAsset) : editDebt ? debtToValues(editDebt) : {}))
   const [err, setErr] = useState('')
+  const [pf, setPf] = useState<string>(() => (editAsset ? portfolioOf(editAsset, profile) : editDebt ? portfolioOf(editDebt, profile) : scope === 'all' ? MAIN : scope))
+  const [newPf, setNewPf] = useState(false)
+  // After "Manual" on the Add account step the bank type opens its form, not that step again.
+  const [byHand, setByHand] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -208,7 +216,7 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
     setValues({})
     setErr('')
     setType(t)
-    setBankStep(side === 'asset' && t === 'bank')
+    setBankStep(side === 'asset' && t === 'bank' && !byHand)
   }
   const back = () => { setType(undefined); setBankStep(false); setErr('') }
 
@@ -222,11 +230,11 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
     const bad = fields.some((fl) => fl.kind === 'num' && (values[fl.key] ?? '') !== '' && (num(values[fl.key]) === undefined || num(values[fl.key])! < 0))
     if (missing || bad) return setErr(u.required)
     if (side === 'asset') {
-      const item = buildAsset(type as ManualType, values, fields, editAsset?.id ?? newId('m'))
+      const item = buildAsset(type as ManualType, values, fields, editAsset?.id ?? newId('m'), pf)
       setProfile((p) => ({ ...p, manualAssets: editAsset ? p.manualAssets.map((a) => (a.id === item.id ? item : a)) : [...p.manualAssets, item] }))
       onClose(u.added(item.name))
     } else {
-      const item = buildDebt(type as DebtType, values, fields, editDebt?.id ?? newId('l'))
+      const item = buildDebt(type as DebtType, values, fields, editDebt?.id ?? newId('l'), pf)
       setProfile((p) => ({ ...p, liabilities: editDebt ? p.liabilities.map((l) => (l.id === item.id ? item : l)) : [...p.liabilities, item] }))
       onClose(u.added(item.name))
     }
@@ -237,7 +245,7 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
     onClose()
   }
 
-  const title = !type ? (side === 'asset' ? u.addAsset : u.addLiability) : bankStep ? u.types.bank[0] : `${target.editId ? u.edit : u.add}: ${typeLabel}`
+  const title = !type ? (side === 'asset' ? u.addAsset : u.addLiability) : bankStep ? u.acct.title : `${target.editId ? u.edit : u.add}: ${typeLabel}`
 
   return (
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
@@ -247,17 +255,30 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
           <button className="icon x" onClick={() => onClose()} aria-label={u.cancel}>×</button>
         </div>
         {demo && <p className="muted small">{u.demoNote}</p>}
+        {bankStep && <p className="muted">{u.acct.lead}</p>}
+        <PortfolioSelect lang={lang} profile={profile} value={pf} onChange={setPf} onNew={() => setNewPf(true)} label={u.pf.addTo} />
         {!type && <TypePicker lang={lang} side={side} setSide={(s) => { setSide(s); setType(undefined) }} onPick={pick} />}
         {type && bankStep && (
           <div className="bank-pick">
-            <p className="muted small">{u.bankChoice}</p>
-            {([['connect', u.bankConnect], ['import', u.bankImport], ['manual', u.bankManual]] as const).map(([k, [h, p]]) => (
-              <button key={k} type="button" className="ty-card wide" onClick={() => (k === 'manual' ? setBankStep(false) : (onClose(), go('data')))}>
-                <span><b>{h}</b><span>{p}</span></span>
-                <Icon d={k === 'connect' ? I.bank : k === 'import' ? 'M12 16V4M7 9l5-5 5 5M4 20h16' : 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4'} />
-              </button>
-            ))}
-            <div className="modal-foot"><button type="button" className="ghost" onClick={back}>{u.back}</button></div>
+            <ul className="safe">
+              {u.acct.safe.map((x, i) => <li key={x}><Icon d={SAFE[i]} />{x}</li>)}
+            </ul>
+            <button type="button" className="link" onClick={() => { onClose(); go('data') }}>{u.acct.more}</button>
+            <div className="src-grid">
+              {u.acct.sources.map(([k, h, p]) => (
+                <button key={k} type="button" className="src-card" onClick={() => { onClose(); go('data') }}>
+                  <span className={`src-logo s-${k}`} aria-hidden="true">{k === 'bank' ? <Icon d={I.bank} /> : k === 'csv' ? <Icon d="M12 16V4M7 9l5-5 5 5M4 20h16" /> : h.replace(/[^A-Z0-9]/g, '').slice(0, 2) || h.slice(0, 2)}</span>
+                  <b>{h}</b>
+                  <small>{p}</small>
+                </button>
+              ))}
+            </div>
+            <p className="or"><span>{u.acct.or}</span></p>
+            <button type="button" className="src-card manual" onClick={() => { setByHand(true); setType(undefined); setBankStep(false) }}>
+              <b>{u.acct.manual}</b>
+              <small>{u.acct.manualLead}</small>
+            </button>
+            <p className="muted small">{u.acct.note}</p>
           </div>
         )}
         {type && !bankStep && (
@@ -300,6 +321,7 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
           </form>
         )}
       </div>
+      {newPf && <PortfolioDialog lang={lang} profile={profile} setProfile={setProfile} onClose={(made) => { setNewPf(false); if (made) setPf(made.id) }} />}
     </div>
   )
 }

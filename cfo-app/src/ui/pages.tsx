@@ -151,32 +151,6 @@ export function RadarRow({ item, lang }: { item: RadarItem; lang: Lang }) {
   )
 }
 
-export function SetupCard({ lang, go, done }: { lang: Lang; go: (p: Page) => void; done: boolean[] }) {
-  const a = app(lang)
-  const pct = Math.round((done.filter(Boolean).length / done.length) * 100)
-  if (pct === 100) return null
-  const target: Page[] = ['data', 'data', 'ask', 'radar', 'goals', 'data']
-  return (
-    <section className="card setup acc-yellow">
-      <div className="setup-head">
-        <div>
-          <h2>{a.setupTitle(pct)}</h2>
-          <p className="muted small">{a.setupLead}</p>
-        </div>
-        <div className="ring" style={{ ['--p' as string]: pct }}><span>{pct} %</span></div>
-      </div>
-      <ul>
-        {a.setupSteps.map((step, i) => (
-          <li key={step} className={done[i] ? 'done' : ''}>
-            <span className="tick">{done[i] ? '✓' : '+'}</span>
-            {done[i] ? <span>{step}</span> : <button className="link plain" onClick={() => go(target[i])}>{step}</button>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 /* ------------------------------------------------------------- Composer (shared) */
 
 type ComposerMode = 'chat' | 'radar'
@@ -214,9 +188,13 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
   const chats = profile.chats ?? []
   const setChats = (fn: (c: Chat[]) => Chat[]) => setProfile((p) => ({ ...p, chats: fn(p.chats ?? []) }))
   const a = app(lang)
-  const [activeId, setActiveId] = useState<string | null>(chats[0]?.id ?? null)
+  // Opens on the greeting, as in CFO Silvia; a question sent from the dashboard opens its chat.
+  const [activeId, setActiveId] = useState<string | null>(null)
   const [mode, setMode] = useState<ComposerMode>(pendingMode)
   const [filter, setFilter] = useState('')
+  const [hist, setHist] = useState(true)
+  const [sTab, setSTab] = useState(0)
+  const ub = ux(lang).askBox
   const end = useRef<HTMLDivElement>(null)
   const active = chats.find((c) => c.id === activeId) ?? null
   const symbols = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur).map((r) => r.symbol), [profile, price, o.assetsEur])
@@ -276,57 +254,76 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, pe
   const shown = chats.filter((c) => !filter || c.title.toLowerCase().includes(filter.toLowerCase()))
 
   return (
-    <section className="ask-layout2">
-      <div className="chat2">
+    <section className={`ask-layout2 ${hist ? '' : 'no-hist'}`}>
+      <div className={`chat2 ${active ? '' : 'fresh'}`}>
         <div className="chat-top">
-          <div><p className="eyebrow"><i />{a.askTitle}</p><h1>{a.titles.ask}</h1></div>
-          <button className="ghost" onClick={() => setActiveId(null)}>+ {a.newChat}</button>
+          <p className="eyebrow"><i />{a.titles.ask}</p>
+          <div className="row">
+            {active && <button className="ghost" onClick={() => setActiveId(null)}>+ {a.newChat}</button>}
+            <button className="ghost" onClick={() => setHist((x) => !x)} aria-expanded={hist}>{hist ? ub.hideHistory : ub.showHistory}</button>
+          </div>
         </div>
-        <div className="msgs">
-          {!active && (
-            <div className="chat-empty">
-              <p>{a.askLead}</p>
-              <p className="muted">{a.askNote}</p>
-              <div className="chips">{SUGGESTED[lang].map((s) => <button key={s} className="chip" onClick={() => send(s, 'chat')}>{s}</button>)}</div>
-            </div>
-          )}
-          {active?.msgs.map((m, i) =>
-            m.role === 'user' ? (
-              <div key={i} className="msg user">{m.text}</div>
-            ) : (
-              <div key={i} className={`msg cfo ${m.answer?.kind}`}>
-                {m.answer?.kind === 'advice' && <span className="tag warn">{a.adviceTag}</span>}
-                {m.answer?.ai && <span className="tag ai" title={a.aiLabelLong}>{a.aiLabel}</span>}
-                {m.answer?.lines.map((l, j) => <p key={j}>{l}</p>)}
-                {!!m.answer?.sources.length && (
-                  <div className="sources">
-                    <span>{a.sources}:</span>
-                    {m.answer.sources.map((s) => <em key={s}>{m.answer?.ai ? a.aiSources[s] ?? s : s}</em>)}
-                  </div>
-                )}
+        {!active ? (
+          <div className="chat-hero">
+            <h1>{ub.hello(new Date().getHours())}</h1>
+            <Composer lang={lang} onSend={send} mode={mode} setMode={setMode} />
+            <div className="ask-sugg">
+              <div className="tabs-line" role="tablist">
+                <button role="tab" aria-selected={sTab === 0} className={sTab === 0 ? 'on' : ''} onClick={() => setSTab(0)}>{ub.suggested}</button>
+                <button role="tab" aria-selected={sTab === 1} className={sTab === 1 ? 'on' : ''} onClick={() => setSTab(1)}>{ub.recent}</button>
               </div>
-            ),
-          )}
-          <div ref={end} />
-        </div>
-        <Composer lang={lang} onSend={send} mode={mode} setMode={setMode} />
-        <p className="disclaimer">{a.disclaimer}</p>
-      </div>
-      <aside className="history">
-        <h2>{a.history}</h2>
-        <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={a.search} aria-label={a.search} />
-        {shown.length === 0 ? <p className="muted small">{a.noHistory}</p> : (
-          <ul>
-            {shown.map((c) => (
-              <li key={c.id} className={c.id === activeId ? 'on' : ''}>
-                <button className="chat-title" onClick={() => setActiveId(c.id)}>{c.title || a.untitled}</button>
-                <button className="link" onClick={() => { setChats((cs) => cs.filter((x) => x.id !== c.id)); if (activeId === c.id) setActiveId(null) }} aria-label={a.deleteChat}>×</button>
-              </li>
-            ))}
-          </ul>
+              {sTab === 0 ? (
+                <ul className="sugg-list">{SUGGESTED[lang].map((x) => <li key={x}><button onClick={() => send(x, 'chat')}>{x}</button></li>)}</ul>
+              ) : chats.length === 0 ? <p className="muted small">{ub.noRecent}</p> : (
+                <ul className="sugg-list">{chats.slice(0, 6).map((c) => <li key={c.id}><button onClick={() => setActiveId(c.id)}>{c.title || a.untitled}</button></li>)}</ul>
+              )}
+            </div>
+            <p className="disclaimer">{a.askNote}</p>
+          </div>
+        ) : (
+          <>
+            <div className="msgs">
+              {active.msgs.map((m, i) =>
+                m.role === 'user' ? (
+                  <div key={i} className="msg user">{m.text}</div>
+                ) : (
+                  <div key={i} className={`msg cfo ${m.answer?.kind}`}>
+                    {m.answer?.kind === 'advice' && <span className="tag warn">{a.adviceTag}</span>}
+                    {m.answer?.ai && <span className="tag ai" title={a.aiLabelLong}>{a.aiLabel}</span>}
+                    {m.answer?.lines.map((l, j) => <p key={j}>{l}</p>)}
+                    {!!m.answer?.sources.length && (
+                      <div className="sources">
+                        <span>{a.sources}:</span>
+                        {m.answer.sources.map((s) => <em key={s}>{m.answer?.ai ? a.aiSources[s] ?? s : s}</em>)}
+                      </div>
+                    )}
+                  </div>
+                ),
+              )}
+              <div ref={end} />
+            </div>
+            <Composer lang={lang} onSend={send} mode={mode} setMode={setMode} />
+            <p className="disclaimer">{a.disclaimer}</p>
+          </>
         )}
-        <p className="muted small">{appMode === 'own' ? a.chatsSaved : a.chatsNotSaved}</p>
-      </aside>
+      </div>
+      {hist && (
+        <aside className="history">
+          <div className="row between"><h2>{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
+          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={a.search} aria-label={a.search} />
+          {shown.length === 0 ? <p className="muted small">{a.noHistory}</p> : (
+            <ul>
+              {shown.map((c) => (
+                <li key={c.id} className={c.id === activeId ? 'on' : ''}>
+                  <button className="chat-title" onClick={() => setActiveId(c.id)}>{c.title || a.untitled}</button>
+                  <button className="link" onClick={() => { setChats((cs) => cs.filter((x) => x.id !== c.id)); if (activeId === c.id) setActiveId(null) }} aria-label={a.deleteChat}>×</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="muted small">{appMode === 'own' ? a.chatsSaved : a.chatsNotSaved}</p>
+        </aside>
+      )}
     </section>
   )
 }

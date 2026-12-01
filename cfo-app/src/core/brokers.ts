@@ -22,6 +22,8 @@ export interface Holding {
 
 export interface BrokerAccount {
   source: BrokerSource
+  /** Portfolio it belongs to. Missing = the main one. */
+  portfolioId?: string
   /** Which parts the imported files covered. */
   has: { positions: boolean; cash: boolean }
   holdings: Holding[]
@@ -64,6 +66,7 @@ export function mergeAccount(old: BrokerAccount | undefined, next: BrokerAccount
   const cash = next.has.cash ? next : old
   return {
     source: next.source,
+    portfolioId: old.portfolioId,
     has: { positions: old.has.positions || next.has.positions, cash: old.has.cash || next.has.cash },
     holdings: pos.holdings,
     investedValueEur: pos.investedValueEur,

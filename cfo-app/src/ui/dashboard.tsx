@@ -15,7 +15,7 @@ import { bandTax, SK_HEALTH_RATE, skTaxYears } from '../core/tax-sk'
 import type { AddTarget } from './add-asset'
 import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
 import { Fact, BOOK } from './parts'
-import { HistoryCard, RadarRow, SetupCard, dayClass, signed, type Ctx } from './pages'
+import { HistoryCard, RadarRow, dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
 import { app } from './strings-app'
 import { ux } from './strings-ux'
@@ -41,8 +41,9 @@ function saveLayout(l: Layout) {
 }
 
 export type DashCtx = Ctx & {
-  onAsk: (q: string) => void
-  setup: { vault: boolean }
+  onAsk: (q: string, m?: 'chat' | 'radar') => void
+  setup: { vault: boolean; docs: boolean; research: boolean; wrote: boolean }
+  openSupport: () => void
   openAdd: (t: AddTarget) => void
   openPortfolio: (tab: number) => void
 }
@@ -80,8 +81,8 @@ export function DashboardPage(props: DashCtx) {
   }
   const hasData = o.assetsEur > 0 || o.liabilitiesEur > 0
 
-  const setupDone = [profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0, profile.manualAssets.length > 0 || profile.liabilities.length > 0, (profile.chats ?? []).length > 0, (profile.rules ?? []).length > 0, (profile.goals ?? []).length > 0, props.setup.vault]
-  const empty = (w: WidgetId) => (w === 'setup' && (mode !== 'own' || setupDone.every(Boolean))) || (w === 'bitcoin' && o.bitcoin.btc <= 0)
+  const steps = setupSteps(props)
+  const empty = (w: WidgetId) => (w === 'setup' && (mode !== 'own' || steps.every((x) => x.done))) || (w === 'bitcoin' && o.bitcoin.btc <= 0)
   const visible = layout.order.filter((w) => !layout.hidden.includes(w) && !empty(w))
   // Two equal columns like CFO Silvia: cards pair up, and one left alone takes the full row.
   const full = new Set<WidgetId>()
@@ -107,19 +108,34 @@ export function DashboardPage(props: DashCtx) {
       </header>
       {mode === 'demo' && <p className="muted small demo-line">{strings(lang).demoBanner}</p>}
 
-      <section className="tiles4">
-        <HeadTile lang={lang} acc="orange" label={u.tiles.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
-        <HeadTile lang={lang} acc="blue" label={u.tiles.assets(assetCount)} value={o.assetsEur} change={change('assets')} spark={series.map((s) => s.assets)} onClick={() => props.openPortfolio(2)} />
-        <HeadTile lang={lang} acc="teal" label={u.tiles.cash} value={cash} change={null} onClick={() => props.openPortfolio(1)} />
-        <HeadTile lang={lang} acc="indigo" label={u.tiles.debts} value={o.liabilitiesEur} change={null} negative onClick={() => props.openPortfolio(3)} />
-      </section>
-      {!hasData && (
-        <section className="card onboard acc-orange">
-          <h2>{u.noAssets}</h2>
-          <p className="muted">{u.noAssetsLead}</p>
-          <div className="row"><button onClick={() => openAdd({ side: 'asset' })}>{u.addAsset}</button><button className="ghost" onClick={() => openAdd({ side: 'asset', type: 'bank' })}>{u.connect}</button></div>
-        </section>
-      )}
+      <div className={`veil-wrap ${hasData ? '' : 'veiled'}`}>
+        {hasData ? (
+          <section className="tiles4">
+            <HeadTile lang={lang} acc="orange" label={u.tiles.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
+            <HeadTile lang={lang} acc="blue" label={u.tiles.assets(assetCount)} value={o.assetsEur} change={change('assets')} spark={series.map((s) => s.assets)} onClick={() => props.openPortfolio(2)} />
+            <HeadTile lang={lang} acc="teal" label={u.tiles.cash} value={cash} change={null} onClick={() => props.openPortfolio(1)} />
+            <HeadTile lang={lang} acc="indigo" label={u.tiles.debts} value={o.liabilitiesEur} change={null} negative onClick={() => props.openPortfolio(3)} />
+          </section>
+        ) : (
+          <>
+            {/* Made-up figures behind the blur, only to show what the tiles look like. */}
+            <section className="tiles4 veil" aria-hidden="true">
+              {([['orange', u.tiles.net, 356500, 8280, SAMPLE_UP], ['blue', u.tiles.assets(3), 410000, 9100, SAMPLE_UP], ['teal', u.tiles.cash, 32000, null, null], ['indigo', u.tiles.debts, 53500, null, null]] as const).map(([acc, label, v, ch, sp]) => (
+                <div key={label} className={`kpi head-tile acc-${acc}`}>
+                  <span className="k">{label}</span><span className="v">{F.eur(v, lang)}</span>
+                  <span className={`s ${ch ? 'up' : 'dimmed'}`}>{ch ? `+${F.eur(ch, lang)}` : '–'}</span>
+                  {sp && <Spark values={[...sp]} h={40} />}
+                </div>
+              ))}
+            </section>
+            <div className="veil-cta">
+              <h2>{u.blur.net}</h2>
+              <p className="muted">{u.blur.netLead}</p>
+              <div className="row"><button onClick={() => openAdd({ side: 'asset', type: 'bank' })}>{u.blur.connectAccount}</button><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{u.blur.byHand}</button></div>
+            </div>
+          </>
+        )}
+      </div>
       {mode === 'own' && hasData && <p className="muted small snap-note">{u.seriesNote}</p>}
 
       <section className="dash2">
@@ -149,6 +165,8 @@ function HeadTile({ lang, label, value, change, spark, onClick, acc, negative }:
   )
 }
 
+const SAMPLE_UP = [100, 96, 92, 88, 85, 83, 81, 84, 90, 97, 104] as const
+
 type WProps = DashCtx & { id: WidgetId; rows: ReturnType<typeof portfolioRows>; cats: ReturnType<typeof assetCategories>; cash: number }
 
 function Widget(p: WProps) {
@@ -158,7 +176,7 @@ function Widget(p: WProps) {
   const t = strings(lang)
   switch (id) {
     case 'setup':
-      return <SetupCard lang={lang} go={go} done={[profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0, profile.manualAssets.length > 0 || profile.liabilities.length > 0, (profile.chats ?? []).length > 0, (profile.rules ?? []).length > 0, (profile.goals ?? []).length > 0, p.setup.vault]} />
+      return <SetupCard lang={lang} steps={setupSteps(p)} />
     case 'radar':
       return (
         <section className="card">
@@ -180,7 +198,7 @@ function Widget(p: WProps) {
       return (
         <section className="card">
           <h2>{u.widgets.assets}</h2>
-          {p.cats.length === 0 ? <EmptyW title={u.noAssets} lead={u.noAssetsLead} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset' })} /> : (
+          {p.cats.length === 0 ? <Veiled lang={lang} total={[a.allAssets, 269000]} rows={u.blur.sampleAssets} title={u.noAssets} lead={u.blur.assetsLead} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset' })} /> : (
             <>
               <div className="lrow strong"><span>{a.allAssets}</span><b>{F.eur(o.assetsEur, lang)}</b></div>
               <ul className="bars">{p.cats.map((c) => <BarRow key={c.key} lang={lang} label={u.categories[c.key]} value={c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(2)} />)}</ul>
@@ -194,7 +212,7 @@ function Widget(p: WProps) {
       return (
         <section className="card">
           <h2>{u.widgets.debts}</h2>
-          {d.length === 0 ? <EmptyW title={u.noDebts} lead={u.noDebtsLead} cta={u.addLiability} onClick={() => p.openAdd({ side: 'liability' })} /> : (
+          {d.length === 0 ? <Veiled lang={lang} neg total={[a.allLiabilities, 53500]} rows={u.blur.sampleDebts} title={u.noDebts} lead={u.blur.debtsLead} cta={u.addLiability} onClick={() => p.openAdd({ side: 'liability' })} /> : (
             <>
               <div className="lrow strong"><span>{a.allLiabilities}</span><b className="down">−{F.eur(o.liabilitiesEur, lang)}</b></div>
               <ul className="bars">{d.map((c) => <BarRow key={c.key} lang={lang} label={u.debtTypes[c.key][0]} value={-c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(3)} />)}</ul>
@@ -287,19 +305,91 @@ function BarRow({ lang, label, value, pct, onClick }: { lang: Lang; label: strin
   )
 }
 
+/** A sample breakdown behind a blur, with the call to action on top (as in CFO Silvia). */
+function Veiled({ lang, total, rows, title, lead, cta, onClick, neg }: { lang: Lang; total: [string, number]; rows: [string, number, number][]; title: string; lead: string; cta: string; onClick: () => void; neg?: boolean }) {
+  return (
+    <div className="veil-box">
+      <div className="veil" aria-hidden="true">
+        <div className="lrow strong"><span>{total[0]}</span><b>{neg ? '−' : ''}{F.eur(total[1], lang)}</b></div>
+        <ul className="bars">{rows.map(([label, v, pct]) => (
+          <li key={label}><div className="bar-row"><span>{label}</span><b>{neg ? '−' : ''}{F.eur(v, lang)}</b><em>{F.pct(pct, lang)}</em><i><s style={{ width: `${pct}%` }} /></i></div></li>
+        ))}</ul>
+      </div>
+      <button className="veil-hit" onClick={onClick} aria-label={cta} />
+      <div className="veil-cta">
+        <h3>{title}</h3>
+        <p>{lead}</p>
+        <button onClick={onClick}>{cta}</button>
+      </div>
+    </div>
+  )
+}
+
+interface Step { label: string; done: boolean; act: () => void }
+function setupSteps(p: DashCtx): Step[] {
+  const { profile, go } = p
+  const l = ux(p.lang).setup2.steps
+  const done = [
+    profile.txs.length > 0 || profile.brokers.length > 0 || (profile.banks ?? []).length > 0 || profile.manualAssets.length > 0,
+    (profile.chats ?? []).length > 0,
+    (profile.rules ?? []).length > 0,
+    (profile.goals ?? []).length > 0,
+    p.setup.docs,
+    p.setup.research,
+    p.setup.vault,
+    p.setup.wrote,
+  ]
+  const act = [() => p.openAdd({ side: 'asset', type: 'bank' }), () => go('ask'), () => go('radar'), () => go('goals'), () => go('vault'), () => go('research'), () => go('data'), p.openSupport]
+  return l.map((label, i) => ({ label, done: done[i], act: act[i] }))
+}
+
+function SetupCard({ lang, steps }: { lang: Lang; steps: Step[] }) {
+  const a = app(lang)
+  const pct = Math.round((steps.filter((x) => x.done).length / steps.length) * 100)
+  return (
+    <section className="card setup setup2">
+      <div className="setup-head">
+        <div>
+          <h2>{a.setupTitle(pct)}</h2>
+          <p className="muted small">{ux(lang).setup2.lead}</p>
+        </div>
+        <div className="ring" style={{ ['--p' as string]: pct }}><span>{pct} %</span></div>
+      </div>
+      <ul>
+        {steps.map((x) => (
+          <li key={x.label} className={x.done ? 'done' : ''}>
+            <span className="tick" aria-hidden="true">{x.done ? '✓' : '+'}</span>
+            {x.done ? <span>{x.label}</span> : <button className="link plain" onClick={x.act}>{x.label}</button>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function AskCard({ lang, onAsk, go }: WProps) {
   const u = ux(lang)
   const a = app(lang)
   const [q, setQ] = useState('')
+  const [rule, setRule] = useState(false)
+  const send = () => { if (q.trim()) onAsk(q.trim(), rule ? 'radar' : 'chat') }
   return (
-    <section className="card ask-widget">
-      <div className="card-head"><h2>{u.widgets.ask}</h2><button className="link" onClick={() => go('ask')}>→</button></div>
-      <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) onAsk(q.trim()) }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={a.askPlaceholder} aria-label={a.askTitle} />
-        <button type="submit">{a.askSend}</button>
-      </form>
-      <div className="chips">{SUGGESTED[lang].slice(0, 4).map((s) => <button key={s} className="chip" onClick={() => onAsk(s)}>{s}</button>)}</div>
-    </section>
+    <div className="ask-stack">
+      <section className="card ask-card">
+        <div className="card-head"><h2>{u.widgets.ask}</h2><button className="sq" onClick={() => go('ask')} aria-label={u.askBox.open}>↗</button></div>
+        <form className="ask-box" onSubmit={(e) => { e.preventDefault(); send() }}>
+          <textarea value={q} rows={3} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }} placeholder={rule ? a.radarPh : a.askPlaceholder} aria-label={a.askTitle} />
+          <div className="ask-bar">
+            <button type="button" className={`mode ${rule ? 'on' : ''}`} onClick={() => setRule((x) => !x)} aria-pressed={rule} title={u.askBox.asRule}><span aria-hidden="true">+</span> {rule ? u.askBox.asRule : u.askBox.asChat}</button>
+            <button type="submit" className="sq send" aria-label={a.askSend}>↑</button>
+          </div>
+        </form>
+      </section>
+      <section className="card ask-like">
+        <p className="muted small">{u.askBox.like}</p>
+        <div className="like-grid">{SUGGESTED[lang].slice(0, 4).map((x) => <button key={x} onClick={() => onAsk(x)}>{x}</button>)}</div>
+      </section>
+    </div>
   )
 }
 
