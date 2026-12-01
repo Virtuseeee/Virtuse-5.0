@@ -8,7 +8,8 @@ import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
 import type { BankAccount } from '../core/bank'
 import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
-import { AskPage, DataPage, GoalsPage, TaxPage, RadarPage, ResearchPage, TransactionsPage } from './pages'
+import { AskPage, DataPage, GoalsPage, TaxPage, RadarPage, ResearchPage } from './pages'
+import { TransactionsPage } from './transactions'
 import { DashboardPage } from './dashboard'
 import { PortfolioPage } from './portfolio'
 import { VaultPage } from './vault'
@@ -260,7 +261,17 @@ export function App() {
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
         {page === 'portfolio' && <PortfolioPage {...ctx} {...pfCtx} tab={portTab} setTab={setPortTab} openAdd={openAdd} />}
         {page === 'vault' && <VaultPage lang={lang} />}
-        {page === 'transactions' && <TransactionsPage {...ctx} />}
+        {page === 'transactions' && (
+          <TransactionsPage
+            {...ctx}
+            full={full}
+            scope={scope}
+            openAdd={openAdd}
+            onTxs={(txs) => setOwn((p) => ({ ...p, txs }))}
+            onBank={(acc) => setOwn((p) => ({ ...p, banks: [...(p.banks ?? []).filter((b) => b.name !== acc.name), acc] }))}
+            onBroker={(acc) => setOwn((p) => ({ ...p, brokers: [...p.brokers.filter((b) => b.source !== acc.source), mergeAccount(p.brokers.find((b) => b.source === acc.source), acc)] }))}
+          />
+        )}
         {page === 'tax' && <TaxPage {...ctx} />}
         {page === 'goals' && <GoalsPage {...ctx} />}
         {page === 'data' && (
