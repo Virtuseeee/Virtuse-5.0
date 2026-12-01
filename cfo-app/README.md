@@ -5,7 +5,7 @@ Local-first wealth overview for investor and partner demos. Not deployed anywher
 ```bash
 cd cfo-app
 npm ci
-npm test        # 103 tests: CSV, imports, prices/FX, portfolio math, upload summary, vault
+npm test        # 107 tests: CSV, imports, prices/FX, portfolio math, upload summary, vault
 npm run prices  # refresh src/data/prices.json (ECB rates + last closes)
 npm run dev     # http://localhost:5181
 npm run build   # dist/

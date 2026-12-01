@@ -856,3 +856,21 @@ button.sq:hover { background: var(--c); }
   .tx-kpis { grid-template-columns: 1fr; }
   .mbars { height: 150px; gap: 4px; }
 }
+
+/* ---- Goals in the CFO Silvia layout ---- */
+.goal-empty { text-align: center; display: grid; justify-items: center; gap: 10px; padding: 64px 24px; }
+.goal-empty h2 { margin: 0; }
+.goal-empty h2::before { display: none; }
+.goal-empty p { max-width: 460px; margin-bottom: 8px; }
+.goal-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.goal { display: flex; flex-direction: column; }
+.goal-num { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.goal-num b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.goal.done .goal-num b { color: var(--green); font-size: 22px; }
+.goal .progress { margin: 10px 0 10px; }
+.goal-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+.goal-ideas { margin-top: 22px; }
+.two-flds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ro { display: block; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .two-flds { grid-template-columns: 1fr; } }
+.two-flds .fld { grid-column: auto; }
