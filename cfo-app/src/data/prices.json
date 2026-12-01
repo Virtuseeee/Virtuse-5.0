@@ -145,44 +145,45 @@
   "2026-08": 67609,
   "2026-09": 73765,
   "2026-10": 69141,
-  "2026-11": 55079
+  "2026-11": 54193,
+  "2026-12": 56117
  },
- "builtAt": "2026-11-29T20:36Z",
+ "builtAt": "2026-12-01T11:12Z",
  "fx": {
   "source": "ECB euro reference rates",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "perEur": {
    "EUR": 1,
-   "USD": 1.0957,
-   "JPY": 174.81,
-   "CZK": 24.435,
-   "DKK": 7.4737,
-   "GBP": 0.83504,
-   "HUF": 369.73,
-   "PLN": 4.4678,
-   "RON": 5.3437,
-   "SEK": 11.208,
-   "CHF": 0.9157,
+   "USD": 1.0894,
+   "JPY": 173.91,
+   "CZK": 24.409,
+   "DKK": 7.4736,
+   "GBP": 0.8349,
+   "HUF": 369.65,
+   "PLN": 4.474,
+   "RON": 5.3445,
+   "SEK": 11.232,
+   "CHF": 0.9153,
    "ISK": 137.2,
-   "NOK": 10.685,
-   "TRY": 55.6474,
-   "AUD": 1.6431,
-   "BRL": 6.0246,
-   "CAD": 1.5608,
-   "CNY": 7.2912,
-   "HKD": 8.5774,
-   "IDR": 20136.83,
-   "ILS": 3.6261,
-   "INR": 101.904,
-   "KRW": 1462.65,
-   "MXN": 21.3794,
-   "MYR": 4.517,
-   "NZD": 1.999,
-   "PHP": 69.828,
-   "SGD": 1.4132,
-   "THB": 37.177,
-   "ZAR": 18.9949,
-   "GBX": 83.504
+   "NOK": 10.7135,
+   "TRY": 55.3554,
+   "AUD": 1.6479,
+   "BRL": 6.0563,
+   "CAD": 1.5554,
+   "CNY": 7.2472,
+   "HKD": 8.5326,
+   "IDR": 20038.75,
+   "ILS": 3.6069,
+   "INR": 100.5595,
+   "KRW": 1449.87,
+   "MXN": 21.4597,
+   "MYR": 4.4938,
+   "NZD": 2.007,
+   "PHP": 69.451,
+   "SGD": 1.4071,
+   "THB": 36.925,
+   "ZAR": 19.0111,
+   "GBX": 83.49
   }
  },
  "prices": {
@@ -199,11 +200,11 @@
      "VWRA",
      "VWCE.MI"
     ],
-    "price": 165.46,
-    "prevClose": 163.46,
-    "changePct": 1.22,
+    "price": 168.38,
+    "prevClose": 167.84,
+    "changePct": 0.32,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "VWRL",
@@ -215,11 +216,11 @@
      "VGWL.DE",
      "VWRL.NL"
     ],
-    "price": 159.96,
-    "prevClose": 157.88,
-    "changePct": 1.32,
+    "price": 162.6,
+    "prevClose": 162.12,
+    "changePct": 0.3,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "IWDA",
@@ -233,11 +234,11 @@
      "IWDA.NL",
      "SWDA"
     ],
-    "price": 127.2,
-    "prevClose": 125.825,
-    "changePct": 1.09,
+    "price": 128.96,
+    "prevClose": 128.7,
+    "changePct": 0.2,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "SXR8",
@@ -251,11 +252,11 @@
      "CSPX.L",
      "CSP1"
     ],
-    "price": 719.18,
-    "prevClose": 712.14,
-    "changePct": 0.99,
+    "price": 729.58,
+    "prevClose": 728.72,
+    "changePct": 0.12,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "VUSA",
@@ -268,11 +269,11 @@
      "VUSA.L",
      "VUSA.DE"
     ],
-    "price": 126.284,
-    "prevClose": 125.047,
-    "changePct": 0.99,
+    "price": 128.126,
+    "prevClose": 127.963,
+    "changePct": 0.13,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "EQQQ",
@@ -284,11 +285,11 @@
      "EQQQ.L",
      "EQQQ.UK"
     ],
-    "price": 594.3,
-    "prevClose": 584.3,
-    "changePct": 1.71,
+    "price": 610,
+    "prevClose": 607.1,
+    "changePct": 0.48,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "XDWD",
@@ -298,11 +299,11 @@
      "XDWD",
      "XDWD.DE"
     ],
-    "price": 139.305,
-    "prevClose": 137.645,
-    "changePct": 1.21,
+    "price": 141.17,
+    "prevClose": 140.835,
+    "changePct": 0.24,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "EIMI",
@@ -315,11 +316,11 @@
      "IS3N.DE",
      "EIMI.UK"
     ],
-    "price": 43.495,
-    "prevClose": 42.397,
-    "changePct": 2.59,
+    "price": 45.397,
+    "prevClose": 45.067,
+    "changePct": 0.73,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "AAPL",
@@ -329,11 +330,11 @@
      "AAPL",
      "AAPL.US"
     ],
-    "price": 358.54,
-    "prevClose": 355.58,
-    "changePct": 0.83,
+    "price": 354,
+    "prevClose": 358.54,
+    "changePct": -1.27,
     "currency": "USD",
-    "date": "2026-11-27"
+    "date": "2026-11-30"
    },
    {
     "id": "MSFT",
@@ -343,11 +344,11 @@
      "MSFT",
      "MSFT.US"
     ],
-    "price": 492.85,
-    "prevClose": 489.93,
-    "changePct": 0.6,
+    "price": 487.2,
+    "prevClose": 492.85,
+    "changePct": -1.15,
     "currency": "USD",
-    "date": "2026-11-27"
+    "date": "2026-11-30"
    },
    {
     "id": "NVDA",
@@ -357,11 +358,11 @@
      "NVDA",
      "NVDA.US"
     ],
-    "price": 150.49,
-    "prevClose": 149.3,
-    "changePct": 0.8,
+    "price": 152.55,
+    "prevClose": 150.49,
+    "changePct": 1.37,
     "currency": "USD",
-    "date": "2026-11-27"
+    "date": "2026-11-30"
    },
    {
     "id": "MSTR",
@@ -371,11 +372,11 @@
      "MSTR",
      "MSTR.US"
     ],
-    "price": 81.62,
-    "prevClose": 79.96,
-    "changePct": 2.08,
+    "price": 79.55,
+    "prevClose": 81.62,
+    "changePct": -2.54,
     "currency": "USD",
-    "date": "2026-11-27"
+    "date": "2026-11-30"
    },
    {
     "id": "ASML",
@@ -386,11 +387,11 @@
      "ASML.NL",
      "ASML.AS"
     ],
-    "price": 1198,
-    "prevClose": 1168.2,
-    "changePct": 2.55,
+    "price": 1221.4,
+    "prevClose": 1222,
+    "changePct": -0.05,
     "currency": "EUR",
-    "date": "2026-11-27"
+    "date": "2026-12-01"
    },
    {
     "id": "BTC",
@@ -399,11 +400,11 @@
      "BTC",
      "XBT"
     ],
-    "price": 55078.8906,
-    "prevClose": 54192.8477,
-    "changePct": 1.63,
+    "price": 56117.0781,
+    "prevClose": 54705.5898,
+    "changePct": 2.58,
     "currency": "EUR",
-    "date": "2026-11-29"
+    "date": "2026-12-01"
    }
   ]
  }
