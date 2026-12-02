@@ -124,10 +124,12 @@ export function Spark({ values, color = 'var(--c)', h = 56, fill = true }: { val
   )
 }
 
-export function BriefPanel({ lang }: { lang: Lang }) {
+export function BriefPanel({ lang, price }: { lang: Lang; price?: number }) {
   const u = ux(lang)
   const issues = useIssues(lang)
-  const btc = useBtc90()
+  const days = useBtc90()
+  // The last point is the price the rest of the app uses, so the page shows one Bitcoin price.
+  const btc = days && price ? [...days.slice(0, -1), price] : days
   const iss = issues?.[0]
   const img = iss ? cover(iss) : null
   const chg = btc ? (btc[btc.length - 1] / btc[0] - 1) * 100 : 0

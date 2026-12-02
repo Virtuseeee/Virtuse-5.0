@@ -31,7 +31,9 @@ function numberIn(q: string): number | null {
   // A digit inside a ticker (SXR8, 3M) is not the threshold.
   const m = /(?<![a-z0-9])(\d[\d\s.,]*)\s*(k|tis|000)?/.exec(q.replace(/(\d)\s(?=\d{3}\b)/g, '$1'))
   if (!m) return null
-  let n = Number(m[1].replace(/\s/g, '').replace(',', '.'))
+  // "150,000" is English thousands; "2,5" is a Slovak decimal.
+  const raw = m[1].replace(/\s/g, '').replace(/[.,]+$/, '')
+  let n = Number(/^\d{1,3}(,\d{3})+$/.test(raw) ? raw.replace(/,/g, '') : raw.replace(',', '.'))
   if (!Number.isFinite(n)) return null
   if (m[2] === 'k' || m[2] === 'tis') n *= 1000
   return n

@@ -138,6 +138,7 @@ export function DashboardPage(props: DashCtx) {
           </>
         )}
       </div>
+      {hasData && o.bitcoin.btc > 0 && <p className="muted small snap-note price-note" role="status">{u.btcPriceNote(F.eur(props.price, lang), priceLabel(props.priceSrc, lang))}{props.pricePending ? ` ${u.btcPriceWait}` : ''}</p>}
       {hasData && <p className="muted small snap-note">{u.changeNote} {u.seriesNote}</p>}
 
       <section className="dash2">

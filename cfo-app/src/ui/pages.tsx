@@ -35,6 +35,8 @@ export interface Ctx {
   price: number
   /** Where `price` comes from (live, last close, typed). */
   priceSrc: PriceSrc
+  /** True until the live Bitcoin price has arrived or failed. */
+  pricePending?: boolean
   o: Overview
   radar: RadarItem[]
   go: (p: Page) => void
@@ -494,11 +496,11 @@ export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTop
             <ul className="guides">
               {a.guides.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noopener">{label} ↗</a></li>)}
             </ul>
-            <p className="muted small">{BOOK.prices.source} · {BOOK.fx.source}</p>
+            <p className="muted small">{ux(lang).sourceLine(BOOK.prices.source, BOOK.fx.source)}</p>
           </div>
         </section>
       )}
-      <BriefPanel lang={lang} />
+      <BriefPanel lang={lang} price={price} />
     </>
   )
 }
@@ -588,7 +590,7 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
           {sugg.length > 0 && (
             <section className="sugg-grid">
               {sugg.map((x) => (
-                <button key={x.text} className="sugg" disabled={have.has(x.text)} onClick={() => onCreate(x.text)}>
+                <button key={x.text} className={`sugg ${have.has(x.text) ? 'have' : ''}`} title={have.has(x.text) ? ur.hasOpen : undefined} onClick={() => (have.has(x.text) ? setTab('rules') : onCreate(x.text))}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[x.icon % SUGG_ICONS.length]} /></svg>
                   <span><b>{x.title}{have.has(x.text) && <em className="has">{ur.has}</em>}</b><span>{x.text}</span></span>
                 </button>
@@ -611,7 +613,7 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
               <h3 className="grp">{ur.groups[g]} <span>{list.length}</span></h3>
               <div className="sugg-grid">
                 {list.map((x) => (
-                  <button key={x.key} className="sugg" disabled={have.has(x.text)} onClick={() => onCreate(x.text)}>
+                  <button key={x.key} className={`sugg ${have.has(x.text) ? 'have' : ''}`} title={have.has(x.text) ? ur.hasOpen : undefined} onClick={() => (have.has(x.text) ? setTab('rules') : onCreate(x.text))}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={SUGG_ICONS[{ move: 2, share: 4, networth: 0, cash: 3, expense: 6, fee: 5 }[x.key.split(':')[0]] ?? 0]} /></svg>
                     <span><b>{ur.titles[x.key.split(':')[0]]}{x.symbol ? ` · ${x.symbol}` : ''}{have.has(x.text) && <em className="has">{ur.has}</em>}</b><span>{x.text}</span></span>
                   </button>
