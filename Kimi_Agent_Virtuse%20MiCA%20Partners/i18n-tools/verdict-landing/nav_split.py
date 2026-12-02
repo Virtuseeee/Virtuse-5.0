@@ -9,11 +9,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 LANGS = ('sk', 'cs', 'de', 'fr', 'es', 'pl', 'hu', 'uk', 'ru')
 OWN = ('en', 'sk', 'ru', 'uk')
 VNAME = {}   # sk/cs said 'Verdikt' until the SK/CS proofreading rounds (2026-10-29): Verdict in every language
-CFO_D = {'en': 'Fees, loans and tax over time · planned', 'sk': 'Poplatky, pôžičky a dane v čase · pripravujeme',
-         'cs': 'Poplatky, půjčky a daně v čase · připravujeme', 'de': 'Gebühren, Kredite und Steuern im Blick · in Planung',
-         'fr': 'Frais, prêts et impôts dans la durée · en préparation', 'es': 'Comisiones, préstamos e impuestos en el tiempo · en preparación',
-         'pl': 'Opłaty, pożyczki i podatki w czasie · w przygotowaniu', 'hu': 'Díjak, hitelek és adók követése · előkészületben',
-         'uk': 'Комісії, позики й податки з часом · готуємо', 'ru': 'Комиссии, займы и налоги со временем · готовим'}
+CFO_D = {'en': 'Your wealth in one place, calculated on your device', 'sk': 'Váš majetok na jednom mieste, počítaný vo vašom zariadení',
+         'cs': 'Váš majetek na jednom místě, počítaný ve vašem zařízení', 'de': 'Ihr Vermögen an einem Ort, auf Ihrem Gerät berechnet',
+         'fr': 'Votre patrimoine en un seul endroit, calculé sur votre appareil', 'es': 'Su patrimonio en un solo lugar, calculado en su dispositivo',
+         'pl': 'Państwa majątek w jednym miejscu, liczony na Państwa urządzeniu', 'hu': 'Vagyona egy helyen, az Ön eszközén számolva',
+         'uk': 'Ваші статки в одному місці, розрахунок на вашому пристрої', 'ru': 'Ваше состояние в одном месте, расчёт на вашем устройстве'}
 ROOTS = ['Kimi_Agent_Virtuse%20MiCA%20Partners', 'seo-build', 'stories-build', 'layer2-src/src']   # not the Worker: its waitlist is the CFO list
 SKIP_DIRS = {'node_modules', 'dist', '.git', 'research', 'legacy', 'work'}
 EXT = ('.html', '.js', '.json', '.mjs', '.ts', '.tsx', '.py')
