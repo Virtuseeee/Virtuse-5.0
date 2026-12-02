@@ -289,7 +289,9 @@ export function applyStoryExtras(html, info, template) {
   h = syncChrome(h, template, root);
   const ctaHref = `${root}news.html?utm_source=${briefCampaignSource(storyPath)}&amp;utm_medium=cta&amp;utm_campaign=brief_d`;
   h = must(h, /(<a\b[^>]*\bid="briefCtaLink"[^>]*\bhref=")[^"]*/, (m, a) => a + ctaHref, 'briefCtaLink');
-  if (!h.includes('id="authorLinkedIn"')) {
+  // Only pages without any author-links row (old template). EN/SK boxes from
+  // patchAuthorBox have no LinkedIn link, so testing for it duplicated their row.
+  if (!h.includes('class="author-links"')) {
     h = must(h, /(<p class="bio" id="authorBio">[^<]*<\/p>)/,
       (m, a) => `${a}\n              <p class="author-links"><a id="authorLinkedIn" href="${PROFILE_LI}" rel="me noopener" target="_blank">LinkedIn</a><span aria-hidden="true"> · </span><a id="authorHackerNoon" href="${PROFILE_HN}" rel="me noopener" target="_blank">HackerNoon</a></p>`,
       'authorLinkedIn');
