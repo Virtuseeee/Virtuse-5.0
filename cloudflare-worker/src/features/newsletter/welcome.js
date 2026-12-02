@@ -13,7 +13,8 @@ import HTML from '../../generated/welcome-templates.js';
 
 const welcomeTemplate = (lang, subject) => ({
   subject,
-  html: (unsubscribeUrl) => HTML[lang].replace('{{unsubscribe_url}}', unsubscribeUrl),
+  // referralBlock: the invite-link block (features/referral/emails.js), '' when unavailable.
+  html: (unsubscribeUrl, referralBlock = '') => HTML[lang].replace('{{unsubscribe_url}}', unsubscribeUrl).replace('{{referral_block}}', referralBlock),
 });
 
 export const WELCOME_EMAILS = {
