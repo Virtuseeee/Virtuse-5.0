@@ -29,7 +29,10 @@ export interface RadarOptions {
   cashPct: number
 }
 
-export const DEFAULT_RADAR: Omit<RadarOptions, 'today'> = { movePct: 2, feePct: 0.5, concentrationPct: 25, cashPct: 30 }
+// Share and fee notes have no built-in threshold: 0 means off until the person
+// sets one. A threshold chosen by the app would read as its opinion of what is
+// too much. The daily-move note keeps a default and says so.
+export const DEFAULT_RADAR: Omit<RadarOptions, 'today'> = { movePct: 2, feePct: 0, concentrationPct: 0, cashPct: 0 }
 
 export function radarItems(profile: Profile, priceEur: number, book: PriceBook | null, opts: RadarOptions): RadarItem[] {
   const o = overview(profile, priceEur, book)
@@ -37,21 +40,21 @@ export function radarItems(profile: Profile, priceEur: number, book: PriceBook |
   const items: RadarItem[] = []
 
   for (const r of rows) {
-    if (r.changePct !== undefined && Math.abs(r.changePct) >= opts.movePct) {
-      items.push({ id: `move:${r.key}`, kind: 'move', level: 'watch', code: 'move', vars: { symbol: r.symbol, pct: r.changePct, eur: Math.round(dayMoveEur(r)) } })
+    if (opts.movePct > 0 && r.changePct !== undefined && Math.abs(r.changePct) >= opts.movePct) {
+      items.push({ id: `move:${r.key}`, kind: 'move', level: 'watch', code: 'move', vars: { symbol: r.symbol, pct: r.changePct, eur: Math.round(dayMoveEur(r)), th: opts.movePct } })
     }
   }
 
-  if (o.bitcoin.boughtEur > 0 && o.bitcoin.feePct >= opts.feePct) {
-    items.push({ id: 'fees:btc', kind: 'fees', level: 'watch', code: 'fees_btc', vars: { pct: Math.round(o.bitcoin.feePct * 100) / 100, eur: Math.round(o.bitcoin.feesEur) } })
+  if (opts.feePct > 0 && o.bitcoin.boughtEur > 0 && o.bitcoin.feePct >= opts.feePct) {
+    items.push({ id: 'fees:btc', kind: 'fees', level: 'watch', code: 'fees_btc', vars: { pct: Math.round(o.bitcoin.feePct * 100) / 100, eur: Math.round(o.bitcoin.feesEur), th: opts.feePct } })
   }
   if (o.brokers.feesEur > 0) {
     items.push({ id: 'fees:brokers', kind: 'fees', level: 'info', code: 'fees_brokers', vars: { eur: Math.round(o.brokers.feesEur * 100) / 100 } })
   }
 
   const top = rows[0]
-  if (top && top.sharePct >= opts.concentrationPct) {
-    items.push({ id: `conc:${top.key}`, kind: 'concentration', level: 'info', code: 'concentration', vars: { symbol: top.symbol, pct: Math.round(top.sharePct * 10) / 10 } })
+  if (opts.concentrationPct > 0 && top && top.sharePct >= opts.concentrationPct) {
+    items.push({ id: `conc:${top.key}`, kind: 'concentration', level: 'info', code: 'concentration', vars: { symbol: top.symbol, pct: Math.round(top.sharePct * 10) / 10, th: opts.concentrationPct } })
   }
   const realEstate = o.allocation.find((s) => s.assetClass === 'real_estate')
   if (realEstate && realEstate.pct >= 50) {
@@ -63,8 +66,8 @@ export function radarItems(profile: Profile, priceEur: number, book: PriceBook |
   }
 
   const cash = o.allocation.find((s) => s.assetClass === 'cash')
-  if (cash && cash.pct >= opts.cashPct) {
-    items.push({ id: 'cash', kind: 'cash', level: 'info', code: 'cash_share', vars: { pct: Math.round(cash.pct * 10) / 10, eur: Math.round(cash.valueEur) } })
+  if (opts.cashPct > 0 && cash && cash.pct >= opts.cashPct) {
+    items.push({ id: 'cash', kind: 'cash', level: 'info', code: 'cash_share', vars: { pct: Math.round(cash.pct * 10) / 10, eur: Math.round(cash.valueEur), th: opts.cashPct } })
   }
 
   const withdrawals = profile.txs.filter((t) => t.kind === 'withdrawal').length

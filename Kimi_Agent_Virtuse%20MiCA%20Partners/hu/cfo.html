@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Ugyanazok a vásárlások árazása minden szolgáltatónál</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Ennyivel fizetett többet az elmúlt 12 hónapban</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>43 000 € vásárlásnál</small></div>
+        <div class="lbl">Az elmúlt 12 hónapban fizetett díjak</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>43 000 € vásárlásnál</small></div>
         <div class="bars">
           <div class="bar"><span>Ön fizetett · Kraken Pro 0,8%</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25%</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Díjriasztások</h3><p>Üzenet az időszakban kifizetett díjairól, más szolgáltatók közzétett díjai mellett.</p><div class="meta"><span>Ellenőrzés</span><b>Havonta</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Hitel LTV-riasztások</h3><p>Figyelmeztetés, mielőtt egy Bitcoin-fedezetű hitel a likvidáció közelébe ér.</p><div class="meta"><span>Ellenőrzés</span><b>Naponta</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Hitel LTV-riasztások</h3><p>Értesítés, amikor a Bitcoin-fedezetű hitel LTV-je eléri az Ön által beállított küszöböt.</p><div class="meta"><span>Ellenőrzés</span><b>Naponta</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Adóriport</h3><p>Összefoglaló az eladásairól és cseréiről, Önnek vagy a könyvelőjének. Tájékoztató jellegű.</p><div class="meta"><span>Országok</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Öröklési csomag</h3><p>Ellenőrzőlista és levél az örökösei számára. Kulcsok és seed phrase-ek soha.</p><div class="meta"><span>Tárolt seed phrase-ek</span><b>Nincs</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

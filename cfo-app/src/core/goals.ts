@@ -66,7 +66,7 @@ export function perMonth(p: GoalProgress, today: string): number | null {
   return left > 0 ? left / months : null
 }
 
-export interface GoalIdea { key: 'reserve' | 'net_worth' | 'debt_free' | 'btc'; kind: GoalKind; target: number }
+export interface GoalIdea { key: 'reserve' | 'net_worth' | 'debt_free'; kind: GoalKind; target: number }
 
 const nextStep = (n: number, steps: number[]) => steps.find((s) => s > n * 1.05) ?? Math.ceil((n * 1.25) / steps[steps.length - 1]) * steps[steps.length - 1]
 
@@ -80,6 +80,6 @@ export function goalIdeas(profile: Profile, priceEur: number, book: PriceBook | 
   if (!have.has('cash') && spend > 0) out.push({ key: 'reserve', kind: 'cash', target: Math.ceil((spend * 6) / 500) * 500 })
   if (!have.has('net_worth') && o.netWorthEur > 0) out.push({ key: 'net_worth', kind: 'net_worth', target: nextStep(o.netWorthEur, [10000, 25000, 50000, 100000, 150000, 200000, 250000, 500000, 750000, 1000000]) })
   if (!have.has('debt_free') && o.liabilitiesEur > 0) out.push({ key: 'debt_free', kind: 'debt_free', target: 0 })
-  if (!have.has('btc') && o.bitcoin.btc > 0) out.push({ key: 'btc', kind: 'btc', target: nextStep(o.bitcoin.btc, [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 21]) })
+  // No proposed Bitcoin goal: a target to hold more of one asset has to come from the person.
   return out
 }

@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Считаем те же покупки у каждого провайдера</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Вы переплатили за последние 12 месяцев</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>с покупок на 43 000 €</small></div>
+        <div class="lbl">Комиссии, уплаченные за последние 12 месяцев</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>с покупок на 43 000 €</small></div>
         <div class="bars">
           <div class="bar"><span>Вы заплатили · Kraken Pro 0,8%</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25%</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Уведомления о комиссиях</h3><p>Ваши комиссии за период рядом с тарифами других бирж.</p><div class="meta"><span>Проверка</span><b>Каждый месяц</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Уведомления о LTV займа</h3><p>Предупреждение, пока заём ещё далёк от ликвидации.</p><div class="meta"><span>Проверка</span><b>Каждый день</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Уведомления о LTV займа</h3><p>Уведомление, когда LTV займа под залог Биткоина достигнет порога, который вы установили.</p><div class="meta"><span>Проверка</span><b>Каждый день</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Налоговый отчёт</h3><p>Продажи и обмены — для вас или бухгалтера. Ориентировочно.</p><div class="meta"><span>Страны</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Пакет для наследников</h3><p>Чек-лист и письмо наследникам. Без ключей и сид-фраз.</p><div class="meta"><span>Сид-фразы</span><b>Не храним</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

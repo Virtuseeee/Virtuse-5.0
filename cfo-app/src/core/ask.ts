@@ -25,6 +25,10 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 
 const ADVICE = /\b(kupit|kup|predat|predaj|mal by som|mala by som|oplati|investovat do|odporuc|poradi|kedy kupit|kam pojde|predpoved|bude rast|bude klesat|should i|(i|to|we) (buy|sell)|buy (more|now|some)|sell (my|now|some|all)|worth it|recommend|forecast|will .* (go|rise|fall)|good time|hold or|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|stoji za to|klesne|stupne|pravdepodobnost|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/
 
+// Questions that ask the app to judge the person's situation (too much, enough, suits me):
+// declined like advice. The Worker keeps the same pattern (cfo-ask/domain.js).
+export const EVALUATE = /\b(privela|prilis (vela|malo|vysok\w*|nizk\w*|rizikov\w*|koncentrovan\w*)|(dost|dostatocne|dobre|spravne|zle) (diverzifikovan\w*|rozlozen\w*|nastaven\w*)|je (to|toto|moj\w*) [^?]{0,40}(dost|primeran\w*|v poriadku|rizikov\w*|bezpecn\w*|vela|malo)|staci (mi|nam|to)|stacil\w* by|na mojom mieste|co by ste (urobili|spravili)|co robia ludia|(lepsie|radsej|bezpecnejsie) (mat|drzat|je|by)|mam radsej|aky ciel|kde by som mal\w*|ak (predam|kupim)|kolko mam [^?]{0,20}(kupovat|investovat|sporit)|hodi sa|vhodn\w*|primeran\w*|too (much|many|high|low|little|risky|concentrated|exposed)|(is|are) (my|this|that|it|\d+ ?%)[^?]{0,40}(ok|okay|fine|good|bad|enough|safe|risky|healthy|sensible|reasonable|adequate|balanced|too)|am i [^?]{0,30}(diversified|overexposed|on track|ok|okay|fine|safe)|diversified enough|should my|(lower|raise|reduce|increase|cut) my|what would you do|in my (place|position|shoes)|people (like me|with (a )?similar)|(suit|fit) (me|my|someone)|does my [^?]{0,40}(fit|suit|match)|is it (better|safer|wise)|better to (have|keep)|if i (sell|buy)|where would [^?]{0,30}(lower|cheaper)|what (goal|target) should|should [^?]{0,20}(goal|target))\b/
+
 const has = (q: string, re: RegExp) => re.test(q)
 
 export function ask(question: string, profile: Profile, priceEur: number, book: PriceBook | null, lang: Lang): Answer {
@@ -42,6 +46,13 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   const brokerSrc = (b: BrokerSource) => (sk ? `Export ${BROKER_NAMES[b]}` : `${BROKER_NAMES[b]} export`)
   const allBrokerSrc = (profile.brokers ?? []).map((b) => brokerSrc(b.source))
 
+  if (!has(q, ADVICE) && has(q, EVALUATE)) {
+    return {
+      kind: 'advice',
+      lines: sk ? ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+      sources: [],
+    }
+  }
   if (has(q, ADVICE)) {
     return {
       kind: 'advice',

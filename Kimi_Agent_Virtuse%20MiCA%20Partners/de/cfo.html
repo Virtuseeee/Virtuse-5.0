@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Dieselben Käufe werden bei jedem Anbieter berechnet</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Sie haben in den letzten 12 Monaten zu viel bezahlt</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>bei 43.000 € Kaufvolumen</small></div>
+        <div class="lbl">Gebühren, die Sie in den letzten 12 Monaten bezahlt haben</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>bei 43.000 € Kaufvolumen</small></div>
         <div class="bars">
           <div class="bar"><span>Sie haben bezahlt · Kraken Pro 0,8 %</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25 %</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Gebührenwarnungen</h3><p>Eine Nachricht mit den Gebühren, die Sie im Zeitraum gezahlt haben, neben den veröffentlichten Gebühren anderer Anbieter.</p><div class="meta"><span>Prüft</span><b>Jeden Monat</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>LTV-Warnungen für Kredite</h3><p>Eine Warnung, bevor ein Bitcoin-besicherter Kredit in die Nähe der Liquidation kommt.</p><div class="meta"><span>Prüft</span><b>Jeden Tag</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>LTV-Warnungen für Kredite</h3><p>Eine Benachrichtigung, wenn der Beleihungsauslauf (LTV) eines Bitcoin-besicherten Kredits die von Ihnen festgelegte Schwelle erreicht.</p><div class="meta"><span>Prüft</span><b>Jeden Tag</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Steuerbericht</h3><p>Eine Übersicht Ihrer Verkäufe und Tauschgeschäfte, für Sie oder Ihren Steuerberater. Unverbindlich.</p><div class="meta"><span>Länder</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Erbschafts-Kit</h3><p>Eine Checkliste und ein Brief für Ihre Erben. Niemals Schlüssel oder Seed-Phrasen.</p><div class="meta"><span>Gespeicherte Seed-Phrasen</span><b>Keine</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

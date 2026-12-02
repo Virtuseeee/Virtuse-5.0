@@ -74,7 +74,6 @@ const IDEA_ICON: Record<GoalIdea['key'], string> = {
   reserve: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
   net_worth: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   debt_free: 'M3 6h18v12H3zM3 10h18M7 15h4',
-  btc: 'M9 4v16M13 4v2M13 18v2M7 6h7a3 3 0 0 1 0 6H7m0 0h8a3 3 0 0 1 0 6H7',
 }
 
 function GoalCard({ p, lang, today, amount, onEdit }: { p: GoalProgress; lang: F.Lang; today: string; amount: (k: GoalKind, n: number) => string; onEdit: () => void }) {

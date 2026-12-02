@@ -110,13 +110,13 @@ const SK = {
   queued: 'Čaká na fázu 3',
   // Radar
   radarLead: 'Veci, ktoré stoja za pozornosť, vypočítané z vašich údajov v tomto zariadení. Len fakty, žiadne odporúčania.',
-  watch: 'Sledovať',
+  watch: 'Upozornenie',
   info: 'Na vedomie',
   settings: 'Čo Radar sleduje',
   moveTh: 'Denný pohyb pozície od',
-  feeTh: 'Poplatky za Bitcoin od',
-  concTh: 'Jedna pozícia tvorí od',
-  cashTh: 'Hotovosť tvorí od',
+  feeTh: 'Poplatky za Bitcoin od (0 = vypnuté)',
+  concTh: 'Jedna pozícia tvorí od (0 = vypnuté)',
+  cashTh: 'Hotovosť tvorí od (0 = vypnuté)',
   kinds: { move: 'Pohyby', fees: 'Poplatky', concentration: 'Rozloženie', debt: 'Dlhy', cash: 'Hotovosť', data: 'Údaje', custody: 'Úschova', tax: 'Dane', spending: 'Výdavky' } as Record<RadarItem['kind'], string>,
   // Portfolio
   portfolioLead: 'Všetko, čo má trhovú cenu: Bitcoin a pozície u brokerov.',
@@ -354,13 +354,13 @@ const EN: S = {
   addTopic: 'Add topic',
   queued: 'Waiting for phase 3',
   radarLead: 'Things worth a look, worked out from your data on this device. Facts only, no recommendations.',
-  watch: 'Watch',
+  watch: 'Notice',
   info: 'For your information',
   settings: 'What Radar watches',
   moveTh: 'Daily move of a holding from',
-  feeTh: 'Bitcoin fees from',
-  concTh: 'One holding is at least',
-  cashTh: 'Cash is at least',
+  feeTh: 'Bitcoin fees from (0 = off)',
+  concTh: 'One holding is at least (0 = off)',
+  cashTh: 'Cash is at least (0 = off)',
   kinds: { move: 'Moves', fees: 'Fees', concentration: 'Mix', debt: 'Liabilities', cash: 'Cash', data: 'Data', custody: 'Custody', tax: 'Tax', spending: 'Spending' },
   portfolioLead: 'Everything with a market price: Bitcoin and broker positions.',
   colName: 'Instrument',
@@ -504,23 +504,23 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'move':
       return {
         title: sk ? `${v.symbol} sa za deň pohol o ${Number(v.pct) > 0 ? '+' : ''}${pct(v.pct, 2)} (${eur(v.eur)}).` : `${v.symbol} moved ${Number(v.pct) > 0 ? '+' : ''}${pct(v.pct, 2)} in a day (${eur(v.eur)}).`,
-        why: sk ? 'Pohyb prekročil prah, ktorý ste nastavili.' : 'The move crossed the threshold you set.',
+        why: sk ? `Prah denného pohybu je ${pct(v.th ?? 0, 1)}. Zmeníte ho v časti Čo Radar sleduje.` : `The daily-move threshold is ${pct(v.th ?? 0, 1)}. You can change it under What Radar watches.`,
       }
     case 'fees_btc':
       return {
         title: sk ? `Na poplatkoch za Bitcoin ste zaplatili ${eur(v.eur)}, ${pct(v.pct, 2)} z nákupov.` : `You paid ${eur(v.eur)} in Bitcoin fees, ${pct(v.pct, 2)} of your buys.`,
-        why: sk ? 'Index poplatkov Virtuse porovnáva zverejnené poplatky partnerov.' : 'The Virtuse Fee Index compares partners’ published fees.',
+        why: sk ? `Súčet poplatkov z vašich nákupov v načítaných exportoch. Prah, ktorý ste nastavili: ${pct(v.th ?? 0, 2)}.` : `Total fees on your buys in the loaded exports. The threshold you set: ${pct(v.th ?? 0, 2)}.`,
       }
     case 'fees_brokers':
       return { title: sk ? `Poplatky u brokerov: ${eur(v.eur, 2)}.` : `Broker fees: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet z vašich exportov za obdobia, ktoré pokrývajú.' : 'Total from your exports over the periods they cover.' }
     case 'concentration':
-      return { title: sk ? `${v.symbol} tvorí ${pct(v.pct, 1)} vášho majetku.` : `${v.symbol} is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Najväčšia pozícia prekročila prah, ktorý ste nastavili.' : 'Your largest holding crossed the threshold you set.' }
+      return { title: sk ? `${v.symbol} tvorí ${pct(v.pct, 1)} vášho majetku.` : `${v.symbol} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'real_estate':
-      return { title: sk ? `Nehnuteľnosti tvoria ${pct(v.pct, 1)} vášho majetku.` : `Property is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Viac ako polovica majetku je v jednej triede.' : 'More than half of your assets are in one class.' }
+      return { title: sk ? `Nehnuteľnosti tvoria ${pct(v.pct, 1)} vášho majetku.` : `Property is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Podiel z majetku, ktorý ste zadali.' : 'The share of the assets you entered.' }
     case 'debt_ratio':
       return { title: sk ? `Záväzky ${eur(v.eur)} zodpovedajú ${pct(v.pct, 1)} vášho majetku.` : `Liabilities of ${eur(v.eur)} equal ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Počítané zo záväzkov, ktoré ste zadali.' : 'From the liabilities you entered.' }
     case 'cash_share':
-      return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? 'Podiel hotovosti prekročil prah, ktorý ste nastavili.' : 'The cash share crossed the threshold you set.' }
+      return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'own_wallet':
       return { title: sk ? `Bitcoin ste ${v.n}× vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':

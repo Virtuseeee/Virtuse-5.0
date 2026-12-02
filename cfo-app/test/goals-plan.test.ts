@@ -39,12 +39,13 @@ describe('goal dates', () => {
 describe('goalIdeas', () => {
   it('proposes from the numbers and skips kinds already tracked', () => {
     const ideas = goalIdeas(p, 50000, null)
-    expect(ideas.map((i) => i.key)).toEqual(['reserve', 'net_worth', 'debt_free', 'btc'])
+    expect(ideas.map((i) => i.key)).toEqual(['reserve', 'net_worth', 'debt_free'])
     expect(ideas[0].target).toBe(6000)
     expect(ideas[1].target).toBe(25000)
-    expect(ideas[3].target).toBe(0.5)
+    // no proposed Bitcoin goal: a target to hold more of one asset comes from the person
+    expect(ideas.some((i) => i.kind === 'btc')).toBe(false)
     const left = goalIdeas({ ...p, goals: [{ id: 'x', name: 'x', kind: 'cash', target: 1 }] }, 50000, null)
-    expect(left.map((i) => i.key)).toEqual(['net_worth', 'debt_free', 'btc'])
+    expect(left.map((i) => i.key)).toEqual(['net_worth', 'debt_free'])
   })
   it('gives nothing for an empty profile', () => {
     expect(goalIdeas(emptyProfile(), 50000, null)).toEqual([])

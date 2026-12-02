@@ -76,8 +76,15 @@ export function cleanContext(c) {
 // Asking for advice or a forecast: declined before any model call.
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const ADVICE_Q = /\b(kupit|kup|predat|predaj|mal by som|mala by som|mam (kupit|predat|drzat|investovat|presunut|prejst)|oplati|odporuc|poradi|kam (pojde|investovat)|predpoved|bude rast|bude klesat|kolko (mam|by som mal) (investovat|kupit|predat)|should i|recommend|advise|forecast|will (it|bitcoin|btc|the price) (go|rise|fall|drop)|worth (buying|selling)|good time to|best (etf|stock|broker|exchange|time)|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|(mam|ako mam) (rozlozit|presunut|zobrat)|stoji za to|bude (bitcoin|btc|trh|cena) (rast|klesat)|klesne|stupne|pravdepodobnost|o \d+ rok|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/;
+// Asking the app to judge the person's situation (too much, enough, suits me).
+// Same pattern as cfo-app/src/core/ask.ts EVALUATE.
+const EVALUATE_Q = /\b(privela|prilis (vela|malo|vysok\w*|nizk\w*|rizikov\w*|koncentrovan\w*)|(dost|dostatocne|dobre|spravne|zle) (diverzifikovan\w*|rozlozen\w*|nastaven\w*)|je (to|toto|moj\w*) [^?]{0,40}(dost|primeran\w*|v poriadku|rizikov\w*|bezpecn\w*|vela|malo)|staci (mi|nam|to)|stacil\w* by|na mojom mieste|co by ste (urobili|spravili)|co robia ludia|(lepsie|radsej|bezpecnejsie) (mat|drzat|je|by)|mam radsej|aky ciel|kde by som mal\w*|ak (predam|kupim)|kolko mam [^?]{0,20}(kupovat|investovat|sporit)|hodi sa|vhodn\w*|primeran\w*|too (much|many|high|low|little|risky|concentrated|exposed)|(is|are) (my|this|that|it|\d+ ?%)[^?]{0,40}(ok|okay|fine|good|bad|enough|safe|risky|healthy|sensible|reasonable|adequate|balanced|too)|am i [^?]{0,30}(diversified|overexposed|on track|ok|okay|fine|safe)|diversified enough|should my|(lower|raise|reduce|increase|cut) my|what would you do|in my (place|position|shoes)|people (like me|with (a )?similar)|(suit|fit) (me|my|someone)|does my [^?]{0,40}(fit|suit|match)|is it (better|safer|wise)|better to (have|keep)|if i (sell|buy)|where would [^?]{0,30}(lower|cheaper)|what (goal|target) should|should [^?]{0,20}(goal|target))\b/;
+export function asksForJudgement(question) {
+  return EVALUATE_Q.test(fold(question));
+}
 export function asksForAdvice(question) {
-  return ADVICE_Q.test(fold(question));
+  const q = fold(question);
+  return ADVICE_Q.test(q) || EVALUATE_Q.test(q);
 }
 
 export function cleanQuestion(q) {
@@ -91,7 +98,15 @@ export function cleanQuestion(q) {
 // when it says "odporúčame" / "we recommend". Every other banned phrase counts.
 const REFERRAL = /(da[nň]ov\p{L}* poradc|poradc\p{L}* pre dane|tax (adviser|advisor|professional))/iu;
 const REFERRAL_WORDS = [/odporúč/i, /\brecommend/i, /\bwe recommend\b/i];
+// Words that judge the person's situation or nudge a change. Not in the shared
+// Verdict list, because there they would also catch fixed report texts.
+const JUDGING = [
+  /príliš/i, /priveľ/i, /zváž(te|iť|enie)/i, /rizikov/i, /diverzifik/i, /primeran/i, /neprimeran/i, /vhodn/i, /(sa |by sa )oplat|oplat[íi] sa/i, /mali by ste/i, /odporúčan/i,
+  /\btoo (much|many|high|low|little|risky|concentrated|exposed)\b/i, /\bconsider(ing)?\b/i, /\breduc(e|ing)\b/i, /\bincreas(e|ing) your\b/i, /\bdiversif/i, /\brisky\b/i,
+  /\b(over|under)(weight|exposed)\b/i, /\bought to\b/i, /\bsuitable\b/i, /\badvisable\b/i, /\bwise\b/i, /\bsensible\b/i, /\bhealthy\b/i,
+];
 export function adviceInAnswer(lines) {
+  if (lines.some((t) => JUDGING.some((re) => re.test(t)))) return true;
   return lines.some((t) => BANNED.some((re) => re.test(t) && !(REFERRAL.test(t) && REFERRAL_WORDS.some((w) => w.source === re.source))));
 }
 
@@ -104,6 +119,11 @@ export const SCHEMA = {
     lines: { type: 'array', items: { type: 'string' } },
     sources: { type: 'array', items: { type: 'string', enum: SOURCES } },
   },
+};
+
+export const DECLINE_JUDGE = {
+  sk: ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'],
+  en: ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
 };
 
 export const DECLINE = {
@@ -128,6 +148,8 @@ What you do:
 What you never do (the app is not licensed for investment advice under MiCA / MiFID II):
 - Say or suggest what to buy, sell, hold, rebalance, borrow, move, or when to do it.
 - Judge a choice as good, bad, right, safe, risky, better or best.
+- Judge the person's situation: never say or imply that a share, a holding, a debt, a reserve, a fee or a split of assets is too high, too low, enough, adequate, concentrated, diversified or risky, and never say what people in a similar situation do. State the number and stop.
+- Name or compare providers, brokers, exchanges, wallets or products, or say where something would be cheaper.
 - Forecast prices, returns or markets.
 - Give personal tax or legal advice beyond the stated facts; for tax, point to the estimate on the ${screens.tax} screen and say they can check it with a tax adviser (write "overte si to u daňového poradcu" / "check it with a tax adviser", not "we recommend").
 If the question asks for any of these, set kind to "decline" and in lines say briefly that you only show facts about their own numbers, then offer one related fact you can show.
