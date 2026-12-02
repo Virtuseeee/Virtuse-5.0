@@ -23,6 +23,7 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
   const sold = useMemo(() => skTaxYears(profile.txs).find((y) => y.year === year), [profile.txs, year])
   const soldTax = sold && sold.incomeTaxEur !== null ? sold.incomeTaxEur + (sold.healthEur ?? 0) : null
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${F.eur(Math.abs(n), lang)}`
+  const totalGain = u.rows.reduce((s, r) => s + r.gainEur, 0)
   return (
     <>
       <Head title={a.nav.tax} lead={a.titles.tax} sub={a.taxLead} />
@@ -31,15 +32,26 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
       </div>
       {tab === 0 && (
         <>
+          {soldTax !== null && sold && (
+            <section className="card acc-teal tax-sold">
+              <h2>{t.soldTitle(year)}</h2>
+              <p className="muted">{t.soldLead(year)}</p>
+              <div className="est-two">
+                <div><span className="k">{t.soldGain}</span><b>{eur2(sold.baseEur)}</b></div>
+                <div className="r"><span className="k">{t.soldTax}</span><b>{eur2(soldTax)}</b></div>
+              </div>
+              <p className="small"><button className="link" onClick={() => setTab(1)}>{t.tabs[1]} →</button></p>
+            </section>
+          )}
           <section className="card acc-blue tax-est">
             <h2>{t.estTitle}</h2>
             <p className="muted">{t.estLead}</p>
             <p className="muted small">{ux(lang).taxCheck}</p>
             <div className="est-two">
-              <div><span className="k">{t.adjusted}</span><b>{F.eur(u.adjustedNetWorthEur, lang)}</b><small className="muted">{t.adjustedSub(F.eur(o.netWorthEur, lang))}</small></div>
+              <div><span className="k">{t.adjusted}</span><b>{F.eur(u.adjustedNetWorthEur, lang)}</b><small className="muted">{u.taxEur > 0 ? t.adjustedSub(F.eur(o.netWorthEur, lang)) : t.sameNet}</small></div>
               <div className="r"><span className="k">{t.total}</span><b>{eur2(u.taxEur)}</b><small className="muted">{u.btcGainEur > 0 ? t.totalSub(F.eur(u.btcGainEur, lang)) : t.totalNone}</small></div>
             </div>
-            {soldTax !== null && sold && <p className="note small">{ux(lang).taxRealizedNote(year, eur2(sold.baseEur))} {ux(lang).taxRealized(year)}: <b>{eur2(soldTax)}</b>. <button className="link" onClick={() => setTab(1)}>{t.tabs[1]} →</button></p>}
+            {u.taxEur === 0 && totalGain > 0 && <p className="note small">{t.whyZero(sign(totalGain))}</p>}
             <h3>{t.byAsset}</h3>
             {u.rows.length === 0 ? (
               <div className="empty-w"><h3>{t.noCost}</h3><p className="muted small">{t.noCostLead}</p><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{ux(lang).addAsset}</button></div>
@@ -58,7 +70,7 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot><tr><td><b>{t.sum}</b></td><td /><td /><td className="r"><b>{sign(u.rows.reduce((s, r) => s + r.gainEur, 0))}</b></td><td className="r"><b>{eur2(u.taxEur)}</b></td></tr></tfoot>
+                  <tfoot><tr><td><b>{t.sum}</b></td><td /><td /><td className="r"><b>{sign(totalGain)}</b></td><td className="r"><b>{eur2(u.taxEur)}</b></td></tr></tfoot>
                 </table>
               </div>
             )}

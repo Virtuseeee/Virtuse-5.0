@@ -324,7 +324,8 @@ tbody tr:hover td { background: rgba(255,255,255,.02); }
   .dash-grid, .ask-layout2, .research, .radar-layout, .how3, .tmpl-grid, .type-grid, .setup ul { grid-template-columns: 1fr; }
   .dash-grid .span2 { grid-column: auto; }
   .kpi .v { font-size: 22px; }
-  .ask-layout2 { min-height: 0; }
+  /* minmax(0, …): a long line inside must not widen the column past the screen. */
+  .ask-layout2, .ask-layout2.no-hist { min-height: 0; grid-template-columns: minmax(0, 1fr); }
   .history { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; }
   .radar-item { grid-template-columns: 1fr auto; }
   .radar-item .kind { grid-column: 1 / -1; }
@@ -754,7 +755,7 @@ button.sq:hover { background: var(--c); }
 .like-grid button:hover { background: var(--card-hover); color: var(--text); }
 
 /* Ask page: greeting, composer in the middle, suggestions below */
-.ask-layout2.no-hist { grid-template-columns: 1fr; }
+.ask-layout2.no-hist { grid-template-columns: minmax(0, 1fr); }
 .chat-top { align-items: center; }
 .chat-top .eyebrow { margin: 0; }
 .chat-hero { margin: auto; width: min(760px, 100%); display: grid; gap: 22px; padding: 4vh 0 2vh; }
@@ -805,8 +806,8 @@ button.sq:hover { background: var(--c); }
 .mine > p { margin-bottom: 6px; }
 .grp { font: 500 11px/1.5 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 14px 0 2px 12px !important; }
 .grp span { margin-left: 6px; color: var(--muted); }
-.sugg:disabled { opacity: .55; cursor: default; }
-.sugg:disabled:hover { background: none; }
+/* A rule the person already has: dimmed, a click opens Your rules. */
+.sugg.have { opacity: .6; }
 .sugg .has { font: 500 10px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--green); font-style: normal; margin-left: 8px; }
 
 /* ---- Transactions in the CFO Silvia layout ---- */

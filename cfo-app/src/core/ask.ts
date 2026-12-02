@@ -40,7 +40,7 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   const pct = (n: number, d = 1) => F.pct(n, lang, d)
   const src = {
     kraken: sk ? 'Export Kraken (vo vašom zariadení)' : 'Kraken export (on your device)',
-    manual: sk ? 'Majetok a záväzky, ktoré ste zadali' : 'Assets and debts you entered',
+    manual: sk ? 'Majetok a záväzky, ktoré ste zadali' : 'Assets and liabilities you entered',
     prices: book ? (sk ? `Cenník Virtuse k ${F.date(book.fx.date, lang)} (ECB, posledné uzatváracie ceny)` : `Virtuse price file, ${F.date(book.fx.date, lang)} (ECB, last closes)`) : '',
   }
   const brokerSrc = (b: BrokerSource) => (sk ? `Export ${BROKER_NAMES[b]}` : `${BROKER_NAMES[b]} export`)
@@ -163,11 +163,11 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   }
 
   if (has(q, /dlh|hypot|zavaz|uver|debt|mortgage|loan/)) {
-    if (o.liabilitiesEur === 0) return out([sk ? 'Nemáte zadané žiadne záväzky.' : 'You have not entered any debts.'], [src.manual])
+    if (o.liabilitiesEur === 0) return out([sk ? 'Nemáte zadané žiadne záväzky.' : 'You have not entered any liabilities.'], [src.manual])
     return out(
       [
         ...profile.liabilities.map((l) => `${l.name}: ${eur(l.balanceEur)}`),
-        sk ? `Záväzky spolu ${eur(o.liabilitiesEur)}, to je ${pct((o.liabilitiesEur / o.assetsEur) * 100)} vášho majetku.` : `Debts total ${eur(o.liabilitiesEur)}, ${pct((o.liabilitiesEur / o.assetsEur) * 100)} of your assets.`,
+        sk ? `Záväzky spolu ${eur(o.liabilitiesEur)}, to je ${pct((o.liabilitiesEur / o.assetsEur) * 100)} vášho majetku.` : `Liabilities total ${eur(o.liabilitiesEur)}, ${pct((o.liabilitiesEur / o.assetsEur) * 100)} of your assets.`,
       ],
       [src.manual],
     )
@@ -188,7 +188,7 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   if (has(q, /majet|net worth|worth|kolko mam|how much|celkom|total/)) {
     return out(
       [
-        sk ? `Čistý majetok ${eur(o.netWorthEur)}: majetok ${eur(o.assetsEur)} mínus záväzky ${eur(o.liabilitiesEur)}.` : `Net worth ${eur(o.netWorthEur)}: assets ${eur(o.assetsEur)} minus debts ${eur(o.liabilitiesEur)}.`,
+        sk ? `Čistý majetok ${eur(o.netWorthEur)}: majetok ${eur(o.assetsEur)} mínus záväzky ${eur(o.liabilitiesEur)}.` : `Net worth ${eur(o.netWorthEur)}: assets ${eur(o.assetsEur)} minus liabilities ${eur(o.liabilitiesEur)}.`,
       ],
       [src.kraken, ...allBrokerSrc, src.manual, src.prices],
     )
@@ -197,8 +197,8 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   return {
     kind: 'unknown',
     lines: sk
-      ? ['Tomu zatiaľ nerozumiem. Aplikácia odpovedá na otázky o vašich číslach, napríklad: čistý majetok, rozdelenie, Bitcoin, poplatky, najväčšie pozície, dnešné pohyby, dlhy, dividendy alebo konkrétny broker.']
-      : ['I do not understand that yet. The app answers questions about your numbers, such as net worth, allocation, Bitcoin, fees, largest holdings, today’s moves, debts, dividends or a specific broker.'],
+      ? ['Tomu zatiaľ nerozumiem. Aplikácia odpovedá na otázky o vašich číslach, napríklad: čistý majetok, rozdelenie, Bitcoin, poplatky, najväčšie pozície, dnešné pohyby, záväzky, dividendy alebo konkrétny broker.']
+      : ['I do not understand that yet. The app answers questions about your numbers, such as net worth, allocation, Bitcoin, fees, largest holdings, today’s moves, liabilities, dividends or a specific broker.'],
     sources: [],
   }
 }

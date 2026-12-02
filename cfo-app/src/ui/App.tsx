@@ -71,11 +71,12 @@ export function App() {
   const [price, setPriceState] = useState(startPrice)
   // Where the Bitcoin price every page uses comes from: the last close in the price file, the live price, or typed by hand.
   const [priceSrc, setPriceSrc] = useState<PriceSrc>('close')
+  const [pricePending, setPricePending] = useState(true)
   const setPrice = (n: number, src: PriceSrc = 'manual') => { setPriceState(n); setPriceSrc(src) }
   useEffect(() => {
     let live = true
     const KEY = 'vcfo-btceur'
-    const use = (n: number) => { if (live) { setPriceState(Math.round(n)); setPriceSrc('live') } }
+    const use = (n: number) => { if (live) { setPriceState(Math.round(n)); setPriceSrc('live'); setPricePending(false) } }
     try {
       const sv = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as { t: number; p: number } | null
       if (sv && Date.now() - sv.t < 300_000 && sv.p > 0) { use(sv.p); return }
@@ -88,6 +89,7 @@ export function App() {
         use(j.bitcoin.eur)
       })
       .catch(() => { /* the last close from the price file stays */ })
+      .finally(() => { if (live) setPricePending(false) })
     return () => { live = false }
   }, [])
   const [prefs, setPrefsState] = useState(readPrefs)
@@ -227,7 +229,7 @@ export function App() {
     setMode(m)
   }
 
-  const ctx = { lang, profile, price, priceSrc, o, radar, go, mode, setProfile }
+  const ctx = { lang, profile, price, priceSrc, pricePending, o, radar, go, mode, setProfile }
   const [manage, setManage] = useState(false)
   const pfCtx = { full, scope, setScope, newPortfolio: () => setPfDialog({}), managePortfolios: () => setManage(true) }
   const openSupport = () => {
@@ -312,7 +314,7 @@ export function App() {
         {scope !== 'all' && (
           <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
         )}
-        {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={{ vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
+        {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={mode === 'demo' ? { vault: false, docs: false, research: false, wrote: false } : { vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
         {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} vault={docVault} openAdd={() => openAdd({ side: 'asset' })} importers={importers} />}
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} openAdd={() => openAdd({ side: 'asset' })} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}
