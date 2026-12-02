@@ -387,6 +387,14 @@ report), customer portal switched on (cancel at period end, update card,
 invoice history), invoice template footer with the company details. Then the
 secrets and vars listed in `wrangler.toml`.
 
+Staging (2 Dec 2026): sandbox product "Virtuse CFO" `prod_Vjjmpy8c31IzY1` with
+`price_1UiGIaB1WoPAPWMDWcduQaSo` (9 EUR a month) and `price_1UiGJDB1WoPAPWMDQX9MNN6a`
+(90 EUR a year), both VAT-inclusive; default customer portal saved (cancel at
+period end). The staging Worker has both price ids and its own `CFO_KEY_SECRET`
+(generated straight into `wrangler secret put`, never shown). `/cfo/sub/checkout`
+opens a test Checkout. Not done yet: a test payment, the key email, the portal
+and the 402 gate. The live Stripe account has none of this.
+
 ## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
 
 Read-only bridge to Enable Banking (PSD2 account information), code in
