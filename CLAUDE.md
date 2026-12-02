@@ -22,7 +22,7 @@ not know; it records why things are the way they are. Do not paste session logs 
 - **Worker**: `cloudflare-worker/` (Cloudflare Worker `virtuse-newsletter`, staging
   `virtuse-newsletter-staging`). Routes: `/subscribe`, `/unsubscribe`, `/send`, `/waitlist`,
   `/ecosystem-apply`, `/pulse.json`, `/wp/*`, `/verdict/*` (checkout, stripe-webhook, report,
-  withdraw, status), `/resend/webhook`, `/cfo/ask` and `/cfo/bank/*` (staging only), `/version`. Uses Resend (email), Stripe Checkout
+  withdraw, status), `/resend/webhook`, `/cfo/ask`, `/cfo/sub/*`, `/cfo/bank/*` (bank: staging only), `/version`. Uses Resend (email), Stripe Checkout
   (the €14 Verdict report), KV (`RATE_LIMIT_KV`, `PULSE_KV`), Turnstile. Secrets live only in
   Wrangler (`wrangler secret put`), never in git, chat or files.
   Forms (`/subscribe`, `/send`, `/waitlist`) share an hourly email cap; Turnstile on them is
@@ -102,7 +102,9 @@ not know; it records why things are the way they are. Do not paste session logs 
   - Staging: copy `cfo-app/dist/index.html` + `assets/` into `cfo/` on gh-pages, built on a
     fresh fetch of gh-pages (other sessions push there often). Never overwrite
     `cfo/prices.json` (an Action updates it). Ras pushes over SSH (`~/.ssh/virtuse_mac`).
-  - Launch build (2 Dec 2026, branch `feat/cfo-launch-switches`, not merged at the time of writing):
+  - **Live on virtuse.com/cfo/ since 2 Dec 2026** (PRs #244, #246, #248; `deploy_site.sh d5bf76408 5fedc9c6a`,
+    470/470 md5; production Worker `2b263f7`). On production: subscription, paid gate and AI answers
+    are on, the bank connection is closed (no Enable Banking production application yet).
     - Switches: `cfo/flags.json` next to the app (`ai`, `bank`, `bankTest`, `tax`, `research`,
       `ideas`, `watchlist`, `paid`), read at start; uploading that one file switches a part off.
       Unreadable file = AI and bank off.
@@ -112,17 +114,29 @@ not know; it records why things are the way they are. Do not paste session logs 
       `src/features/cfo-sub/` (`/cfo/sub/{checkout,claim,status,portal}`), vars `CFO_SUB_ENABLED`,
       `CFO_PAID` (402 on `/cfo/ask` and `/cfo/bank` without a paid key), secrets `CFO_KEY_SECRET`,
       `STRIPE_PRICE_ID_CFO_MONTH`, `STRIPE_PRICE_ID_CFO_YEAR`. Setup steps in
-      `cloudflare-worker/README.md`. All off until Ras sets them.
+      `cloudflare-worker/README.md` (Stripe product, price ids, portal, sandbox and live).
+      Tested on staging with a Stripe test payment: one key email, VAT, key status, 402 gate,
+      portal, cancel at period end. Not proven on 2 Dec: a live purchase, a real AI answer with a
+      key (the per-IP daily limit was used up by the eval), company details on the Stripe invoice.
     - Production: `cd cfo-app && npm run site` builds and copies the app into the site folder as
       `cfo/`; commit it, then `deploy_site.sh` uploads it to virtuse.com/cfo/. On virtuse.com the
       app reads the daily price file from raw.githubusercontent.com first.
     - `cfo.html` + `sk/cfo.html` are built by `i18n-tools/cfo/launch_page.py` (texts inside) and
-      promise only what the app does. The other eight languages still carry the old waitlist page
-      with the fee audit; `build_cfo.py` would overwrite EN/SK with it, do not run it for them.
-    - Before the subscription is switched on: terms section 5b (`#cfo-subscription`) and privacy
-      section 9 must be on the pages (draft with Ras: `handovers-out/cfo-launch-20261202/`, not
-      in the repo). Real banks need an Enable Banking production application (Ras); until then
-      `bankTest` stays true and the pages say "test mode".
+      promise only what the app does. The other eight `cfo.html` are redirect stubs to the English
+      page; `build_cfo.py` would bring the old waitlist page with the fee audit back, do not run it.
+      Terms 5b, privacy section 9 and the withdrawal page: `i18n-tools/cfo/legal_cfo.py` (EN + SK,
+      page and legacy src), `TERMS_VERSION` 2026-12-02.
+    - Open: the lawyer has not confirmed the MiFID/MiCA memo or the new texts (Ras launched on
+      his own decision); real banks need an Enable Banking production application (Ras), then
+      `EB_APP_ID`, `EB_PRIVATE_KEY`, `CFO_BANK_ENABLED = "1"` on production and `bankTest: false`
+      in `cfo/flags.json`; a new name instead of "CFO".
+    - Gotchas from the launch day: a PR merged while more commits are still being pushed to its
+      branch leaves them out (#244 → #246), check `git merge-base --is-ancestor` before deploying.
+      `deploy_site.sh` in `~/virtuse-deploy-main` pushes over SSH now
+      (`git remote set-url --push origin git@github.com:…`, run with
+      `GIT_SSH_COMMAND="ssh -i ~/.ssh/virtuse_mac -o IdentitiesOnly=yes"`); the HTTPS push asks
+      for a GitHub login that is not stored on this Mac. Secrets can be set without anyone seeing
+      them: `openssl rand -hex 32 | tr -d '\n' | npx wrangler secret put NAME`.
 - **Tool modules**: `layer2-src/` (React + Vite) builds Partner Finder, Stacking, Loan and
   Tax Agent into `concierge-assets/` plus 40 page shells.
 - **Generators**: `seo-build/` (tax, fee index, DCA, DAC8, ecosystem pages), `stories-build/`
