@@ -57,6 +57,7 @@ const STRINGS = {
   en: {
     crumb: 'Blog', h1: 'Blog', kicker: 'Virtuse Brief',
     title: 'Virtuse Blog: Bitcoin stories from the Brief desk',
+    docTitle: 'Virtuse Blog: Bitcoin stories',
     desc: (n) => `Every Virtuse Brief story in English, newest first: Bitcoin markets, policy, mining, custody and treasury. ${n} stories.`,
     count: (n) => (n === 1 ? 'story' : 'stories'),
     page: 'page', Page: 'Page', of: 'of', newest: 'Newest first',
@@ -66,6 +67,7 @@ const STRINGS = {
   sk: {
     crumb: 'Blog', h1: 'Blog', kicker: 'Virtuse Brief',
     title: 'Blog Virtuse: články o Bitcoine od redakcie Virtuse Brief',
+    docTitle: 'Blog Virtuse: články o Bitcoine',
     desc: (n) => `Všetky články Virtuse Brief po slovensky, od najnovších: trhy, regulácia, ťažba, úschova a treasury. Spolu ${n} ${skPlural(n)}.`,
     count: skPlural,
     page: 'strana', Page: 'Strana', of: 'z', newest: 'Od najnovších',
@@ -75,6 +77,7 @@ const STRINGS = {
   ru: {
     crumb: 'Блог', h1: 'Блог', kicker: 'Virtuse Brief',
     title: 'Блог Virtuse: статьи о Биткоине от редакции Virtuse Brief',
+    docTitle: 'Блог Virtuse: статьи о Биткоине',
     desc: (n) => `Все статьи Virtuse Brief на русском, сначала новые: рынки, регулирование, майнинг, хранение и treasury. Всего ${n} ${ruPlural(n)}.`,
     count: ruPlural,
     page: 'страница', Page: 'Страница', of: 'из', newest: 'Сначала новые',
@@ -396,7 +399,7 @@ function readStory(storyPath) {
     file, html, lang, storyPath, deskId,
     // Drop a trailing brand suffix so a SERP title that mirrors onto og:title
     // does not become the hub card headline. Other stories have no suffix here.
-    title: attr(html, /<meta property="og:title" content="([^"]*)"/).replace(/ \| Virtuse Brief$/, ''),
+    title: attr(html, /<meta property="og:title" content="([^"]*)"/).replace(/ \| Virtuse( Brief)?$/, ''),
     description: attr(html, /<meta name="description" content="([^"]*)"/),
     published: attr(html, /<meta property="article:published_time" content="([^"]*)"/),
     modified: attr(html, /<meta property="article:modified_time" content="([^"]*)"/),
@@ -564,6 +567,9 @@ function hubPage(template, R, lang, n, pages, items, offset, total, hubLangs) {
   const root = '../'.repeat(pagePath.split('/').filter(Boolean).length);
   const url = ORIGIN + '/' + pagePath;
   const title = n > 1 ? `${S.title}, ${S.page} ${n}` : S.title;
+  // Shorter document <title> only (Ahrefs "Title too long", 2026-12-02). og/twitter
+  // titles and the JSON-LD name keep the full S.title; the H1 is S.h1.
+  const docTitle = n > 1 ? `${S.docTitle}, ${S.page} ${n}` : S.docTitle;
   const description = S.desc(total) + (n > 1 ? ` ${S.Page} ${n} ${S.of} ${pages}.` : '');
   const hubUrl = ORIGIN + '/' + hubPagePath(lang, 1);
 
@@ -591,7 +597,7 @@ function hubPage(template, R, lang, n, pages, items, offset, total, hubLangs) {
   const alts = n === 1 ? [...hubLangs.map((l) => [l, ORIGIN + '/' + hubPagePath(l, 1)]),
     ['x-default', ORIGIN + '/' + hubPagePath(hubLangs.includes('en') ? 'en' : hubLangs[0], 1)]] : [];
   const head = [
-    `<title>${esc(title)} | Virtuse</title>`,
+    `<title>${esc(docTitle)} | Virtuse</title>`,
     `<meta name="description" content="${esc(description)}">`,
     `<link rel="canonical" href="${url}">`,
     ...alts.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`),

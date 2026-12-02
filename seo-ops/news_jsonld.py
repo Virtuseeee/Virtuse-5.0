@@ -119,7 +119,7 @@ def build():
                 "@type": "CollectionPage",
                 "@id": BASE + "/news.html#page",
                 "url": BASE + "/news.html",
-                "name": "Virtuse Brief: everything that moves Bitcoin, in one place. Free.",
+                "name": "Virtuse Brief: everything that moves Bitcoin. Free.",
                 "inLanguage": "en",
                 "publisher": {"@id": ORG_ID},
                 "mainEntity": {"@id": BASE + "/news.html#editions"},
