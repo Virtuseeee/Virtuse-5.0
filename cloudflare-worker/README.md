@@ -397,8 +397,13 @@ and the 402 gate.
 
 Live account (2 Dec 2026, Ras's yes): product "Virtuse CFO" `prod_VjjtHS37buFOhf` with
 `price_1UiGPhBLiwJpz4Llay9ZNrD3` (9 EUR a month) and `price_1UiGQKBLiwJpz4Ll3DoIy5Rd`
-(90 EUR a year), both with tax included. Not done on live: the customer portal
-settings are not saved yet, and the production Worker has no CFO secrets.
+(90 EUR a year), both with tax included. The default customer portal is
+saved (cancel at period end; no terms or privacy links set there). The production Worker has
+both price ids and its own `CFO_KEY_SECRET` (generated straight into `wrangler secret put`).
+Still off: `CFO_SUB_ENABLED`, `CFO_PAID`, `CFO_ASK_ENABLED`, `CFO_BANK_ENABLED` are not set and
+the deployed code predates this feature. If `STRIPE_SECRET_KEY` there is a restricted key
+(`rk_live_`), it also needs write access to Checkout Sessions and Customer portal sessions and
+read access to Subscriptions before the subscription is switched on.
 
 ## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
 
