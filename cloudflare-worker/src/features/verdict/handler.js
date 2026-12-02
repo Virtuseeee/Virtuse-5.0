@@ -84,7 +84,15 @@ export async function handleVerdict({ request, env, origin, now, services }) {
   // also use the goal read from the text (effectiveProfile).
   const eff = effectiveProfile(profile, clean);
   // Reserve first, settle in `finally`: the cost is written even when the model call throws.
-  await ledger.add(SPEND_RESERVE_EUR);
+  // The spend key is shared by everyone; KV refuses a second write within a second.
+  // A missed reserve is logged and the request goes on.
+  let reserved = false;
+  try {
+    await ledger.add(SPEND_RESERVE_EUR);
+    reserved = true;
+  } catch (e) {
+    console.error('verdict: spend reserve not booked', e);
+  }
   let cost = 0;
   try {
     // Advice-like wording (BANNED) is never shown; the model gets one more try.
@@ -112,6 +120,6 @@ export async function handleVerdict({ request, env, origin, now, services }) {
     console.error(e);
     return json(502, { error: ERR.fail[lang] }, origin);
   } finally {
-    try { await ledger.add(cost - SPEND_RESERVE_EUR); } catch (e) { console.error(e); }
+    try { await ledger.add(cost - (reserved ? SPEND_RESERVE_EUR : 0)); } catch (e) { console.error(e); }
   }
 }

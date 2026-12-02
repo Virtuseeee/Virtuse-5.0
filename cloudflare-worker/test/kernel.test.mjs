@@ -54,6 +54,49 @@ test('claimOnce succeeds once per window', async () => {
   assert.equal(await limiter.claimOnce('r', 10), false);
 });
 
+// KV refuses a second write to one key within a second (found in the cfo-eval run of 2 Dec 2026).
+function refusingKv(times) {
+  const kv = memoryKv();
+  const put = kv.put.bind(kv);
+  kv.refused = 0;
+  kv.put = async (...a) => {
+    if (kv.refused < times) { kv.refused++; throw new Error('KV PUT failed: 429 Too Many Requests'); }
+    return put(...a);
+  };
+  return kv;
+}
+
+test('limiter: a refused write never throws; a visitor key is tried once more, then counts as over the limit', async () => {
+  const waits = [];
+  const wait = async (ms) => { waits.push(ms); };
+  const once = refusingKv(1);
+  assert.equal(await createKvLimiter(once, () => 1000, wait).exceeded('ip:abc', 3, 600), false, 'second try is counted');
+  assert.equal(once.store.get('ip:abc'), '1:601000');
+  assert.equal(waits.length, 1);
+  assert.ok(waits[0] >= 1100, 'waits past the one-second window');
+  const twice = refusingKv(2);
+  assert.equal(await createKvLimiter(twice, () => 1000, wait).exceeded('ip:abc', 3, 600), true);
+  assert.equal(twice.store.has('ip:abc'), false);
+});
+
+test('limiter: a key shared by all visitors lets the request through without waiting', async () => {
+  const waits = [];
+  const kv = refusingKv(1);
+  const limiter = createKvLimiter(kv, () => 1000, async (ms) => { waits.push(ms); });
+  assert.equal(await limiter.exceeded('emailcap:forms:2026-12-02T10', 120, 3600, { onWriteError: 'allow' }), false);
+  assert.equal(waits.length, 0);
+});
+
+test('limiter: refused refund and claim do not throw; a refused claim is not ours', async () => {
+  const kv = memoryKv();
+  const limiter = createKvLimiter(kv, () => 1000);
+  assert.equal(await limiter.exceeded('k', 3, 600), false);
+  kv.put = async () => { throw new Error('KV PUT failed: 429 Too Many Requests'); };
+  await limiter.refund('k', 600);
+  assert.equal(kv.store.get('k'), '1:601000');
+  assert.equal(await limiter.claimOnce('c', 10), false);
+});
+
 test('crypto helpers match known vectors and compare safely', async () => {
   assert.equal(await sha256Hex('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
   assert.equal(

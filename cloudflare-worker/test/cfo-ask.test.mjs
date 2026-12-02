@@ -126,3 +126,46 @@ test('cfo-ask: an answer that judges the situation or nudges a change is dropped
   for (const t of ['Bitcoin tvorí 60 % majetku, čo je pomerne rizikové.', 'To je príliš vysoký podiel.', 'Zvážte rozloženie do viacerých tried.', 'Your largest holding is 31%; you may want to consider spreading it.', 'That share is too high.', 'You are well diversified.']) assert.equal(adviceInAnswer([t]), true, t);
   for (const t of ['Bitcoin tvorí 34 % vášho majetku.', 'Bitcoin is 34% of your assets.', 'Na poplatkoch ste zaplatili 449 €.']) assert.equal(adviceInAnswer([t]), false, t);
 });
+
+// KV refuses a second write to the same key within a second (HTTP 429). Found by
+// the eval of 2 Dec 2026: three questions at once ended as HTTP 500.
+function busyKv(failKeys) {
+  const kv = mockKv();
+  const put = kv.put.bind(kv);
+  kv.fails = 0;
+  kv.put = async (k, v) => {
+    if (failKeys(k, kv)) { kv.fails++; throw new Error('KV PUT failed: 429 Too Many Requests'); }
+    return put(k, v);
+  };
+  return kv;
+}
+
+test('cfo-ask: a refused write on the shared spend key still answers, and the cost is booked on the retry', withClaude(async () => {
+  let n = 0;
+  const kv = busyKv((k) => k.startsWith('cfo:spend:') && n++ < 2); // the reserve and the first settle fail
+  const res = await worker.fetch(req({ question: 'Aký veľký je môj dlh oproti majetku?', lang: 'sk', facts: FACTS }), env({ RATE_LIMIT_KV: kv }));
+  assert.equal(res.status, 200);
+  assert.deepEqual((await res.json()).lines, ANSWER.lines);
+  const spend = [...kv.store.entries()].find(([k]) => k.startsWith('cfo:spend:'));
+  assert.ok(spend && parseFloat(spend[1]) > 0, 'real cost booked after the retry, without subtracting a reserve that was never added');
+}, [ANSWER]));
+
+test('cfo-ask: a refused write on the per-address counter is a 429 with JSON, not a 500', withClaude(async (calls) => {
+  const kv = busyKv((k) => k.startsWith('cfo:ip:'));
+  const res = await worker.fetch(req({ question: 'Aký veľký je môj dlh oproti majetku?', lang: 'sk', facts: FACTS }), env({ RATE_LIMIT_KV: kv }));
+  assert.equal(res.status, 429);
+  assert.match(res.headers.get('content-type'), /json/);
+  assert.ok((await res.json()).error);
+  assert.equal(calls.length, 0, 'no model call');
+}, [ANSWER]));
+
+test('cfo-ask: with a runtime context the cost is booked after the response', withClaude(async () => {
+  const kv = mockKv();
+  const later = [];
+  const res = await worker.fetch(req({ question: 'Aký veľký je môj dlh oproti majetku?', lang: 'sk', facts: FACTS }), env({ RATE_LIMIT_KV: kv }), { waitUntil: (p) => later.push(p) });
+  assert.equal(res.status, 200);
+  assert.equal(later.length, 1);
+  await Promise.all(later);
+  const spend = [...kv.store.entries()].find(([k]) => k.startsWith('cfo:spend:'));
+  assert.ok(parseFloat(spend[1]) > 0 && parseFloat(spend[1]) < 0.1, 'the reserve is replaced by the real cost');
+}, [ANSWER]));
