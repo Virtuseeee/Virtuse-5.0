@@ -658,3 +658,15 @@ the real site key (public) goes into `seo-build/data/ecosystem.json`, its secret
   result email itself is still sent, so a staging test reaches the inbox.
 - **Delivery alert.** The internal "Verdict delivery problem" email shows the order number and
   the first 18 characters of the Checkout Session id, not the whole id.
+
+## Brief referral program (features/referral, 2026-12-02)
+
+3 confirmed referrals = 1 month of Virtuse CFO free (Ras's decision).
+
+- Code: first 10 hex of HMAC(UNSUB_SECRET, "ref:" + lower-cased email). Link: `virtuse.com/brief-invite.html?ref=<code>` (SK: `/sk/brief-invite.html`).
+- The welcome email carries the link (`{{referral_block}}` in `email/welcome-template*.html`; a test send from the GitHub tool shows the placeholder literally).
+- Sign-up with a code: `POST /subscribe { email, hp, lang, ref }`. Counts only when the contact is brand new, not the referrer's own address, and the address was never referred before (`ref:by:<sha256>` for 400 days).
+- Own link: `POST /subscribe { email, hp, lang, invite: true }` emails the link and count only to an address on the list; the answer is the same either way. It rides on `/subscribe` so `vb-api.js` needs no change (staging, Turnstile, timeout as usual).
+- Daily cron (06:40 UTC, with the Brief check): a pending referral older than 7 days is confirmed if Resend says the contact is still subscribed, dropped if unsubscribed, kept up to 30 days if not found. Every 3 confirmed = one reward email.
+- Reward code: set `CFO_REFERRAL_COUPON_ID` (a Stripe coupon, €9 off, duration "once", applies to the CFO product; not 100 % off, which would make a yearly plan free; setting it also adds the promotion-code field to the CFO checkout) together with `STRIPE_SECRET_KEY`; the key must be allowed to create promotion codes (a restricted `rk_live_` key needs "Promotion codes: write"). Without the coupon the person gets a "your month is reserved" email, and the code follows on the first run after the coupon is set.
+- KV keys (`RATE_LIMIT_KV`): `ref:c:<code>` referrer record (deleted on unsubscribe), `ref:by:<hash>`, `ref:idx`. Legal text: privacy section 11 and terms section 9 (`#brief-referral`, EN + SK).

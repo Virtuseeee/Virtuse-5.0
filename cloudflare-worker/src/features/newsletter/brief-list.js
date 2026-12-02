@@ -5,8 +5,10 @@
 import { allSegments, segmentFor } from './segments.js';
 import { unsubscribeUrl } from './unsubscribe-link.js';
 import { welcomeEmailFor } from './welcome.js';
+import { welcomeReferralBlock } from '../referral/emails.js';
 
-export function createBriefList({ env, resend }) {
+// referrals: features/referral (optional). Its failures never stop a sign-up.
+export function createBriefList({ env, resend, referrals }) {
   async function addContact(email, lang) {
     // `lang` is stored as a Contact Property, which must exist in Resend
     // first (Contacts -> Properties) -- see README.md.
@@ -16,11 +18,20 @@ export function createBriefList({ env, resend }) {
   async function sendWelcome(email, lang) {
     const template = welcomeEmailFor(lang);
     const link = await unsubscribeUrl(env.UNSUB_SECRET, email);
+    let block = '';
+    if (referrals) {
+      try {
+        const { url } = await referrals.linkFor(email, lang);
+        block = welcomeReferralBlock(lang, url);
+      } catch (e) {
+        console.error(e);
+      }
+    }
     await resend.sendEmail({
       from: env.RESEND_FROM_EMAIL,
       to: [email],
       subject: template.subject,
-      html: template.html(link),
+      html: template.html(link, block),
     });
   }
 
@@ -54,6 +65,10 @@ export function createBriefList({ env, resend }) {
     async leave(email) {
       for (const segmentId of allSegments(env)) {
         await resend.unsubscribeFromAudience(segmentId, email, `Resend unsubscribe failed for segment ${segmentId}`);
+      }
+      // Privacy policy (Brief): the referral record goes with the subscription.
+      if (referrals) {
+        try { await referrals.forget(email); } catch (e) { console.error(e); }
       }
     },
   };

@@ -17,6 +17,7 @@ import { runBriefHealth } from './features/brief-health/handler.js';
 import { runDataFreshness } from './features/data-freshness/handler.js';
 import { handleEcosystemApply } from './features/ecosystem/handler.js';
 import { createBriefList } from './features/newsletter/brief-list.js';
+import { createReferrals, runReferrals } from './features/referral/handler.js';
 import { handleSubscribe } from './features/newsletter/subscribe-handler.js';
 import { handleUnsubscribe } from './features/newsletter/unsubscribe-handler.js';
 import { handlePulse } from './features/pulse/handler.js';
@@ -40,10 +41,12 @@ import { WP_PREFIX, handleWpProxy } from './features/wp-proxy/handler.js';
 function createServices(env, fetchImpl) {
   const resend = createResendClient(env.RESEND_API_KEY, fetchImpl);
   const limiter = createKvLimiter(env.RATE_LIMIT_KV);
+  const referrals = createReferrals({ env, resend });
   return {
     resend,
     limiter,
-    brief: createBriefList({ env, resend }),
+    referrals,
+    brief: createBriefList({ env, resend, referrals }),
     // Keyed by the day-salted hash of the IP (privacy policy), never the address itself.
     signupLimited: async (ip, now = Date.now()) =>
       limiter.exceeded(`ratelimit:${await ipHash(ip, new Date(now).toISOString().slice(0, 10), env)}`, SIGNUP_LIMIT.max, SIGNUP_LIMIT.windowSeconds),
@@ -145,15 +148,16 @@ export function createWorker({ fetchImpl = (...args) => globalThis.fetch(...args
     async fetch(request, env, execCtx) {
       return route(createContext(request, env, { fetchImpl, clock, execCtx }));
     },
-    // Cron trigger (wrangler.toml [triggers], production only): the daily Brief check
-    // and the data freshness check. Returns the Brief check's result.
+    // Cron trigger (wrangler.toml [triggers], production only): the daily Brief check,
+    // the data freshness check and the Brief referral check. Returns the Brief check's result.
     async scheduled(event, rawEnv, execCtx) {
       const env = scopedEnv(rawEnv);
       const now = clock();
       const services = createServices(env, fetchImpl);
       const run = runBriefHealth({ env, now, fetch: fetchImpl, services });
       const data = runDataFreshness({ env, now, fetch: fetchImpl, services });
-      const both = Promise.allSettled([run, data]);
+      const refs = runReferrals({ env, now, fetch: fetchImpl, services }).then((s) => console.log('referrals', JSON.stringify(s)));
+      const both = Promise.allSettled([run, data, refs]);
       if (execCtx?.waitUntil) execCtx.waitUntil(both);
       return both.then(() => run);
     },
