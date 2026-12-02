@@ -24,10 +24,13 @@ compatibility_date = "2026-08-14"
 #   CFO_PAID = "1" makes /cfo/ask and /cfo/bank ask for a paid subscription key.
 #   CFO_ASK_ENABLED / CFO_BANK_ENABLED (+ ANTHROPIC_API_KEY, EB_APP_ID, EB_PRIVATE_KEY) open the two paid parts.
 #   Staging: CFO_SUB_KEY_TO sends every key email to that address, never the buyer's.
+#   Production (switched on 2026-12-02 by Ras): subscription, paid gate and AI answers. The bank
+#   connection stays closed there until the Enable Banking production application exists
+#   (then: EB_APP_ID var, EB_PRIVATE_KEY secret, CFO_BANK_ENABLED = "1").
 # DATA_ALERT_TO: recipient of the data freshness check (src/features/data-freshness/); the code
 # sends only to vasilisin@virtuse.com and to nobody else. CHECK_PROD_COPY "0": the copies on
 # virtuse.com/data/ are "last deployed" (Ras chose option C, 2026-11-26), so their lag is a note only.
-vars = { VERDICT_ENABLED = "0", VERDICT_MONTHLY_CAP_EUR = "15", VERDICT_PAYMENTS = "1", STRIPE_AUTOMATIC_TAX = "1", STRIPE_INVOICE = "1", DATA_ALERT_TO = "vasilisin@virtuse.com", CHECK_PROD_COPY = "0" }
+vars = { CFO_SUB_ENABLED = "1", CFO_PAID = "1", CFO_ASK_ENABLED = "1", CFO_ASK_MONTHLY_CAP_EUR = "20", VERDICT_ENABLED = "0", VERDICT_MONTHLY_CAP_EUR = "15", VERDICT_PAYMENTS = "1", STRIPE_AUTOMATIC_TAX = "1", STRIPE_INVOICE = "1", DATA_ALERT_TO = "vasilisin@virtuse.com", CHECK_PROD_COPY = "0" }
 
 # Daily Brief health check (src/features/brief-health/) and data freshness check
 # (src/features/data-freshness/): 06:40 UTC = 07:40 CET /
