@@ -393,7 +393,12 @@ Staging (2 Dec 2026): sandbox product "Virtuse CFO" `prod_Vjjmpy8c31IzY1` with
 period end). The staging Worker has both price ids and its own `CFO_KEY_SECRET`
 (generated straight into `wrangler secret put`, never shown). `/cfo/sub/checkout`
 opens a test Checkout. Not done yet: a test payment, the key email, the portal
-and the 402 gate. The live Stripe account has none of this.
+and the 402 gate.
+
+Live account (2 Dec 2026, Ras's yes): product "Virtuse CFO" `prod_VjjtHS37buFOhf` with
+`price_1UiGPhBLiwJpz4Llay9ZNrD3` (9 EUR a month) and `price_1UiGQKBLiwJpz4Ll3DoIy5Rd`
+(90 EUR a year), both with tax included. Not done on live: the customer portal
+settings are not saved yet, and the production Worker has no CFO secrets.
 
 ## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
 
