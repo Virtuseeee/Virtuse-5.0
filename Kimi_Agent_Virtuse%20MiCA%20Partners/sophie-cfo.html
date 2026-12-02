@@ -934,6 +934,27 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .shelf6 a { min-height: 0; }
 </style>
 <style>
+/* WHAT SHE REPLACES */
+.sf-roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tiles .sf-role { gap: 10px; padding: 24px; min-height: 220px; transition: background .15s; }
+.tiles .sf-role:hover { background: var(--card-hover); }
+.sf-role-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.sf-role-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--inset); border: 1px solid var(--line); color: var(--text); }
+.sf-role-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sf-role:hover .sf-role-ic { color: var(--orange); border-color: rgba(247,147,26,0.35); }
+.sf-role-n { font: 500 11px/1 var(--mono); color: var(--dim); }
+.sf-role-k { font: 500 10px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.tiles .sf-role h3 { font-size: 20px; }
+.tiles .sf-role p { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.sf-sum { margin-top: 16px; background: var(--card); border-radius: 16px; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr 1fr; gap: 32px; align-items: center; }
+.sf-eq { display: flex; align-items: center; gap: 16px; }
+.sf-eq span { display: grid; gap: 2px; font-size: 12px; color: var(--muted); text-align: center; }
+.sf-eq b { font-size: 40px; font-weight: 700; line-height: 1; color: var(--text); letter-spacing: -0.02em; }
+.sf-eq span:last-child b { background: linear-gradient(90deg, #ffb347, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sf-eq i { font-style: normal; font-size: 22px; color: var(--dim); }
+.sf-sum p { margin: 0; font-size: 15px; color: var(--muted); }
+.sf-sum .sf-sum-note { font-size: 13px; color: var(--dim); border-left: 1px solid var(--line-strong); padding-left: 20px; }
+
 /* SOPHIE CFO landing (sophie-cfo.html): panels after cfosilvia.com, in the hub's own design */
 .hero-sub { color: var(--muted); font-size: 18px; margin: 20px 0 0; max-width: 520px; }
 .hero-stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
@@ -961,13 +982,6 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .tiles .tile p { margin: 0; color: var(--muted); font-size: 15px; }
 .sf-num { font: 500 13px/1 var(--mono); color: var(--orange); }
 
-.sf-replace { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-.sf-replace .sf-head { margin-bottom: 0; }
-.sf-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; counter-reset: r; }
-.sf-roles li { background: var(--card); border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; counter-increment: r; position: relative; }
-.sf-roles li::before { content: counter(r, decimal-leading-zero); font: 500 11px/1 var(--mono); color: var(--dim); }
-.sf-roles b { font-size: 16px; font-weight: 600; }
-.sf-roles span { font-size: 13px; color: var(--muted); }
 
 .sf-pills { display: grid; gap: 12px; margin-bottom: 28px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .sf-pill-row { display: flex; }
@@ -1036,14 +1050,22 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 
 @media (max-width: 1024px) {
   .sf-expect { grid-template-columns: 1fr 1fr; }
-  .sf-replace { grid-template-columns: 1fr; gap: 32px; }
+  .sf-roles { grid-template-columns: repeat(2, 1fr); }
+  .sf-sum { grid-template-columns: 1fr 1fr; }
+  .sf-eq { grid-column: 1 / -1; }
   .sf-dash { grid-template-columns: 1fr 1fr; }
   .sf-w-nw { grid-row: auto; grid-column: span 2; }
   .sf-plans, .sf-safe { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
 }
 @media (max-width: 640px) {
   .sf-head h2 { font-size: 30px; }
-  .sf-expect, .sf-roles { grid-template-columns: 1fr; }
+  .sf-expect { grid-template-columns: 1fr; }
+  .sf-roles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tiles .sf-role { min-height: 0; padding: 18px; }
+  .tiles .sf-role h3 { font-size: 16px; }
+  .tiles .sf-role p { font-size: 13px; }
+  .sf-sum { grid-template-columns: 1fr; gap: 16px; }
+  .sf-sum .sf-sum-note { border-left: 0; padding-left: 0; }
   .sf-dash { grid-template-columns: 1fr; padding: 10px; }
   .sf-w-nw, .sf-w-trio { grid-column: auto; }
   .sf-w-trio { grid-template-columns: 1fr; }
@@ -1142,23 +1164,65 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 
   <!-- 4. WHAT SHE REPLACES -->
   <section id="replaces">
-    <div class="sf-replace">
-      <div class="sf-head">
-        <span class="sf-kicker">What she replaces</span>
-        <h2>Sophie is, in practice, <span>eight people.</span></h2>
-        <p>For most of the last century, there was one way to have all of this: be wealthy enough to put a team on retainer, one specialist at a time.</p>
-        <p class="sf-small">Each of them knows one corner of the work. None of them knows yours. Sophie keeps the whole picture, for one client, with a memory that does not fade. She does the counting, tracking and remembering. She does not give investment or tax advice; for that you still talk to a licensed adviser.</p>
-      </div>
-      <ol class="sf-roles">
-        <li><b>A bookkeeper</b><span>Every transaction and fee from your exports</span></li>
-        <li><b>A CFO</b><span>Net worth, cash and debts on one page</span></li>
-        <li><b>A portfolio analyst</b><span>Bitcoin, stocks and ETFs at today's prices</span></li>
-        <li><b>A risk officer</b><span>Concentration and cash shown plainly</span></li>
-        <li><b>A tax assistant</b><span>A rough tax estimate for Slovakia, Bitcoin only</span></li>
-        <li><b>A goal planner</b><span>Goals in years, tracked against your numbers</span></li>
-        <li><b>A research desk</b><span>AI answers to questions about your numbers</span></li>
-        <li><b>A record keeper</b><span>Your profile in an encrypted vault</span></li>
-      </ol>
+    <div class="sf-head sf-center">
+      <span class="sf-kicker">What she replaces</span>
+      <h2>Sophie is, in practice, <span>eight people.</span></h2>
+      <p>For most of the last century there was one way to have all of this: be wealthy enough to put a team on retainer, one specialist at a time.</p>
+    </div>
+    <div class="tiles sf-roles">
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg></span><span class="sf-role-n">01</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A bookkeeper</h3>
+          <p>Every transaction and fee, read from your exports.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg></span><span class="sf-role-n">02</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A CFO</h3>
+          <p>Net worth, cash and debts on one page.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="sf-role-n">03</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A portfolio analyst</h3>
+          <p>Bitcoin, stocks and ETFs at today’s prices.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><span class="sf-role-n">04</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A risk officer</h3>
+          <p>Concentration and cash levels shown plainly.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l6 8M9.5 15.5h.01M14.5 8.5h.01"/></svg></span><span class="sf-role-n">05</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A tax assistant</h3>
+          <p>A rough tax estimate for Slovakia, Bitcoin only.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><span class="sf-role-n">06</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A goal planner</h3>
+          <p>Goals years away, tracked against your numbers.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="sf-role-n">07</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A research desk</h3>
+          <p>Answers to questions about your own numbers.</p>
+        </article>
+        <article class="tile sf-role">
+          <div class="sf-role-top"><span class="sf-role-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5V8M7 20v1.5M17 20v1.5"/></svg></span><span class="sf-role-n">08</span></div>
+          <span class="sf-role-k">Instead of</span>
+          <h3>A record keeper</h3>
+          <p>Your whole profile in an encrypted vault.</p>
+        </article>
+    </div>
+    <div class="sf-sum">
+      <div class="sf-eq" aria-label="Eight specialists, one Sophie"><span><b>8</b>specialists</span><i aria-hidden="true">→</i><span><b>1</b>Sophie</span></div>
+      <p>Each of them knows one corner of the work. None of them knows yours. Sophie keeps the whole picture, for one client, with a memory that does not fade.</p>
+      <p class="sf-sum-note">She does the counting, tracking and remembering. She does not give investment or tax advice; for that, talk to a licensed adviser.</p>
     </div>
   </section>
 
