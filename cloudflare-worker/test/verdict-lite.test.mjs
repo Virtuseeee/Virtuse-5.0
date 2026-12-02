@@ -83,7 +83,7 @@ test('the Anna report matches the published sample', () => {
   assert.deepEqual(r.areas.map((a) => a.points), [7, 7, 10, 6, 6, 10]);
   assert.deepEqual(r.nums[1], ['Planned for Bitcoin', '€20,000 · 13% of savings']);
   assert.deepEqual(r.nums[2], ['After a 70% fall', '€6,000 left']);
-  assert.match(r.summary[0], /^Anna, your plan has a sound size\./);
+  assert.match(r.summary[0], /^Anna, here is your plan in numbers\. €20,000 is 13% of your savings: after a 70% fall €6,000 would be left\. /);
   assert.equal(r.steps.length, 3);
   assert.ok(r.tax.rows.some(([, v]) => /19 to 35%/.test(v)));
   const sk = liteReportView(check(ANNA), 'sk');
@@ -311,9 +311,13 @@ test('paid report: no fees, partners, Partner Finder tile or referral sentence b
     const pdf = await renderReportPdf(r, { lang, fonts, date: new Date(0), order: 'ABC', operator: 'Operator line' });
     assert.ok(pdf.length > 1000);
   }
-  for (const [lang, href] of [['en', '/secure.html'], ['sk', '/sk/secure.html']]) {
-    const step = blocks({ custody: 'any' }, lang).steps.find((x) => x.id === 'custody');
-    assert.equal(step.tool.href, href, `${lang}: custody step links the custody guide`);
+  // The Custody page carries partner buttons, so no report step links to it.
+  for (const lang of ['en', 'sk']) {
+    for (const custody of ['any', 'self', 'assisted']) {
+      const r = blocks({ custody }, lang);
+      assert.doesNotMatch(JSON.stringify(r.steps), /secure\.html/, `${lang} ${custody}: no step links the Custody page`);
+    }
+    assert.equal(blocks({ custody: 'any' }, lang).steps.find((x) => x.id === 'custody').tool, null);
   }
   const on = withPartners();
   assert.ok(on.fees && on.partners && on.next.some((n) => n.id === 'finder'));

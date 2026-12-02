@@ -85,29 +85,29 @@
       who: function (n) { return n ? n + ', your' : 'Your'; },
       gap1: 'Your #1 gap: ',
       G: {
-        tax: ['Learn the sale rule in your country', function (a) { return a.tax_known === 'yes' ? 'You know the rule. Keep a record of every purchase from day one.' : 'You do not know the details yet. In many EU countries every swap counts as a sale too.'; }],
-        size: ['Size the position to a 70% fall', function (a, c) { return c.share != null && c.share >= 20 ? 'A large share of your savings is at stake. A 70% fall would change your plans.' : 'Bitcoin has fallen 70% or more several times. Know what that would mean for you before you buy.'; }],
-        reserve: ['Build a 6-month cash reserve first', function () { return 'So a fall never forces you to sell at the bottom.'; }],
-        debt: ['Pay down expensive debt first', function () { return 'Card and consumer-loan interest usually costs more than you can plan to earn.'; }],
-        mortgage: ['Keep the mortgage safe in a fall', function () { return 'More than 80% of your home value is still owed. Cash for the payments should never depend on the Bitcoin price.'; }],
-        fall: ['Write one rule for a fall', function () { return 'You said you would sell. Decide now, in one line, what you will do at −70%.'; }],
-        keys: ['Practise a wallet recovery with €20', function () { return 'Set up, wipe and restore the wallet before the full amount goes in.'; }],
-        custody: ['Decide who holds the keys', function () { return 'Without a choice, you cannot compare the partners that fit you.'; }],
-        recovery: ['Agree the recovery steps with your provider', function () { return 'Know exactly what happens if you lose a key, before larger amounts go in.'; }],
-        retire: ['Keep retirement money out of Bitcoin’s swings', function (a, c) { return c.years != null ? 'You plan to retire in ' + c.years + ' years. Money you need within the next years should not depend on the Bitcoin price.' : 'Money you need for retirement should not depend on the Bitcoin price.'; }],
-        heirs: ['Tell one person how to find your Bitcoin', function () { return 'Without instructions, heirs often never find it.'; }],
-        records: ['Keep a record of every purchase', function () { return 'Date, amount and price. It makes every later tax return simple.'; }]
+        tax: ['The sale rule in your country', function (a) { return a.tax_known === 'yes' ? 'You know the rule. A record of every purchase from day one makes the tax return simple.' : 'You do not know the details yet. In many EU countries every swap counts as a sale too.'; }],
+        size: ['What a 70% fall would mean', function (a, c) { return c.share != null && c.share >= 20 ? Math.round(c.share) + '% of your savings is in the plan. Bitcoin has fallen 70% or more several times.' : 'Bitcoin has fallen 70% or more several times.'; }],
+        reserve: ['Cash reserve under 6 months', function () { return 'With less cash, a fall can force a sale at the bottom.'; }],
+        debt: ['Debts and their interest', function () { return 'Card and consumer-loan interest usually costs more than you can plan to earn.'; }],
+        mortgage: ['Mortgage payments in a fall', function () { return 'More than 80% of your home value is still owed. The payments are due whatever the Bitcoin price does.'; }],
+        fall: ['One rule for a fall', function () { return 'You said you would sell. What will you do at −70%?'; }],
+        keys: ['A wallet recovery test with €20', function () { return 'Setting up, wiping and restoring the wallet shows whether the backup works.'; }],
+        custody: ['Who holds the keys', function () { return 'You have not decided yet who holds the keys.'; }],
+        recovery: ['Recovery steps with your provider', function () { return 'What happens if you lose a key is not agreed yet.'; }],
+        retire: ['Retirement money and Bitcoin’s swings', function (a, c) { return c.years != null ? 'You plan to retire in ' + c.years + ' years. A long fall may not end before you need the money.' : 'A long fall may not end before you need the money.'; }],
+        heirs: ['One person who knows how to find your Bitcoin', function () { return 'Without instructions, heirs often never find it.'; }],
+        records: ['A record of every purchase', function () { return 'Date, amount and price. It makes every later tax return simple.'; }]
       },
       R: {
         sizeNa: 'You did not give your savings, so the size could not be checked.',
-        size: [function () { return '<b>Small position.</b> Under 5% of your savings; a fall would not change your plans.'; }, function (p) { return '<b>Sensible size.</b> ' + p + '% of your savings; a fall would hurt, not break your plans.'; }, function (p) { return '<b>Large position.</b> ' + p + '% of your savings; a fall would change your plans.'; }],
-        reserve: ['<b>Reserve in place.</b> 6 months or more of cash outside Bitcoin.', '<b>Reserve almost there.</b> 3 to 6 months of cash; the target is 6.', '<b>Thin reserve.</b> Under 3 months of cash; a fall could force a sale.'],
-        debt: ['<b>No consumer debt.</b> Nothing pushes you to sell at a bad moment.', '<b>Small debts.</b> Under €10,000 besides any mortgage.', '<b>Debts first.</b> Over €10,000 of consumer debt besides any mortgage.'],
+        size: [function () { return '<b>Size.</b> Under 5% of your savings.'; }, function (p) { return '<b>Size.</b> ' + p + '% of your savings.'; }, function (p) { return '<b>Size.</b> ' + p + '% of your savings.'; }],
+        reserve: ['<b>Reserve.</b> 6 months or more of cash outside Bitcoin.', '<b>Reserve.</b> 3 to 6 months of cash.', '<b>Reserve.</b> Under 3 months of cash; a fall could force a sale.'],
+        debt: ['<b>Debts.</b> No consumer debt.', '<b>Debts.</b> Under €10,000 besides any mortgage.', '<b>Debts.</b> Over €10,000 of consumer debt besides any mortgage.'],
         retire: function (y, pen, mon) { return y == null ? '<b>Retirement.</b> You did not give your retirement age.' : '<b>' + (y === 0 ? 'Retirement this year.' : 'Retirement in ' + y + (y === 1 ? ' year.' : ' years.')) + '</b> ' + (pen ? 'You have pension savings put aside' : 'No pension savings given') + (mon ? ' and add to them every month.' : '.'); },
-        mort: ['<b>Mortgage under control.</b> Less than 80% of your home value is still owed.', '<b>Heavy mortgage.</b> More than 80% of your home value is still owed.'],
+        mort: ['<b>Mortgage.</b> Less than 80% of your home value is still owed.', '<b>Mortgage.</b> More than 80% of your home value is still owed.'],
         tax: ['<b>Tax rule known.</b> You know how a sale is taxed in your country.', '<b>Tax rule roughly known.</b> The details are still open.', '<b>Tax rule unknown.</b> You do not know yet how a sale is taxed.'],
         custody: { selfNew: '<b>Own keys, first time.</b> The backup is not tested yet.', self: '<b>Own keys.</b> You hold your Bitcoin yourself.', assisted: '<b>Assisted custody.</b> You get help with keys and recovery.', any: '<b>Custody open.</b> You have not decided who holds the keys.' },
-        fall: { more: '<b>Calm in a fall.</b> You would buy more at a lower price.', wait: '<b>Calm in a fall.</b> You would wait, not sell.', sell: '<b>Risky in a fall.</b> You would sell some or all to stop the loss.' }
+        fall: { more: '<b>In a fall.</b> You would buy more at a lower price.', wait: '<b>In a fall.</b> You would wait, not sell.', sell: '<b>In a fall.</b> You would sell some or all to stop the loss.' }
       },
       blur: { retire: 'Retirement in plain numbers', retireTxt: function (s, p) { return s ? s + ' retirement savings' + (p ? ' · ' + p + ' put into your Bitcoin plan by then' : '') : 'No retirement savings entered' + (p ? ' · ' + p + ' paid into your Bitcoin plan by then' : ''); }, docs: 'Documents to fill in', docsTxt: 'Purchase record, recovery checklist, letter for heirs', pts: 'Where your points come from', fall: 'What a 70% fall means for you', fallTxt: function (b, r) { return b ? b + ' → ' + r + ', against your reserve and debts' : 'Your amount in euros, against your reserve and debts'; }, rule: function (c) { return 'The sale rule in ' + c; }, ruleTxt: 'Holding period, exemption limit, what counts as a sale', steps: '3 steps for this week', yourCountry: 'your country' },
       gateErr: 'Enter a valid email.', net: 'Something went wrong. Please try again.',
@@ -150,29 +150,29 @@
       who: function (n) { return n ? n + ', vaše' : 'Vaše'; },
       gap1: 'Vaša medzera č. 1: ',
       G: {
-        tax: ['Zistite, ako sa vo vašej krajine zdaní predaj', function (a) { return a.tax_known === 'yes' ? 'Pravidlo poznáte. Od prvého dňa si zapisujte každý nákup.' : 'Podrobnosti zatiaľ nepoznáte. V mnohých krajinách EÚ sa ako predaj ráta aj každá výmena.'; }],
-        size: ['Nastavte veľkosť tak, aby ste zvládli pokles o 70 %', function (a, c) { return c.share != null && c.share >= 20 ? 'V hre je veľká časť vašich úspor. Pokles o 70 % by zmenil vaše plány.' : 'Bitcoin už viackrát klesol o 70 % a viac. Pred nákupom si ujasnite, čo by to znamenalo pre vás.'; }],
-        reserve: ['Najprv si vytvorte rezervu na 6 mesiacov', function () { return 'Aby vás pokles nikdy neprinútil predávať na dne.'; }],
-        debt: ['Najprv splaťte drahé dlhy', function () { return 'Úroky z kariet a spotrebných úverov zvyčajne stoja viac, než môžete rozumne plánovať zarobiť.'; }],
-        mortgage: ['Chráňte hypotéku pred poklesom', function () { return 'Dlhujete viac ako 80 % hodnoty bývania. Peniaze na splátky nesmú závisieť od ceny Bitcoinu.'; }],
-        fall: ['Napíšte si jedno pravidlo pre pokles', function () { return 'Uviedli ste, že by ste predali. Rozhodnite sa teraz, jednou vetou, čo urobíte pri −70 %.'; }],
-        keys: ['Vyskúšajte si obnovu peňaženky s 20 €', function () { return 'Peňaženku nastavte, vymažte a obnovte skôr, než do nej pôjde celá suma.'; }],
-        custody: ['Rozhodnite, kto bude držať kľúče', function () { return 'Bez tohto rozhodnutia nemôžete porovnať partnerov, ktorí vám vyhovujú.'; }],
-        recovery: ['Dohodnite si s poskytovateľom postup obnovy', function () { return 'Vedzte presne, čo sa stane pri strate kľúča, skôr než pôjdu do hry väčšie sumy.'; }],
-        retire: ['Peniaze na dôchodok nenechajte na výkyvoch Bitcoinu', function (a, c) { return c.years != null ? 'Do dôchodku plánujete ísť o ' + c.years + ' rokov. Peniaze, ktoré budete potrebovať v najbližších rokoch, nesmú závisieť od ceny Bitcoinu.' : 'Peniaze na dôchodok nesmú závisieť od ceny Bitcoinu.'; }],
-        heirs: ['Povedzte jednému človeku, ako váš Bitcoin nájsť', function () { return 'Bez pokynov ho dedičia často nikdy nenájdu.'; }],
-        records: ['Zapisujte si každý nákup', function () { return 'Dátum, suma a cena. Každé neskoršie daňové priznanie bude jednoduché.'; }]
+        tax: ['Ako sa vo vašej krajine zdaní predaj', function (a) { return a.tax_known === 'yes' ? 'Pravidlo poznáte. Záznam každého nákupu od prvého dňa zjednoduší daňové priznanie.' : 'Podrobnosti zatiaľ nepoznáte. V mnohých krajinách EÚ sa ako predaj ráta aj každá výmena.'; }],
+        size: ['Čo by znamenal pokles o 70 %', function (a, c) { return c.share != null && c.share >= 20 ? 'Plán tvorí ' + Math.round(c.share) + ' % vašich úspor. Bitcoin už viackrát klesol o 70 % a viac.' : 'Bitcoin už viackrát klesol o 70 % a viac.'; }],
+        reserve: ['Rezerva v hotovosti pod 6 mesiacov', function () { return 'S menšou hotovosťou môže pokles prinútiť predávať na dne.'; }],
+        debt: ['Dlhy a ich úroky', function () { return 'Úroky z kariet a spotrebných úverov zvyčajne stoja viac, než sa dá rozumne plánovať zarobiť.'; }],
+        mortgage: ['Splátky hypotéky pri poklese', function () { return 'Dlhujete viac ako 80 % hodnoty bývania. Splátky treba platiť bez ohľadu na cenu Bitcoinu.'; }],
+        fall: ['Jedno pravidlo pre pokles', function () { return 'Uviedli ste, že by ste predali. Čo urobíte pri −70 %?'; }],
+        keys: ['Skúška obnovy peňaženky s 20 €', function () { return 'Nastavenie, vymazanie a obnova peňaženky ukáže, či záloha funguje.'; }],
+        custody: ['Kto bude držať kľúče', function () { return 'Ešte ste sa nerozhodli, kto bude držať kľúče.'; }],
+        recovery: ['Postup obnovy s poskytovateľom', function () { return 'Čo sa stane pri strate kľúča, zatiaľ nemáte dohodnuté.'; }],
+        retire: ['Peniaze na dôchodok a výkyvy Bitcoinu', function (a, c) { return c.years != null ? 'Do dôchodku plánujete ísť o ' + c.years + ' ' + (c.years === 1 ? 'rok' : c.years > 1 && c.years < 5 ? 'roky' : 'rokov') + '. Dlhý pokles sa nemusí skončiť skôr, než budete peniaze potrebovať.' : 'Dlhý pokles sa nemusí skončiť skôr, než budete peniaze potrebovať.'; }],
+        heirs: ['Jeden človek, ktorý vie, ako váš Bitcoin nájsť', function () { return 'Bez pokynov ho dedičia často nikdy nenájdu.'; }],
+        records: ['Záznam každého nákupu', function () { return 'Dátum, suma a cena. Každé neskoršie daňové priznanie bude jednoduché.'; }]
       },
       R: {
         sizeNa: 'Neuviedli ste úspory, takže veľkosť sa nedala posúdiť.',
-        size: [function () { return '<b>Malá pozícia.</b> Menej ako 5 % vašich úspor; pokles by vaše plány nezmenil.'; }, function (p) { return '<b>Rozumná veľkosť.</b> ' + p + ' % vašich úspor; pokles by bolel, ale plány by nezničil.'; }, function (p) { return '<b>Veľká pozícia.</b> ' + p + ' % vašich úspor; pokles by zmenil vaše plány.'; }],
-        reserve: ['<b>Rezervu máte.</b> 6 mesiacov a viac v hotovosti mimo Bitcoinu.', '<b>Rezerva takmer stačí.</b> 3 až 6 mesiacov v hotovosti; cieľ je 6.', '<b>Tenká rezerva.</b> Menej ako 3 mesiace v hotovosti; pokles by vás mohol prinútiť predať.'],
-        debt: ['<b>Žiadne spotrebné dlhy.</b> Nič vás netlačí predávať v zlej chvíli.', '<b>Malé dlhy.</b> Do 10 000 € okrem prípadnej hypotéky.', '<b>Najprv dlhy.</b> Viac ako 10 000 € spotrebných dlhov okrem prípadnej hypotéky.'],
+        size: [function () { return '<b>Veľkosť.</b> Menej ako 5 % vašich úspor.'; }, function (p) { return '<b>Veľkosť.</b> ' + p + ' % vašich úspor.'; }, function (p) { return '<b>Veľkosť.</b> ' + p + ' % vašich úspor.'; }],
+        reserve: ['<b>Rezerva.</b> 6 mesiacov a viac v hotovosti mimo Bitcoinu.', '<b>Rezerva.</b> 3 až 6 mesiacov v hotovosti.', '<b>Rezerva.</b> Menej ako 3 mesiace v hotovosti; pokles by vás mohol prinútiť predať.'],
+        debt: ['<b>Dlhy.</b> Žiadne spotrebné dlhy.', '<b>Dlhy.</b> Do 10 000 € okrem prípadnej hypotéky.', '<b>Dlhy.</b> Viac ako 10 000 € spotrebných dlhov okrem prípadnej hypotéky.'],
         retire: function (y, pen, mon) { return y == null ? '<b>Dôchodok.</b> Neuviedli ste vek odchodu do dôchodku.' : '<b>' + (y === 0 ? 'Dôchodok ešte tento rok.' : 'Dôchodok o ' + y + ' ' + (y === 1 ? 'rok.' : y < 5 ? 'roky.' : 'rokov.')) + '</b> ' + (pen ? 'Na dôchodok si už odkladáte' : 'Úspory na dôchodok ste neuviedli') + (mon ? ' a každý mesiac pridávate.' : '.'); },
-        mort: ['<b>Hypotéka pod kontrolou.</b> Dlhujete menej ako 80 % hodnoty bývania.', '<b>Vysoká hypotéka.</b> Dlhujete viac ako 80 % hodnoty bývania.'],
+        mort: ['<b>Hypotéka.</b> Dlhujete menej ako 80 % hodnoty bývania.', '<b>Hypotéka.</b> Dlhujete viac ako 80 % hodnoty bývania.'],
         tax: ['<b>Pravidlo poznáte.</b> Viete, ako sa vo vašej krajine zdaní predaj.', '<b>Pravidlo poznáte približne.</b> Podrobnosti sú ešte otvorené.', '<b>Pravidlo nepoznáte.</b> Zatiaľ neviete, ako sa zdaní predaj.'],
         custody: { selfNew: '<b>Vlastné kľúče, prvýkrát.</b> Záloha ešte nie je vyskúšaná.', self: '<b>Vlastné kľúče.</b> Bitcoin držíte sami.', assisted: '<b>Asistovaná úschova.</b> S kľúčmi a obnovou vám pomáhajú.', any: '<b>Úschova otvorená.</b> Ešte ste sa nerozhodli, kto bude držať kľúče.' },
-        fall: { more: '<b>Pokojný pri poklese.</b> Prikúpili by ste za nižšiu cenu.', wait: '<b>Pokojný pri poklese.</b> Počkali by ste, nepredávali.', sell: '<b>Riziko pri poklese.</b> Predali by ste časť alebo všetko, aby ste zastavili stratu.' }
+        fall: { more: '<b>Pri poklese.</b> Prikúpili by ste za nižšiu cenu.', wait: '<b>Pri poklese.</b> Počkali by ste, nepredávali.', sell: '<b>Pri poklese.</b> Predali by ste časť alebo všetko, aby ste zastavili stratu.' }
       },
       blur: { retire: 'Dôchodok v číslach', retireTxt: function (s, p) { return s ? s + ' úspor na dôchodok' + (p ? ' · ' + p + ' vložených do plánu v Bitcoine' : '') : 'Úspory na dôchodok neuvedené' + (p ? ' · do plánu v Bitcoine vložíte ' + p : ''); }, docs: 'Dokumenty na vyplnenie', docsTxt: 'Záznam nákupov, skúška obnovy, list pre dedičov', pts: 'Odkiaľ sú vaše body', fall: 'Čo pre vás znamená pokles o 70 %', fallTxt: function (b, r) { return b ? b + ' → ' + r + ', oproti vašej rezerve a dlhom' : 'Vaša suma v eurách, oproti rezerve a dlhom'; }, rule: function (c) { return 'Pravidlo predaja: ' + c; }, ruleTxt: 'Doba držby, oslobodenie, čo sa ráta ako predaj', steps: '3 kroky na tento týždeň', yourCountry: 'vaša krajina' },
       gateErr: 'Zadajte platný e-mail.', net: 'Niečo sa pokazilo. Skúste to znova.',
@@ -215,29 +215,29 @@
       who: function (n) { return n ? n + ', ваша' : 'Ваша'; },
       gap1: 'Ваш главный пробел: ',
       G: {
-        tax: ['Узнайте правило продажи в своей стране', function (a) { return a.tax_known === 'yes' ? 'Вы знаете правило. Записывайте каждую покупку с первого дня.' : 'Вы пока не знаете деталей. Во многих странах ЕС продажей считается и каждый обмен.'; }],
-        size: ['Подберите размер с учётом падения на 70%', function (a, c) { return c.share != null && c.share >= 20 ? 'На кону большая часть ваших сбережений. Падение на 70% изменило бы ваши планы.' : 'Биткоин уже несколько раз падал на 70% и больше. Узнайте, что это значило бы для вас, до покупки.'; }],
-        reserve: ['Сначала создайте резерв наличных на 6 месяцев', function () { return 'Чтобы падение никогда не заставило вас продавать на дне.'; }],
-        debt: ['Сначала погасите дорогие долги', function () { return 'Проценты по картам и потребительским кредитам обычно выше, чем можно рассчитывать заработать.'; }],
-        mortgage: ['Защитите ипотеку на случай падения', function () { return 'Вы ещё должны больше 80% стоимости жилья. Деньги на платежи никогда не должны зависеть от цены Биткоина.'; }],
-        fall: ['Запишите одно правило на случай падения', function () { return 'Вы сказали, что продадите. Решите сейчас, одной строкой, что сделаете при −70%.'; }],
-        keys: ['Отработайте восстановление кошелька на 20 €', function () { return 'Настройте, сбросьте и восстановите кошелёк, прежде чем вкладывать всю сумму.'; }],
-        custody: ['Решите, кто будет хранить ключи', function () { return 'Без выбора вы не сможете сравнить партнёров, которые вам подходят.'; }],
-        recovery: ['Согласуйте шаги восстановления с провайдером', function () { return 'Точно знайте, что случится, если вы потеряете ключ, прежде чем вкладывать большие суммы.'; }],
-        retire: ['Уберегите пенсионные деньги от колебаний Биткоина', function (a, c) { return c.years != null ? 'Вы планируете выйти на пенсию через ' + c.years + ' ' + (c.years % 10 === 1 && c.years % 100 !== 11 ? 'год' : c.years % 10 >= 2 && c.years % 10 <= 4 && (c.years % 100 < 12 || c.years % 100 > 14) ? 'года' : 'лет') + '. Деньги, нужные в ближайшие годы, не должны зависеть от цены Биткоина.' : 'Деньги, нужные на пенсию, не должны зависеть от цены Биткоина.'; }],
-        heirs: ['Скажите одному человеку, как найти ваш Биткоин', function () { return 'Без инструкций наследники часто так его и не находят.'; }],
-        records: ['Записывайте каждую покупку', function () { return 'Дата, сумма и цена. Это упростит каждую будущую налоговую декларацию.'; }]
+        tax: ['Правило продажи в вашей стране', function (a) { return a.tax_known === 'yes' ? 'Вы знаете правило. Запись каждой покупки с первого дня упростит налоговую декларацию.' : 'Вы пока не знаете деталей. Во многих странах ЕС продажей считается и каждый обмен.'; }],
+        size: ['Что означало бы падение на 70%', function (a, c) { return c.share != null && c.share >= 20 ? 'План составляет ' + Math.round(c.share) + '% ваших сбережений. Биткоин уже несколько раз падал на 70% и больше.' : 'Биткоин уже несколько раз падал на 70% и больше.'; }],
+        reserve: ['Резерв наличных меньше 6 месяцев', function () { return 'При меньшем резерве падение может заставить продавать на дне.'; }],
+        debt: ['Долги и проценты по ним', function () { return 'Проценты по картам и потребительским кредитам обычно выше, чем можно рассчитывать заработать.'; }],
+        mortgage: ['Платежи по ипотеке при падении', function () { return 'Вы ещё должны больше 80% стоимости жилья. Платежи нужно вносить при любой цене Биткоина.'; }],
+        fall: ['Одно правило на случай падения', function () { return 'Вы сказали, что продадите. Что вы сделаете при −70%?'; }],
+        keys: ['Проверка восстановления кошелька на 20 €', function () { return 'Настройка, сброс и восстановление кошелька покажут, работает ли резервная копия.'; }],
+        custody: ['Кто будет хранить ключи', function () { return 'Вы ещё не решили, кто будет хранить ключи.'; }],
+        recovery: ['Шаги восстановления с провайдером', function () { return 'Что произойдёт при потере ключа, пока не согласовано.'; }],
+        retire: ['Пенсионные деньги и колебания Биткоина', function (a, c) { return c.years != null ? 'Вы планируете выйти на пенсию через ' + c.years + ' ' + (c.years % 10 === 1 && c.years % 100 !== 11 ? 'год' : c.years % 10 >= 2 && c.years % 10 <= 4 && (c.years % 100 < 12 || c.years % 100 > 14) ? 'года' : 'лет') + '. Долгое падение может не закончиться до того, как деньги понадобятся.' : 'Долгое падение может не закончиться до того, как деньги понадобятся.'; }],
+        heirs: ['Один человек, который знает, как найти ваш Биткоин', function () { return 'Без инструкций наследники часто так его и не находят.'; }],
+        records: ['Запись каждой покупки', function () { return 'Дата, сумма и цена. Это упростит каждую будущую налоговую декларацию.'; }]
       },
       R: {
         sizeNa: 'Вы не указали сбережения, поэтому размер проверить не удалось.',
-        size: [function () { return '<b>Небольшая позиция.</b> Меньше 5% сбережений; падение не изменило бы ваши планы.'; }, function (p) { return '<b>Разумный размер.</b> ' + p + '% сбережений; падение будет болезненным, но не разрушит ваши планы.'; }, function (p) { return '<b>Большая позиция.</b> ' + p + '% сбережений; падение изменило бы ваши планы.'; }],
-        reserve: ['<b>Резерв есть.</b> 6 месяцев и больше наличных вне Биткоина.', '<b>Резерв почти готов.</b> Наличных на 3–6 месяцев; цель 6.', '<b>Тонкий резерв.</b> Наличных меньше чем на 3 месяца; падение может заставить продать.'],
-        debt: ['<b>Нет потребительских долгов.</b> Ничто не заставит вас продавать в неудачный момент.', '<b>Небольшие долги.</b> Меньше 10 000 € помимо ипотеки.', '<b>Сначала долги.</b> Больше 10 000 € потребительских долгов помимо ипотеки.'],
+        size: [function () { return '<b>Размер.</b> Меньше 5% сбережений.'; }, function (p) { return '<b>Размер.</b> ' + p + '% сбережений.'; }, function (p) { return '<b>Размер.</b> ' + p + '% сбережений.'; }],
+        reserve: ['<b>Резерв.</b> 6 месяцев и больше наличных вне Биткоина.', '<b>Резерв.</b> Наличных на 3–6 месяцев.', '<b>Резерв.</b> Наличных меньше чем на 3 месяца; падение может заставить продать.'],
+        debt: ['<b>Долги.</b> Потребительских долгов нет.', '<b>Долги.</b> Меньше 10 000 € помимо ипотеки.', '<b>Долги.</b> Больше 10 000 € потребительских долгов помимо ипотеки.'],
         retire: function (y, pen, mon) { var yr = y % 10 === 1 && y % 100 !== 11 ? 'год' : y % 10 >= 2 && y % 10 <= 4 && (y % 100 < 12 || y % 100 > 14) ? 'года' : 'лет'; return y == null ? '<b>Пенсия.</b> Вы не указали пенсионный возраст.' : '<b>' + (y === 0 ? 'Пенсия в этом году.' : 'Пенсия через ' + y + ' ' + yr + '.') + '</b> ' + (pen ? 'У вас есть пенсионные накопления' : 'Пенсионные накопления не указаны') + (mon ? ', и вы пополняете их каждый месяц.' : '.'); },
-        mort: ['<b>Ипотека под контролем.</b> Остаток меньше 80% стоимости жилья.', '<b>Тяжёлая ипотека.</b> Остаток больше 80% стоимости жилья.'],
+        mort: ['<b>Ипотека.</b> Остаток меньше 80% стоимости жилья.', '<b>Ипотека.</b> Остаток больше 80% стоимости жилья.'],
         tax: ['<b>Налоговое правило известно.</b> Вы знаете, как в вашей стране облагается продажа.', '<b>Налоговое правило известно примерно.</b> Детали пока открыты.', '<b>Налоговое правило неизвестно.</b> Вы пока не знаете, как облагается продажа.'],
         custody: { selfNew: '<b>Собственные ключи, впервые.</b> Резервная копия ещё не проверена.', self: '<b>Собственные ключи.</b> Вы сами храните свой Биткоин.', assisted: '<b>Хранение с поддержкой.</b> Вам помогают с ключами и восстановлением.', any: '<b>Хранение не решено.</b> Вы ещё не решили, кто будет хранить ключи.' },
-        fall: { more: '<b>Спокойствие при падении.</b> Вы докупили бы по более низкой цене.', wait: '<b>Спокойствие при падении.</b> Вы подождёте, а не продадите.', sell: '<b>Риск при падении.</b> Вы продали бы часть или всё, чтобы остановить убыток.' }
+        fall: { more: '<b>При падении.</b> Вы докупили бы по более низкой цене.', wait: '<b>При падении.</b> Вы подождёте, а не продадите.', sell: '<b>При падении.</b> Вы продали бы часть или всё, чтобы остановить убыток.' }
       },
       blur: { retire: 'Пенсия в простых числах', retireTxt: function (s, p) { return s ? s + ' пенсионных накоплений' + (p ? ' · ' + p + ' вложено в план по Биткоину к тому времени' : '') : 'Пенсионные накопления не указаны' + (p ? ' · к тому времени в план по Биткоину будет вложено ' + p : ''); }, docs: 'Документы для заполнения', docsTxt: 'Запись покупок, проверка восстановления, письмо наследникам', pts: 'Откуда взялись ваши баллы', fall: 'Что падение на 70% значит для вас', fallTxt: function (b, r) { return b ? b + ' → ' + r + ', в сравнении с резервом и долгами' : 'Ваша сумма в евро в сравнении с резервом и долгами'; }, rule: function (c) { return 'Правило продажи: ' + c; }, ruleTxt: 'Срок владения, необлагаемый лимит, что считается продажей', steps: '3 шага на эту неделю', yourCountry: 'ваша страна' },
       gateErr: 'Введите действительный e-mail.', net: 'Что-то пошло не так. Попробуйте ещё раз.',
@@ -279,29 +279,29 @@
       who: function (n) { return n ? n + ', ваша' : 'Ваша'; },
       gap1: 'Ваша головна прогалина: ',
       G: {
-        tax: ['Дізнайтеся правило продажу у своїй країні', function (a) { return a.tax_known === 'yes' ? 'Ви знаєте правило. Записуйте кожну купівлю з першого дня.' : 'Ви поки не знаєте деталей. У багатьох країнах ЄС продажем вважається і кожен обмін.'; }],
-        size: ['Підберіть розмір з урахуванням падіння на 70%', function (a, c) { return c.share != null && c.share >= 20 ? 'На кону велика частина ваших заощаджень. Падіння на 70% змінило б ваші плани.' : 'Біткоїн уже кілька разів падав на 70% і більше. Дізнайтеся, що це означало б для вас, до купівлі.'; }],
-        reserve: ['Спочатку створіть резерв готівки на 6 місяців', function () { return 'Щоб падіння ніколи не змусило вас продавати на дні.'; }],
-        debt: ['Спочатку погасіть дорогі борги', function () { return 'Відсотки за картками та споживчими кредитами зазвичай вищі, ніж можна розраховувати заробити.'; }],
-        mortgage: ['Захистіть іпотеку на випадок падіння', function () { return 'Ви ще винні понад 80% вартості житла. Гроші на платежі ніколи не мають залежати від ціни Біткоїна.'; }],
-        fall: ['Запишіть одне правило на випадок падіння', function () { return 'Ви сказали, що продасте. Вирішіть зараз, одним рядком, що зробите при −70%.'; }],
-        keys: ['Відпрацюйте відновлення гаманця на 20 €', function () { return 'Налаштуйте, скиньте й відновіть гаманець, перш ніж вкладати всю суму.'; }],
-        custody: ['Вирішіть, хто зберігатиме ключі', function () { return 'Без вибору ви не зможете порівняти партнерів, які вам підходять.'; }],
-        recovery: ['Узгодьте кроки відновлення з провайдером', function () { return 'Точно знайте, що станеться, якщо ви втратите ключ, перш ніж вкладати більші суми.'; }],
-        retire: ['Убережіть пенсійні гроші від коливань Біткоїна', function (a, c) { return c.years != null ? 'Ви плануєте вийти на пенсію через ' + c.years + ' ' + (c.years % 10 === 1 && c.years % 100 !== 11 ? 'рік' : c.years % 10 >= 2 && c.years % 10 <= 4 && (c.years % 100 < 12 || c.years % 100 > 14) ? 'роки' : 'років') + '. Гроші, потрібні в найближчі роки, не мають залежати від ціни Біткоїна.' : 'Гроші, потрібні на пенсію, не мають залежати від ціни Біткоїна.'; }],
-        heirs: ['Скажіть одній людині, як знайти ваш Біткоїн', function () { return 'Без інструкцій спадкоємці часто так і не знаходять його.'; }],
-        records: ['Записуйте кожну купівлю', function () { return 'Дата, сума й ціна. Це спростить кожну майбутню податкову декларацію.'; }]
+        tax: ['Правило продажу у вашій країні', function (a) { return a.tax_known === 'yes' ? 'Ви знаєте правило. Запис кожної купівлі з першого дня спростить податкову декларацію.' : 'Ви поки не знаєте деталей. У багатьох країнах ЄС продажем вважається і кожен обмін.'; }],
+        size: ['Що означало б падіння на 70%', function (a, c) { return c.share != null && c.share >= 20 ? 'План становить ' + Math.round(c.share) + '% ваших заощаджень. Біткоїн уже кілька разів падав на 70% і більше.' : 'Біткоїн уже кілька разів падав на 70% і більше.'; }],
+        reserve: ['Резерв готівки менший за 6 місяців', function () { return 'З меншим резервом падіння може змусити продавати на дні.'; }],
+        debt: ['Борги та відсотки за ними', function () { return 'Відсотки за картками та споживчими кредитами зазвичай вищі, ніж можна розраховувати заробити.'; }],
+        mortgage: ['Платежі за іпотекою під час падіння', function () { return 'Ви ще винні понад 80% вартості житла. Платежі потрібно вносити за будь-якої ціни Біткоїна.'; }],
+        fall: ['Одне правило на випадок падіння', function () { return 'Ви сказали, що продасте. Що ви зробите при −70%?'; }],
+        keys: ['Перевірка відновлення гаманця на 20 €', function () { return 'Налаштування, скидання й відновлення гаманця покажуть, чи працює резервна копія.'; }],
+        custody: ['Хто зберігатиме ключі', function () { return 'Ви ще не вирішили, хто зберігатиме ключі.'; }],
+        recovery: ['Кроки відновлення з провайдером', function () { return 'Що станеться в разі втрати ключа, поки не узгоджено.'; }],
+        retire: ['Пенсійні гроші та коливання Біткоїна', function (a, c) { return c.years != null ? 'Ви плануєте вийти на пенсію через ' + c.years + ' ' + (c.years % 10 === 1 && c.years % 100 !== 11 ? 'рік' : c.years % 10 >= 2 && c.years % 10 <= 4 && (c.years % 100 < 12 || c.years % 100 > 14) ? 'роки' : 'років') + '. Тривале падіння може не закінчитися до того, як гроші знадобляться.' : 'Тривале падіння може не закінчитися до того, як гроші знадобляться.'; }],
+        heirs: ['Одна людина, яка знає, як знайти ваш Біткоїн', function () { return 'Без інструкцій спадкоємці часто так і не знаходять його.'; }],
+        records: ['Запис кожної купівлі', function () { return 'Дата, сума й ціна. Це спростить кожну майбутню податкову декларацію.'; }]
       },
       R: {
         sizeNa: 'Ви не вказали заощадження, тому розмір перевірити не вдалося.',
-        size: [function () { return '<b>Невелика позиція.</b> Менше 5% заощаджень; падіння не змінило б ваші плани.'; }, function (p) { return '<b>Розумний розмір.</b> ' + p + '% заощаджень; падіння буде болісним, але не зруйнує ваші плани.'; }, function (p) { return '<b>Велика позиція.</b> ' + p + '% заощаджень; падіння змінило б ваші плани.'; }],
-        reserve: ['<b>Резерв є.</b> 6 місяців і більше готівки поза Біткоїном.', '<b>Резерв майже готовий.</b> Готівки на 3–6 місяців; ціль 6.', '<b>Тонкий резерв.</b> Готівки менш ніж на 3 місяці; падіння може змусити продати.'],
-        debt: ['<b>Немає споживчих боргів.</b> Ніщо не змусить вас продавати в невдалий момент.', '<b>Невеликі борги.</b> Менше 10 000 € окрім іпотеки.', '<b>Спочатку борги.</b> Понад 10 000 € споживчих боргів окрім іпотеки.'],
+        size: [function () { return '<b>Розмір.</b> Менше 5% заощаджень.'; }, function (p) { return '<b>Розмір.</b> ' + p + '% заощаджень.'; }, function (p) { return '<b>Розмір.</b> ' + p + '% заощаджень.'; }],
+        reserve: ['<b>Резерв.</b> 6 місяців і більше готівки поза Біткоїном.', '<b>Резерв.</b> Готівки на 3–6 місяців.', '<b>Резерв.</b> Готівки менш ніж на 3 місяці; падіння може змусити продати.'],
+        debt: ['<b>Борги.</b> Споживчих боргів немає.', '<b>Борги.</b> Менше 10 000 € окрім іпотеки.', '<b>Борги.</b> Понад 10 000 € споживчих боргів окрім іпотеки.'],
         retire: function (y, pen, mon) { var yr = y % 10 === 1 && y % 100 !== 11 ? 'рік' : y % 10 >= 2 && y % 10 <= 4 && (y % 100 < 12 || y % 100 > 14) ? 'роки' : 'років'; return y == null ? '<b>Пенсія.</b> Ви не вказали пенсійний вік.' : '<b>' + (y === 0 ? 'Пенсія цього року.' : 'Пенсія через ' + y + ' ' + yr + '.') + '</b> ' + (pen ? 'У вас є пенсійні накопичення' : 'Пенсійні накопичення не вказано') + (mon ? ', і ви поповнюєте їх щомісяця.' : '.'); },
-        mort: ['<b>Іпотека під контролем.</b> Залишок менший за 80% вартості житла.', '<b>Важка іпотека.</b> Залишок більший за 80% вартості житла.'],
+        mort: ['<b>Іпотека.</b> Залишок менший за 80% вартості житла.', '<b>Іпотека.</b> Залишок більший за 80% вартості житла.'],
         tax: ['<b>Податкове правило відоме.</b> Ви знаєте, як у вашій країні оподатковується продаж.', '<b>Податкове правило відоме приблизно.</b> Деталі поки відкриті.', '<b>Податкове правило невідоме.</b> Ви поки не знаєте, як оподатковується продаж.'],
         custody: { selfNew: '<b>Власні ключі, вперше.</b> Резервну копію ще не перевірено.', self: '<b>Власні ключі.</b> Ви самі зберігаєте свій Біткоїн.', assisted: '<b>Зберігання з підтримкою.</b> Вам допомагають із ключами та відновленням.', any: '<b>Зберігання не вирішено.</b> Ви ще не вирішили, хто зберігатиме ключі.' },
-        fall: { more: '<b>Спокій під час падіння.</b> Ви докупили б за нижчою ціною.', wait: '<b>Спокій під час падіння.</b> Ви зачекаєте, а не продасте.', sell: '<b>Ризик під час падіння.</b> Ви продали б частину або все, щоб зупинити збиток.' }
+        fall: { more: '<b>Під час падіння.</b> Ви докупили б за нижчою ціною.', wait: '<b>Під час падіння.</b> Ви зачекаєте, а не продасте.', sell: '<b>Під час падіння.</b> Ви продали б частину або все, щоб зупинити збиток.' }
       },
       blur: { retire: 'Пенсія у простих числах', retireTxt: function (s, p) { return s ? s + ' пенсійних накопичень' + (p ? ' · ' + p + ' вкладено в план щодо Біткоїна на той час' : '') : 'Пенсійні накопичення не вказано' + (p ? ' · на той час у план щодо Біткоїна буде вкладено ' + p : ''); }, docs: 'Документи для заповнення', docsTxt: 'Запис покупок, перевірка відновлення, лист спадкоємцям', pts: 'Звідки взялися ваші бали', fall: 'Що падіння на 70% означає для вас', fallTxt: function (b, r) { return b ? b + ' → ' + r + ', порівняно з резервом і боргами' : 'Ваша сума в євро порівняно з резервом і боргами'; }, rule: function (c) { return 'Правило продажу: ' + c; }, ruleTxt: 'Строк володіння, неоподатковуваний ліміт, що вважається продажем', steps: '3 кроки на цей тиждень', yourCountry: 'ваша країна' },
       gateErr: 'Введіть дійсну електронну пошту.', net: 'Щось пішло не так. Спробуйте ще раз.',
@@ -474,7 +474,6 @@
   function grade(t) { return t >= 85 ? 'A' : t >= 70 ? 'B' : t >= 55 ? 'C' : t >= 40 ? 'D' : 'E'; }
   function band(t) { return t >= 70 ? S.band[0] : t >= 55 ? S.band[1] : S.band[2]; }
   // Rank gaps by the points each area misses, plus a boost for what the person worries about.
-  // Partner Finder stays a result CTA, never a gap.
   function gaps(c) {
     var sc = c.sc, w = A.worries || [], pr = {};
     var put = function (id, p) { pr[id] = Math.max(pr[id] || 0, p); };
@@ -550,8 +549,8 @@
     var planIn = (A.btc || 0) + (c.years != null ? (A.monthly || 0) * c.years * 12 : 0);
     set(4, S.blur.retire, S.blur.retireTxt(A.pension ? eur(A.pension) : '', planIn ? eur(planIn) : ''));
     set(5, S.blur.docs, S.blur.docsTxt);
-    var amt = !A.btc ? '' : A.btc < 1000 ? 's' : A.btc < 10000 ? 'm' : A.btc < 100000 ? 'l' : 'xl';
-    $('mlPf').href = P('concierge.html') + '?pf_goal=buy&pf_country=' + (A.country || '') + '&pf_experience=' + (A.experience === 'hodler' ? 'hodler' : 'new') + '&pf_custody=' + (A.custody || '') + '&pf_amount=' + amt + '&utm_source=verdict&utm_medium=lite';
+    // The partner list is public and the same for everyone: nothing from the answers goes into the link.
+    $('mlPf').href = P('concierge.html') + '?utm_source=verdict&utm_medium=lite';
     // Once per result in a tab: a reload or the return from a cancelled payment shows the same score again.
     var wk = weakAreas(sc), sig = gr + '|' + wk, seen = '';
     try { seen = sessionStorage.getItem('vb-verdict-result') || ''; } catch (e) {}
