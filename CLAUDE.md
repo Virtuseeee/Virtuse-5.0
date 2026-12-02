@@ -82,6 +82,27 @@ not know; it records why things are the way they are. Do not paste session logs 
   - Staging: copy `cfo-app/dist/index.html` + `assets/` into `cfo/` on gh-pages, built on a
     fresh fetch of gh-pages (other sessions push there often). Never overwrite
     `cfo/prices.json` (an Action updates it). Ras pushes over SSH (`~/.ssh/virtuse_mac`).
+  - Launch build (2 Dec 2026, branch `feat/cfo-launch-switches`, not merged at the time of writing):
+    - Switches: `cfo/flags.json` next to the app (`ai`, `bank`, `bankTest`, `tax`, `research`,
+      `ideas`, `watchlist`, `paid`), read at start; uploading that one file switches a part off.
+      Unreadable file = AI and bank off.
+    - Paid: AI answers and the bank connection. No accounts: Stripe Checkout (subscription mode)
+      → the Worker gives a subscription key (`vcfo-<sub id>-<HMAC>`), shown in the app and emailed;
+      the app keeps it in `localStorage` `vcfo-sub` and sends it with the two paid calls. Worker:
+      `src/features/cfo-sub/` (`/cfo/sub/{checkout,claim,status,portal}`), vars `CFO_SUB_ENABLED`,
+      `CFO_PAID` (402 on `/cfo/ask` and `/cfo/bank` without a paid key), secrets `CFO_KEY_SECRET`,
+      `STRIPE_PRICE_ID_CFO_MONTH`, `STRIPE_PRICE_ID_CFO_YEAR`. Setup steps in
+      `cloudflare-worker/README.md`. All off until Ras sets them.
+    - Production: `cd cfo-app && npm run site` builds and copies the app into the site folder as
+      `cfo/`; commit it, then `deploy_site.sh` uploads it to virtuse.com/cfo/. On virtuse.com the
+      app reads the daily price file from raw.githubusercontent.com first.
+    - `cfo.html` + `sk/cfo.html` are built by `i18n-tools/cfo/launch_page.py` (texts inside) and
+      promise only what the app does. The other eight languages still carry the old waitlist page
+      with the fee audit; `build_cfo.py` would overwrite EN/SK with it, do not run it for them.
+    - Before the subscription is switched on: terms section 5b (`#cfo-subscription`) and privacy
+      section 9 must be on the pages (draft with Ras: `handovers-out/cfo-launch-20261202/`, not
+      in the repo). Real banks need an Enable Banking production application (Ras); until then
+      `bankTest` stays true and the pages say "test mode".
 - **Tool modules**: `layer2-src/` (React + Vite) builds Partner Finder, Stacking, Loan and
   Tax Agent into `concierge-assets/` plus 40 page shells.
 - **Generators**: `seo-build/` (tax, fee index, DCA, DAC8, ecosystem pages), `stories-build/`
