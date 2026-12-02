@@ -995,6 +995,26 @@
     <div class="faq-answer"><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px;line-height:1.5;"><thead><tr><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Activity</th><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Data</th><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Purpose</th><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Legal basis</th><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Recipients</th><th scope="col" style="text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border-hover);color:var(--text);font-weight:600;white-space:nowrap;">Retention period</th></tr></thead><tbody><tr><th scope="row" style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);font-weight:600;">Bitcoin Ecosystem application</th><td style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);">name, email, project details</td><td style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);">reviewing the application, preparing and maintaining the listing</td><td style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);">Art. 6(1)(b) and (f) GDPR</td><td style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);">Resend (email service), Cloudflare (Turnstile, Workers)</td><td style="vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border);">declined: 12 months after the decision; accepted: while the listing is live and 2 years after it is removed</td></tr></tbody></table></div></div>
   </details>
 </section>
+
+<!-- ===== BRIEF REFERRAL ===== -->
+<section class="faq-section" id="brief-referral">
+  <div class="sec-label">11. Virtuse Brief referrals</div>
+
+  <details open>
+    <summary>What we process and why</summary>
+    <div class="faq-answer">If you are subscribed to the Virtuse Brief, you can share a personal invite link. We derive a referral code from your email address and keep, with your subscription, the number of people who signed up through your link (pending and confirmed) and the free months you earned. When someone signs up through a link, we keep their email address with the referrer's count until the referral is confirmed (they are still subscribed 7 days later) or dropped, and a one-way hash of their address so that the same address is never counted twice. We use this only to run the referral programme described in our <a href="terms-and-conditions.html#brief-referral">Terms</a>. We never tell the person who invited you your address; they only see a number. Legal basis: for the person who shares a link, performance of the programme they take part in (Art. 6(1)(b) GDPR); for the person invited, our legitimate interest in counting referrals correctly and preventing abuse (Art. 6(1)(f) GDPR).</div>
+  </details>
+
+  <details>
+    <summary>Who processes it</summary>
+    <div class="faq-answer">Cloudflare (Workers and KV storage, processor), Resend (sending the emails and checking whether an address is still subscribed, processor) and, for the reward code, Stripe, which receives only the referral code and the number of the reward, never an email address. Transfers as described in section 6.</div>
+  </details>
+
+  <details>
+    <summary>How long we keep it</summary>
+    <div class="faq-answer">Your referral count and rewards: as long as you are subscribed to the Brief; they are deleted when you unsubscribe. The address of a person you invited: until the referral is confirmed or dropped, at most 30 days. The one-way hash of an invited address: 400 days. Your rights are described in section 7.</div>
+  </details>
+</section>
   </div>
 
   <section id="brief">
