@@ -292,7 +292,9 @@ export function applyStoryExtras(html, info, template) {
   h = syncChrome(h, template, root);
   const ctaHref = `${root}news.html?utm_source=${briefCampaignSource(storyPath)}&amp;utm_medium=cta&amp;utm_campaign=brief_d`;
   h = must(h, /(<a\b[^>]*\bid="briefCtaLink"[^>]*\bhref=")[^"]*/, (m, a) => a + ctaHref, 'briefCtaLink');
-  if (!h.includes('id="authorLinkedIn"')) {
+  // Only pages without any author-links row (old template). EN/SK boxes from
+  // patchAuthorBox have no LinkedIn link, so testing for it duplicated their row.
+  if (!h.includes('class="author-links"')) {
     h = must(h, /(<p class="bio" id="authorBio">[^<]*<\/p>)/,
       (m, a) => `${a}\n              <p class="author-links"><a id="authorLinkedIn" href="${PROFILE_LI}" rel="me noopener" target="_blank">LinkedIn</a><span aria-hidden="true"> · </span><a id="authorHackerNoon" href="${PROFILE_HN}" rel="me noopener" target="_blank">HackerNoon</a></p>`,
       'authorLinkedIn');
@@ -458,8 +460,8 @@ export function localizeStatic(html, lang, root, deskId) {
   h = h.replace(/(<button class="theme-toggle" id="themeToggle"[^>]*?)aria-label="[^"]*" title="[^"]*"/,
     (m, a) => `${a}aria-label="${esc(ui.toLight)}" title="${esc(ui.toLight)}"`);
   h = h.replace(/(<span class="theme-toggle-label" id="themeToggleLabel">)[^<]*/, (m, a) => a + esc(ui.light));
-  // Story-page parts article.js fills per language: author bio, service card by desk.
-  if (ui.authorBio) h = h.replace(/(<p class="bio" id="authorBio">)[^<]*/, (m, a) => a + esc(ui.authorBio));
+  // Story-page parts article.js fills per language: author box, service card by desk.
+  h = patchAuthorBox(h, lang);
   const s = deskId && L.services && L.services[deskId];
   if (s && DESK_HREF[deskId]) {
     h = h.replace(/(<p class="ov-title" id="ovTitle">)[^<]*/, (m, a) => a + esc(s[0]));
@@ -503,6 +505,45 @@ function syncChrome(h, template, root) {
 
 const PROFILE_LI = 'https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/';
 const PROFILE_HN = 'https://hackernoon.com/u/ras';
+// Visible author-box rows. Keep in step with article.js applyAuthorCredential.
+// EN and SK are the approved box (2026-12-02): no credential, no writing line.
+// Other languages keep the credential beside the name and LinkedIn · HackerNoon.
+// JSON-LD sameAs below is separate and stays LinkedIn + HackerNoon.
+const AUTHOR_PROFILES = {
+  hackernoon: ['authorHackerNoon', PROFILE_HN, 'HackerNoon'],
+  medium: ['authorMedium', 'https://rvasilisin.medium.com', 'Medium'],
+  linkedin: ['authorLinkedIn', PROFILE_LI, 'LinkedIn'],
+  dennikn: ['authorDennikN', 'https://dennikn.sk/autor/rvasilisin/', 'Denník N'],
+  hlavne: ['authorHlavne', 'https://blog.hlavnespravy.sk/author/rv/', 'Hlavné správy'],
+};
+const AUTHOR_ROWS = {
+  en: ['hackernoon', 'medium', 'linkedin'],
+  sk: ['hackernoon', 'dennikn', 'hlavne'],
+};
+const LEGACY_AUTHOR_ROW = ['linkedin', 'hackernoon'];
+
+function authorLinksHtml(keys) {
+  return keys.map((k, i) => {
+    const [id, href, label] = AUTHOR_PROFILES[k];
+    const a = `<a id="${id}" href="${href}" rel="me noopener" target="_blank">${label}</a>`;
+    return i ? `<span aria-hidden="true"> · </span>${a}` : a;
+  }).join('');
+}
+
+/** Name, role and profile links of the visible author box. Bio text comes from article.js. */
+export function patchAuthorBox(html, lang) {
+  if (!html.includes('class="author-box"')) return html;
+  const L = chromeData().R[lang] || chromeData().R.en;
+  const plain = AUTHOR_ROWS[lang];
+  const name = plain
+    ? 'Ras Vasilisin'
+    : `Ras Vasilisin, <a href="${PROFILE_HN}" rel="me noopener" target="_blank">10x HackerNoon Top Writer</a>`;
+  let h = html.replace(/(<div class="author-box">[\s\S]*?<p class="name">)[\s\S]*?(<\/p>)/, (m, a, b) => a + name + b);
+  if (L.ui.authorBio) h = h.replace(/(<p class="bio" id="authorBio">)[^<]*/, (m, a) => a + esc(L.ui.authorBio));
+  const links = authorLinksHtml(plain || LEGACY_AUTHOR_ROW);
+  h = h.replace(/(<p class="author-links">)[\s\S]*?(<\/p>)/, (m, a, b) => a + links + b);
+  return h;
+}
 const AUTHOR_OLD = '"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html"}';
 const AUTHOR_LI_ONLY = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}"]}`;
 const AUTHOR_NEW = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}","${PROFILE_HN}"]}`;
