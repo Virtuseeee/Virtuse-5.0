@@ -12,7 +12,7 @@
         navIssues: 'Newsletter', navBlog: 'Blog', navData: 'Bitcoin Data', navHub: 'Hub', navGet: 'Subscribe',
         crumbList: 'Blog', crumbStories: 'Blog', by: 'By', desk: ' desk', block: 'Block', readTime: ' min',
         image: 'Image', sources: 'Sources', aboutAuthor: 'About the author',
-        authorBio: 'Founder & CEO of Virtuse. Writing on Bitcoin, macro, and the future of money.',
+        authorBio: 'Founder & CEO of Virtuse',
         share: 'Share', shareOn: 'Share on', copyLink: 'Copy link', copied: 'Link copied', copyFailed: 'Could not copy. Copy the address from the browser bar.', moreShare: 'More sharing options',
         nostrCopied: 'Copied. Paste it into your Nostr app.', openPrimal: 'Open Primal', back: '← All stories',
         inStory: 'In this story', onVirtuse: 'On Virtuse', ovAlt: 'Not sure? Compare partners in 60 seconds →',
@@ -42,7 +42,7 @@
         navIssues: 'Newsletter', navBlog: 'Blog', navData: 'Bitcoin dáta', navHub: 'Hub', navGet: 'Odoberať',
         crumbList: 'Blog', crumbStories: 'Blog', by: 'Autor', desk: '', block: 'Blok', readTime: ' min',
         image: 'Obrázok', sources: 'Zdroje', aboutAuthor: 'O autorovi',
-        authorBio: 'Zakladateľ a CEO Virtuse. Píše o Bitcoine, makroekonomike a budúcnosti peňazí.',
+        authorBio: 'Zakladateľ a CEO Virtuse',
         share: 'Zdieľať', shareOn: 'Zdieľať na', copyLink: 'Kopírovať odkaz', copied: 'Odkaz skopírovaný', copyFailed: 'Kopírovanie zlyhalo. Skopírujte adresu z prehliadača.', moreShare: 'Ďalšie možnosti zdieľania',
         nostrCopied: 'Skopírované. Vložte to do svojej Nostr aplikácie.', openPrimal: 'Otvoriť Primal', back: '← Všetky články',
         inStory: 'V tomto článku', onVirtuse: 'Na Virtuse', ovAlt: 'Neviete si rady? Porovnajte partnerov za 60 sekúnd →',
@@ -352,9 +352,49 @@
     a.href = (ROOT || '') + 'news.html?utm_source=' + encodeURIComponent(briefCampaignSource()) + '&utm_medium=cta&utm_campaign=brief_d';
   }
 
+  // Visible author box. EN and SK (approved 2026-12-02): name, role, profile row.
+  // No "10x HackerNoon Top Writer" and no writing line. Other languages keep
+  // the credential and LinkedIn · HackerNoon. Same rows as stories-build/hubs.mjs.
   var HN_PROFILE = 'https://hackernoon.com/u/ras';
+  var AUTHOR_PROFILES = {
+    hackernoon: { id: 'authorHackerNoon', href: HN_PROFILE, label: 'HackerNoon' },
+    medium: { id: 'authorMedium', href: 'https://rvasilisin.medium.com', label: 'Medium' },
+    linkedin: { id: 'authorLinkedIn', href: 'https://www.linkedin.com/in/rastislav-vasilisin-11bb5819/', label: 'LinkedIn' },
+    dennikn: { id: 'authorDennikN', href: 'https://dennikn.sk/autor/rvasilisin/', label: 'Denník N' },
+    hlavne: { id: 'authorHlavne', href: 'https://blog.hlavnespravy.sk/author/rv/', label: 'Hlavné správy' }
+  };
+  var AUTHOR_ROWS = {
+    en: ['hackernoon', 'medium', 'linkedin'],
+    sk: ['hackernoon', 'dennikn', 'hlavne']
+  };
+  function fillAuthorLinks(links, keys) {
+    links.textContent = '';
+    keys.forEach(function (key, i) {
+      if (i) {
+        var sep = document.createElement('span');
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = ' · ';
+        links.appendChild(sep);
+      }
+      var p = AUTHOR_PROFILES[key];
+      var a = document.createElement('a');
+      a.id = p.id;
+      a.href = p.href;
+      a.rel = 'me noopener';
+      a.target = '_blank';
+      a.textContent = p.label;
+      links.appendChild(a);
+    });
+  }
   function applyAuthorCredential() {
     var nameEl = document.querySelector('.author-box .name');
+    var links = document.querySelector('.author-box .author-links');
+    var row = AUTHOR_ROWS[langCode];
+    if (row) {
+      if (nameEl) nameEl.textContent = 'Ras Vasilisin';
+      if (links) fillAuthorLinks(links, row);
+      return;
+    }
     if (nameEl && nameEl.textContent.indexOf('10x HackerNoon Top Writer') === -1) {
       nameEl.textContent = '';
       nameEl.appendChild(document.createTextNode('Ras Vasilisin, '));
@@ -365,22 +405,7 @@
       badge.textContent = '10x HackerNoon Top Writer';
       nameEl.appendChild(badge);
     }
-    var links = document.querySelector('.author-box .author-links');
-    if (links && !document.getElementById('authorHackerNoon')) {
-      if (links.querySelector('a')) {
-        var sep = document.createElement('span');
-        sep.setAttribute('aria-hidden', 'true');
-        sep.textContent = ' · ';
-        links.appendChild(sep);
-      }
-      var a = document.createElement('a');
-      a.id = 'authorHackerNoon';
-      a.href = HN_PROFILE;
-      a.rel = 'me noopener';
-      a.target = '_blank';
-      a.textContent = 'HackerNoon';
-      links.appendChild(a);
-    }
+    if (links) fillAuthorLinks(links, ['linkedin', 'hackernoon']);
   }
   function localizeChrome() {
     document.documentElement.lang = langCode;
