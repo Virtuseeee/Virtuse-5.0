@@ -326,3 +326,20 @@ test('POST /send: no sender configured -> 502 before calling Resend', withResend
   assert.equal((await worker.fetch(req(LITE_BODY), e)).status, 502);
   assert.equal(calls(), 0);
 }));
+
+// KV refuses a second write to one key within a second. The hourly email cap is
+// one key for all visitors, so two unrelated emails in the same second must
+// both go out, never end as HTTP 500 (found in the cfo-eval run of 2 Dec 2026).
+test('send: a refused write on the shared hourly email cap still sends the email', withFetch(async (calls) => {
+  const e = env();
+  const put = e.RATE_LIMIT_KV.put.bind(e.RATE_LIMIT_KV);
+  let refused = 0;
+  e.RATE_LIMIT_KV.put = async (k, v) => {
+    if (k.startsWith('emailcap:')) { refused++; throw new Error('KV PUT failed: 429 Too Many Requests'); }
+    return put(k, v);
+  };
+  const res = await worker.fetch(req({ email: 'a@example.com', kind: 'result', source: 'loan', payload: LOAN, lang: 'en' }), e);
+  assert.equal(res.status, 200);
+  assert.ok(refused >= 1, 'the cap write was attempted');
+  assert.ok(calls.some((c) => /resend\.com\/emails/.test(c.url)), 'the email was sent');
+}));

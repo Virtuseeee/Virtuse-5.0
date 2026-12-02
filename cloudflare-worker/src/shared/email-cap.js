@@ -23,7 +23,9 @@ export function createEmailCap({ env, limiter, resend, buckets }) {
     async exceeded(bucket, now = Date.now()) {
       const max = capFrom(env[`EMAIL_CAP_${bucket.toUpperCase()}_PER_HOUR`], buckets[bucket]);
       const hour = new Date(now).toISOString().slice(0, 13);
-      if (!(await limiter.exceeded(`emailcap:${bucket}:${hour}`, max, HOUR_S))) return false;
+      // One key for all visitors: a refused write means two unrelated emails in the
+      // same second, not a reached limit (rate-limiter.js, 'allow').
+      if (!(await limiter.exceeded(`emailcap:${bucket}:${hour}`, max, HOUR_S, { onWriteError: 'allow' }))) return false;
       try {
         if (from && (await limiter.claimOnce(`emailcap:alert:${bucket}:${hour}`, HOUR_S))) {
           await resend.sendEmail({
