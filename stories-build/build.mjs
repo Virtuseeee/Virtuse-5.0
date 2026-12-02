@@ -54,6 +54,9 @@ const CLEANUP = JSON.parse(fs.readFileSync(path.join(HERE, 'cleanup.json'), 'utf
 // The H1, image alt, breadcrumbs and Article JSON-LD stay the WordPress title
 // and excerpt. The daily stories build would otherwise put the excerpt back.
 const SEO_HEAD = JSON.parse(fs.readFileSync(path.join(HERE, 'seo-head.json'), 'utf8'));
+// Shorter document <title> only (Ahrefs "Title too long", 2026-12-02): story path ->
+// <title>. H1, og/twitter titles and Article JSON-LD keep the WordPress title.
+const TITLE_OVERRIDES = JSON.parse(fs.readFileSync(path.join(HERE, 'title-overrides.json'), 'utf8'));
 const FALLBACK_IMAGE = { url: ORIGIN + '/news/og-card.png?v=20260921', width: 1200, height: 630 };
 
 // WordPress base URL. Defaults to the blog itself; the GitHub Action sets
@@ -435,7 +438,9 @@ function render(template, feed, post, inferDesk) {
     if (/[\u2013\u2014]/.test(seo.title + seo.description)) throw new Error('seo-head has an en or em dash: ' + storyPath);
     if (!/ \| Virtuse( Brief)?$/.test(seo.title)) throw new Error('seo title is missing the Virtuse suffix: ' + storyPath);
   }
-  const headTitle = seo ? seo.title : `${title} | Virtuse Brief`;
+  const override = TITLE_OVERRIDES[storyPath];
+  if (override && (override.length > 60 || !/ \| Virtuse$/.test(override))) throw new Error('bad title override: ' + storyPath);
+  const headTitle = seo ? seo.title : override || `${title} | Virtuse`;
   const socialTitle = seo ? seo.title : title;
   const headDescription = seo ? seo.description : description;
   const img = imageOf(post);

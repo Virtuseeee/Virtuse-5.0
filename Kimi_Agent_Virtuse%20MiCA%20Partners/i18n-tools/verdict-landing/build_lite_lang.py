@@ -15,12 +15,12 @@ sys.path.insert(0, os.path.join(SITE, 'i18n-tools', 'home'))
 from strings import apply
 
 LANGS = {
-  'ru': {'title': 'Verdict: проверьте свой план по Биткоину за 3 минуты | Virtuse',
+  'ru': {'title': 'Verdict: проверьте план по Биткоину за 3 минуты | Virtuse',
          'desc': 'Укажите сбережения, цели и опасения. Сразу получите оценку из 100, уровень и 3 самых больших пробела. Lite-оценка бесплатна. Не инвестиционная консультация.',
          'locale': 'ru_RU', 'label': 'Русский',
          'patch': {'<li>Your <b>3 areas to improve</b> first</li>': '<li><b>3 области для улучшения</b> в первую очередь</li>'},
          'fees': 'bitcoin-indeks-komissiy', 'dca': 'bitcoin-kalkulyator-dca', 'heirs': 'bitcoin-nasledstvo', 'tax': 'bitcoin-nalogi', 'svb': 'bitcoin-prodat-ili-zanyat'},
-  'uk': {'title': 'Verdict: перевірте свій план щодо Біткоїна за 3 хвилини | Virtuse',
+  'uk': {'title': 'Verdict: перевірте план щодо Біткоїна за 3 хвилини | Virtuse',
          'desc': 'Вкажіть заощадження, цілі та побоювання. Одразу отримайте оцінку зі 100, рівень і 3 найбільші прогалини. Lite-оцінка безкоштовна. Не інвестиційна консультація.',
          'locale': 'uk_UA', 'label': 'Українська',
          'patch': {'<li>Your <b>3 areas to improve</b> first</li>': '<li><b>3 сфери для покращення</b> насамперед</li>'},
