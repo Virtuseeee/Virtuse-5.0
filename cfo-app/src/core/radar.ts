@@ -1,6 +1,7 @@
 // Radar: things worth knowing about the user's own data, computed on the
 // device. Facts only: no buy/sell/hold suggestions, no forecasts.
 
+import { FLAGS } from './flags'
 import { BROKER_NAMES } from './brokers'
 import { dayMoveEur, portfolioRows } from './holdings'
 import type { Profile } from './model'
@@ -57,7 +58,7 @@ export function radarItems(profile: Profile, priceEur: number, book: PriceBook |
     items.push({ id: `conc:${top.key}`, kind: 'concentration', level: 'info', code: 'concentration', vars: { symbol: top.symbol, pct: Math.round(top.sharePct * 10) / 10, th: opts.concentrationPct } })
   }
   const realEstate = o.allocation.find((s) => s.assetClass === 'real_estate')
-  if (realEstate && realEstate.pct >= 50) {
+  if (opts.concentrationPct > 0 && realEstate && realEstate.pct >= opts.concentrationPct) {
     items.push({ id: 'conc:real_estate', kind: 'concentration', level: 'info', code: 'real_estate', vars: { pct: Math.round(realEstate.pct * 10) / 10 } })
   }
 
@@ -85,7 +86,7 @@ export function radarItems(profile: Profile, priceEur: number, book: PriceBook |
 
   const year = Number(opts.today.slice(0, 4))
   const ty = skTaxYears(profile.txs).find((y) => y.year === year || y.year === year - 1)
-  if (ty && ty.baseEur > 0 && opts.today <= ty.dueDate) {
+  if (FLAGS.tax && profile.country === 'SK' && ty && ty.baseEur > 0 && opts.today <= ty.dueDate) {
     items.push({ id: `tax:${ty.year}`, kind: 'tax', level: 'info', code: 'tax_due', vars: { year: ty.year, eur: Math.round(ty.baseEur), date: ty.dueDate } })
   }
 

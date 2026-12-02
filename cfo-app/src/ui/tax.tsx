@@ -34,6 +34,7 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
           <section className="card acc-blue tax-est">
             <h2>{t.estTitle}</h2>
             <p className="muted">{t.estLead}</p>
+            <p className="muted small">{ux(lang).taxCheck}</p>
             <div className="est-two">
               <div><span className="k">{t.adjusted}</span><b>{F.eur(u.adjustedNetWorthEur, lang)}</b><small className="muted">{t.adjustedSub(F.eur(o.netWorthEur, lang))}</small></div>
               <div className="r"><span className="k">{t.total}</span><b>{eur2(u.taxEur)}</b><small className="muted">{u.btcGainEur > 0 ? t.totalSub(F.eur(u.btcGainEur, lang)) : t.totalNone}</small></div>

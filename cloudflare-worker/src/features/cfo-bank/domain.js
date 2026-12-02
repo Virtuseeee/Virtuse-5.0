@@ -51,7 +51,8 @@ export function sessionView(raw) {
     .map((a) => ({
       uid: a.uid,
       key: typeof a.identification_hash === 'string' ? a.identification_hash.slice(0, 64) : a.uid,
-      name: String(a.name || a.product || a.details || '').slice(0, 80),
+      // Product or details first: `name` is often the holder's name, not the account's.
+      name: String(a.product || a.details || a.name || '').replace(/\s+/g, ' ').trim().slice(0, 80),
       iban_tail: tail(a.account_id?.iban),
       currency: typeof a.currency === 'string' ? a.currency : null,
     }));
@@ -84,7 +85,12 @@ export function txView(t) {
   const out = t.credit_debit_indicator === 'DBIT';
   const party = out ? t.creditor?.name : t.debtor?.name;
   const info = Array.isArray(t.remittance_information) ? t.remittance_information.join(' ') : '';
-  const description = [party, info, t.bank_transaction_code?.description].filter((s) => typeof s === 'string' && s.trim()).join(' · ').replace(/\s+/g, ' ').slice(0, 200);
+  const parts = [];
+  for (const p of [party, info, t.bank_transaction_code?.description]) {
+    const v = typeof p === 'string' ? p.replace(/\s+/g, ' ').trim() : '';
+    if (v && !parts.some((x) => x.toLowerCase() === v.toLowerCase())) parts.push(v);
+  }
+  const description = parts.join(' · ').slice(0, 200);
   return { date, amount: out ? -Math.abs(amount) : Math.abs(amount), currency: String(t.transaction_amount.currency || ''), description, status: String(t.status || '') };
 }
 

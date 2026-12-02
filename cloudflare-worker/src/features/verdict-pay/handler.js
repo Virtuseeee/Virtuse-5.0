@@ -33,6 +33,7 @@ import { renderReportPdf } from './pdf.js';
 import { operatorLine, orderNumber, receiptLang, renderReceipt, reportFilename } from './receipt.js';
 import { createPayStore, newRid } from './store.js';
 import { deliveryAlert, renderFailedNotice } from './alerts.js';
+import { onCfoCheckoutCompleted } from '../cfo-sub/handler.js';
 import { INTER_BOLD, INTER_REGULAR } from '../../generated/fonts.js';
 
 const stripeFor = (ctx) => createStripeClient(ctx.env.STRIPE_SECRET_KEY, ctx.fetch);
@@ -207,6 +208,8 @@ export async function handleStripeWebhook(ctx) {
   const store = createPayStore(env.RATE_LIMIT_KV);
   const obj = event?.data?.object;
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
+    // Virtuse CFO subscription: email the key (once; Stripe retries on 500).
+    if (obj?.mode === 'subscription' && sessionMatchesKey(env, obj.id) && !(await onCfoCheckoutCompleted(ctx, obj))) return reply(500, { error: 'Key not sent' });
     // Other Virtuse payments on the same account have no Verdict metadata: ignored.
     if (isVerdictSession(obj) && obj.payment_status === 'paid' && sessionMatchesKey(env, obj.id)) {
       const rec = await store.markPaid(obj, now);

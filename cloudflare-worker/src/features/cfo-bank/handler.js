@@ -10,22 +10,23 @@
 // pass through in memory on their way to the device.
 //
 // Vars: CFO_BANK_ENABLED = "1" opens it; CFO_BANK_PER_IP_DAY (default 120);
-// CFO_BANK_REDIRECT_URL (default https://staging.virtuse.com/cfo/).
+// CFO_BANK_REDIRECT_URL (default: /cfo/ on the calling site).
 // Secrets: EB_APP_ID, EB_PRIVATE_KEY.
 
 import { clientIp, readJson } from '../../http/request.js';
 import { json } from '../../http/responses.js';
 import { ipHash } from '../../shared/crypto.js';
 import { createEnableBanking } from '../../infra/enable-banking.js';
+import { requireSub } from '../cfo-sub/handler.js';
 import { MAX_TX_PAGES, bankList, cleanCode, cleanCountry, cleanDate, cleanId, cleanStart, ebError, pickBalance, sessionView, txList } from './domain.js';
 
 export const BANK_PREFIX = '/cfo/bank/';
-const DEFAULT_REDIRECT = 'https://staging.virtuse.com/cfo/';
 
 const bad = (origin, what) => json(400, { error: 'bad_request', field: what }, origin);
 const upstream = (origin, res) => json(502, { error: 'bank', code: ebError(res) }, origin);
 
-export async function handleCfoBank({ request, env, origin, now, path, fetch: fetchImpl, services }) {
+export async function handleCfoBank(ctx) {
+  const { request, env, origin, now, path, fetch: fetchImpl, services } = ctx;
   if (env.CFO_BANK_ENABLED !== '1' || !env.EB_APP_ID || !env.EB_PRIVATE_KEY) return json(503, { error: 'closed' }, origin);
   const parsed = await readJson(request);
   if (!parsed.ok) return json(400, { error: 'Invalid JSON body' }, origin);
@@ -35,6 +36,12 @@ export async function handleCfoBank({ request, env, origin, now, path, fetch: fe
   const day = new Date(now).toISOString().slice(0, 10);
   const ipKey = `cfobank:ip:${await ipHash(ip, day, env)}`;
   if (await services.limiter.exceeded(ipKey, parseInt(env.CFO_BANK_PER_IP_DAY || '120', 10), 86_400)) return json(429, { error: 'limit' }, origin);
+
+  // Paid part (CFO_PAID=1). Disconnecting a bank (end) is always allowed.
+  if (path.slice(BANK_PREFIX.length) !== 'end') {
+    const gate = await requireSub(ctx, body.key, body.lang);
+    if (gate) return gate;
+  }
 
   const eb = createEnableBanking({ appId: env.EB_APP_ID, privateKey: env.EB_PRIVATE_KEY, fetchImpl, now });
   const psu = { ip: ip === 'unknown' ? null : ip, ua: request.headers.get('User-Agent') || '' };
@@ -58,7 +65,7 @@ export async function handleCfoBank({ request, env, origin, now, path, fetch: fe
           access: { valid_until: validUntil, balances: true, transactions: true },
           aspsp: { name: s.name, country: s.country },
           state: s.state,
-          redirect_url: env.CFO_BANK_REDIRECT_URL || DEFAULT_REDIRECT,
+          redirect_url: env.CFO_BANK_REDIRECT_URL || `${origin}/cfo/`,
           psu_type: s.psuType,
           language: s.lang,
         },

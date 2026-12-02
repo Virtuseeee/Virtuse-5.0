@@ -162,5 +162,7 @@ test('domain helpers', () => {
   assert.equal(sessionView({}), null);
   assert.equal(txView({ transaction_amount: { amount: 'x' } }), null);
   assert.equal(txView({ transaction_amount: { amount: '1', currency: 'EUR' }, credit_debit_indicator: 'CRDT', booking_date: 'bad' }), null);
+  assert.equal(txView({ transaction_amount: { amount: '30', currency: 'EUR' }, credit_debit_indicator: 'DBIT', booking_date: '2026-11-27', creditor: { name: 'Fdb Kvickly  Dalum' }, remittance_information: ['Fdb Kvickly Dalum'] }).description, 'Fdb Kvickly Dalum');
+  assert.equal(sessionView({ session_id: 's', accounts: [{ uid: 'u', name: 'Ida Jensen', details: 'Danske Konto        ' }] }).accounts[0].name, 'Danske Konto');
   assert.deepEqual(txList([{ transactions: [{ transaction_amount: { amount: '3', currency: 'EUR' }, credit_debit_indicator: 'CRDT', value_date: '2026-01-02' }] }]).txs, [{ date: '2026-01-02', amount: 3, currency: 'EUR', description: '' }]);
 });

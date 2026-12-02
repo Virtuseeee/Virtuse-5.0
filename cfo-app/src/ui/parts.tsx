@@ -1,3 +1,4 @@
+import { FLAGS } from '../core/flags'
 import { useRef, useState } from 'react'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
@@ -13,6 +14,7 @@ import { btcPriceEur, revalue, type PriceBook } from '../core/prices'
 import { SAMPLES } from '../data/samples'
 import { strings } from './strings'
 import { app } from './strings-app'
+import { subText } from './strings-sub'
 import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, toBankAccount, type BankInfo } from '../core/bank-link'
 
 export type Mode = 'demo' | 'own'
@@ -311,7 +313,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const linked = accounts.filter((x) => x.link)
-  const fail = (r: { reason: string }) => setMsg(r.reason === 'off' ? a.bankOff : r.reason === 'limit' ? a.bankLimit : r.reason === 'expired' ? a.bankExpired : a.bankFail)
+  const fail = (r: { reason: string }) => setMsg(r.reason === 'off' ? a.bankOff : r.reason === 'limit' ? a.bankLimit : r.reason === 'pay' ? subText(lang).bankPay : r.reason === 'expired' ? a.bankExpired : a.bankFail)
 
   async function load() {
     if (!base) return
@@ -353,7 +355,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
     <section className="card">
       <h2>{a.bankTitle}</h2>
       <p className="muted">{a.bankLead}</p>
-      <p className="muted small">{a.bankSandbox}</p>
+      {base && FLAGS.bankTest && <p className="muted small">{a.bankSandbox}</p>}
       {!base ? (
         <p className="note">{a.bankOnlyStaging}</p>
       ) : (

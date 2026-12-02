@@ -2,6 +2,7 @@
 // taken from the user's numbers, goal cards with progress, and one dialog to
 // create or edit a goal. Progress is measured, never advised on.
 
+import { FLAGS } from '../core/flags'
 import { useEffect, useMemo, useState } from 'react'
 import * as F from '../core/format'
 import { goalIdeas, goalProgress, perMonth, type Goal, type GoalIdea, type GoalKind, type GoalProgress } from '../core/goals'
@@ -18,7 +19,7 @@ export function GoalsPage({ lang, profile, price, o, setProfile }: Ctx) {
   const g = ux(lang).goal
   const goals = profile.goals ?? []
   const progress = useMemo(() => goalProgress(goals, profile, price, BOOK), [goals, profile, price])
-  const ideas = useMemo(() => goalIdeas(profile, price, BOOK), [profile, price])
+  const ideas = useMemo(() => (FLAGS.ideas ? goalIdeas(profile, price, BOOK) : []), [profile, price])
   const [draft, setDraft] = useState<Draft | null>(null)
   const today = new Date().toISOString().slice(0, 10)
   const amount = (kind: GoalKind, n: number) => (kind === 'btc' ? F.btc(n, lang) : F.eur(n, lang))

@@ -1,6 +1,6 @@
-// POST /cfo/ask  { question, lang, facts, hp }
+// POST /cfo/ask  { question, lang, facts, hp, key }
 //
-// Order: JSON -> honeypot -> question -> open? -> facts schema -> advice question
+// Order: JSON -> honeypot -> question -> open? -> subscription (CFO_PAID=1) -> facts schema -> advice question
 // (declined here, no model call) -> monthly budget -> per-IP daily limit ->
 // Claude (one more try if the answer reads like advice) -> record the spend.
 //
@@ -15,6 +15,7 @@ import { SPEND_RESERVE_EUR, createSpendLedger } from '../verdict/budget.js';
 import { aiJson } from '../verdict/handler.js';
 import { DECLINE, DECLINE_JUDGE, LANGS, adviceInAnswer, asksForAdvice, asksForJudgement, cleanAnswer, cleanContext, cleanQuestion } from './domain.js';
 import { cfoCost } from './model.js';
+import { requireSub } from '../cfo-sub/handler.js';
 
 const ERR = {
   question: { sk: 'Napíšte otázku.', en: 'Please write a question.' },
@@ -41,7 +42,8 @@ async function settle(ledger, delta) {
   }
 }
 
-export async function handleCfoAsk({ request, env, origin, now, services, defer = (p) => p }) {
+export async function handleCfoAsk(ctx) {
+  const { request, env, origin, now, services, defer = (p) => p } = ctx;
   const parsed = await readJson(request);
   if (!parsed.ok) return json(400, { error: 'Invalid JSON body' }, origin);
   const body = parsed.value || {};
@@ -50,6 +52,9 @@ export async function handleCfoAsk({ request, env, origin, now, services, defer 
   const question = cleanQuestion(body.question);
   if (!question) return json(400, { error: ERR.question[lang] }, origin);
   if (env.CFO_ASK_ENABLED !== '1' || !env.ANTHROPIC_API_KEY) return json(503, { error: ERR.closed[lang] }, origin);
+  // Paid part (CFO_PAID=1): a subscription key that Stripe still counts as paid.
+  const gate = await requireSub(ctx, body.key, lang);
+  if (gate) return gate;
   const facts = cleanContext(body.facts);
   if (!facts) return json(400, { error: ERR.facts[lang] }, origin);
   if (asksForAdvice(question)) return json(200, { kind: 'decline', lines: (asksForJudgement(question) ? DECLINE_JUDGE : DECLINE)[lang], sources: [], ai_generated: false }, origin);

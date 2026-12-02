@@ -25,7 +25,8 @@ describe('askAi', () => {
     expect(JSON.parse(sent).question.length).toBe(400)
   })
   it('only staging and local hosts get an endpoint', () => {
-    expect(aiEndpoint('staging.virtuse.com')).toMatch(/staging/)
-    expect(aiEndpoint('virtuse.com')).toBeNull()
+    expect(aiEndpoint('staging.virtuse.com', true)).toMatch(/staging/)
+    expect(aiEndpoint('staging.virtuse.com')).toBeNull()
+    expect(aiEndpoint('virtuse.com', false)).toBeNull()
   })
 })

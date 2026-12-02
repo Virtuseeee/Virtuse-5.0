@@ -5,21 +5,25 @@
 import type { Lang } from './format'
 import type { AiContext } from './ai-context'
 import type { Answer } from './ask'
+import { FLAGS } from './flags'
+import { subKey } from './subscription'
 
 export const AI_ENDPOINTS = {
   staging: 'https://virtuse-newsletter-staging.virtuse-ai.workers.dev/cfo/ask',
   production: 'https://virtuse-newsletter.virtuse-ai.workers.dev/cfo/ask',
 } as const
 
-/** The pilot only talks to the staging Worker; production stays closed. */
-export function aiEndpoint(host: string): string | null {
+/** Staging and production each talk to their own Worker; the `ai` switch closes both. */
+export function aiEndpoint(host: string, on: boolean = FLAGS.ai): string | null {
+  if (!on) return null
   if (host === 'staging.virtuse.com' || host === 'localhost' || host === '127.0.0.1') return AI_ENDPOINTS.staging
+  if (host === 'virtuse.com' || host === 'www.virtuse.com') return AI_ENDPOINTS.production
   return null
 }
 
 export type AiResult =
   | { ok: true; answer: Answer }
-  | { ok: false; reason: 'off' | 'limit' | 'error' }
+  | { ok: false; reason: 'off' | 'limit' | 'pay' | 'error' }
 
 export async function askAi(
   endpoint: string,
@@ -28,6 +32,7 @@ export async function askAi(
   lang: Lang,
   fetcher: typeof fetch = fetch,
   timeoutMs = 50_000,
+  key: string | undefined = subKey(),
 ): Promise<AiResult> {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
@@ -35,11 +40,12 @@ export async function askAi(
     const res = await fetcher(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: question.slice(0, 400), lang, facts }),
+      body: JSON.stringify({ question: question.slice(0, 400), lang, facts, key }),
       signal: ctrl.signal,
     })
     if (res.status === 503) return { ok: false, reason: 'off' }
     if (res.status === 429) return { ok: false, reason: 'limit' }
+    if (res.status === 402) return { ok: false, reason: 'pay' }
     if (!res.ok) return { ok: false, reason: 'error' }
     const body = (await res.json()) as { kind?: string; lines?: unknown; sources?: unknown }
     const lines = Array.isArray(body.lines) ? body.lines.filter((l): l is string => typeof l === 'string' && l.trim() !== '').slice(0, 5) : []

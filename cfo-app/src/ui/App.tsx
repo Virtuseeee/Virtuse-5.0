@@ -3,11 +3,14 @@ import type { Lang } from '../core/format'
 import { mergeAccount } from '../core/brokers'
 import { emptyProfile, type Profile } from '../core/model'
 import { overview } from '../core/portfolio'
+import { FLAGS } from '../core/flags'
 import { DEFAULT_RADAR, radarItems } from '../core/radar'
 import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
 import { demoInEnglish } from '../data/demo-en'
 import type { BankAccount } from '../core/bank'
+import { claimKey, readSubReturn, saveSub, subEndpoint } from '../core/subscription'
+import { subText, type SubText } from './strings-sub'
 import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
 import { AskPage, DataPage, RadarPage, ResearchPage } from './pages'
 import { TaxPage } from './tax'
@@ -25,7 +28,7 @@ import { ux } from './strings-ux'
 import { BOOK, startPrice, type Mode, type PriceSrc } from './parts'
 import { app, type Page } from './strings-app'
 
-const PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
+const ALL_PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
 const ICONS: Record<Page, string> = {
   dashboard: 'M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z',
   ask: 'M4 5h16v11H8l-4 4z',
@@ -38,6 +41,9 @@ const ICONS: Record<Page, string> = {
   goals: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h.01',
   data: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
 }
+
+/** Pages whose switch is off are not in the menu and cannot be opened by address. */
+const pages = (): Page[] => ALL_PAGES.filter((p) => (p !== 'tax' || FLAGS.tax) && (p !== 'research' || FLAGS.research))
 
 export const PAGE_ACC: Record<Page, string> = { dashboard: 'orange', ask: 'purple', research: 'blue', radar: 'pink', portfolio: 'green', vault: 'indigo', transactions: 'teal', tax: 'blue', goals: 'yellow', data: 'gray' }
 const SPOT = '.card, .kpi, .tmpl, .type-card, .how3-card'
@@ -52,7 +58,7 @@ function readPrefs(): typeof DEFAULT_RADAR {
 
 const pageFromHash = (): Page => {
   const h = location.hash.replace('#', '') as Page
-  return PAGES.includes(h) ? h : 'dashboard'
+  return pages().includes(h) ? h : 'dashboard'
 }
 
 export function App() {
@@ -100,6 +106,8 @@ export function App() {
   type AppText = ReturnType<typeof app>
   const [bankNote, setBankNoteFn] = useState<((t: AppText) => string) | null>(null)
   const setBankNote = (fn: (t: AppText) => string) => setBankNoteFn(() => fn)
+  const [subNote, setSubNoteFn] = useState<((t: SubText) => string) | null>(null)
+  const setSubNote = (fn: (t: SubText) => string) => setSubNoteFn(() => fn)
   // Accounts connected in this visit; merged into the vault when it is opened afterwards.
   const linkedRef = useRef<BankAccount[]>([])
   // The demo persona's labels are Slovak data; the English UI shows them translated.
@@ -126,6 +134,22 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  // Back from Stripe Checkout: ?sub=<session id> or ?sub=cancel
+  useEffect(() => {
+    const ret = readSubReturn(location.search)
+    if (!ret) return
+    history.replaceState(null, '', location.pathname + '#data')
+    setPageState('data')
+    if (ret === 'cancel') return setSubNote((t) => t.cancelled)
+    const base = subEndpoint(location.hostname)
+    if (!base) return
+    setSubNote((t) => t.claiming)
+    void claimKey(base, ret.session, lang).then((r) => {
+      if (r.ok) saveSub(r.value)
+      setSubNote((t) => (r.ok ? t.done : r.reason === 'unpaid' ? t.unpaid : r.reason === 'limit' ? t.limit : r.reason === 'off' ? t.off : t.fail))
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Back from the bank (Enable Banking redirect): ?code=…&state=… or ?error=…&state=…
   useEffect(() => {
     const ret = readReturn(location.search)
@@ -245,7 +269,7 @@ export function App() {
           <PortfolioSelect lang={lang} profile={full} value={scope} onChange={setScope} onNew={() => { setMenuOpen(false); setPfDialog({}) }} all />
         </div>
         <nav>
-          {PAGES.map((p) => (
+          {pages().map((p) => (
             <a key={p} href={`#${p}`} className={`acc-${PAGE_ACC[p]} ${p === page ? 'on' : ''}`} onClick={(e) => { e.preventDefault(); go(p) }}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[p]} /></svg>
               <span>{a.nav[p]}</span>
@@ -269,7 +293,7 @@ export function App() {
             <button className={mode === 'own' ? 'on' : ''} onClick={() => switchMode('own')}>{a.ownChip}</button>
           </div>
           <div className="row between">
-            <span className="tag">{a.proto}</span>
+            <span />
             <div className="seg" role="group" aria-label="Language">
               {(['sk', 'en'] as Lang[]).map((l) => (
                 <button key={l} className={l === lang ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
@@ -313,6 +337,7 @@ export function App() {
             setOwn={setOwn}
             onVaultSaved={() => setVaultSaved(true)}
             bankNote={bankNote ? bankNote(a) : ''}
+            subNote={subNote ? subNote(subText(lang)) : ''}
             pendingBanks={linkedRef.current}
             onBankUpdate={(acc) => setOwn((p) => ({ ...p, banks: mergeBanks(p.banks, [acc]) }))}
             onBankRemove={(sid) => {

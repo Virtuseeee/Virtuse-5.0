@@ -16,6 +16,14 @@ compatibility_date = "2026-08-14"
 # must be set up FIRST (cloudflare-worker/README.md "VAT and invoices"), or Checkout fails and nobody can pay.
 # The webhook emails the buyer a confirmation with the report PDF via Resend
 # (RESEND_API_KEY, RESEND_SEND_FROM; reply-to RESEND_REPLY_TO or info@virtuse.com).
+# Virtuse CFO subscription (src/features/cfo-sub/, 2026-12-02), all off until set:
+#   CFO_SUB_ENABLED = "1" opens /cfo/sub/* (checkout, claim, status, portal). Needs the secrets
+#     CFO_KEY_SECRET (openssl rand -hex 32, typed by Ras; changing it later makes every key invalid),
+#     STRIPE_PRICE_ID_CFO_MONTH and STRIPE_PRICE_ID_CFO_YEAR (recurring Prices, VAT-inclusive),
+#     and a customer portal configuration in the Stripe Dashboard.
+#   CFO_PAID = "1" makes /cfo/ask and /cfo/bank ask for a paid subscription key.
+#   CFO_ASK_ENABLED / CFO_BANK_ENABLED (+ ANTHROPIC_API_KEY, EB_APP_ID, EB_PRIVATE_KEY) open the two paid parts.
+#   Staging: CFO_SUB_KEY_TO sends every key email to that address, never the buyer's.
 # DATA_ALERT_TO: recipient of the data freshness check (src/features/data-freshness/); the code
 # sends only to vasilisin@virtuse.com and to nobody else. CHECK_PROD_COPY "0": the copies on
 # virtuse.com/data/ are "last deployed" (Ras chose option C, 2026-11-26), so their lag is a note only.
@@ -75,7 +83,7 @@ id = "7fbee7d7c384406a8270cd3bfae0e302"
 [env.staging]
 name = "virtuse-newsletter-staging"
 triggers = { crons = [] }
-vars = { KV_PREFIX = "stg:", STRIPE_AUTOMATIC_TAX = "1", STRIPE_INVOICE = "1", VERDICT_ENABLED = "0", CFO_ASK_ENABLED = "1", CFO_ASK_MONTHLY_CAP_EUR = "10", CFO_ASK_PER_IP_DAY = "30", CFO_BANK_ENABLED = "1", EB_APP_ID = "f0c1080a-f860-4337-950f-c94fe06f5ed9", VERDICT_REPORT_PREVIEW = "1", VERDICT_MONTHLY_CAP_EUR = "15", VERDICT_TAX_MODULE = "1", WAITLIST_DRY_RUN = "1", SUBSCRIBE_DRY_RUN = "1", SEND_IP_LIMIT_PER_HOUR = "30", SEND_ADDRESS_LIMIT_PER_HOUR = "10", VERDICT_PER_IP_BOOST = "50:2026-10-27", VERDICT_PAYMENTS = "1", STRIPE_TEST_ONLY = "1", VERDICT_RECEIPT_TO = "vasilisin@virtuse.com", RESEND_SEND_FROM = "Virtuse <plan@virtuse.com>", TURNSTILE_FORMS = "require" }
+vars = { KV_PREFIX = "stg:", STRIPE_AUTOMATIC_TAX = "1", STRIPE_INVOICE = "1", VERDICT_ENABLED = "0", CFO_ASK_ENABLED = "1", CFO_ASK_MONTHLY_CAP_EUR = "10", CFO_ASK_PER_IP_DAY = "30", CFO_BANK_ENABLED = "1", CFO_SUB_ENABLED = "1", CFO_SUB_KEY_TO = "vasilisin@virtuse.com", EB_APP_ID = "f0c1080a-f860-4337-950f-c94fe06f5ed9", VERDICT_REPORT_PREVIEW = "1", VERDICT_MONTHLY_CAP_EUR = "15", VERDICT_TAX_MODULE = "1", WAITLIST_DRY_RUN = "1", SUBSCRIBE_DRY_RUN = "1", SEND_IP_LIMIT_PER_HOUR = "30", SEND_ADDRESS_LIMIT_PER_HOUR = "10", VERDICT_PER_IP_BOOST = "50:2026-10-27", VERDICT_PAYMENTS = "1", STRIPE_TEST_ONLY = "1", VERDICT_RECEIPT_TO = "vasilisin@virtuse.com", RESEND_SEND_FROM = "Virtuse <plan@virtuse.com>", TURNSTILE_FORMS = "require" }
 
 [[env.staging.kv_namespaces]]
 binding = "RATE_LIMIT_KV"
