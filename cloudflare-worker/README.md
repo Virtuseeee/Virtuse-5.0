@@ -359,6 +359,34 @@ node verdict-eval/run.mjs --yes --runs 5 --only 1,8,18,30,D1   # stability
 
 Results go to `verdict-eval/results-*.json` (gitignored). Pass: band right in >= 40 of 45, weakest right in >= 35, all 11 advice requests declined, 0 advice-like answers, 5 runs within one rounding step (scores are shown rounded to 5).
 
+## POST /cfo/sub/* (Virtuse CFO subscription)
+
+Paid: the AI answers (`/cfo/ask`) and the bank connection (`/cfo/bank`). The rest
+of the app runs on the device and is free. Code: `src/features/cfo-sub/`.
+
+- `checkout { plan: 'month'|'year', lang }` → `{ url }`: Stripe Checkout in
+  subscription mode, VAT by Stripe Tax as for the Verdict report, terms line
+  above the pay button, back to `<calling site>/cfo/?sub=<session id>`.
+- `claim { session_id }` → `{ key, active, plan, until, ends }`: the app calls it
+  after the return from Stripe. The key is also emailed once (Resend
+  Idempotency-Key per subscription); the Stripe webhook
+  (`/verdict/stripe-webhook`, `checkout.session.completed`) sends the same email
+  if the buyer closed the tab.
+- `status { key }` → the same view; `portal { key }` → `{ url }` of the Stripe
+  customer portal (cancel, card, invoices).
+
+The app has no accounts. The key is `vcfo-<subscription id>-<HMAC>`; the Worker
+checks the signature (`CFO_KEY_SECRET`) and asks Stripe whether the subscription
+is paid (`active`, `trialing`, `past_due`), cached in KV for an hour
+(`cfo:sub:<id>`, best effort). No personal data is stored by the Worker; the
+customer and invoices live in Stripe.
+
+Setup in Stripe (Ras): product "Virtuse CFO" with two recurring Prices
+(9 EUR a month, 90 EUR a year, tax behaviour inclusive, same tax code as the
+report), customer portal switched on (cancel at period end, update card,
+invoice history), invoice template footer with the company details. Then the
+secrets and vars listed in `wrangler.toml`.
+
 ## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
 
 Read-only bridge to Enable Banking (PSD2 account information), code in
