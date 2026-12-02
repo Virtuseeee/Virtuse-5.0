@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Wycena tych samych zakupów u każdego dostawcy</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Nadpłata w ostatnich 12 miesiącach</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>przy zakupach za 43 000 €</small></div>
+        <div class="lbl">Opłaty zapłacone w ostatnich 12 miesiącach</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>przy zakupach za 43 000 €</small></div>
         <div class="bars">
           <div class="bar"><span>Zapłacono · Kraken Pro 0,8%</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25%</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Alerty opłat</h3><p>Wiadomość z opłatami zapłaconymi w danym okresie, obok opublikowanych opłat innych dostawców.</p><div class="meta"><span>Sprawdza</span><b>Co miesiąc</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Alerty LTV pożyczki</h3><p>Ostrzeżenie, zanim pożyczka pod zastaw Bitcoina zbliży się do likwidacji.</p><div class="meta"><span>Sprawdza</span><b>Codziennie</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Alerty LTV pożyczki</h3><p>Powiadomienie, gdy LTV pożyczki pod zastaw Bitcoina osiągnie próg ustawiony przez Państwa.</p><div class="meta"><span>Sprawdza</span><b>Codziennie</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Raport podatkowy</h3><p>Podsumowanie sprzedaży i wymian dla Państwa lub księgowego. Orientacyjne.</p><div class="meta"><span>Kraje</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Pakiet spadkowy</h3><p>Lista kontrolna i list dla spadkobierców. Nigdy żadnych kluczy ani fraz odzyskiwania.</p><div class="meta"><span>Przechowywane frazy odzyskiwania</span><b>Brak</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

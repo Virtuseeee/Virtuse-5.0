@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Calculando las mismas compras en cada proveedor</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Pagó de más en los últimos 12 meses</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>sobre 43.000 € de compras</small></div>
+        <div class="lbl">Comisiones pagadas en los últimos 12 meses</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>sobre 43.000 € de compras</small></div>
         <div class="bars">
           <div class="bar"><span>Usted pagó · Kraken Pro 0,8 %</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25 %</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Alertas de comisiones</h3><p>Un mensaje con las comisiones que pagó en el periodo, junto a las comisiones publicadas de otros proveedores.</p><div class="meta"><span>Revisa</span><b>Cada mes</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Alertas de LTV del préstamo</h3><p>Un aviso antes de que un préstamo respaldado por Bitcoin se acerque a la liquidación.</p><div class="meta"><span>Revisa</span><b>Cada día</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Alertas de LTV del préstamo</h3><p>Un aviso cuando el LTV de un préstamo respaldado por Bitcoin alcanza el umbral que usted fije.</p><div class="meta"><span>Revisa</span><b>Cada día</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Informe fiscal</h3><p>Un resumen de sus ventas e intercambios, para usted o su gestor. Orientativo.</p><div class="meta"><span>Países</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Kit de herencia</h3><p>Una lista de comprobación y una carta para sus herederos. Nunca claves ni frases semilla.</p><div class="meta"><span>Frases semilla guardadas</span><b>Ninguna</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

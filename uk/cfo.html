@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Рахуємо ті самі покупки в кожного провайдера</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Ви переплатили за останні 12 місяців</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>з покупок на 43 000 €</small></div>
+        <div class="lbl">Комісії, сплачені за останні 12 місяців</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>з покупок на 43 000 €</small></div>
         <div class="bars">
           <div class="bar"><span>Ви заплатили · Kraken Pro 0,8%</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25%</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Сповіщення про комісії</h3><p>Повідомлення з комісіями, які ви сплатили за період, поруч з опублікованими комісіями інших провайдерів.</p><div class="meta"><span>Перевірка</span><b>Щомісяця</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Сповіщення про LTV позики</h3><p>Попередження, перш ніж позика під заставу Біткоїна наблизиться до ліквідації.</p><div class="meta"><span>Перевірка</span><b>Щодня</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Сповіщення про LTV позики</h3><p>Сповіщення, коли LTV позики під заставу Біткоїна досягне порогу, який ви встановили.</p><div class="meta"><span>Перевірка</span><b>Щодня</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Податковий звіт</h3><p>Підсумок ваших продажів і обмінів, для вас або вашого бухгалтера. Орієнтовно.</p><div class="meta"><span>Країни</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Набір для спадкування</h3><p>Чекліст і лист для ваших спадкоємців. Жодних ключів чи сід-фраз, ніколи.</p><div class="meta"><span>Збережено сід-фраз</span><b>Жодної</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

@@ -736,8 +736,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Pricing the same buys at each provider</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">You overpaid in the last 12 months</div>
-        <div class="big">€<span id="over">341</span> <small>on €43,000 of buys</small></div>
+        <div class="lbl">Fees you paid in the last 12 months</div>
+        <div class="big">€<span id="over">449</span> <small>on €43,000 of buys</small></div>
         <div class="bars">
           <div class="bar"><span>You paid · Kraken Pro 0.8% + withdrawals</span><div class="t"><div class="f r" data-w="100"></div></div><b>€449</b></div>
           <div class="bar"><span>Bybit EU 0.25%</span><div class="t"><div class="f y" data-w="24"></div></div><b>€108</b></div>
@@ -838,7 +838,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Fee alerts</h3><p>A message with the fees you paid over the period, next to the published fees of other providers.</p><div class="meta"><span>Checks</span><b>Every month</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Loan LTV alerts</h3><p>A warning before a Bitcoin-backed loan gets close to liquidation.</p><div class="meta"><span>Checks</span><b>Every day</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Loan LTV alerts</h3><p>A notice when the loan-to-value of a Bitcoin-backed loan reaches the threshold you set.</p><div class="meta"><span>Checks</span><b>Every day</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Tax report</h3><p>A summary of your sales and swaps, for you or your accountant. Indicative.</p><div class="meta"><span>Countries</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Inheritance kit</h3><p>A checklist and a letter for your heirs. No keys or seed phrases, ever.</p><div class="meta"><span>Seed phrases stored</span><b>None</b></div></div>
     </div>
@@ -942,9 +942,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;
