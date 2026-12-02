@@ -387,6 +387,24 @@ report), customer portal switched on (cancel at period end, update card,
 invoice history), invoice template footer with the company details. Then the
 secrets and vars listed in `wrangler.toml`.
 
+Staging (2 Dec 2026): sandbox product "Virtuse CFO" `prod_Vjjmpy8c31IzY1` with
+`price_1UiGIaB1WoPAPWMDWcduQaSo` (9 EUR a month) and `price_1UiGJDB1WoPAPWMDQX9MNN6a`
+(90 EUR a year), both VAT-inclusive; default customer portal saved (cancel at
+period end). The staging Worker has both price ids and its own `CFO_KEY_SECRET`
+(generated straight into `wrangler secret put`, never shown). `/cfo/sub/checkout`
+opens a test Checkout. Not done yet: a test payment, the key email, the portal
+and the 402 gate.
+
+Live account (2 Dec 2026, Ras's yes): product "Virtuse CFO" `prod_VjjtHS37buFOhf` with
+`price_1UiGPhBLiwJpz4Llay9ZNrD3` (9 EUR a month) and `price_1UiGQKBLiwJpz4Ll3DoIy5Rd`
+(90 EUR a year), both with tax included. The default customer portal is
+saved (cancel at period end; no terms or privacy links set there). The production Worker has
+both price ids and its own `CFO_KEY_SECRET` (generated straight into `wrangler secret put`).
+Still off: `CFO_SUB_ENABLED`, `CFO_PAID`, `CFO_ASK_ENABLED`, `CFO_BANK_ENABLED` are not set and
+the deployed code predates this feature. If `STRIPE_SECRET_KEY` there is a restricted key
+(`rk_live_`), it also needs write access to Checkout Sessions and Customer portal sessions and
+read access to Subscriptions before the subscription is switched on.
+
 ## POST /cfo/bank/* (Virtuse CFO, bank connection, staging sandbox)
 
 Read-only bridge to Enable Banking (PSD2 account information), code in

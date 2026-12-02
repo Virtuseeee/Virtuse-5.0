@@ -19,7 +19,7 @@ import { equalStrings, hmacSha256Hex } from '../../shared/crypto.js';
 export const SUB_PREFIX = '/cfo/sub/';
 export const PRODUCT = 'cfo_subscription';
 // The wording of the subscription section of the terms at the time of a purchase.
-export const SUB_TERMS_VERSION = '2026-12-02';
+export const SUB_TERMS_VERSION = '2026-12-02'; // same date as TERMS_VERSION (legal-archive)
 export const PLANS = ['month', 'year'];
 export const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 const KEY_RE = /^vcfo-([A-Za-z0-9]{8,64})-([a-f0-9]{24})$/;

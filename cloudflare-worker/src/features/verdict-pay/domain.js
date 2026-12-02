@@ -15,7 +15,7 @@ export const PRODUCT = 'verdict_report';
 // The wording of terms 5a, the withdrawal page and privacy section 9 at the time of a purchase:
 // legal-archive/<date>/ holds each version (a test fails if the pages change without a new date),
 // the Stripe metadata and the order record hold this date.
-export const TERMS_VERSION = '2026-11-06';
+export const TERMS_VERSION = '2026-12-02';
 export const RID_RE = /^[a-f0-9]{32}$/;
 export const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 
