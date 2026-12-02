@@ -17,8 +17,8 @@
 <script src="/cookie-consent.js" defer></script>
 <script>if(location.hostname!=='staging.virtuse.com'){(function(w,d,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function load(){if(done)return;done=1;var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}function idle(){(w.requestIdleCallback||function(f){setTimeout(f,200)})(load,{timeout:2000});}if(d.readyState==='complete')idle();else w.addEventListener('load',idle,{once:true});['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true});});})(window,document,'dataLayer','GTM-KXX4Q6WH');}</script>
 <script src="/partner-click.js" defer></script>
-<title>Virtuse CFO: sledujte poplatky, pôžičky a dane | Virtuse</title>
-<meta name="description" content="Verdict ohodnotí, aké úplné je vaše rozhodnutie o Bitcoine, zadarmo. Virtuse CFO potom sleduje poplatky, pôžičky a dane. Iba na čítanie.">
+<title>Virtuse CFO: váš majetok na jednom mieste | Virtuse</title>
+<meta name="description" content="Virtuse CFO ukáže čistý majetok, portfólio, transakcie a približný odhad dane z vašich vlastných údajov. Počíta vo vašom zariadení. Iba na čítanie.">
 <meta name="robots" content="noindex, follow">
 <!-- TODO(launch): remove noindex, add to sitemap + hreflang (docs/LAUNCH-CFO.md) -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -29,8 +29,8 @@
 <link rel="canonical" href="https://virtuse.com/sk/cfo.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
-<meta property="og:title" content="Virtuse CFO: sledujte poplatky, pôžičky a dane | Virtuse">
-<meta property="og:description" content="Verdict ohodnotí, aké úplné je vaše rozhodnutie o Bitcoine, zadarmo. Virtuse CFO potom sleduje poplatky, pôžičky a dane. Iba na čítanie.">
+<meta property="og:title" content="Virtuse CFO: váš majetok na jednom mieste | Virtuse">
+<meta property="og:description" content="Virtuse CFO ukáže čistý majetok, portfólio, transakcie a približný odhad dane z vašich vlastných údajov. Počíta vo vašom zariadení. Iba na čítanie.">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:url" content="https://virtuse.com/sk/cfo.html">
 <meta property="og:image" content="https://virtuse.com/og-cover.jpg">
@@ -704,211 +704,157 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 
 <main class="wrap" id="top">
 
-  <!-- 2. VIRTUSE CFO: after the decision, starting with the free fee audit -->
-  <section id="audit">
+  <!-- cfo-launch:start (i18n-tools/cfo/launch_page.py) -->
+  <style>#top .tiles .tile p { display: block; -webkit-line-clamp: unset; overflow: visible; }</style>
+  <section id="app">
   <div class="c-hero">
     <div>
-      <div class="eyebrow">Virtuse CFO · audit poplatkov, čoskoro</div>
-      <h1 class="audit-h">Po rozhodnutí sleduje Virtuse CFO vaše čísla. <span>Číta vaše vlastné exporty a nikdy nevidí vašu peňaženku.</span></h1>
-      <p class="sub">Začnite číslom, ktoré väčšina držiteľov nikdy nevidela: koľko vás nákupy naozaj stáli. Virtuse CFO prečíta váš export z burzy priamo vo vašom prehliadači, nájde každý poplatok a odpovedá na otázky na základe vašich vlastných čísel.</p>
-      <div class="only-audit">
-        <div class="hero-ctas"><button class="btn btn-primary" type="button" id="heroRun">Vyskúšajte to na ukážkovom exporte</button></div>
-      </div>
-      <form class="wait" id="waitForm" novalidate>
-        <input type="email" name="email" placeholder="E-mailová adresa" aria-label="E-mailová adresa" autocomplete="email" required>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-primary" type="submit">Zapísať sa</button>
-        <div class="wait-msg" id="waitMsg" aria-live="polite"></div>
-        <p class="wait-note">Jeden e-mail, keď sa otvorí audit poplatkov a Virtuse CFO. Nič viac. Odhlásiť sa môžete kedykoľvek priamo z neho. <a href="privacy-policy.html" style="color:inherit">Súkromie</a></p>
-      </form>
-      <p class="cfo-vlink"><a href="verdict.html">Začnite bezplatným verdiktom →</a></p>
+      <div class="eyebrow">Virtuse CFO</div>
+      <h1 class="audit-h">Celý váš majetok na jednom mieste. <span>Počíta sa vo vašom zariadení, z vašich vlastných súborov.</span></h1>
+      <p class="sub">Virtuse CFO číta exporty z búrz a od brokerov a čísla, ktoré zadáte. Ukáže čistý majetok, portfólio, transakcie a približný odhad dane. Nič nekupuje, nepredáva ani neodporúča.</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="../cfo/" data-cta="cfo_open">Otvoriť Virtuse CFO</a></div>
+      <p class="wait-note" style="margin-top:14px">Zadarmo a bez účtu. Ukážkové údaje sú pripravené, vlastné pridáte zo súboru.</p>
     </div>
-
-    <div class="demo" id="demo" aria-label="Ukážka auditu poplatkov">
-      <div class="demo-top">Audit poplatkov <span class="tag">beží vo vašom prehliadači</span></div>
-      <button class="btn btn-ghost play only-wait" type="button" data-run>Prehrať ukážkový audit</button>
-      <label class="drop only-audit" id="drop">
-        <input type="file" accept=".csv" id="file" aria-label="Vyberte export z burzy (CSV)">
-        <b>Sem pretiahnite export z burzy</b>
-        <span>CSV z Krakenu, Bybit EU alebo 21bitcoinu · alebo použite ukážku</span>
-      </label>
-      <div class="meter"><span id="fileName">kraken-ledgers-2026.csv · 214 riadkov</span><span><b id="bytes">0</b> odoslaných bajtov</span></div>
-      <ol class="steps" id="steps">
-        <li>Čítam 214 riadkov na tomto zariadení</li>
-        <li>Hľadám každý nákup a jeho poplatok</li>
-        <li>Počítam rovnaké nákupy u každého poskytovateľa</li>
+    <div class="demo" aria-label="V aplikácii">
+      <div class="demo-top">V aplikácii <span class="tag">beží vo vašom prehliadači</span></div>
+      <ol class="steps" style="margin-top:0">
+        <li class="done">Prehľad: čistý majetok, majetok, hotovosť a dlhy</li>
+        <li class="done">Portfólio: Bitcoin, akcie a ETF v dnešných cenách</li>
+        <li class="done">Transakcie a poplatky z vašich vlastných exportov</li>
+        <li class="done">Dane: približný odhad pre Slovensko, len Bitcoin</li>
+        <li class="done">Ciele a Radar: pravidlá, ktoré si nastavíte sami</li>
+        <li class="done">Trezor: váš profil zašifrovaný vo vašom zariadení</li>
       </ol>
-      <div class="res" id="res">
-        <div class="lbl">Poplatky, ktoré ste zaplatili za posledných 12 mesiacov</div>
-        <div class="big"><span id="over">449</span>&nbsp;€ <small>pri nákupoch za 43 000 €</small></div>
-        <div class="bars">
-          <div class="bar"><span>Zaplatili ste · Kraken Pro 0,8 %</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
-          <div class="bar"><span>Bybit EU 0,25 %</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
-          <div class="bar"><span>21bitcoin Auto-Invest 0 %*</span><div class="t"><div class="f g" data-w="1"></div></div><b>0 €</b></div>
-        </div>
-        <p class="sample">Ukážkový export a čísla na ilustráciu. Zverejnené poplatky typu taker pri bežnom trhovom nákupe podľa stránok partnerov: <a href="https://www.kraken.com/features/fee-schedule" target="_blank" rel="noopener">Kraken</a>, <a href="https://www.bybit.eu/en-EU/help-center/article/Trading-Fee-Structure" target="_blank" rel="noopener">Bybit EU</a>, <a href="https://21bitcoin.app/en/fees" target="_blank" rel="noopener">21bitcoin</a>, overené 12. 10. 2026, rovnaké údaje uvádza <a href="/sk/bitcoin-index-poplatkov/">Index poplatkov</a>. Spready a poplatky za výber nie sú zahrnuté; spread 21bitcoinu zatiaľ nemáme zmeraný. Virtuse má obchodný vzťah s Krakenom, Bybit EU a 21bitcoinom; tento vzťah nemá vplyv na výpočet ani poradie. *0 % od 8. dňa Auto-Invest. Nejde o investičné poradenstvo.</p>
-      </div>
+      <p class="sample" style="margin-top:18px">Import: Kraken, Interactive Brokers, Trading 212, XTB a bankové výpisy v CSV. Ostatný majetok zadáte ručne.</p>
     </div>
   </div>
-
   </section>
 
-  <!-- 6. PRICING -->
   <section id="pricing">
     <div class="sec-head">
-      <h2>Jeden produkt, tri úrovne. <span>Začnite verdiktom zadarmo.</span></h2>
-      <p class="sec-sub">Verdict je zadarmo a bez karty, audit poplatkov príde s Virtuse CFO. Keď sa platené plány otvoria, dáme vám vedieť; zrušiť ich môžete kedykoľvek. Rovnaký dizajn iba na čítanie, ktorý beží lokálne, v každom pláne.</p>
+      <h2>Aplikácia zadarmo. <span>Predplatné pre dve časti, ktoré potrebujú server.</span></h2>
+      <p class="sec-sub">Všetko, čo sa počíta vo vašom zariadení, je zadarmo a bez účtu. Odpovede umelej inteligencie a pripojenie banky idú cez náš server, preto sú súčasťou predplatného.</p>
     </div>
-    <div class="billing" role="tablist" aria-label="Obdobie platby">
+    <div class="billing" role="tablist" aria-label="Mesačne / Ročne">
       <button type="button" role="tab" aria-selected="true" data-bill="m">Mesačne</button>
       <button type="button" role="tab" aria-selected="false" data-bill="y">Ročne <i>2 mesiace zadarmo</i></button>
     </div>
     <div class="plans3">
       <div class="plan">
-        <span class="layer">Vstup</span>
-        <h3>Verdict</h3>
-        <div class="price">0 € <small>bez účtu</small></div>
-        <p class="for">Skóre úvahy 0 až 100, pásmo a najslabšie miesto.</p>
-        <ul><li>Hodnotenie rozhodnutia v 10 signáloch</li><li>Najslabšie miesto a nástroj, kde ho overíte</li><li>Test poklesu o 70 %</li><li>Nie je to poradenstvo, nič neodporúča</li></ul>
-        <a class="btn btn-ghost" href="verdict.html">Začnite bezplatným verdiktom</a>
-      </div>
-      <div class="plan">
-        <span class="layer">Jednorazovo</span>
-        <h3>Plný report</h3>
-        <div class="price">14 € <small>raz</small></div>
-        <p class="for">Pre jedno rozhodnutie, ktoré chcete premyslieť do hĺbky.</p>
-        <ul><li>Všetkých 10 signálov s bodmi a dôvodmi</li><li>Všetky chýbajúce otázky pre vaše rozhodnutie</li><li>Plán krokov s nástrojmi Virtuse</li><li>PDF, ktoré si ponecháte, bez predplatného</li></ul>
-        <a class="btn btn-ghost" href="verdict.html">Začať verdiktom</a>
+        <span class="layer">Zadarmo</span>
+        <h3>Virtuse CFO</h3>
+        <div class="price">0 € <small>bez účtu</small></div>
+        <p class="for">Vaše čísla, vypočítané vo vašom zariadení.</p>
+        <ul><li>Prehľad čistého majetku, majetku, hotovosti a dlhov</li><li>Portfólio a transakcie z vašich exportov</li><li>Približný odhad dane (Slovensko, Bitcoin)</li><li>Ciele a Radar s vlastnými pravidlami</li><li>Šifrovaný trezor vo vašom zariadení</li></ul>
+        <a class="btn btn-ghost" href="../cfo/" data-cta="cfo_open_free">Otvoriť Virtuse CFO</a>
       </div>
       <div class="plan pro">
-        <span class="founding">Zakladateľská cena, keď sa otvoria platené plány</span>
-        <h3>Virtuse CFO</h3>
-        <div class="price"><span data-m>9 € <small>/ mesiac</small></span><span data-y hidden>90 € <small>/ rok</small></span></div>
+        <span class="layer">Predplatné</span>
+        <h3>Virtuse CFO s predplatným</h3>
+        <div class="price"><span data-m>9 € <small>/ mesiac</small></span><span data-y hidden>90 € <small>/ rok</small></span></div>
         <p class="for"><span data-m>Alebo 90 € ročne, 2 mesiace zadarmo.</span><span data-y hidden>To je 7,50 € mesačne pri ročnej platbe.</span></p>
-        <ul><li>Audit poplatkov z exportu</li><li>Neobmedzené verdikty a plné reporty</li><li>Vaše rozhodnutia v čase vrátane firemného treasury</li><li>Upozornenia na poplatky a LTV pôžičky</li><li>Daňový prehľad, 13 krajín EÚ, a dedičský balík</li><li>Opýtajte sa svojho CFO, bez limitu</li></ul>
-        <button class="btn btn-primary only-audit" type="button" data-run>Začať auditom poplatkov</button>
-        <form class="wait wait-plan" id="cfoWaitForm" data-source="cfo_plan" novalidate>
-          <input type="email" name="email" placeholder="E-mailová adresa" aria-label="E-mailová adresa" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-primary" type="submit">Dajte mi vedieť</button>
-          <div class="wait-msg" aria-live="polite"></div>
-          <p class="wait-note">Jeden e-mail, keď sa otvoria platené plány. Nič iné.</p>
-          <span class="wait-ok" hidden>Ste na zozname. Napíšeme vám raz, keď sa otvoria platené plány.</span>
-        </form>
+        <ul><li>Všetko z aplikácie zadarmo</li><li>Odpovede umelej inteligencie na otázky o vašich číslach</li><li>Pripojenie bankového účtu, len na čítanie: zatiaľ v skúšobnom režime, skutočné banky pribudnú po aktivácii u poskytovateľa Enable Banking</li><li>Zrušenie kedykoľvek v aplikácii</li></ul>
+        <a class="btn btn-primary" href="../cfo/#data" data-cta="cfo_subscribe">Predplatiť v aplikácii</a>
+      </div>
+      <div class="plan">
+        <span class="layer">Samostatný nástroj</span>
+        <h3>Verdict</h3>
+        <div class="price">0 € <small>celý report 14 € jednorazovo</small></div>
+        <p class="for">Skóre pripravenosti jedného plánu s Bitcoinom.</p>
+        <ul><li>Šesť oblastí, skóre od 0 do 100</li><li>Bez účtu</li><li>Celý report ako PDF, jedna platba</li><li>Nie je to poradenstvo, nič neodporúča</li></ul>
+        <a class="btn btn-ghost" href="verdict.html">Otvoriť Verdict</a>
       </div>
     </div>
     <div class="terms">
-      <p class="terms-k">Podmienky, ktoré platia od otvorenia platených plánov</p>
+      <p class="terms-k">Podmienky predplatného</p>
       <div class="assure-row">
-        <span class="ic ic-green"><b>Vrátenie peňazí do 30 dní</b>Bez otázok, bez formulára.</span>
-        <span class="ic ic-muted"><b>Zrušenie jedným kliknutím</b>Na stránke vášho účtu.</span>
-        <span class="ic ic-orange"><b>Platba cez Lightning alebo kartou</b>Na audit poplatkov nepotrebujete kartu.</span>
-        <span class="ic ic-blue"><b>14-dňové právo na odstúpenie v EÚ</b>Vaše zákonné právo na odstúpenie od zmluvy platí navyše.</span>
+        <span class="ic ic-muted"><b>Zrušenie kedykoľvek</b>V aplikácii v časti Predplatné. Prístup zostane do konca zaplateného obdobia.</span>
+        <span class="ic ic-blue"><b>14-dňové právo na odstúpenie v EÚ</b>Platí vaše zákonné právo odstúpiť od zmluvy.</span>
+        <span class="ic ic-orange"><b>Platba kartou cez Stripe</b>Faktúra príde e-mailom.</span>
+        <span class="ic ic-green"><b>Bez účtu</b>E-mailom dostanete kľúč predplatného a vložíte ho do aplikácie.</span>
       </div>
-      <p class="terms-fine">Ceny zahŕňajú DPH, ak sa uplatňuje. Rovnaká cena vo všetkých 10 jazykoch.</p>
+      <p class="terms-fine">Ceny sú vrátane DPH. <a href="terms-and-conditions.html#cfo-subscription" style="color:inherit">Obchodné podmienky</a> · <a href="withdrawal.html" style="color:inherit">Formulár na odstúpenie</a></p>
     </div>
   </section>
 
-
-  <!-- ASK YOUR CFO -->
   <section id="ask">
     <div class="sec-head">
-      <h2>Opýtajte sa svojho CFO. <span>Odpovede z vašich vlastných čísel, prečítaných vo vašom prehliadači.</span></h2>
+      <h2>Opýtajte sa svojho CFO. <span>Odpovede z vašich vlastných čísel.</span></h2>
     </div>
     <div class="ask">
       <div class="chat-panel">
-        <div class="chat-head"><b>Opýtajte sa svojho CFO</b><span class="tag">AI · iba vaše dáta</span></div>
+        <div class="chat-head"><b>Opýtajte sa svojho CFO</b><span class="tag">iba vaše dáta</span></div>
         <div class="chat">
-          <div class="msg q">Prečo som minulý rok zaplatil 449 € na poplatkoch?</div>
-          <div class="msg a">Na Kraken Pro ste urobili 48 nákupov, spolu za 43 000 €. 344 € z toho tvorí poplatok taker 0,8 % z týchto nákupov. Zvyšných 105 € sú poplatky za výber pri 12 prevodoch do vašej vlastnej peňaženky.<small>Zdroj: kraken-ledgers-2026.csv · 214 riadkov, prečítaných na tomto zariadení</small></div>
+          <div class="msg q">Koľko som tento rok zaplatil na poplatkoch?</div>
+          <div class="msg a">V roku 2026 ste na poplatkoch zaplatili 449 € pri nákupoch za 43 000 €, čo je 1,04 %.<small>Zdroj: vaše importované transakcie, vypočítané v tomto zariadení. Ukážkové čísla.</small></div>
           <div class="msg q">Mám pred koncom roka kúpiť viac?</div>
-          <div class="msg a decline">To je rozhodnutie o tom, kedy kúpiť, takže vám to nemôžem odporučiť. Vaše čísla ukazujú toto: v roku 2026 ste nakupovali každý mesiac, v priemere za 3 580 €. S načasovaním vám môže pomôcť licencovaný poradca.<small>Virtuse CFO vysvetľuje vaše dáta. Neposkytuje investičné ani daňové poradenstvo.</small></div>
+          <div class="msg a decline">To je rozhodnutie o tom, kedy kúpiť, preto naň neodpoviem. Vaše čísla ukazujú toto: v roku 2026 ste nakupovali každý mesiac, v priemere za 3 580 €. S načasovaním vám môže pomôcť licencovaný poradca.<small>Virtuse CFO vysvetľuje vaše dáta. Neposkytuje investičné ani daňové poradenstvo.</small></div>
         </div>
-        <p class="disclose">Odpoveď generuje umelá inteligencia na základe vašich údajov. Môže obsahovať chyby. Neodporúča, čo urobiť. Vaše súbory, peňaženka a adresy zostávajú vo vašom zariadení.</p>
+        <p class="disclose">Na bežné otázky odpovedá výpočet vo vašom zariadení. Ostatné idú umelej inteligencii (súčasť predplatného) spolu so zaokrúhlenými súčtami; jej odpovede sú označené a môžu obsahovať chyby. Neodporúča, čo urobiť.</p>
       </div>
       <div class="ask-side">
-        <div><b>Podložené</b><p>Každá odpoveď uvádza riadky a súbor, z ktorých pochádza.</p></div>
-        <div><b>Súkromné</b><p>Odošle sa otázka a vaše súčty; vaše surové riadky ani peňaženka nie.</p></div>
+        <div><b>Podložené</b><p>Každá odpoveď uvádza, z ktorých vašich údajov vychádza.</p></div>
+        <div><b>Súkromné</b><p>Umelá inteligencia dostane otázku a zaokrúhlené súčty. Transakcie, názvy, dátumy ani adresy nie.</p></div>
         <div><b>Ohraničené</b><p>Otázky na nákup, predaj, držanie a načasovanie odmietne, zakaždým, a vidíte to.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 4. AFTER THE AUDIT -->
   <section>
     <div class="sec-head">
-      <h2>Po prvom čísle CFO sleduje ďalej. <span>Štyri úlohy, nič viac.</span></h2>
+      <h2>Čo v aplikácii uvidíte. <span>Štyri pohľady, tie isté čísla.</span></h2>
     </div>
     <div class="tiles t2">
-      <div class="tile" style="--c: var(--orange)"><h3>Upozornenia na poplatky</h3><p>Správa s poplatkami, ktoré ste za obdobie zaplatili, vedľa zverejnených poplatkov iných poskytovateľov.</p><div class="meta"><span>Kontroluje</span><b>Každý mesiac</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Upozornenia na LTV pôžičky</h3><p>Upozornenie, keď LTV pôžičky so zábezpekou v Bitcoine dosiahne prah, ktorý si nastavíte.</p><div class="meta"><span>Kontroluje</span><b>Každý deň</b></div></div>
-      <div class="tile" style="--c: var(--blue)"><h3>Daňový prehľad</h3><p>Súhrn vašich predajov a výmen pre vás alebo vášho účtovníka. Orientačný.</p><div class="meta"><span>Krajiny</span><b>13</b></div></div>
-      <div class="tile" style="--c: var(--teal)"><h3>Dedičský balík</h3><p>Kontrolný zoznam a list pre vašich dedičov. Nikdy žiadne kľúče ani seed frázy.</p><div class="meta"><span>Uložené seed frázy</span><b>Žiadne</b></div></div>
+      <div class="tile" style="--c: var(--orange)"><h3>Prehľad majetku</h3><p>Čistý majetok, majetok, hotovosť a dlhy a ako sa zmenili.</p><div class="meta"><span>Počíta sa</span><b>Vo vašom zariadení</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Portfólio a transakcie</h3><p>Bitcoin, akcie a ETF v dnešných cenách; každý pohyb aj s poplatkom.</p><div class="meta"><span>Ceny</span><b>Denne nové</b></div></div>
+      <div class="tile" style="--c: var(--blue)"><h3>Odhad dane</h3><p>Približný odhad pre daňového rezidenta Slovenska, len pre Bitcoin. Overte si ho u daňového poradcu.</p><div class="meta"><span>Krajina</span><b>Slovensko</b></div></div>
+      <div class="tile" style="--c: var(--teal)"><h3>Ciele a Radar</h3><p>Ciele a pravidlá si nastavíte sami. Radar ukáže, keď niektoré platí.</p><div class="meta"><span>Pravidlá</span><b>Vaše vlastné</b></div></div>
     </div>
   </section>
 
-  <!-- 3. PROOF, NOT PROMISE -->
   <section>
     <div class="sec-head">
       <h2>Toto je všetko, čo opustí vaše zariadenie. <span>Otvorte kartu Sieť a skontrolujte to.</span></h2>
     </div>
     <div class="proof">
-<pre class="code code-free" aria-label="Nahratie pri audite poplatkov"><span class="c">// audit poplatkov</span>
-<span class="c ok">// nič. 0 bajtov.</span></pre>
-<pre class="code code-paid" aria-label="Nahratie pri platenom účte"><span class="c">// účet CFO · aby upozornenia bežali ďalej</span>
+<pre class="code code-free"><span class="c">// aplikácia zadarmo</span>
+<span class="c ok">// nič o vás. Aplikácia si sťahuje len cenník.</span></pre>
+<pre class="code code-paid"><span class="c">// odpoveď umelej inteligencie (predplatné): vaša otázka a zaokrúhlené súčty</span>
 {
-  <span class="k2">"year"</span>: <span class="n">2026</span>,
   <span class="k2">"country"</span>: <span class="str">"SK"</span>,
-  <span class="k2">"buys_eur"</span>: <span class="n">43000</span>,
-  <span class="k2">"fees_eur"</span>: <span class="n">449</span>,
-  <span class="k2">"disposals"</span>: <span class="n">41</span>
+  <span class="k2">"net_worth_eur"</span>: <span class="n">212000</span>,
+  <span class="k2">"class_pct"</span>: { <span class="k2">"bitcoin"</span>: <span class="n">38</span>, <span class="k2">"etf"</span>: <span class="n">27</span>, <span class="k2">"cash"</span>: <span class="n">35</span> },
+  <span class="k2">"btc"</span>: { <span class="k2">"held_btc"</span>: <span class="n">0.95</span>, <span class="k2">"fee_pct"</span>: <span class="n">1.04</span> }
 }
-<span class="c bad">// nikdy: xpub, adresy, txids, surové riadky, vaše meno</span></pre>
+<span class="c bad">// nikdy: transakcie, symboly, názvy, dátumy, adresy, presné sumy</span></pre>
     </div>
+    <p class="sec-sub" style="margin-top:18px">Keď pripojíte banku, zostatky a transakcie idú z banky cez server Virtuse do vášho zariadenia. Server požiadavku podpíše a nič neukladá.</p>
   </section>
 
-  <!-- 2. FIRST PRINCIPLES -->
-  <section>
-    <details class="vd-more"><summary class="sec-head"><h2>Nákup má tri náklady. <span>Väčšina ľudí sa pozerá len na jeden.</span></h2></summary>
-    <div class="tiles t3">
-      <div class="tile" style="--c: var(--orange)"><h3>Poplatok</h3><p>Percento na vašom doklade, od 0 % do 0,8 % u našich partnerov.</p><div class="meta"><span>Na doklade</span><b class="mark yes">Áno</b></div></div>
-      <div class="tile" style="--c: var(--yellow)"><h3>Spread</h3><p>Rozdiel medzi vašou cenou a trhovou cenou v danej minúte.</p><div class="meta"><span>Na doklade</span><b class="mark no">Nie</b></div></div>
-      <div class="tile" style="--c: var(--red)"><h3>Výber</h3><p>Presun mincí do vlastnej peňaženky. Zakaždým málo, za rok veľa.</p><div class="meta"><span>Na doklade</span><b class="mark rarely">Zriedka</b></div></div>
-    </div>
-    <div class="cost-split" aria-label="Z čoho sa skladá 449 EUR v ukážke">
-      <div class="cs-top"><span>449 € z ukážky, rozpísané</span><b>449 €</b></div>
-      <div class="cs-bar"><i class="cs-fee" style="width:76.6%"></i><i class="cs-wd" style="width:23.4%"></i></div>
-      <div class="cs-key"><span><i class="cs-fee"></i>Poplatok 344 €</span><span><i class="cs-wd"></i>Výbery 105 €</span><span class="cs-hidden"><i class="cs-sp"></i>Spread: skrytý v cene, navyše</span></div>
-    </div>
-  </details>
-  </section>
-
-  <!-- 5. HARD LIMITS (compact) -->
   <section class="vd-limits">
     <h2>Čo nedokáže. <span>Zámerne.</span></h2>
-    <ul><li><b>Presúvať peniaze.</b> Žiadne kľúče, žiadne mince, žiadne eurá. Vždy iba na čítanie.</li><li><b>Zadávať príkazy.</b> Nákup prebieha na vlastnej licencovanej platforme partnera.</li><li><b>Hovoriť vám, či kúpiť alebo predať.</b> Verdict aj váš CFO otázky na nákup, predaj a načasovanie odmietnu.</li></ul>
+    <ul><li><b>Presúvať peniaze.</b> Žiadne kľúče, žiadne mince, žiadne eurá. Vždy iba na čítanie.</li><li><b>Zadávať príkazy.</b> Nákup a predaj prebiehajú na vašej vlastnej burze alebo u vášho brokera.</li><li><b>Hovoriť vám, či kúpiť alebo predať.</b> Otázky na nákup, predaj, držanie a načasovanie odmietne.</li></ul>
   </section>
 
-  <!-- 7. QUESTIONS: where people drop off during the audit -->
   <section id="faq">
     <div class="sec-head faq-head">
       <h2>Otázky <span>zákazníkov.</span></h2>
     </div>
     <div class="faq">
-      <details open><summary>Povie mi Verdict, či mám kúpiť Bitcoin?</summary><p>Nie. Hodnotí, či je vaša úvaha úplná. Čo urobíte, je vaše rozhodnutie. Verdict neodporúča nákup, predaj, pôžičku ani žiadneho partnera.</p></details>
-      <details><summary>Koľko to stojí?</summary><p>Verdict je zadarmo, audit poplatkov príde s Virtuse CFO. Plný report stojí 14 € jednorazovo. Virtuse CFO plánujeme za 9 € mesačne alebo 90 € ročne, s neobmedzenými verdiktmi aj reportmi. Zapíšte sa, dáme vám vedieť, keď Virtuse CFO spustíme.</p></details>
-      <details><summary>Odkiaľ Verdict berie fakty?</summary><p>Z oficiálnych zdrojov, ktoré Virtuse už používa, napríklad z daňových pravidiel 13 krajín, každé s dátumom kontroly. Keď fakt chýba, Verdict sa opýta vás.</p></details>
-      <details><summary>Čo sa stane s tým, čo napíšem?</summary><p>Bez účtu neukladáme text vašej úvahy. Na ochranu pred zneužitím počítame požiadavky z IP adresy, uloženej len ako odtlačok (hash); počítadlo sa maže po 24 hodinách. Podrobnosti nájdete v dokumente <a href="privacy-policy.html#verdict-cfo">Ochrana osobných údajov</a>. S účtom Virtuse CFO si históriu rozhodnutí uložíte a môžete ju kedykoľvek vymazať.</p></details>
-      <details><summary>Ako získam export z Krakenu?</summary><p>Na kraken.com kliknite vpravo hore na ikonu profilu a vyberte <b>Documents</b>. V časti Exports kliknite na <b>Create export</b>, vyberte <b>Ledgers</b>, nastavte dátum začiatku a konca, zvoľte <b>CSV</b> a kliknite na Generate. Súbor sa objaví v tom istom zozname, keď bude pripravený. Môže to trvať niekoľko minút aj niekoľko dní a Kraken vám nepošle e-mail. Vyberte Ledgers, nie Trades: obsahuje každý poplatok aj vaše okamžité nákupy. Ak používate Kraken Pro a Documents nevidíte, pozrite sa do časti Statements. <a href="https://support.kraken.com/articles/208267878-how-to-export-your-account-history" rel="noopener" target="_blank">Návod od Krakenu</a></p></details>
-      <details><summary>A z Bybit EU alebo 21bitcoin?</summary><p>Bybit EU: exportujte históriu spotových obchodov v sekcii Orders. Dlhšie obdobia môžu vyžadovať viac súborov. 21bitcoin: v aplikácii otvorte svoju aktivitu a ikonou sťahovania exportujte všetky transakcie. Burzy z času na čas presúvajú menu, preto ak krok vyzerá inak, pozrite si ich stránky pomoci.</p></details>
-      <details><summary>Nahráva sa môj súbor niekam?</summary><p>Nie. Audit číta súbor vo vašom prehliadači a do Virtuse neodošle nič. Môžete si to sami overiť na karte Sieť vo vašom prehliadači.</p></details>
-      <details><summary>Potrebujem účet alebo kartu?</summary><p>Nie. Audit poplatkov nepotrebuje ani jedno. Účet si vytvoríte, len ak si neskôr zvolíte Virtuse CFO.</p></details>
-      <details><summary>Ktoré burzy fungujú pri spustení?</summary><p>Kraken, Bybit EU a 21bitcoin. Ďalšie burzy pribudnú po spustení.</p></details>
-      <details><summary>Ide o investičné alebo daňové poradenstvo?</summary><p>Nie. Audit ukazuje, čo ste zaplatili, a zverejnené poplatky licencovaných partnerov. Čo s tým urobíte, je vaše rozhodnutie. S daňovými otázkami sa obráťte na daňového poradcu.</p></details>
+      <details open><summary>Čo je Virtuse CFO?</summary><p>Aplikácia, ktorá dá váš majetok na jedno miesto: Bitcoin, akcie a ETF, hotovosť a dlhy. Číta exporty z búrz a od brokerov a čísla, ktoré zadáte, a všetko počíta vo vašom prehliadači. Je iba na čítanie: nič nekupuje, nepredáva ani nepresúva.</p></details>
+      <details><summary>Koľko to stojí?</summary><p>Aplikácia je zadarmo. Predplatné stojí 9 € mesačne alebo 90 € ročne a pridáva odpovede umelej inteligencie a pripojenie bankového účtu. Ceny sú vrátane DPH. Predplatíte si ho v aplikácii na stránke Údaje a súkromie.</p></details>
+      <details><summary>Potrebujem účet?</summary><p>Nie. Aplikácia nemá účty. Po platbe dostanete e-mailom kľúč predplatného a vložíte ho do aplikácie; podľa neho aplikácia spozná, že je predplatné zaplatené.</p></details>
+      <details><summary>Kde sú moje údaje?</summary><p>Vo vašom zariadení. Profil si môžete uložiť zašifrovaný heslom, ktoré poznáte len vy. Ak heslo stratíte, údaje neobnovíme, pretože ich nikdy nemáme.</p></details>
+      <details><summary>Čo sa posiela umelej inteligencii?</summary><p>Vaša otázka a zaokrúhlené súčty, napríklad čistý majetok a podiel jednotlivých tried majetku. Žiadne transakcie, názvy, dátumy, adresy ani presné sumy. Podrobnosti sú v dokumente <a href="privacy-policy.html#verdict-cfo">Ochrana osobných údajov</a>.</p></details>
+      <details><summary>Ako funguje pripojenie banky?</summary><p>Cez Enable Banking, licencovaného poskytovateľa informácií o účte, len na čítanie. Prístup potvrdíte vo svojej banke. Zatiaľ beží pripojenie v skúšobnom režime s testovacími bankami; skutočné banky pribudnú po aktivácii u poskytovateľa. Bankový výpis môžete kedykoľvek načítať zo súboru CSV.</p></details>
+      <details><summary>Z ktorých búrz a od ktorých brokerov viem načítať údaje?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB a bankové výpisy v CSV. Ostatný majetok, napríklad nehnuteľnosť alebo úver, zadáte ručne.</p></details>
+      <details><summary>Ako získam export z Krakenu?</summary><p>Na kraken.com kliknite vpravo hore na ikonu profilu a vyberte <b>Documents</b>. V časti Exports kliknite na <b>Create export</b>, vyberte <b>Ledgers</b>, nastavte dátum začiatku a konca, zvoľte <b>CSV</b> a kliknite na Generate. Súbor sa objaví v tom istom zozname, keď bude pripravený. Vyberte Ledgers, nie Trades: obsahuje každý poplatok aj vaše okamžité nákupy. <a href="https://support.kraken.com/articles/208267878-how-to-export-your-account-history" rel="noopener" target="_blank">Návod od Krakenu</a></p></details>
+      <details><summary>Ako zruším predplatné?</summary><p>V aplikácii v časti Predplatné, Spravovať. Otvorí sa stránka Stripe, kde predplatné zrušíte, zmeníte kartu alebo si stiahnete faktúry. Prístup zostane do konca zaplateného obdobia. Do 14 dní od nákupu môžete od zmluvy aj odstúpiť cez <a href="withdrawal.html">formulár na odstúpenie</a>.</p></details>
+      <details><summary>Ide o investičné alebo daňové poradenstvo?</summary><p>Nie. Virtuse CFO ukazuje fakty a výpočty z vašich vlastných čísel. Nehovorí, čo kúpiť, predať alebo držať. Daňový údaj je približný odhad pre daňového rezidenta Slovenska a len pre Bitcoin; overte si ho u daňového poradcu.</p></details>
     </div>
   </section>
+  <!-- cfo-launch:end -->
 
-  
     <!-- brief-d-cta:start -->
     <aside class="brief-d-cta" aria-label="Virtuse Brief" style="margin:8px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)">
       <p style="margin:0 0 6px;font-weight:700">Odoberaj Brief</p>
@@ -926,7 +872,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
       <p>&copy; 2018–2026 Virtuse Wealth Management, a.s. Všetky práva vyhradené.</p>
 <p class="footer-operator"><a href="operator.html">Prevádzkovateľ</a>: Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka · IČO 36 709 042 · IČ DPH SK2022293042 · zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel Sa, vložka č. 4452/B · info@virtuse.com</p>
       <p class="footer-bottom-brief">Virtuse Brief, týždenný výber od Virtuse. <a href="../news.html">Čítať &rarr;</a></p>
-      <p class="legal">Virtuse CFO je softvér iba na čítanie, ktorý pracuje lokálne. Súbory sa spracúvajú vo vašom zariadení. Virtuse nedrží súkromné kľúče, bitcoin ani fiat peniaze, nezadáva ani neposiela príkazy a neposkytuje investičné ani daňové poradenstvo. Údaje o poplatkoch sú odhady podľa zverejnených poplatkov partnerov; daňové údaje sú orientačné.</p>
+      <p class="legal">Virtuse CFO je softvér iba na čítanie, ktorý počíta vo vašom zariadení. Virtuse nedrží súkromné kľúče, bitcoin ani peniaze, nezadáva ani neposiela príkazy a neposkytuje investičné, daňové ani právne poradenstvo. Daňové údaje sú približný odhad.</p>
     </div>
     <div class="footer-wordmark" aria-hidden="true">
       <span class="footer-wordmark-icon-wrap"><svg class="footer-wordmark-icon" viewBox="0 0 760 483" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vlgWA" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#A5E0FB"/><stop offset="1" stop-color="#5FAEDE"/></linearGradient><linearGradient id="vlgWB" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4D94EC"/><stop offset="1" stop-color="#2B62C0"/></linearGradient></defs><path fill="url(#vlgWA)" d="M30 0h220l250 483H280Z"/><path fill="url(#vlgWB)" d="M510 0h245L645 205H400Z"/></svg></span>
@@ -939,32 +885,6 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 
 <script>
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var steps = document.querySelectorAll('#steps li'), res = document.getElementById('res'), over = document.getElementById('over');
-  var fills = document.querySelectorAll('.f[data-w]'), running = false;
-  function show() {
-    res.classList.remove('pending');
-    fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '449'; return; }
-    var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
-  }
-  function run(name) {
-    if (running) return; running = true;
-    if (name) document.getElementById('fileName').textContent = name + ' · prečítané lokálne';
-    res.classList.add('pending'); over.textContent = '0';
-    fills.forEach(function (f) { f.style.width = '0'; });
-    steps.forEach(function (s) { s.className = ''; });
-    var i = 0, delay = reduce ? 0 : 520;
-    (function next() {
-      if (i > 0) steps[i - 1].className = 'done';
-      if (i === steps.length) { running = false; show(); return; }
-      steps[i].className = 'run'; i++; setTimeout(next, delay);
-    })();
-  }
-  function go() { document.getElementById('demo').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); run(); }
-  document.getElementById('heroRun').addEventListener('click', go);
-  document.querySelectorAll('[data-run]').forEach(function (b) { b.addEventListener('click', go); });
   var bills = document.querySelectorAll('.billing [data-bill]');
   bills.forEach(function (b) { b.addEventListener('click', function () {
     var y = b.dataset.bill === 'y';
@@ -972,14 +892,6 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     document.querySelectorAll('[data-m]').forEach(function (e) { e.hidden = y; });
     document.querySelectorAll('[data-y]').forEach(function (e) { e.hidden = !y; });
   }); });
-  document.getElementById('file').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) run(f.name); });
-  var drop = document.getElementById('drop');
-  ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) run(f.name); });
-  steps.forEach(function (s) { s.className = 'done'; });
-  if (!reduce && document.documentElement.classList.contains('anim')) { over.textContent = '0'; setTimeout(show, 600); }
-  else { fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; }); }
 })();
 </script>
 <script>
