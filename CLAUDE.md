@@ -22,11 +22,17 @@ not know; it records why things are the way they are. Do not paste session logs 
 - **Worker**: `cloudflare-worker/` (Cloudflare Worker `virtuse-newsletter`, staging
   `virtuse-newsletter-staging`). Routes: `/subscribe`, `/unsubscribe`, `/send`, `/waitlist`,
   `/ecosystem-apply`, `/pulse.json`, `/wp/*`, `/verdict/*` (checkout, stripe-webhook, report,
-  withdraw, status), `/resend/webhook`, `/cfo/ask` and `/cfo/bank/*` (staging only), `/version`. Uses Resend (email), Stripe Checkout
+  withdraw, status), `/resend/webhook`, `/cfo/ask`, `/cfo/sub/*`, `/cfo/bank/*` (bank: staging only), `/version`. Uses Resend (email), Stripe Checkout
   (the €14 Verdict report), KV (`RATE_LIMIT_KV`, `PULSE_KV`), Turnstile. Secrets live only in
   Wrangler (`wrangler secret put`), never in git, chat or files.
   Forms (`/subscribe`, `/send`, `/waitlist`) share an hourly email cap; Turnstile on them is
   required only where `TURNSTILE_FORMS=require` (staging; production waits for the lawyer).
+  KV refuses a second write to the same key within one second (429). A refused counter write
+  must never fail a request (PR #243, 2026-12-02): `shared/rate-limiter.js` retries once after
+  1.1 s, then denies (`onWriteError: 'deny'`) or lets through (`'allow'`, used by the email
+  cap); `refund` and `claimOnce` never throw. `/cfo/ask` books the real cost after the response
+  (`defer` = `waitUntil`, up to 5 spaced tries). The counters stay soft limits under parallel
+  requests.
 - **Virtuse CFO app**: `cfo-app/` (React + Vite + TypeScript, `npm ci && npm test && npm run
   build`), built to staging.virtuse.com/cfo. Local-first: the profile is encrypted on the device
   (`src/core/vault.ts`), only rounded totals may leave it (`src/core/upload.ts`,
@@ -74,6 +80,20 @@ not know; it records why things are the way they are. Do not paste session logs 
       reference), kept answers and attachments are "Artefakty"; the unlocked vault handle lives
       in App. Radar suggestions have topic chips. Setup predicates: `src/core/setup.ts`.
     - Every modal closes on Escape (`useEscape` in `src/ui/hooks.ts`).
+  - No judging, no advice (PR #242, 2026-12-02; reason: the MiFID II / MiCA memo, see Rules 9).
+    The app shows numbers and never says whether a share, a debt or a split is adequate.
+    Judgement questions ("is my Bitcoin share too high?") are declined on the device (`EVALUATE`
+    in `src/core/ask.ts`) and again in the Worker (`EVALUATE_Q`, `DECLINE_JUDGE`, the `JUDGING`
+    word list on the model's answer in `cfo-ask/domain.js`). Radar thresholds for fees,
+    concentration and cash are off (0) until the user sets them (`DEFAULT_RADAR`); the texts
+    call them the user's own rules, the label is "Upozornenie" / "Notice". There is no "More
+    Bitcoin" goal idea. `cfo.html` (10 languages) says "Fees you paid in the last 12 months",
+    not "You overpaid", and the loan line names "the threshold you set". The app handles ETFs
+    and stocks (IBKR, XTB, Trading 212), so MiFID II applies to it directly, not only MiCA.
+    Open: `cfo.html` still promises things the app lacks (10 signals, 13 countries, decision
+    history, inheritance kit, Bybit EU and 21bitcoin exports); the 8 other languages of
+    `cfo.html` need a native read; `i18n-tools/cfo/build_cfo.py` stops on untranslated strings,
+    so the pages were edited by hand and the JSON sources updated.
   - Document vault: files and their names are encrypted with a passphrase (PBKDF2 310k →
     AES-GCM) and stay in the browser's IndexedDB `vcfo-docs`. Nothing is uploaded and no model
     reads them; the passphrase cannot be recovered. Keep it that way unless Ras decides otherwise.
@@ -82,6 +102,41 @@ not know; it records why things are the way they are. Do not paste session logs 
   - Staging: copy `cfo-app/dist/index.html` + `assets/` into `cfo/` on gh-pages, built on a
     fresh fetch of gh-pages (other sessions push there often). Never overwrite
     `cfo/prices.json` (an Action updates it). Ras pushes over SSH (`~/.ssh/virtuse_mac`).
+  - **Live on virtuse.com/cfo/ since 2 Dec 2026** (PRs #244, #246, #248; `deploy_site.sh d5bf76408 5fedc9c6a`,
+    470/470 md5; production Worker `2b263f7`). On production: subscription, paid gate and AI answers
+    are on, the bank connection is closed (no Enable Banking production application yet).
+    - Switches: `cfo/flags.json` next to the app (`ai`, `bank`, `bankTest`, `tax`, `research`,
+      `ideas`, `watchlist`, `paid`), read at start; uploading that one file switches a part off.
+      Unreadable file = AI and bank off.
+    - Paid: AI answers and the bank connection. No accounts: Stripe Checkout (subscription mode)
+      → the Worker gives a subscription key (`vcfo-<sub id>-<HMAC>`), shown in the app and emailed;
+      the app keeps it in `localStorage` `vcfo-sub` and sends it with the two paid calls. Worker:
+      `src/features/cfo-sub/` (`/cfo/sub/{checkout,claim,status,portal}`), vars `CFO_SUB_ENABLED`,
+      `CFO_PAID` (402 on `/cfo/ask` and `/cfo/bank` without a paid key), secrets `CFO_KEY_SECRET`,
+      `STRIPE_PRICE_ID_CFO_MONTH`, `STRIPE_PRICE_ID_CFO_YEAR`. Setup steps in
+      `cloudflare-worker/README.md` (Stripe product, price ids, portal, sandbox and live).
+      Tested on staging with a Stripe test payment: one key email, VAT, key status, 402 gate,
+      portal, cancel at period end. Not proven on 2 Dec: a live purchase, a real AI answer with a
+      key (the per-IP daily limit was used up by the eval), company details on the Stripe invoice.
+    - Production: `cd cfo-app && npm run site` builds and copies the app into the site folder as
+      `cfo/`; commit it, then `deploy_site.sh` uploads it to virtuse.com/cfo/. On virtuse.com the
+      app reads the daily price file from raw.githubusercontent.com first.
+    - `cfo.html` + `sk/cfo.html` are built by `i18n-tools/cfo/launch_page.py` (texts inside) and
+      promise only what the app does. The other eight `cfo.html` are redirect stubs to the English
+      page; `build_cfo.py` would bring the old waitlist page with the fee audit back, do not run it.
+      Terms 5b, privacy section 9 and the withdrawal page: `i18n-tools/cfo/legal_cfo.py` (EN + SK,
+      page and legacy src), `TERMS_VERSION` 2026-12-02.
+    - Open: the lawyer has not confirmed the MiFID/MiCA memo or the new texts (Ras launched on
+      his own decision); real banks need an Enable Banking production application (Ras), then
+      `EB_APP_ID`, `EB_PRIVATE_KEY`, `CFO_BANK_ENABLED = "1"` on production and `bankTest: false`
+      in `cfo/flags.json`; a new name instead of "CFO".
+    - Gotchas from the launch day: a PR merged while more commits are still being pushed to its
+      branch leaves them out (#244 → #246), check `git merge-base --is-ancestor` before deploying.
+      `deploy_site.sh` in `~/virtuse-deploy-main` pushes over SSH now
+      (`git remote set-url --push origin git@github.com:…`, run with
+      `GIT_SSH_COMMAND="ssh -i ~/.ssh/virtuse_mac -o IdentitiesOnly=yes"`); the HTTPS push asks
+      for a GitHub login that is not stored on this Mac. Secrets can be set without anyone seeing
+      them: `openssl rand -hex 32 | tr -d '\n' | npx wrangler secret put NAME`.
 - **Tool modules**: `layer2-src/` (React + Vite) builds Partner Finder, Stacking, Loan and
   Tax Agent into `concierge-assets/` plus 40 page shells.
 - **Generators**: `seo-build/` (tax, fee index, DCA, DAC8, ecosystem pages), `stories-build/`
@@ -138,6 +193,7 @@ download the live file first, compare, then upload.
 | `Kimi_Agent_Virtuse%20MiCA%20Partners/` | the deployed site; `<lang>/` mirrors the root file names |
 | `…/verdict.html`, `verdict-lite.js`, `withdrawal.html` | Verdict funnel (EN, SK sell; RU, UK waitlist only) |
 | | Verdict hero quick check (two inputs `#h_btc`, `#h_savings`, live card `#mlDemo.live`, `heroUpdate()` in `verdict-lite.js`) and the Problem section; the four Verdict pages are `index, follow` and in `sitemap.xml` (`VERDICT:START/END`). Funnel events pushed to `dataLayer`: `verdict_hero_check` (once, only when the visitor types the figures, never from restored answers), `verdict_buy_intent`, `verdict_step` 1–5, `verdict_lite_unlock`, `verdict_lite_email_sent` / `_failed`, `verdict_result` (once per grade + weakest areas in a tab, key `vb-verdict-result` in `sessionStorage`), `verdict_checkout_start` / `_failed`, `verdict_checkout_cancel` (once per opened Checkout on the `?canceled=1` return, with `verdict_cta`; key `vb-verdict-pay`; GTM's `checkout_.*` trigger already matches it), `verdict_report_view`, `verdict_report_pdf`. GTM version 10 forwards them to GA4; GA4 has event dimensions Verdict step, grade, weakest, CTA, mode, error, lang (registered 19 Nov 2026). `verdict_checkout_waitlist` (`verdict_lang`, `verdict_cta` = the box) fires on a successful report-waitlist sign-up, next to `waitlist_signup`. The analytics fix shipped as `verdict-lite.js?v=30`; read the current `?v=` from the page before bumping. Test the funnel on staging by reading `dataLayer` (no GTM there); a test payment needs Ras, the test email address is `delivered@resend.dev` |
+| | Verdict wording (PR #241, 2026-12-02, `verdict-lite.js?v=33`): the Lite result, the Lite email (`send/domain.js`), the paid report (`verdict-lite/report.js`) and the sample report "Anna" state the person's numbers and name areas as nouns or questions; no "first", "before you buy", imperatives or "your plan is large". The partner box is "Virtuse partner list": one public link with no answers in the URL. Custody steps in the report do not link to `secure.html` (it has partner buttons). `VERDICT_REPORT_PARTNERS` stays off. RU and UK strings are AI translations; `i18n-tools/verdict-landing/build_lite_lang.py` stops on untranslated strings, so `ru/` and `uk/verdict.html` were edited by hand and `lite.ru.json` / `lite.uk.json` updated. Left for the lawyer: the custody table row "Fits when…", "should never come out of your reserve", the heading "3 areas to improve first". Not tested: a real Lite email, a paid report after a test payment, the PDF |
 | `…/news.html`, `news/` | Virtuse Brief (issues in `news/issues.json`, `issues-sk.json`) |
 | | New issue (as done for W48, 23 Nov 2026, "Bitcoin Just Bottomed" / "Bitcoin práve našiel dno"): publish the EN post (WordPress category 13) and the SK post (category 26, WPML language SK, "Connect with translations" to the EN post with "Make SK the original" unticked; REST: create with `url: …/sk/wp-json/wp/v2/posts?lang=sk`, then save once in the classic editor); clear the "Signature: …" captions that AI images carry. Then: top entry in `news/issues.json` (with `slug_sk`, `alt_url`, `facts`, `og_image`) and `issues-sk.json` (indent 2, `alt_url`, `en_slug`); cover `news/covers/brief-YYYYMMDD{,-768}.jpg` (1280×720) and `news/og/brief-YYYYMMDD{.jpg,-800.webp}`; static hero lead + first Newsletter card in `news.html`; `i18n-tools/set_news_og.py` (then put the generic og:title/twitter:title back), `seo-ops/news_jsonld.py`, `i18n-tools/build_brief_sk.py` (only once the SK entry exists, otherwise it mixes EN links with an SK title); bump `issues.json?v=` in `news/news.js` and `news.js?v=` on both pages. WordPress posts 15615 (EN) and 15618 (SK); story pages on virtuse.com answered 200 right after publishing. W48 live on production (PR #217 `aac68405d`, PR #218 `d330bb96b`, both md5-checked on production and staging 2026-11-22). Open: the EN and SK story pages do not carry the hreflang pair yet (expected from `slug_sk` on the next stories build, not checked); the midterm chart circles 2012, a presidential year (left as supplied) |
 | | Brief line "Everything that moves Bitcoin, in one place. Free." (title, cards): `news.html`, `i18n-tools/build_brief_sk.py`, `related_hubs.py`, `about/*.json`, `stories-build/hubs.mjs`; SK cards link `sk/news.html` |
@@ -151,7 +207,7 @@ download the live file first, compare, then upload.
 | `…/i18n-tools/` | builders; `<page>/<lang>.json` hold the translations |
 | `cloudflare-worker/src/features/<name>/` | one folder per route; `test/` has the tests |
 | `cloudflare-worker/src/features/data-freshness/` | daily data check, run by the existing cron next to `brief-health` (unchanged) and by `.github/workflows/data-freshness.yml` (read-only, daily 07:30 UTC + manual, red run on a problem, sends nothing). Daily files on GitHub ≤ 2 days, Pulse, production copy as a note (Ras chose option C on 2026-11-26: `virtuse.com/data/` is "last deployed", nothing should read it; `CHECK_PROD_COPY` "1" would make its lag a problem). Email only to `DATA_ALERT_TO` = vasilisin@virtuse.com, no fallback. On main 2026-11-26; Worker not deployed yet |
-| `cloudflare-worker/src/features/cfo-ask/` | `POST /cfo/ask`, AI answers for the CFO app (PR #221, merged 2026-11-26). Questions are answered on the device first (`cfo-app/src/core/ask.ts`); advice questions are refused there and again in the Worker before any model call; only unknown questions go to the model with rounded totals (`cleanContext` whitelist). The answer is marked as AI (`X-AI-Generated`). On staging only: `CFO_ASK_ENABLED` "1", `CFO_ASK_MONTHLY_CAP_EUR` "10", `CFO_ASK_PER_IP_DAY` "30" (400 only for the eval on 2026-11-26; back to 30 in `4b32912`, staging Worker `d613a1bd` deployed by Ras the same day, `/version` = `4b32912`). Production has it off. Eval `cloudflare-worker/cfo-eval/` (248 cases, `--live --worker --yes` asks the staging Worker, which holds the key): 246/248, the two tax-adviser referral answers fixed and rechecked 5/5. The chat `!` input cannot read hidden input, so a key typed there arrives empty: run key-based commands through the staging Worker or in Terminal.app. Open: anonymised XTB/IBKR/T212 exports, the tax adviser on FIFO and on the model's statement that the SK filing deadline can be extended |
+| `cloudflare-worker/src/features/cfo-ask/` | `POST /cfo/ask`, AI answers for the CFO app (PR #221, merged 2026-11-26). Questions are answered on the device first (`cfo-app/src/core/ask.ts`); advice questions are refused there and again in the Worker before any model call; only unknown questions go to the model with rounded totals (`cleanContext` whitelist). The answer is marked as AI (`X-AI-Generated`). On staging only: `CFO_ASK_ENABLED` "1", `CFO_ASK_MONTHLY_CAP_EUR` "10", `CFO_ASK_PER_IP_DAY` "30" (400 only for the eval on 2026-11-26; back to 30 in `4b32912`, staging Worker `d613a1bd` deployed by Ras the same day, `/version` = `4b32912`). Production has it off. Eval `cloudflare-worker/cfo-eval/` (248 cases, `--live --worker --yes` asks the staging Worker, which holds the key): 246/248, the two tax-adviser referral answers fixed and rechecked 5/5. The chat `!` input cannot read hidden input, so a key typed there arrives empty: run key-based commands through the staging Worker or in Terminal.app. Eval of 2026-12-02 after PR #242: 273 cases (new groups `edge` = judgement questions that must be declined, `edge_ok` = neutral twins that must be answered), 273/273 on staging, results in `cfo-eval/results-worker-2026-12-02.json`; nobody has read the 145 model answers by hand. For an eval raise the limit without touching the config: `npx wrangler deploy --env staging --var CFO_ASK_PER_IP_DAY:400`, then a plain `npm run deploy:staging` puts 30 back. Until `feat/cfo-bank-link` is merged, a staging deploy from main must keep its fix: `git checkout 9f177722f -- cloudflare-worker/src/features/cfo-bank/domain.js` before the deploy, restore after. Open: anonymised XTB/IBKR/T212 exports, the tax adviser on FIFO and on the model's statement that the SK filing deadline can be extended |
 | `cloudflare-worker/src/features/cfo-bank/` | `POST /cfo/bank/{banks,start,session,data,end}`: read-only bank connection for the CFO app through Enable Banking (PSD2 account information), PR #224 (merged 2026-11-30, `e161d97`). The Worker signs each call with an RS256 JWT (`infra/enable-banking.js`, signing in `shared/crypto.js`) and stores nothing; the session id lives only in the encrypted profile, balance and booked transactions of the last 90 days pass through in memory (`cfo-app/src/core/bank-link.ts`, `BankConnectBox` on the Data page, return handled in `App.tsx`). Enable Banking SANDBOX application "Virtuse CFO (staging)", id `f0c1080a-f860-4337-950f-c94fe06f5ed9` (var `EB_APP_ID`), redirect `https://staging.virtuse.com/cfo/`, account and login vasilisin@ (Ras). Private key: secret `EB_PRIVATE_KEY` (--env staging), put in from `~/Documents/keys/f0c1080a-….pem` by Ras; never read it. `CFO_BANK_ENABLED` "1" on staging only, production off. Tested 2026-11-30 in Chrome with Mock ASPSP (needs Ras signed in to enablebanking.com; accounts are set in its Control Panel → Mock ASPSP): an EUR, date-shifted copy of Enable Banking's synthetic `DK-Danske_Bank-synthetic-1.json` gave balance 13 066,20 € and 145 transactions, shown in Transactions → Bank and as cash on the overview (staging Worker `9f17772`). Clicking "Continue authentication" accepts Enable Banking's terms: ask Ras first. Do not reload the bank's page mid-login (Enable Banking then fails with "Error while updating authentication status"). Non-EUR accounts are skipped. Open before real accounts: privacy text (lawyer), a production application (contract, company check), switch off Payment Initiation in the app settings |
 | `cloudflare-worker/src/generated/` | built from `seo-build/data`, `email/`, `data/`; committed |
 | `seo-build/data/` | tax, fee and partner facts (one source for pages, tools and the Worker) |
@@ -168,6 +224,10 @@ download the live file first, compare, then upload.
   `main` before copying files onto it, and patch files in place when they differ.
 - Work on a branch (`feat/…`, `fix/…`, `seo/…`), put it on staging, open a PR into `main`.
   This Mac has no `gh`; PRs are opened through the GitHub REST API with the keychain token.
+  When the keychain has no token (2026-12-02): push over SSH
+  (`GIT_SSH_COMMAND="ssh -i ~/.ssh/virtuse_mac -o IdentitiesOnly=yes" git push
+  git@github.com:Virtuseeee/Virtuse-5.0.git <branch>`) and open the PR in Ras's Chrome from
+  `compare/main...<branch>?expand=1&title=…&body=…`.
 - The OneDrive checkout is hundreds of commits behind `main`. Work in a fresh worktree of
   `origin/main` (`git worktree add --detach <dir> origin/main`); never `git stash` there.
 - `~/virtuse-deploy-main` is a worktree of the OneDrive repo, so git reads its objects from
@@ -213,6 +273,15 @@ download the live file first, compare, then upload.
    commit and say "rotate".
 9. **No advice wording.** Virtuse does not recommend buying, selling, borrowing or a partner
    (MiCA). Partner links carry `rel="sponsored noopener"` and the referral note.
+   Since 2026-12-02 this also covers judging a person's situation and anything built from
+   their answers: no "too much", "adequate", "you should", no order of steps, no partner
+   link prefilled from answers, no threshold presented as recommended. Show the number and
+   let the person decide. Background: a working memo for the lawyer on MiFID II and MiCA
+   (ESMA_QA_2882 of 18 June 2026 reads MiCA advice wider than MiFID advice). It is not legal
+   advice, the lawyer has not confirmed it, and it is not in this public repo (Ras has
+   `handovers-out/fable-mifid-zuzene-20261202/`). Never write that something is safe or needs
+   no licence. PRs #241 to #243 are on main and staging; production waits for Ras
+   (`deploy_worker.sh`, then `deploy_site.sh`).
 10. **Tax and fee facts** come from `seo-build/data/` and the partners' own pages. A change
     there means regenerating the pages, the tool modules and the Worker data together.
 11. **Edit the source, not only the output.** Most pages are built; after a hand edit update

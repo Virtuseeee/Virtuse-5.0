@@ -3,7 +3,7 @@ import type { AssetClass } from '../core/model'
 
 const S = {
   sk: {
-    tag: 'Prototyp · len na ukážku',
+    tag: 'Ukážka',
     title: 'Váš majetok na jednom mieste. Údaje zostávajú vo vašom zariadení.',
     lead: 'Virtuse CFO číta exporty z búrz a čísla, ktoré zadáte. Počíta v prehliadači, nič neposiela a nič nekupuje ani nepredáva.',
     demo: 'Ukážka: Anna',
@@ -80,7 +80,7 @@ const S = {
     remove: 'Odstrániť',
     extraBtc: 'BTC mimo importu (napr. staršie nákupy)',
     leaves: 'Čo opúšťa vaše zariadenie',
-    leavesLead: 'Pre AI CFO a upozornenia by sa posielali len tieto zaokrúhlené súčty. V prototype sa neposiela nič.',
+    leavesLead: 'Keď sa spýtate umelej inteligencie, pošlú sa len tieto zaokrúhlené súčty. Inak sa neposiela nič.',
     stays: 'Zostáva len u vás: transakcie, dátumy, názvy, presné sumy, adresy.',
     vault: 'Uložiť zašifrovane',
     vaultLead: 'Zašifruje sa v tomto zariadení heslom, ktoré poznáte len vy. Ak ho zabudnete, údaje neobnovíme.',
@@ -107,7 +107,7 @@ const S = {
     debtKinds: { mortgage: 'Hypotéka', loan: 'Úver', btc_loan: 'Pôžička so zábezpekou v BTC' },
   },
   en: {
-    tag: 'Prototype · for demo only',
+    tag: 'Demo',
     title: 'Everything you own in one place. Your data stays on your device.',
     lead: 'Virtuse CFO reads exchange exports and the numbers you type in. It calculates in the browser, sends nothing, and never buys or sells.',
     demo: 'Demo: Anna',
@@ -184,7 +184,7 @@ const S = {
     remove: 'Remove',
     extraBtc: 'BTC not in the import (e.g. older buys)',
     leaves: 'What leaves your device',
-    leavesLead: 'For the AI CFO and alerts only these rounded totals would be sent. The prototype sends nothing.',
+    leavesLead: 'When you ask the AI, only these rounded totals are sent. Otherwise nothing is sent.',
     stays: 'Stays with you only: transactions, dates, names, exact amounts, addresses.',
     vault: 'Save encrypted',
     vaultLead: 'Encrypted on this device with a passphrase only you know. If you lose it, we cannot recover the data.',

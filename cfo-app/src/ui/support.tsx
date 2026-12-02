@@ -23,7 +23,7 @@ export function SupportDialog({ lang, onClose }: { lang: Lang; onClose: () => vo
   const [text, setText] = useState('')
   useEscape(onClose)
   const subject = tab === 'support' ? u.supportSubject : u.feedbackSubject
-  const body = `${text.trim()}\n\n—\nVirtuse CFO (prototype) · ${location.host}${location.pathname} · ${navigator.userAgent.slice(0, 120)}`
+  const body = `${text.trim()}\n\n—\nVirtuse CFO · ${location.host}${location.pathname} · ${navigator.userAgent.slice(0, 120)}`
   const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   return (
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>

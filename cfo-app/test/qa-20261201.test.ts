@@ -22,7 +22,7 @@ describe('one story across pages (Anna)', () => {
   it('real estate share is the same figure in Radar and in the allocation', () => {
     const o = overview(anna, PRICE, null)
     const cat = assetCategories(anna, PRICE, null, o.bitcoin.valueEur).find((c) => c.key === 'real_estate')!
-    const note = radarItems(anna, PRICE, null, { ...DEFAULT_RADAR, today: '2026-12-01' }).find((r) => r.code === 'real_estate')!
+    const note = radarItems(anna, PRICE, null, { ...DEFAULT_RADAR, concentrationPct: 50, today: '2026-12-01' }).find((r) => r.code === 'real_estate')!
     expect(note.vars.pct).toBe(Math.round(cat.pct * 10) / 10)
   })
   it('tax: the 2026 figures reconcile to the cent', () => {

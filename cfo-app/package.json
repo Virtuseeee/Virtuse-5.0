@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "preview": "vite preview",
-    "prices": "node scripts/build-prices.mjs"
+    "prices": "node scripts/build-prices.mjs",
+    "site": "npm run build && node scripts/publish-site.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

@@ -7,14 +7,20 @@
 // statement, so cash flow, Radar and Ask work the same for both.
 
 import { categorize, type BankAccount, type BankTx } from './bank'
+import { FLAGS } from './flags'
+import { subKey } from './subscription'
 
 export const BANK_ENDPOINTS = {
   staging: 'https://virtuse-newsletter-staging.virtuse-ai.workers.dev/cfo/bank/',
+  production: 'https://virtuse-newsletter.virtuse-ai.workers.dev/cfo/bank/',
 } as const
 
-/** Sandbox pilot: only staging.virtuse.com talks to the Worker. */
-export function bankEndpoint(host: string): string | null {
-  return host === 'staging.virtuse.com' ? BANK_ENDPOINTS.staging : null
+/** Staging and production each talk to their own Worker; the `bank` switch closes both. */
+export function bankEndpoint(host: string, on: boolean = FLAGS.bank): string | null {
+  if (!on) return null
+  if (host === 'staging.virtuse.com') return BANK_ENDPOINTS.staging
+  if (host === 'virtuse.com' || host === 'www.virtuse.com') return BANK_ENDPOINTS.production
+  return null
 }
 
 export interface BankInfo {
@@ -49,19 +55,20 @@ export interface AccountData {
   date_from: string
 }
 
-export type BankError = { ok: false; reason: 'off' | 'limit' | 'expired' | 'error'; code?: string }
+export type BankError = { ok: false; reason: 'off' | 'limit' | 'pay' | 'expired' | 'error'; code?: string }
 export type BankResult<T> = { ok: true; value: T } | BankError
 
 async function post<T>(base: string, action: string, body: unknown, fetcher: typeof fetch, timeoutMs = 45_000): Promise<BankResult<T>> {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
-    const res = await fetcher(base + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal })
+    const res = await fetcher(base + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...(body as object), key: subKey() }), signal: ctrl.signal })
     let data: unknown = null
     try { data = await res.json() } catch { data = null }
     const code = typeof (data as { code?: unknown })?.code === 'string' ? (data as { code: string }).code : undefined
     if (res.status === 503) return { ok: false, reason: 'off' }
     if (res.status === 429) return { ok: false, reason: 'limit' }
+    if (res.status === 402) return { ok: false, reason: 'pay' }
     if (res.status === 410) return { ok: false, reason: 'expired', code }
     if (!res.ok || !data) return { ok: false, reason: 'error', code }
     return { ok: true, value: data as T }

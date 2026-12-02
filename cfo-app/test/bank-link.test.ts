@@ -22,10 +22,10 @@ const data: AccountData = {
 const fakeFetch = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch
 
 describe('bank link', () => {
-  it('talks only to the staging Worker from staging', () => {
-    expect(bankEndpoint('staging.virtuse.com')).toMatch(/staging\.virtuse-ai\.workers\.dev\/cfo\/bank\/$/)
-    expect(bankEndpoint('virtuse.com')).toBeNull()
-    expect(bankEndpoint('localhost')).toBeNull()
+  it('staging talks to the staging Worker; closed without the switch', () => {
+    expect(bankEndpoint('staging.virtuse.com', true)).toMatch(/staging\.virtuse-ai\.workers\.dev\/cfo\/bank\/$/)
+    expect(bankEndpoint('staging.virtuse.com')).toBeNull()
+    expect(bankEndpoint('localhost', true)).toBeNull()
   })
 
   it('reads the redirect back from the bank', () => {
