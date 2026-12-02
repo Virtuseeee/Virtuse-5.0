@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import { checkKey, clearSub, loadSub, looksLikeKey, openPortal, saveSub, startCheckout, subEndpoint, type Plan, type SubError, type SubState } from '../core/subscription'
+import { FLAGS } from '../core/flags'
 import { subText } from './strings-sub'
 
 export function SubscriptionBox({ lang, note }: { lang: Lang; note: string }) {
@@ -82,6 +83,7 @@ export function SubscriptionBox({ lang, note }: { lang: Lang; note: string }) {
         <>
           <p className="muted">{t.lead}</p>
           <p>{t.paidList}</p>
+          {FLAGS.bankTest && <p className="muted small">{t.bankTest}</p>}
           <div className="row">
             <button onClick={() => buy('month')} disabled={busy}>{t.month}</button>
             <button onClick={() => buy('year')} disabled={busy}>{t.year}</button>
