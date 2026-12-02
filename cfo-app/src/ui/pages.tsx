@@ -16,6 +16,8 @@ import { LineChart } from './Chart'
 import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
+import { subText } from './strings-sub'
+import { SubscriptionBox } from './subscription'
 import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, importTexts, priceLabel, type ImportHandlers, type Mode, type PriceSrc } from './parts'
 import { mergeBanks } from '../core/bank-link'
 import { assetCategories, manualBtc } from '../core/manual'
@@ -267,7 +269,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
     if (!useAi || !endpoint) return
     setWaiting(true)
     askAi(endpoint, question, buildAiContext(profile, price, BOOK, new Date().toISOString().slice(0, 10)), lang).then((r) => {
-      const answer: Answer = r.ok ? r.answer : { ...local, lines: [...local.lines, r.reason === 'limit' ? a.aiLimit : r.reason === 'off' ? a.aiOff : a.aiError] }
+      const answer: Answer = r.ok ? r.answer : { ...local, lines: [...local.lines, r.reason === 'limit' ? a.aiLimit : r.reason === 'off' ? a.aiOff : r.reason === 'pay' ? subText(lang).aiPay : a.aiError] }
       setChats((cs) => cs.map((c) => (c.id === chatId ? { ...c, msgs: c.msgs.map((x, i) => (i === c.msgs.length - 1 && x.role === 'cfo' ? { ...x, answer } : x)) } : c)))
       setWaiting(false)
     })
@@ -682,9 +684,10 @@ const SUGG_ICONS = [
 /** Empty state in two equal panels, as in CFO Silvia's Transactions: connect on the left, import on the right. */
 /* ------------------------------------------------------------- Data & privacy */
 
-export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
+export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, subNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
   onBank: (a: BankAccount) => void
   bankNote: string
+  subNote: string
   pendingBanks: BankAccount[]
   onBankUpdate: (a: BankAccount) => void
   onBankRemove: (sessionId: string) => void
@@ -703,6 +706,7 @@ export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, ow
     <>
       <Head title={a.nav.data} lead={a.titles.data} sub={a.dataLead} />
       <PriceBox lang={lang} price={price} setPrice={setPrice} book={BOOK} src={priceSrc} />
+      <SubscriptionBox lang={lang} note={subNote} />
       {mode === 'demo' ? (
         <p className="card muted">{a.demoReadOnly}</p>
       ) : (

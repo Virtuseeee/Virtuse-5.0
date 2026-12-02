@@ -21,9 +21,11 @@ export interface Flags {
   ideas: boolean
   /** The ready-made list of instruments offered in the watchlist. */
   watchlist: boolean
+  /** The Subscription card (AI answers and the bank connection are paid). */
+  paid: boolean
 }
 
-export const FALLBACK_FLAGS: Flags = { ai: false, bank: false, bankTest: true, tax: true, research: true, ideas: true, watchlist: true }
+export const FALLBACK_FLAGS: Flags = { ai: false, bank: false, bankTest: true, tax: true, research: true, ideas: true, watchlist: true, paid: false }
 
 /** Only known keys with a true/false value are taken; anything else keeps the fallback. */
 export function readFlags(raw: unknown, base: Flags = FALLBACK_FLAGS): Flags {

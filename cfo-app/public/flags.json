@@ -5,5 +5,6 @@
   "tax": true,
   "research": true,
   "ideas": true,
-  "watchlist": true
+  "watchlist": true,
+  "paid": true
 }

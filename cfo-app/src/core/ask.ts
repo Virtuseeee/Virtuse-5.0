@@ -197,8 +197,8 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   return {
     kind: 'unknown',
     lines: sk
-      ? ['Tomu zatiaľ nerozumiem. Prototyp odpovedá na otázky o vašich číslach, napríklad: čistý majetok, rozdelenie, Bitcoin, poplatky, najväčšie pozície, dnešné pohyby, dlhy, dividendy alebo konkrétny broker.']
-      : ['I do not understand that yet. The prototype answers questions about your numbers, such as net worth, allocation, Bitcoin, fees, largest holdings, today’s moves, debts, dividends or a specific broker.'],
+      ? ['Tomu zatiaľ nerozumiem. Aplikácia odpovedá na otázky o vašich číslach, napríklad: čistý majetok, rozdelenie, Bitcoin, poplatky, najväčšie pozície, dnešné pohyby, dlhy, dividendy alebo konkrétny broker.']
+      : ['I do not understand that yet. The app answers questions about your numbers, such as net worth, allocation, Bitcoin, fees, largest holdings, today’s moves, debts, dividends or a specific broker.'],
     sources: [],
   }
 }

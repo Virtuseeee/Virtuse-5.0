@@ -9,6 +9,8 @@ import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
 import { demoInEnglish } from '../data/demo-en'
 import type { BankAccount } from '../core/bank'
+import { claimKey, readSubReturn, saveSub, subEndpoint } from '../core/subscription'
+import { subText, type SubText } from './strings-sub'
 import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
 import { AskPage, DataPage, RadarPage, ResearchPage } from './pages'
 import { TaxPage } from './tax'
@@ -104,6 +106,8 @@ export function App() {
   type AppText = ReturnType<typeof app>
   const [bankNote, setBankNoteFn] = useState<((t: AppText) => string) | null>(null)
   const setBankNote = (fn: (t: AppText) => string) => setBankNoteFn(() => fn)
+  const [subNote, setSubNoteFn] = useState<((t: SubText) => string) | null>(null)
+  const setSubNote = (fn: (t: SubText) => string) => setSubNoteFn(() => fn)
   // Accounts connected in this visit; merged into the vault when it is opened afterwards.
   const linkedRef = useRef<BankAccount[]>([])
   // The demo persona's labels are Slovak data; the English UI shows them translated.
@@ -130,6 +134,22 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  // Back from Stripe Checkout: ?sub=<session id> or ?sub=cancel
+  useEffect(() => {
+    const ret = readSubReturn(location.search)
+    if (!ret) return
+    history.replaceState(null, '', location.pathname + '#data')
+    setPageState('data')
+    if (ret === 'cancel') return setSubNote((t) => t.cancelled)
+    const base = subEndpoint(location.hostname)
+    if (!base) return
+    setSubNote((t) => t.claiming)
+    void claimKey(base, ret.session, lang).then((r) => {
+      if (r.ok) saveSub(r.value)
+      setSubNote((t) => (r.ok ? t.done : r.reason === 'unpaid' ? t.unpaid : r.reason === 'limit' ? t.limit : r.reason === 'off' ? t.off : t.fail))
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Back from the bank (Enable Banking redirect): ?code=…&state=… or ?error=…&state=…
   useEffect(() => {
     const ret = readReturn(location.search)
@@ -273,7 +293,7 @@ export function App() {
             <button className={mode === 'own' ? 'on' : ''} onClick={() => switchMode('own')}>{a.ownChip}</button>
           </div>
           <div className="row between">
-            <span className="tag">{a.proto}</span>
+            <span />
             <div className="seg" role="group" aria-label="Language">
               {(['sk', 'en'] as Lang[]).map((l) => (
                 <button key={l} className={l === lang ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>
@@ -317,6 +337,7 @@ export function App() {
             setOwn={setOwn}
             onVaultSaved={() => setVaultSaved(true)}
             bankNote={bankNote ? bankNote(a) : ''}
+            subNote={subNote ? subNote(subText(lang)) : ''}
             pendingBanks={linkedRef.current}
             onBankUpdate={(acc) => setOwn((p) => ({ ...p, banks: mergeBanks(p.banks, [acc]) }))}
             onBankRemove={(sid) => {

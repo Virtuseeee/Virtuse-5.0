@@ -8,6 +8,7 @@
 
 import { categorize, type BankAccount, type BankTx } from './bank'
 import { FLAGS } from './flags'
+import { subKey } from './subscription'
 
 export const BANK_ENDPOINTS = {
   staging: 'https://virtuse-newsletter-staging.virtuse-ai.workers.dev/cfo/bank/',
@@ -54,19 +55,20 @@ export interface AccountData {
   date_from: string
 }
 
-export type BankError = { ok: false; reason: 'off' | 'limit' | 'expired' | 'error'; code?: string }
+export type BankError = { ok: false; reason: 'off' | 'limit' | 'pay' | 'expired' | 'error'; code?: string }
 export type BankResult<T> = { ok: true; value: T } | BankError
 
 async function post<T>(base: string, action: string, body: unknown, fetcher: typeof fetch, timeoutMs = 45_000): Promise<BankResult<T>> {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
-    const res = await fetcher(base + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal })
+    const res = await fetcher(base + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...(body as object), key: subKey() }), signal: ctrl.signal })
     let data: unknown = null
     try { data = await res.json() } catch { data = null }
     const code = typeof (data as { code?: unknown })?.code === 'string' ? (data as { code: string }).code : undefined
     if (res.status === 503) return { ok: false, reason: 'off' }
     if (res.status === 429) return { ok: false, reason: 'limit' }
+    if (res.status === 402) return { ok: false, reason: 'pay' }
     if (res.status === 410) return { ok: false, reason: 'expired', code }
     if (!res.ok || !data) return { ok: false, reason: 'error', code }
     return { ok: true, value: data as T }
