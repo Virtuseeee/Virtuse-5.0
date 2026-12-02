@@ -58,7 +58,7 @@ PAGES = {
   </details>
   <details open>
     <summary>The reward</summary>
-    <div class="faq-answer"><p style="margin:0">Every 3 confirmed referrals earn one month of Virtuse CFO free (the monthly plan, normally €9). We email you a single-use code. Until Virtuse CFO paid plans open, your free month is reserved and the code comes on the day they open. The free month cannot be exchanged for money. <a href="terms-and-conditions.html#brief-referral">Terms</a>.</p></div>
+    <div class="faq-answer"><p style="margin:0">Every 3 confirmed referrals earn one month of Virtuse CFO free (the monthly plan, normally €9). We email you a single-use code to enter at checkout. If the code cannot be created at once, your free month stays reserved and the code follows by email. The free month cannot be exchanged for money. <a href="terms-and-conditions.html#brief-referral">Terms</a>.</p></div>
   </details>
   <details open>
     <summary>Your data</summary>
@@ -112,7 +112,7 @@ PAGES = {
   </details>
   <details open>
     <summary>Odmena</summary>
-    <div class="faq-answer"><p style="margin:0">Každé 3 potvrdené odporúčania = jeden mesiac Virtuse CFO zadarmo (mesačný plán, inak 9 €). Pošleme vám jednorazový kód. Kým sa platené plány Virtuse CFO neotvoria, váš mesiac zadarmo je rezervovaný a kód príde v deň ich otvorenia. Mesiac zadarmo nie je možné vymeniť za peniaze. <a href="terms-and-conditions.html#brief-referral">Podmienky</a>.</p></div>
+    <div class="faq-answer"><p style="margin:0">Každé 3 potvrdené odporúčania = jeden mesiac Virtuse CFO zadarmo (mesačný plán, inak 9 €). Pošleme vám jednorazový kód, ktorý zadáte pri platbe. Ak kód nie je možné vytvoriť hneď, mesiac zadarmo ostáva rezervovaný a kód príde e-mailom neskôr. Mesiac zadarmo nie je možné vymeniť za peniaze. <a href="terms-and-conditions.html#brief-referral">Podmienky</a>.</p></div>
   </details>
   <details open>
     <summary>Vaše údaje</summary>

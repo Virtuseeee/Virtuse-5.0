@@ -84,6 +84,8 @@ export function checkoutParams(env, origin, plan, lang, ipCountry = null) {
     billing_address_collection: 'required',
     custom_text: { submit: { message: SUB_TERMS[lang] } },
   };
+  // Brief referral rewards are Stripe promotion codes on this coupon (features/referral).
+  if (env.CFO_REFERRAL_COUPON_ID) out.allow_promotion_codes = true;
   if (env.STRIPE_AUTOMATIC_TAX === '1') {
     out.automatic_tax = { enabled: true };
     out.tax_id_collection = { enabled: true };

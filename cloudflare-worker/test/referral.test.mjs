@@ -125,7 +125,7 @@ test('three referrals held for 7 days earn one reward; own link, repeats and unk
   assert.equal(rec.rewards[0].code, undefined);
   let rewards = emailsTo(apis.calls, 'ref@b.co').filter((c) => /free month/.test(c.body.subject));
   assert.equal(rewards.length, 1);
-  assert.match(rewards[0].body.html, /not open yet/);
+  assert.match(rewards[0].body.html, /preparing your code/);
 
   // Next day: nothing new is sent while the coupon is still missing.
   now += DAY;
@@ -203,4 +203,11 @@ test('the default export still answers /subscribe', async () => {
     const r = await worker.fetch(post('/subscribe', { email: 'z@b.co', hp: '' }), env());
     assert.equal(r.status, 200);
   } finally { globalThis.fetch = orig; }
+});
+
+test('the CFO checkout takes promotion codes only once the referral coupon is set', async () => {
+  const { checkoutParams } = await import('../src/features/cfo-sub/domain.js');
+  const base = { STRIPE_PRICE_ID_CFO_MONTH: 'p_m', STRIPE_PRICE_ID_CFO_YEAR: 'p_y' };
+  assert.equal(checkoutParams(base, ORIGIN, 'month', 'en').allow_promotion_codes, undefined);
+  assert.equal(checkoutParams({ ...base, CFO_REFERRAL_COUPON_ID: 'coup_1' }, ORIGIN, 'month', 'en').allow_promotion_codes, true);
 });

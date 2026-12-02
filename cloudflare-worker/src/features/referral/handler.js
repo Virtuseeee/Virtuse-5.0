@@ -79,7 +79,8 @@ export async function sendInvite({ email, lang, origin, services }) {
 }
 
 // A single-use Stripe promotion code for one free month, when Virtuse CFO paid plans exist:
-// CFO_REFERRAL_COUPON_ID names a Stripe coupon (100 % off, duration "once") on the CFO price.
+// CFO_REFERRAL_COUPON_ID names a Stripe coupon (€9 off, duration "once", the monthly price: 100 % off would make a
+// yearly plan free). Setting it also shows the promotion-code field at CFO checkout.
 // Without it the reward is recorded and the code goes out on a later run.
 async function promotionCode(env, fetchImpl, code, index) {
   if (!env.CFO_REFERRAL_COUPON_ID || !env.STRIPE_SECRET_KEY) return null;
@@ -124,7 +125,7 @@ export async function runReferrals({ env, now, fetch: fetchImpl, services }) {
           const c = await promotionCode(env, fetchImpl, code, i);
           if (c) { r.code = c; r.sent = false; summary.codes++; }
         }
-        // One email when the reward is earned (without a code while CFO is not open),
+        // One email when the reward is earned (without a code while no coupon is set),
         // one more when the code exists.
         const stage = r.code ? 'code' : 'earned';
         if (r.sent === stage || r.sent === true) continue;
