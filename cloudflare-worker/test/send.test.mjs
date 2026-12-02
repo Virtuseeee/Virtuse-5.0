@@ -237,7 +237,8 @@ test('verdict_lite email: grade, score, band and gap titles from Worker strings,
   const en = renderSendEmail({ kind: 'verdict_lite', source: 'verdict', payload: LITE, lang: 'en', brief: false });
   assert.equal(en.subject, 'Your Virtuse Verdict Lite score: B · 70/100');
   assert.match(en.html, /Basics in place/);
-  assert.match(en.html, /Learn the sale rule in your country/);
+  assert.match(en.html, /The sale rule in your country/);
+  assert.doesNotMatch(en.html, /partners that match|debt first|reserve first|before you buy/i);
   assert.match(en.html, /utm_source=verdict&amp;utm_medium=email&amp;utm_campaign=lite_score/);
   assert.match(en.html, /https:\/\/virtuse\.com\/verdict\.html\?consult=1/);
   assert.match(en.html, /not investment, tax or legal advice/);
