@@ -5,6 +5,7 @@ import { portfolioRows } from '../src/core/holdings'
 import { overview } from '../src/core/portfolio'
 import type { PriceBook } from '../src/core/prices'
 import { DEFAULT_RADAR, radarItems } from '../src/core/radar'
+import { radarText } from '../src/ui/strings-app'
 import { annaProfile } from '../src/data/demo'
 
 const book = JSON.parse(readFileSync(new URL('./fixtures/prices.json', import.meta.url), 'utf8')) as PriceBook
@@ -34,6 +35,17 @@ describe('radar', () => {
     expect(codes).toContain('debt_ratio')
     expect(codes).toContain('real_estate')
     expect(codes).toContain('own_wallet')
+  })
+  it('share and fee notes stay off until the person sets a threshold', () => {
+    expect(codes).not.toContain('concentration')
+    expect(codes).not.toContain('cash_share')
+    expect(codes).not.toContain('fees_btc')
+    const own = radarItems(anna, PRICE, book, { ...DEFAULT_RADAR, concentrationPct: 5, cashPct: 1, feePct: 0.01, today: '2026-11-30' })
+    const conc = own.find((i) => i.code === 'concentration')!
+    expect(conc.vars.th).toBe(5)
+    expect(radarText(conc, 'sk').why).toMatch(/Prah, ktorý ste nastavili: 5/)
+    expect(radarText(own.find((i) => i.code === 'fees_btc')!, 'en').why).not.toMatch(/Fee Index|partner/i)
+    expect(radarText(items.find((i) => i.code === 'move')!, 'en').why).toMatch(/daily-move threshold is 2/)
   })
   it('puts watch items first', () => {
     const firstInfo = items.findIndex((i) => i.level === 'info')

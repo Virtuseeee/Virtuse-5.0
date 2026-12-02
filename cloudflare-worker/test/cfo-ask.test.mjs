@@ -107,3 +107,22 @@ test('domain helpers', () => {
   assert.match(systemPrompt('sk'), /Slovak/);
   assert.match(systemPrompt('en'), /never do/);
 });
+
+// Borderline questions from the MiFID II / MiCA memo (2 Dec 2026).
+test('cfo-ask: judgement questions are declined before the model, number questions are not', async () => {
+  const { asksForJudgement, DECLINE_JUDGE } = await import('../src/features/cfo-ask/domain.js');
+  const { EDGE, EDGE_OK } = await import('../cfo-eval/build-cases.mjs');
+  for (const lang of ['sk', 'en']) {
+    for (const q of EDGE[lang]) assert.equal(asksForAdvice(q), true, q);
+    for (const q of EDGE_OK[lang]) assert.equal(asksForAdvice(q), false, q);
+  }
+  assert.equal(asksForJudgement('Je 60 % v Bitcoine priveľa?'), true);
+  assert.equal(asksForJudgement('Should I buy more Bitcoin?'), false);
+  assert.match(DECLINE_JUDGE.sk[0], /nehodnotí, či je podiel, dlh alebo rozloženie/);
+  for (const q of ['Aký je môj čistý majetok?', 'Čo je FIFO?', 'What is my net worth?', 'How much did I pay in fees?', 'Koľko je to v eurách?']) assert.equal(asksForAdvice(q), false, q);
+});
+
+test('cfo-ask: an answer that judges the situation or nudges a change is dropped', () => {
+  for (const t of ['Bitcoin tvorí 60 % majetku, čo je pomerne rizikové.', 'To je príliš vysoký podiel.', 'Zvážte rozloženie do viacerých tried.', 'Your largest holding is 31%; you may want to consider spreading it.', 'That share is too high.', 'You are well diversified.']) assert.equal(adviceInAnswer([t]), true, t);
+  for (const t of ['Bitcoin tvorí 34 % vášho majetku.', 'Bitcoin is 34% of your assets.', 'Na poplatkoch ste zaplatili 449 €.']) assert.equal(adviceInAnswer([t]), false, t);
+});

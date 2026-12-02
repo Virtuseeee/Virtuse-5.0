@@ -739,8 +739,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         <li>Počítám stejné nákupy u každého poskytovatele</li>
       </ol>
       <div class="res" id="res">
-        <div class="lbl">Za posledních 12 měsíců jste přeplatili</div>
-        <div class="big"><span id="over">341</span>&nbsp;€ <small>při nákupech za 43 000 €</small></div>
+        <div class="lbl">Poplatky, které jste zaplatili za posledních 12 měsíců</div>
+        <div class="big"><span id="over">449</span>&nbsp;€ <small>při nákupech za 43 000 €</small></div>
         <div class="bars">
           <div class="bar"><span>Zaplatili jste · Kraken Pro 0,8 %</span><div class="t"><div class="f r" data-w="100"></div></div><b>449 €</b></div>
           <div class="bar"><span>Bybit EU 0,25 %</span><div class="t"><div class="f y" data-w="24"></div></div><b>108 €</b></div>
@@ -841,7 +841,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
     </div>
     <div class="tiles t2">
       <div class="tile" style="--c: var(--orange)"><h3>Upozornění na poplatky</h3><p>Zpráva s poplatky, které jste za období zaplatili, vedle zveřejněných poplatků jiných poskytovatelů.</p><div class="meta"><span>Kontroluje</span><b>Každý měsíc</b></div></div>
-      <div class="tile" style="--c: var(--purple)"><h3>Upozornění na LTV půjčky</h3><p>Varování dřív, než se půjčka se zajištěním Bitcoinem přiblíží k likvidaci.</p><div class="meta"><span>Kontroluje</span><b>Každý den</b></div></div>
+      <div class="tile" style="--c: var(--purple)"><h3>Upozornění na LTV půjčky</h3><p>Upozornění, když LTV půjčky se zajištěním Bitcoinem dosáhne prahu, který si nastavíte.</p><div class="meta"><span>Kontroluje</span><b>Každý den</b></div></div>
       <div class="tile" style="--c: var(--blue)"><h3>Daňový přehled</h3><p>Souhrn vašich prodejů a směn pro vás nebo vašeho účetního. Orientační.</p><div class="meta"><span>Země</span><b>13</b></div></div>
       <div class="tile" style="--c: var(--teal)"><h3>Dědický balíček</h3><p>Kontrolní seznam a dopis pro vaše dědice. Nikdy žádné klíče ani seed fráze.</p><div class="meta"><span>Uložené seed fráze</span><b>Žádné</b></div></div>
     </div>
@@ -936,9 +936,9 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
   function show() {
     res.classList.remove('pending');
     fills.forEach(function (f) { f.style.width = f.dataset.w + '%'; });
-    if (reduce) { over.textContent = '341'; return; }
+    if (reduce) { over.textContent = '449'; return; }
     var t0 = performance.now();
-    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(341 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { var p = Math.min(1, (t - t0) / 900); over.textContent = Math.round(449 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   function run(name) {
     if (running) return; running = true;

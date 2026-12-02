@@ -13,7 +13,7 @@ import { json } from '../../http/responses.js';
 import { ipHash } from '../../shared/crypto.js';
 import { SPEND_RESERVE_EUR, createSpendLedger } from '../verdict/budget.js';
 import { aiJson } from '../verdict/handler.js';
-import { DECLINE, LANGS, adviceInAnswer, asksForAdvice, cleanAnswer, cleanContext, cleanQuestion } from './domain.js';
+import { DECLINE, DECLINE_JUDGE, LANGS, adviceInAnswer, asksForAdvice, asksForJudgement, cleanAnswer, cleanContext, cleanQuestion } from './domain.js';
 import { cfoCost } from './model.js';
 
 const ERR = {
@@ -35,7 +35,7 @@ export async function handleCfoAsk({ request, env, origin, now, services }) {
   if (env.CFO_ASK_ENABLED !== '1' || !env.ANTHROPIC_API_KEY) return json(503, { error: ERR.closed[lang] }, origin);
   const facts = cleanContext(body.facts);
   if (!facts) return json(400, { error: ERR.facts[lang] }, origin);
-  if (asksForAdvice(question)) return json(200, { kind: 'decline', lines: DECLINE[lang], sources: [], ai_generated: false }, origin);
+  if (asksForAdvice(question)) return json(200, { kind: 'decline', lines: (asksForJudgement(question) ? DECLINE_JUDGE : DECLINE)[lang], sources: [], ai_generated: false }, origin);
 
   const ledger = createSpendLedger(env.RATE_LIMIT_KV, now, 'cfo:spend:');
   if ((await ledger.spent()) >= parseFloat(env.CFO_ASK_MONTHLY_CAP_EUR || '20')) return json(429, { error: ERR.busy[lang] }, origin);

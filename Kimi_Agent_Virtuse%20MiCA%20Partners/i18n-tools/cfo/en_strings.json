@@ -520,7 +520,7 @@
   "context": "nt</span></div> <ol class=\"steps\" id=\"steps\"> <li>Reading 214 rows on this device</li> <li>Finding every buy and its fee</li> <li>Pricing the same buys at each provider</li> </ol> <div class=\"res\" id=\"res\"> <div class=\"lbl\">You overpaid in the last 12 months</div> <div class=\"big\">€<span id=\"over\">3"
  },
  {
-  "en": "You overpaid in the last 12 months",
+  "en": "Fees you paid in the last 12 months",
   "kind": "text",
   "context": "inding every buy and its fee</li> <li>Pricing the same buys at each provider</li> </ol> <div class=\"res\" id=\"res\"> <div class=\"lbl\">You overpaid in the last 12 months</div> <div class=\"big\">€<span id=\"over\">341</span> <small>on €43,000 of buys</small></div> <div class=\"bars\"> <div class=\"bar\"><span>"
  },
@@ -940,7 +940,7 @@
   "context": "ublished fees of other providers.</p><div class=\"meta\"><span>Checks</span><b>Every month</b></div></div> <div class=\"tile\" style=\"--c: var(--purple)\"><h3>Loan LTV alerts</h3><p>A warning before a Bitcoin-backed loan gets close to liquidation.</p><div class=\"meta\"><span>Checks</span><b>Every day</b></div></div> <div class="
  },
  {
-  "en": "A warning before a Bitcoin-backed loan gets close to liquidation.",
+  "en": "A notice when the loan-to-value of a Bitcoin-backed loan reaches the threshold you set.",
   "kind": "text",
   "context": "providers.</p><div class=\"meta\"><span>Checks</span><b>Every month</b></div></div> <div class=\"tile\" style=\"--c: var(--purple)\"><h3>Loan LTV alerts</h3><p>A warning before a Bitcoin-backed loan gets close to liquidation.</p><div class=\"meta\"><span>Checks</span><b>Every day</b></div></div> <div class=\"tile\" style=\"--c: var(--blue)\"><h3>Tax report</h3><p>A summary of your s"
  },
