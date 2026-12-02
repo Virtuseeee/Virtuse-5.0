@@ -163,6 +163,7 @@
 -mkdir public_html/stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns
 -mkdir public_html/stories/three-ways-how-media-downplays-inflation-ras-vasilisin
 -mkdir public_html/stories/top-8-powerful-lessons-lockdown-has-taught-me
+-mkdir public_html/stories/trump-media-borrows-450-million-against-bitcoin
 -mkdir public_html/stories/two-years-after-lockdowns-what-did-we-learn-ras-vasilisin
 -mkdir public_html/stories/understand-saylors-12-strc-in-10-minutes-and-buy-it-from-europe-without-the-mistake-i-made
 -mkdir public_html/stories/understanding-stablecoins-from-an-economists-perspective
@@ -418,6 +419,7 @@
 -mkdir public_html/sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin
 -mkdir public_html/sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna
 -mkdir public_html/sk/stories/tri-sposoby-ako-media-bagatelizuju-inflaciu-ras-vasilisin
+-mkdir public_html/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine
 -mkdir public_html/sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal
 -mkdir public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien
 -mkdir public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas
@@ -657,6 +659,7 @@ put sk/stories/tri-hlavne-prakticke-vyuzitia-bitcoinu-ktore-musite-poznat/index.
 put sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin/index.html public_html/sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin/index.html
 put sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna/index.html public_html/sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna/index.html
 put sk/stories/tri-sposoby-ako-media-bagatelizuju-inflaciu-ras-vasilisin/index.html public_html/sk/stories/tri-sposoby-ako-media-bagatelizuju-inflaciu-ras-vasilisin/index.html
+put sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/index.html public_html/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/index.html
 put sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal/index.html public_html/sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal/index.html
 put sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html
 put sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html
@@ -841,6 +844,7 @@ put stories/three-most-important-reasons-why-elon-musk-bought-twitter/index.html
 put stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns/index.html public_html/stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns/index.html
 put stories/three-ways-how-media-downplays-inflation-ras-vasilisin/index.html public_html/stories/three-ways-how-media-downplays-inflation-ras-vasilisin/index.html
 put stories/top-8-powerful-lessons-lockdown-has-taught-me/index.html public_html/stories/top-8-powerful-lessons-lockdown-has-taught-me/index.html
+put stories/trump-media-borrows-450-million-against-bitcoin/index.html public_html/stories/trump-media-borrows-450-million-against-bitcoin/index.html
 put stories/two-years-after-lockdowns-what-did-we-learn-ras-vasilisin/index.html public_html/stories/two-years-after-lockdowns-what-did-we-learn-ras-vasilisin/index.html
 put stories/understand-saylors-12-strc-in-10-minutes-and-buy-it-from-europe-without-the-mistake-i-made/index.html public_html/stories/understand-saylors-12-strc-in-10-minutes-and-buy-it-from-europe-without-the-mistake-i-made/index.html
 put stories/understanding-stablecoins-from-an-economists-perspective/index.html public_html/stories/understanding-stablecoins-from-an-economists-perspective/index.html
