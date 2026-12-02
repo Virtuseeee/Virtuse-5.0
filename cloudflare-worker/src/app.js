@@ -77,7 +77,7 @@ export function scopedKv(kv, prefix) {
 
 const scopedEnv = (rawEnv) => (rawEnv.KV_PREFIX ? { ...rawEnv, RATE_LIMIT_KV: scopedKv(rawEnv.RATE_LIMIT_KV, rawEnv.KV_PREFIX) } : rawEnv);
 
-function createContext(request, rawEnv, { fetchImpl, clock }) {
+function createContext(request, rawEnv, { fetchImpl, clock, execCtx }) {
   const env = scopedEnv(rawEnv);
   const url = new URL(request.url);
   let services;
@@ -90,6 +90,9 @@ function createContext(request, rawEnv, { fetchImpl, clock }) {
     origin: request.headers.get('Origin') || '',
     now: clock(),
     fetch: fetchImpl,
+    // Work that may finish after the response (bookkeeping). Without a runtime
+    // context (tests) the caller gets the promise back and waits for it.
+    defer: (promise) => (execCtx?.waitUntil ? void execCtx.waitUntil(promise) : promise),
     get services() {
       return (services ??= createServices(env, fetchImpl));
     },
@@ -136,8 +139,8 @@ const route = pipeline(
 // fetchImpl and clock are seams for tests; production uses the globals.
 export function createWorker({ fetchImpl = (...args) => globalThis.fetch(...args), clock = () => Date.now() } = {}) {
   return {
-    async fetch(request, env) {
-      return route(createContext(request, env, { fetchImpl, clock }));
+    async fetch(request, env, execCtx) {
+      return route(createContext(request, env, { fetchImpl, clock, execCtx }));
     },
     // Cron trigger (wrangler.toml [triggers], production only): the daily Brief check
     // and the data freshness check. Returns the Brief check's result.

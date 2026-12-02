@@ -24,7 +24,24 @@ const ERR = {
   fail: { sk: 'Niečo sa pokazilo. Skúste to o chvíľu.', en: 'Something went wrong. Please try again in a moment.' },
 };
 
-export async function handleCfoAsk({ request, env, origin, now, services }) {
+// Books the real cost. A refused write is tried again after the KV per-key
+// window (1 s) plus a random wait, so questions that finished together do not
+// collide again and the month's spend is not left short.
+const SETTLE_TRIES = 5;
+async function settle(ledger, delta) {
+  if (!delta) return;
+  for (let i = 0; i < SETTLE_TRIES; i++) {
+    try {
+      await ledger.add(delta);
+      return;
+    } catch (e) {
+      console.error(`cfo-ask: spend not booked, attempt ${i + 1} of ${SETTLE_TRIES}`, e);
+      if (i < SETTLE_TRIES - 1) await new Promise((r) => setTimeout(r, 1100 + Math.random() * 1500));
+    }
+  }
+}
+
+export async function handleCfoAsk({ request, env, origin, now, services, defer = (p) => p }) {
   const parsed = await readJson(request);
   if (!parsed.ok) return json(400, { error: 'Invalid JSON body' }, origin);
   const body = parsed.value || {};
@@ -38,12 +55,36 @@ export async function handleCfoAsk({ request, env, origin, now, services }) {
   if (asksForAdvice(question)) return json(200, { kind: 'decline', lines: (asksForJudgement(question) ? DECLINE_JUDGE : DECLINE)[lang], sources: [], ai_generated: false }, origin);
 
   const ledger = createSpendLedger(env.RATE_LIMIT_KV, now, 'cfo:spend:');
-  if ((await ledger.spent()) >= parseFloat(env.CFO_ASK_MONTHLY_CAP_EUR || '20')) return json(429, { error: ERR.busy[lang] }, origin);
+  let spent;
+  try {
+    spent = await ledger.spent();
+  } catch (e) {
+    console.error('cfo-ask: spend not readable', e);
+    return json(429, { error: ERR.busy[lang] }, origin);
+  }
+  if (spent >= parseFloat(env.CFO_ASK_MONTHLY_CAP_EUR || '20')) return json(429, { error: ERR.busy[lang] }, origin);
   const day = new Date(now).toISOString().slice(0, 10);
   const ipKey = `cfo:ip:${await ipHash(clientIp(request), day, env)}`;
-  if (await services.limiter.exceeded(ipKey, parseInt(env.CFO_ASK_PER_IP_DAY || '30', 10), 86_400)) return json(429, { error: ERR.busy[lang] }, origin);
+  // KV refuses a second write to the same key within a second. Questions that
+  // arrive together must not end as a 500: a counter that cannot be written for
+  // this address means "too many right now"; a missed reserve on the shared
+  // spend key is logged and the question is still answered.
+  let over;
+  try {
+    over = await services.limiter.exceeded(ipKey, parseInt(env.CFO_ASK_PER_IP_DAY || '30', 10), 86_400);
+  } catch (e) {
+    console.error('cfo-ask: per-address counter not written', e);
+    over = true;
+  }
+  if (over) return json(429, { error: ERR.busy[lang] }, origin);
 
-  await ledger.add(SPEND_RESERVE_EUR);
+  let reserved = false;
+  try {
+    await ledger.add(SPEND_RESERVE_EUR);
+    reserved = true;
+  } catch (e) {
+    console.error('cfo-ask: spend reserve not booked', e);
+  }
   let cost = 0;
   try {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -63,6 +104,7 @@ export async function handleCfoAsk({ request, env, origin, now, services }) {
     console.error(e);
     return json(502, { error: ERR.fail[lang] }, origin);
   } finally {
-    try { await ledger.add(cost - SPEND_RESERVE_EUR); } catch (e) { console.error(e); }
+    // After the response where the runtime allows it, so a retry never delays the answer.
+    await defer(settle(ledger, cost - (reserved ? SPEND_RESERVE_EUR : 0)));
   }
 }
