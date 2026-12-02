@@ -17,7 +17,7 @@ import { runBriefHealth } from './features/brief-health/handler.js';
 import { runDataFreshness } from './features/data-freshness/handler.js';
 import { handleEcosystemApply } from './features/ecosystem/handler.js';
 import { createBriefList } from './features/newsletter/brief-list.js';
-import { createReferrals, handleBriefInvite, runReferrals } from './features/referral/handler.js';
+import { createReferrals, runReferrals } from './features/referral/handler.js';
 import { handleSubscribe } from './features/newsletter/subscribe-handler.js';
 import { handleUnsubscribe } from './features/newsletter/unsubscribe-handler.js';
 import { handlePulse } from './features/pulse/handler.js';
@@ -136,7 +136,6 @@ const route = pipeline(
   on(['POST'], '/ecosystem-apply', handleEcosystemApply),
   on(['POST'], '/waitlist', handleWaitlist),
   on(['POST'], '/subscribe', handleSubscribe),
-  on(['POST'], '/brief/invite', handleBriefInvite),
   notFound
 );
 

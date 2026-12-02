@@ -3,13 +3,11 @@
 //   createReferrals(...).linkFor(email, lang)   personal invite URL (welcome email, invite page)
 //   createReferrals(...).credit(email, ref)     a brand-new Brief contact signed up with a code
 //   createReferrals(...).forget(email)          the referrer left the Brief
-//   handleBriefInvite                           POST /brief/invite { email, hp, lang, turnstile? }
+//   sendInvite                                  POST /subscribe { ..., invite: true }
 //   runReferrals                                daily cron: confirm after 7 days, hand out rewards
 //
 // Nothing here may break a Brief sign-up: callers catch and log every error.
 
-import { EMAIL_MAX_LENGTH, EMAIL_RE, SIGNUP_MAX_BYTES } from '../../config.js';
-import { clientIp, readJson } from '../../http/request.js';
 import { json } from '../../http/responses.js';
 import { createStripeClient } from '../../infra/stripe.js';
 import { unsubscribeUrl } from '../newsletter/unsubscribe-link.js';
@@ -64,22 +62,12 @@ export function createReferrals({ env, resend }) {
   };
 }
 
-// POST /brief/invite: emails a subscriber their link and count. The answer is the same
-// whether or not the address is on the list, so the form cannot be used to test addresses.
-export async function handleBriefInvite({ request, env, origin, services }) {
-  const body = await readJson(request, SIGNUP_MAX_BYTES);
-  if (body.tooLarge) return json(413, { error: 'Request too large.' }, origin);
-  if (!body.ok) return json(400, { error: 'Invalid JSON body' }, origin);
-  const { email, hp, lang, turnstile } = body.value || {};
-  if (hp) return json(200, { ok: true }, origin);
-  if (!email || typeof email !== 'string' || email.length > EMAIL_MAX_LENGTH || !EMAIL_RE.test(email)) {
-    return json(400, { error: 'Please enter a valid email address.' }, origin);
-  }
-  const blocked = await services.captcha(request, turnstile, origin);
-  if (blocked) return blocked;
-  if (env.SUBSCRIBE_DRY_RUN === '1') return json(200, { ok: true, dryRun: true }, origin);
-  if (await services.signupLimited(clientIp(request))) return json(429, { error: 'Too many attempts. Please try again later.' }, origin);
-  if (await services.emailCap.exceeded('forms')) return json(429, { error: 'Too many requests right now. Please try again in an hour.', code: 'busy' }, origin);
+// POST /subscribe { email, hp, lang, invite: true, turnstile? } (subscribe-handler.js sends
+// it here after its own checks). Emails a subscriber their link and count, and never adds
+// anyone to the list. It rides on /subscribe so vb-api.js needs no new route: staging, the
+// timeout and Turnstile work the same. The answer is the same whether or not the address is
+// on the list, so the form cannot be used to test addresses.
+export async function sendInvite({ email, lang, origin, services }) {
   try {
     const contact = await services.resend.getContact(email);
     if (contact && contact.unsubscribed !== true) await services.referrals.sendLink(email, referralLang(lang));
