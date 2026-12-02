@@ -5,15 +5,18 @@
 import type { Lang } from './format'
 import type { AiContext } from './ai-context'
 import type { Answer } from './ask'
+import { FLAGS } from './flags'
 
 export const AI_ENDPOINTS = {
   staging: 'https://virtuse-newsletter-staging.virtuse-ai.workers.dev/cfo/ask',
   production: 'https://virtuse-newsletter.virtuse-ai.workers.dev/cfo/ask',
 } as const
 
-/** The pilot only talks to the staging Worker; production stays closed. */
-export function aiEndpoint(host: string): string | null {
+/** Staging and production each talk to their own Worker; the `ai` switch closes both. */
+export function aiEndpoint(host: string, on: boolean = FLAGS.ai): string | null {
+  if (!on) return null
   if (host === 'staging.virtuse.com' || host === 'localhost' || host === '127.0.0.1') return AI_ENDPOINTS.staging
+  if (host === 'virtuse.com' || host === 'www.virtuse.com') return AI_ENDPOINTS.production
   return null
 }
 

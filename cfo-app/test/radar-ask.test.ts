@@ -33,7 +33,9 @@ describe('radar', () => {
     expect(items.find((i) => i.code === 'move')!.vars.symbol).toBe('VWCE.DE')
     expect(codes).toContain('prices_stale')
     expect(codes).toContain('debt_ratio')
-    expect(codes).toContain('real_estate')
+    // No built-in threshold for a share: the property note needs the person's own one.
+    expect(codes).not.toContain('real_estate')
+    expect(radarItems(anna, PRICE, book, { ...DEFAULT_RADAR, concentrationPct: 50, today: '2026-11-30' }).map((i) => i.code)).toContain('real_estate')
     expect(codes).toContain('own_wallet')
   })
   it('share and fee notes stay off until the person sets a threshold', () => {

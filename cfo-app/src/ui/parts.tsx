@@ -1,3 +1,4 @@
+import { FLAGS } from '../core/flags'
 import { useRef, useState } from 'react'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
@@ -353,7 +354,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
     <section className="card">
       <h2>{a.bankTitle}</h2>
       <p className="muted">{a.bankLead}</p>
-      <p className="muted small">{a.bankSandbox}</p>
+      {base && FLAGS.bankTest && <p className="muted small">{a.bankSandbox}</p>}
       {!base ? (
         <p className="note">{a.bankOnlyStaging}</p>
       ) : (

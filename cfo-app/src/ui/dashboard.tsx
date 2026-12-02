@@ -13,6 +13,7 @@ import { assetCategories, debtCategories, manualBtc } from '../core/manual'
 import { toEur } from '../core/prices'
 import { skTaxYears } from '../core/tax-sk'
 import { unrealized } from '../core/unrealized'
+import { FLAGS } from '../core/flags'
 import type { AddTarget } from './add-asset'
 import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
 import { Fact, BOOK, priceLabel, type PriceSrc } from './parts'
@@ -224,7 +225,7 @@ function Widget(p: WProps) {
       )
     }
     case 'tax':
-      return <TaxImpact {...p} />
+      return FLAGS.tax ? <TaxImpact {...p} /> : null
     case 'movers': {
       const priced = p.rows.filter((r) => r.changePct !== undefined)
       const top = priced.filter((r) => r.changePct! > 0).sort((x, y) => y.changePct! - x.changePct!).slice(0, 3)
@@ -333,7 +334,8 @@ function setupSteps(p: DashCtx): Step[] {
   const flags = setupDone(profile, p.setup)
   const done = SETUP_STEPS.map((s) => flags[s])
   const act = [() => p.openAdd({ side: 'asset', type: 'bank' }), () => go('ask'), () => go('radar'), () => go('goals'), () => go('vault'), () => go('research'), () => go('data'), p.openSupport]
-  return l.map((label, i) => ({ label, done: done[i], act: act[i] }))
+  // The Analyses step (index 5) goes away with its page.
+  return l.map((label, i) => ({ label, done: done[i], act: act[i] })).filter((_, i) => i !== 5 || FLAGS.research)
 }
 
 function SetupCard({ lang, steps }: { lang: Lang; steps: Step[] }) {
@@ -404,6 +406,7 @@ function TaxImpact({ lang, o, profile, price, go }: WProps) {
       </div>
       {soldTax !== null && sold && <p className="muted small">{u.taxRealizedNote(year, F.eur(sold.baseEur, lang, 2))}</p>}
       <p className="muted small">{est.btcGainEur > 0 ? u.taxBasis(F.eur(est.btcGainEur, lang)) : u.taxNone}</p>
+      <p className="muted small">{u.taxCheck}</p>
       {why && <p className="muted small why">{u.taxWhy}</p>}
       <button className="link" onClick={() => go('tax')}>{u.taxp.byAsset} →</button>
     </section>
@@ -598,8 +601,8 @@ function Watchlist({ lang, profile, setProfile }: WProps) {
         ))}</ul>
       )}
       <input className="watch-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={u.watchSearch} aria-label={u.watchSearch} />
-      {!norm && <span className="k">{u.watchPopular}</span>}
-      <div className="chips">{found.map((i) => <button key={i.id} className="chip" aria-label={u.watchAdd(i.id)} onClick={() => { set((w) => [...w, i.id]); setQ('') }}>+ {i.id} <small>{i.name}</small></button>)}</div>
+      {!norm && FLAGS.watchlist && <span className="k">{u.watchPopular}</span>}
+      <div className="chips">{(norm || FLAGS.watchlist ? found : []).map((i) => <button key={i.id} className="chip" aria-label={u.watchAdd(i.id)} onClick={() => { set((w) => [...w, i.id]); setQ('') }}>+ {i.id} <small>{i.name}</small></button>)}</div>
     </section>
   )
 }

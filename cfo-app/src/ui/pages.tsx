@@ -20,6 +20,7 @@ import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, i
 import { mergeBanks } from '../core/bank-link'
 import { assetCategories, manualBtc } from '../core/manual'
 import { radarIdeas } from '../core/radar-ideas'
+import { FLAGS } from '../core/flags'
 import { strings } from './strings'
 import { Cube, type CubeVariant } from './cubes'
 import { ux } from './strings-ux'
@@ -574,7 +575,7 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
       </section>
 
       <div className="seg tabs radar-tabs" role="tablist">
-        {tabs.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>)}
+        {tabs.filter(([k]) => k !== 'mine' || FLAGS.ideas).map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>)}
       </div>
 
       {tab === 'ideas' && (

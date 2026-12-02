@@ -7,14 +7,19 @@
 // statement, so cash flow, Radar and Ask work the same for both.
 
 import { categorize, type BankAccount, type BankTx } from './bank'
+import { FLAGS } from './flags'
 
 export const BANK_ENDPOINTS = {
   staging: 'https://virtuse-newsletter-staging.virtuse-ai.workers.dev/cfo/bank/',
+  production: 'https://virtuse-newsletter.virtuse-ai.workers.dev/cfo/bank/',
 } as const
 
-/** Sandbox pilot: only staging.virtuse.com talks to the Worker. */
-export function bankEndpoint(host: string): string | null {
-  return host === 'staging.virtuse.com' ? BANK_ENDPOINTS.staging : null
+/** Staging and production each talk to their own Worker; the `bank` switch closes both. */
+export function bankEndpoint(host: string, on: boolean = FLAGS.bank): string | null {
+  if (!on) return null
+  if (host === 'staging.virtuse.com') return BANK_ENDPOINTS.staging
+  if (host === 'virtuse.com' || host === 'www.virtuse.com') return BANK_ENDPOINTS.production
+  return null
 }
 
 export interface BankInfo {

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import type { PriceBook } from './core/prices'
 import { App } from './ui/App'
 import { BOOK, setBook } from './ui/parts'
+import { readFlags, setFlags } from './core/flags'
 import './ui/styles.css'
 
 // The same price file for every visitor (nothing about the user is sent).
@@ -18,7 +19,17 @@ async function loadPrices(): Promise<void> {
   }
 }
 
-loadPrices().finally(() => {
+// Switches for parts that wait for a decision (see core/flags.ts). Same file for everyone.
+async function loadFlags(): Promise<void> {
+  try {
+    const r = await fetch('./flags.json', { cache: 'no-cache', signal: AbortSignal.timeout(2500) })
+    if (r.ok) setFlags(readFlags(await r.json()))
+  } catch {
+    /* offline or blocked: AI answers and the bank connection stay off */
+  }
+}
+
+Promise.allSettled([loadPrices(), loadFlags()]).finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

@@ -204,6 +204,6 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
 }
 
 export const SUGGESTED: Record<Lang, string[]> = {
-  sk: ['Koľko som minul minulý mesiac?', 'Aký je môj čistý majetok?', 'Ako mám rozdelený majetok?', 'Koľko som zaplatil na poplatkoch?', 'Čo sa dnes najviac pohlo?', 'Aké sú moje najväčšie pozície?', 'Mám kúpiť viac Bitcoinu?'],
-  en: ['How much did I spend last month?', 'What is my net worth?', 'How are my assets split?', 'How much have I paid in fees?', 'What moved most today?', 'What are my largest holdings?', 'Should I buy more Bitcoin?'],
+  sk: ['Koľko som minul minulý mesiac?', 'Aký je môj čistý majetok?', 'Ako mám rozdelený majetok?', 'Koľko som zaplatil na poplatkoch?', 'Čo sa dnes najviac pohlo?', 'Aké sú moje najväčšie pozície?'],
+  en: ['How much did I spend last month?', 'What is my net worth?', 'How are my assets split?', 'How much have I paid in fees?', 'What moved most today?', 'What are my largest holdings?'],
 }

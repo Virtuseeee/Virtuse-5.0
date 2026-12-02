@@ -1,0 +1,9 @@
+{
+  "ai": true,
+  "bank": true,
+  "bankTest": true,
+  "tax": true,
+  "research": true,
+  "ideas": true,
+  "watchlist": true
+}

@@ -3,6 +3,7 @@ import type { Lang } from '../core/format'
 import { mergeAccount } from '../core/brokers'
 import { emptyProfile, type Profile } from '../core/model'
 import { overview } from '../core/portfolio'
+import { FLAGS } from '../core/flags'
 import { DEFAULT_RADAR, radarItems } from '../core/radar'
 import { upsertSnapshot } from '../core/history'
 import { annaProfile } from '../data/demo'
@@ -25,7 +26,7 @@ import { ux } from './strings-ux'
 import { BOOK, startPrice, type Mode, type PriceSrc } from './parts'
 import { app, type Page } from './strings-app'
 
-const PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
+const ALL_PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
 const ICONS: Record<Page, string> = {
   dashboard: 'M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z',
   ask: 'M4 5h16v11H8l-4 4z',
@@ -38,6 +39,9 @@ const ICONS: Record<Page, string> = {
   goals: 'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h.01',
   data: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
 }
+
+/** Pages whose switch is off are not in the menu and cannot be opened by address. */
+const pages = (): Page[] => ALL_PAGES.filter((p) => (p !== 'tax' || FLAGS.tax) && (p !== 'research' || FLAGS.research))
 
 export const PAGE_ACC: Record<Page, string> = { dashboard: 'orange', ask: 'purple', research: 'blue', radar: 'pink', portfolio: 'green', vault: 'indigo', transactions: 'teal', tax: 'blue', goals: 'yellow', data: 'gray' }
 const SPOT = '.card, .kpi, .tmpl, .type-card, .how3-card'
@@ -52,7 +56,7 @@ function readPrefs(): typeof DEFAULT_RADAR {
 
 const pageFromHash = (): Page => {
   const h = location.hash.replace('#', '') as Page
-  return PAGES.includes(h) ? h : 'dashboard'
+  return pages().includes(h) ? h : 'dashboard'
 }
 
 export function App() {
@@ -245,7 +249,7 @@ export function App() {
           <PortfolioSelect lang={lang} profile={full} value={scope} onChange={setScope} onNew={() => { setMenuOpen(false); setPfDialog({}) }} all />
         </div>
         <nav>
-          {PAGES.map((p) => (
+          {pages().map((p) => (
             <a key={p} href={`#${p}`} className={`acc-${PAGE_ACC[p]} ${p === page ? 'on' : ''}`} onClick={(e) => { e.preventDefault(); go(p) }}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[p]} /></svg>
               <span>{a.nav[p]}</span>
