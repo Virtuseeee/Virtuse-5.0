@@ -74,3 +74,39 @@ export function itemCount(p: Profile, id: string): number {
   const mine = (x: { portfolioId?: string }) => portfolioOf(x, p) === id
   return p.manualAssets.filter(mine).length + p.liabilities.filter(mine).length + p.brokers.filter(mine).length + (p.banks ?? []).filter(mine).length + (id === MAIN && p.txs.length ? 1 : 0)
 }
+
+/** One thing that can be moved between portfolios. */
+export interface PortfolioItem { key: string; kind: 'bank' | 'broker' | 'asset' | 'liability'; name: string }
+
+/** What sits in one portfolio. Imported Bitcoin trades are not listed: they stay in the main one. */
+export function itemsIn(p: Profile, id: string, brokerName: (source: string) => string = (s) => s): PortfolioItem[] {
+  const mine = (x: { portfolioId?: string }) => portfolioOf(x, p) === id
+  return [
+    ...(p.banks ?? []).filter(mine).map((b) => ({ key: `bank:${b.id}`, kind: 'bank' as const, name: b.name })),
+    ...p.brokers.filter(mine).map((b) => ({ key: `broker:${b.source}`, kind: 'broker' as const, name: brokerName(b.source) })),
+    ...p.manualAssets.filter(mine).map((a) => ({ key: `asset:${a.id}`, kind: 'asset' as const, name: a.name })),
+    ...p.liabilities.filter(mine).map((l) => ({ key: `liability:${l.id}`, kind: 'liability' as const, name: l.name })),
+  ]
+}
+
+/** Moves the items with these keys to another portfolio. An unknown target leaves the profile as it is. */
+export function moveItems(p: Profile, keys: string[], to: string): Profile {
+  if (!portfolios(p).some((x) => x.id === to)) return p
+  const set = new Set(keys)
+  const pid = to === MAIN ? undefined : to
+  const mv = <T extends { portfolioId?: string }>(x: T, key: string): T => (set.has(key) ? { ...x, portfolioId: pid } : x)
+  return {
+    ...p,
+    banks: p.banks?.map((b) => mv(b, `bank:${b.id}`)),
+    brokers: p.brokers.map((b) => mv(b, `broker:${b.source}`)),
+    manualAssets: p.manualAssets.map((a) => mv(a, `asset:${a.id}`)),
+    liabilities: p.liabilities.map((l) => mv(l, `liability:${l.id}`)),
+  }
+}
+
+/** Case- and accent-insensitive "contains", for the search boxes. */
+export function matches(query: string, ...texts: (string | undefined)[]): boolean {
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  const q = norm(query.trim())
+  return !q || texts.some((t) => t && norm(t).includes(q))
+}

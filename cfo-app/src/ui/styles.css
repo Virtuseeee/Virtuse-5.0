@@ -935,3 +935,28 @@ table.boxed tfoot td { border-top: 1px solid var(--line-strong); border-bottom: 
 .topic-notes .grp { margin-left: 0 !important; }
 .dash-actions button { white-space: nowrap; }
 .composer2::before { clip-path: inset(120px 0 0 0); max-width: 100%; }
+
+/* Portfolios: selector and search under the tabs, Manage dialog */
+.pf-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.pf-bar .pf-select select, .pf-bar .sel select { border-radius: 12px; padding: 10px 14px; }
+.pf-q { flex: 1 1 200px; max-width: 320px; min-width: 0; border-radius: 12px; padding: 10px 14px; }
+.pf-list, .pf-items { list-style: none; margin: 0; padding: 0; }
+.pf-list li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.pf-list li:first-child { border-top: 0; }
+.pf-nm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.pf-nm b { overflow-wrap: anywhere; }
+.pf-val { font-variant-numeric: tabular-nums; }
+.pf-menu { position: relative; }
+.pf-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; display: grid; min-width: 190px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 20px 50px -20px #000; }
+.pf-pop button { background: none; color: var(--text); font-weight: 400; text-align: left; padding: 9px 12px; border-radius: 8px; }
+.pf-pop button:hover { background: var(--card-hover); }
+.pf-pop button.danger, .pf-confirm button.danger { color: #f87171; }
+.pf-confirm button.danger { background: transparent; border: 1px solid color-mix(in srgb, #f87171 50%, transparent); }
+.pf-confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.pf-confirm span { flex: 1 1 220px; }
+.pf-items li { padding: 8px 0; border-top: 1px solid var(--line); }
+.modal.manage { overflow: visible; }
+.modal.manage .check { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.modal.manage .check b { display: block; font-weight: 600; }
+@media (max-width: 560px) { .pf-bar > * { flex: 1 1 100%; max-width: none; } .pf-bar select { width: 100%; } }
+.modal.manage { max-height: none; }

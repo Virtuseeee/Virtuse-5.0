@@ -2,7 +2,7 @@
 // add picker), Accounts, Assets and Liabilities. Hand-entered items open their
 // form on click.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import { bankBalance } from '../core/bank'
@@ -10,17 +10,20 @@ import { BROKER_NAMES } from '../core/brokers'
 import { portfolioRows, type PortfolioRow } from '../core/holdings'
 import { ASSET_CATEGORIES, assetCategories, debtCategories, debtType, DEBT_TYPES, manualType, manualValueEur, type AssetCategory } from '../core/manual'
 import type { ManualAsset, Profile } from '../core/model'
-import { MAIN, portfolioOf, portfolios, type Scope } from '../core/portfolios'
+import { MAIN, matches, portfolioOf, portfolios, type Scope } from '../core/portfolios'
 import { revalue } from '../core/prices'
 import { Icon, TypePicker, typeIcon, type AddTarget, type Side } from './add-asset'
 import { BOOK } from './parts'
-import { PortfolioSelect, pfName } from './portfolios'
+import { PortfolioSelect } from './portfolios'
 import { dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
 import { app } from './strings-app'
 import { ux, type Opt } from './strings-ux'
 
-type PCtx = Ctx & { tab: number; setTab: (n: number) => void; openAdd: (t: AddTarget) => void; full: Profile; scope: Scope; setScope: (s: Scope) => void; newPortfolio: () => void; editPortfolio: (id: string) => void }
+type PCtx = Ctx & { tab: number; setTab: (n: number) => void; openAdd: (t: AddTarget) => void; full: Profile; scope: Scope; setScope: (s: Scope) => void; newPortfolio: () => void; managePortfolios: () => void }
+/** Search text and type filter of the open tab. */
+type Flt = { q: string; kind: string; setKind: (k: string) => void; clear: () => void }
+type TCtx = PCtx & Flt
 
 const catOf = (a: ManualAsset): AssetCategory => {
   const t = manualType(a)
@@ -44,42 +47,64 @@ function detailLine(a: ManualAsset, lang: Lang): string {
 }
 
 export function PortfolioPage(p: PCtx) {
-  const { lang, tab, setTab } = p
+  const { lang, tab } = p
   const u = ux(lang)
   const a = app(lang)
+  const [q, setQ] = useState('')
+  const [kind, setKind] = useState('')
+  const [opts, setOpts] = useState<Opt[]>([])
+  const setTab = (n: number, k = '') => { setQ(''); setKind(k); p.setTab(n) }
+  const t: TCtx & { setOpts: (o: Opt[]) => void } = { ...p, setTab, q, kind, setKind, clear: () => { setQ(''); setKind('') }, setOpts }
+  const search = [undefined, u.pf.searchAccounts, u.pf.searchAssets, u.pf.searchDebts][tab]
   return (
     <>
       <header className="page-head">
         <div><h1>{u.portfolios}</h1><p className="lead">{a.titles.portfolio}</p></div>
-        <div className="dash-actions">
-          <PortfolioSelect lang={lang} profile={p.full} value={p.scope} onChange={p.setScope} onNew={p.newPortfolio} all />
-          <button className="ghost" onClick={() => p.editPortfolio(p.scope === 'all' ? MAIN : p.scope)}>{u.pf.editTitle}</button>
-          <button onClick={p.newPortfolio}>+ {u.pf.newTitle}</button>
-        </div>
+        <div className="dash-actions"><button onClick={p.managePortfolios}>{u.pf.manage}</button></div>
       </header>
-      {portfolios(p.full).length > 1 && p.scope === 'all' && (
-        <div className="pf-chips">
-          {portfolios(p.full).map((x) => (
-            <button key={x.id} className="pf-chip" onClick={() => p.setScope(x.id)}>
-              <span className={`pf-dot ${x.owner}`} aria-hidden="true">{pfName(x, lang).slice(0, 2).toUpperCase()}</span>
-              <span><b>{pfName(x, lang)}</b><small>{x.owner === 'entity' ? u.pf.entityTypes[x.type] ?? u.pf.company : u.pf.personTypes[x.type] ?? u.pf.personal}</small></span>
-            </button>
-          ))}
-        </div>
-      )}
       <div className="tabs-line" role="tablist">
         {a.tabsPortfolio.map((x, i) => <button key={x} role="tab" aria-selected={i === tab} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>{x}</button>)}
       </div>
-      {tab === 0 && <OverviewTab {...p} />}
-      {tab === 1 && <AccountsTab {...p} />}
-      {tab === 2 && <AssetsTab {...p} />}
-      {tab === 3 && <DebtsTab {...p} />}
+      <div className="pf-bar">
+        <PortfolioSelect lang={lang} profile={p.full} value={p.scope} onChange={p.setScope} onNew={p.newPortfolio} all />
+        {search && (
+          <>
+            <input type="search" className="pf-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={search} aria-label={search} />
+            {opts.length > 1 && (
+              <label className="sel"><select aria-label={u.pf.allTypes} value={kind} onChange={(e) => setKind(e.target.value)}>
+                <option value="">{u.pf.allTypes}</option>
+                {opts.map((o) => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
+              </select></label>
+            )}
+          </>
+        )}
+      </div>
+      {tab === 0 && <OverviewTab {...t} />}
+      {tab === 1 && <AccountsTab {...t} />}
+      {tab === 2 && <AssetsTab {...t} />}
+      {tab === 3 && <DebtsTab {...t} />}
       <footer className="foot">{strings(lang).foot}</footer>
     </>
   )
 }
 
-function OverviewTab({ lang, profile, price, o, openAdd, setTab }: PCtx) {
+/** Tells the page which type filters the open tab has. */
+function useOpts(setOpts: (o: Opt[]) => void, opts: Opt[]) {
+  const sig = opts.map((o) => o.join('=')).join('|')
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { setOpts(opts); return () => setOpts([]) }, [sig])
+}
+
+function Empty({ title, lead, cta, onClick }: { title: string; lead: string; cta: string; onClick: () => void }) {
+  return <section className="card empty-state"><h2>{title}</h2><p className="muted">{lead}</p><button onClick={onClick}>+ {cta}</button></section>
+}
+
+function NoMatch({ lang, clear }: { lang: Lang; clear: () => void }) {
+  const t = ux(lang).pf
+  return <section className="card"><p className="muted">{t.noMatch} <button className="link" onClick={clear}>{t.clear}</button></p></section>
+}
+
+function OverviewTab({ lang, profile, price, o, openAdd, setTab }: TCtx & { setTab: (n: number, k?: string) => void }) {
   const u = ux(lang)
   const [side, setSide] = useState<Side>('asset')
   const cats = useMemo(() => assetCategories(profile, price, BOOK, o.bitcoin.valueEur), [profile, price, o.bitcoin.valueEur])
@@ -97,14 +122,14 @@ function OverviewTab({ lang, profile, price, o, openAdd, setTab }: PCtx) {
             <div className="w acc-orange"><section className="card">
               <h2>{u.widgets.assets}</h2>
               <ul className="bars">{cats.map((c) => (
-                <li key={c.key}><button className="bar-row" onClick={() => setTab(2)}><span>{u.categories[c.key]}</span><b>{F.eur(c.valueEur, lang)}</b><em>{F.pct(c.pct, lang)}</em><i><s style={{ width: `${c.pct}%` }} /></i></button></li>
+                <li key={c.key}><button className="bar-row" onClick={() => setTab(2, c.key)}><span>{u.categories[c.key]}</span><b>{F.eur(c.valueEur, lang)}</b><em>{F.pct(c.pct, lang)}</em><i><s style={{ width: `${c.pct}%` }} /></i></button></li>
               ))}</ul>
             </section></div>
             <div className="w acc-indigo"><section className="card">
               <h2>{u.widgets.debts}</h2>
               {debts.length === 0 ? <p className="muted small">{u.noDebtsLead}</p> : (
                 <ul className="bars">{debts.map((c) => (
-                  <li key={c.key}><button className="bar-row" onClick={() => setTab(3)}><span>{u.debtTypes[c.key][0]}</span><b>−{F.eur(c.valueEur, lang)}</b><em>{F.pct(c.pct, lang)}</em><i><s style={{ width: `${c.pct}%` }} /></i></button></li>
+                  <li key={c.key}><button className="bar-row" onClick={() => setTab(3, c.key)}><span>{u.debtTypes[c.key][0]}</span><b>−{F.eur(c.valueEur, lang)}</b><em>{F.pct(c.pct, lang)}</em><i><s style={{ width: `${c.pct}%` }} /></i></button></li>
                 ))}</ul>
               )}
             </section></div>
@@ -118,7 +143,7 @@ function OverviewTab({ lang, profile, price, o, openAdd, setTab }: PCtx) {
   )
 }
 
-function AccountsTab({ lang, profile, price, openAdd, go, full, setProfile }: PCtx) {
+function AccountsTab({ lang, profile, price, openAdd, go, full, setProfile, q, kind, clear, setOpts }: TCtx & { setOpts: (o: Opt[]) => void }) {
   const u = ux(lang)
   const many = portfolios(full).length > 1
   const move = (kind: 'banks' | 'brokers', key: string, to: string) => setProfile((p) => ({
@@ -127,23 +152,32 @@ function AccountsTab({ lang, profile, price, openAdd, go, full, setProfile }: PC
     brokers: kind === 'brokers' ? p.brokers.map((b) => (b.source === key ? { ...b, portfolioId: to === MAIN ? undefined : to } : b)) : p.brokers,
   }))
   const g = u.accountsGroups
-  const banks = profile.banks ?? []
-  const manual = profile.manualAssets.filter((m) => manualType(m) === 'bank')
-  const btcTyped = profile.manualAssets.filter((m) => manualType(m) === 'bitcoin')
-  const krakenBtc = profile.txs.length ? Math.max(0, profile.txs.reduce((s, x) => s + (x.kind === 'buy' ? x.btc - x.feeBtc : x.kind === 'sell' ? -(x.btc + x.feeBtc) : -x.feeBtc), 0)) : 0
-  const empty = !banks.length && !manual.length && !profile.brokers.length && !btcTyped.length && !profile.txs.length
+  const on = (k: string) => !kind || kind === k
+  const allBanks = profile.banks ?? []
+  const allManual = profile.manualAssets.filter((m) => manualType(m) === 'bank')
+  const allBtc = profile.manualAssets.filter((m) => manualType(m) === 'bitcoin')
+  const banks = on('banks') ? allBanks.filter((b) => matches(q, b.name, b.link?.bank)) : []
+  const brokers = on('brokers') ? profile.brokers.filter((b) => matches(q, BROKER_NAMES[b.source])) : []
+  const manual = on('manual') ? allManual.filter((m) => matches(q, m.name, detailLine(m, lang))) : []
+  const btcTyped = on('exchanges') ? allBtc.filter((m) => matches(q, m.name, detailLine(m, lang))) : []
+  const krakenAll = profile.txs.length ? Math.max(0, profile.txs.reduce((s, x) => s + (x.kind === 'buy' ? x.btc - x.feeBtc : x.kind === 'sell' ? -(x.btc + x.feeBtc) : -x.feeBtc), 0)) : 0
+  const krakenBtc = on('exchanges') && matches(q, 'Kraken') ? krakenAll : 0
+  const empty = !allBanks.length && !allManual.length && !profile.brokers.length && !allBtc.length && !profile.txs.length
+  const shown = banks.length + brokers.length + manual.length + btcTyped.length + (krakenBtc > 0 ? 1 : 0)
+  useOpts(setOpts, ([['banks', g.banks, allBanks.length], ['brokers', g.brokers, profile.brokers.length], ['exchanges', g.exchanges, allBtc.length + (krakenAll > 0 ? 1 : 0)], ['manual', g.manual, allManual.length]] as [string, string, number][]).filter((x) => x[2] > 0).map((x) => [x[0], x[1]] as Opt))
+  if (empty) return <Empty title={u.pf.noAccountsTitle} lead={u.pf.noAccountsLead} cta={u.addAccount} onClick={() => openAdd({ side: 'asset', type: 'bank' })} />
   return (
     <>
       <div className="row between"><span /><button onClick={() => openAdd({ side: 'asset', type: 'bank' })}>+ {u.addAccount}</button></div>
-      {empty && <section className="card"><p className="muted">{u.noAccounts}</p></section>}
+      {shown === 0 && <NoMatch lang={lang} clear={clear} />}
       {banks.length > 0 && (
         <AccGroup title={g.banks} acc="teal" total={bankBalance(banks)} lang={lang}>
           {banks.map((b) => <li key={b.id} className="acc-row"><span><b>{b.name}</b><small className="basis">{b.link ? `${u.srcLinked} · ${b.link.bank}` : u.srcStatement} · {b.txs.length} tx</small></span>{many && <PortfolioSelect lang={lang} profile={full} value={portfolioOf(b, full)} onChange={(v) => move('banks', b.id, v)} />}<b>{F.eur(b.balanceEur ?? 0, lang)}</b></li>)}
         </AccGroup>
       )}
-      {profile.brokers.length > 0 && (
-        <AccGroup title={g.brokers} acc="blue" total={profile.brokers.reduce((s, b) => { const r = revalue(b, BOOK).account; return s + r.investedValueEur + r.cashEur }, 0)} lang={lang}>
-          {profile.brokers.map((b) => { const r = revalue(b, BOOK); return <li key={b.source} className="acc-row"><span><b>{BROKER_NAMES[b.source]}</b><small className="basis">{u.srcImport} · {r.holdings.length} ×</small></span>{many && <PortfolioSelect lang={lang} profile={full} value={portfolioOf(b, full)} onChange={(v) => move('brokers', b.source, v)} />}<b>{F.eur(r.account.investedValueEur + r.account.cashEur, lang)}</b></li> })}
+      {brokers.length > 0 && (
+        <AccGroup title={g.brokers} acc="blue" total={brokers.reduce((s, b) => { const r = revalue(b, BOOK).account; return s + r.investedValueEur + r.cashEur }, 0)} lang={lang}>
+          {brokers.map((b) => { const r = revalue(b, BOOK); return <li key={b.source} className="acc-row"><span><b>{BROKER_NAMES[b.source]}</b><small className="basis">{u.srcImport} · {r.holdings.length} ×</small></span>{many && <PortfolioSelect lang={lang} profile={full} value={portfolioOf(b, full)} onChange={(v) => move('brokers', b.source, v)} />}<b>{F.eur(r.account.investedValueEur + r.account.cashEur, lang)}</b></li> })}
         </AccGroup>
       )}
       {(krakenBtc > 0 || btcTyped.length > 0) && (
@@ -184,18 +218,26 @@ function ManualRow({ m, lang, price, onClick }: { m: ManualAsset; lang: Lang; pr
   )
 }
 
-function AssetsTab({ lang, profile, price, o, openAdd }: PCtx) {
+function AssetsTab({ lang, profile, price, o, openAdd, q, kind, clear, setOpts }: TCtx & { setOpts: (o: Opt[]) => void }) {
   const u = ux(lang)
   const a = app(lang)
   const t = strings(lang)
-  const rows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
+  const allRows = useMemo(() => portfolioRows(profile, price, BOOK, o.assetsEur), [profile, price, o.assetsEur])
+  const rowCat = (r: PortfolioRow): AssetCategory => (r.symbol === 'BTC' ? 'bitcoin' : 'public')
+  const rows = allRows.filter((r) => (!kind || rowCat(r) === kind) && matches(q, r.symbol, r.name, r.where))
   const cats = useMemo(() => assetCategories(profile, price, BOOK, o.bitcoin.valueEur), [profile, price, o.bitcoin.valueEur])
   const basisLabel = (r: PortfolioRow) => (r.basis === 'btc' ? a.basisBtc : t.basis[r.basis])
-  const byCat = (c: AssetCategory) => profile.manualAssets.filter((m) => catOf(m) === c && manualType(m) !== 'bitcoin' && !(manualType(m) === 'public' && rows.some((r) => r.key === `manual:${m.id}`)))
+  const inCat = (c: AssetCategory) => profile.manualAssets.filter((m) => catOf(m) === c && manualType(m) !== 'bitcoin' && !(manualType(m) === 'public' && allRows.some((r) => r.key === `manual:${m.id}`)))
+  const byCat = (c: AssetCategory) => (!kind || kind === c ? inCat(c).filter((m) => matches(q, m.name, detailLine(m, lang))) : [])
+  const btcTyped = !kind || kind === 'bitcoin' ? profile.manualAssets.filter((m) => manualType(m) === 'bitcoin' && matches(q, m.name, detailLine(m, lang))) : []
+  useOpts(setOpts, ASSET_CATEGORIES.filter((c) => inCat(c).length > 0 || allRows.some((r) => rowCat(r) === c) || (c === 'bitcoin' && profile.manualAssets.some((m) => manualType(m) === 'bitcoin'))).map((c) => [c, u.categories[c]] as Opt))
+  if (allRows.length === 0 && profile.manualAssets.length === 0) return <Empty title={u.pf.noAssetsTitle} lead={u.noAssetsLead} cta={u.addAsset} onClick={() => openAdd({ side: 'asset' })} />
+  const shown = rows.length + btcTyped.length + ASSET_CATEGORIES.reduce((n, c) => n + byCat(c).length, 0)
   return (
     <>
       <div className="row between"><span className="muted small">{a.allAssets}: <b>{F.eur(o.assetsEur, lang)}</b></span><button onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button></div>
-      {rows.length > 0 && (
+      {shown === 0 && <NoMatch lang={lang} clear={clear} />}
+      {(rows.length > 0 || btcTyped.length > 0) && (
         <section className="card table-card acc-green">
           <h2>{u.holdingsTitle}</h2>
           <table>
@@ -214,8 +256,8 @@ function AssetsTab({ lang, profile, price, o, openAdd }: PCtx) {
               ))}
             </tbody>
           </table>
-          {profile.manualAssets.some((m) => manualType(m) === 'bitcoin') && (
-            <ul className="items sub">{profile.manualAssets.filter((m) => manualType(m) === 'bitcoin').map((m) => <ManualRow key={m.id} m={m} lang={lang} price={price} onClick={() => openAdd({ side: 'asset', editId: m.id })} />)}</ul>
+          {btcTyped.length > 0 && (
+            <ul className="items sub">{btcTyped.map((m) => <ManualRow key={m.id} m={m} lang={lang} price={price} onClick={() => openAdd({ side: 'asset', editId: m.id })} />)}</ul>
           )}
         </section>
       )}
@@ -230,28 +272,30 @@ function AssetsTab({ lang, profile, price, o, openAdd }: PCtx) {
           </section>
         )
       })}
-      {rows.length === 0 && profile.manualAssets.length === 0 && (
-        <section className="card"><p className="muted">{u.noAssetsLead}</p></section>
-      )}
     </>
   )
 }
 
-function DebtsTab({ lang, profile, o, openAdd }: PCtx) {
+function DebtsTab({ lang, profile, o, openAdd, q, kind, clear, setOpts }: TCtx & { setOpts: (o: Opt[]) => void }) {
   const u = ux(lang)
   const a = app(lang)
   const t = strings(lang)
+  const of = (dt: string) => profile.liabilities.filter((l) => debtType(l) === dt)
+  const list = (dt: string) => (!kind || kind === dt ? of(dt).filter((l) => matches(q, l.name, l.detail?.issuer)) : [])
+  useOpts(setOpts, DEBT_TYPES.filter((dt) => of(dt).length > 0).map((dt) => [dt, u.debtTypes[dt][0]] as Opt))
+  if (profile.liabilities.length === 0) return <Empty title={u.pf.noDebtsTitle} lead={u.noDebtsLead} cta={u.addLiability} onClick={() => openAdd({ side: 'liability' })} />
+  const shown = DEBT_TYPES.reduce((n, dt) => n + list(dt).length, 0)
   return (
     <>
       <div className="row between"><span className="muted small">{a.allLiabilities}: <b>{F.eur(o.liabilitiesEur, lang)}</b></span><button onClick={() => openAdd({ side: 'liability' })}>+ {u.addLiability}</button></div>
-      {profile.liabilities.length === 0 && <section className="card"><p className="muted">{u.noDebtsLead}</p></section>}
+      {shown === 0 && <NoMatch lang={lang} clear={clear} />}
       {DEBT_TYPES.map((dt) => {
-        const list = profile.liabilities.filter((l) => debtType(l) === dt)
-        if (!list.length) return null
+        const items = list(dt)
+        if (!items.length) return null
         return (
           <section key={dt} className="card acc-indigo">
-            <div className="card-head"><h2>{u.debtTypes[dt][0]}</h2><b className="tot down">−{F.eur(list.reduce((s, l) => s + l.balanceEur, 0), lang)}</b></div>
-            <ul className="items">{list.map((l) => {
+            <div className="card-head"><h2>{u.debtTypes[dt][0]}</h2><b className="tot down">−{F.eur(items.reduce((s, l) => s + l.balanceEur, 0), lang)}</b></div>
+            <ul className="items">{items.map((l) => {
               const kindLabel = optLabel(u.opts.loanKind, l.detail?.loanKind) ?? optLabel(u.opts.otherDebt, l.detail?.otherDebt) ?? (dt === 'mortgage_loan' ? t.debtKinds[l.kind] : '')
               const line = [kindLabel, l.detail?.issuer, l.ratePct !== undefined ? `${u.rateShort} ${F.pct(l.ratePct, lang, 2)}` : '', l.monthlyEur ? `${F.eur(l.monthlyEur, lang)} ${u.perMonth}` : '', l.detail?.endDate ? F.date(l.detail.endDate, lang) : ''].filter(Boolean).join(' · ')
               return (

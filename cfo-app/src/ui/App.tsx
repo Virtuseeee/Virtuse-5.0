@@ -18,7 +18,7 @@ import { PortfolioPage } from './portfolio'
 import { VaultPage } from './vault'
 import { MAIN, portfolios, scopeProfile, type Scope } from '../core/portfolios'
 import { vaultExists, type DocVault } from '../core/docs'
-import { PortfolioDialog, PortfolioSelect, pfName } from './portfolios'
+import { ManageDialog, PortfolioDialog, PortfolioSelect, pfName } from './portfolios'
 import { AddDialog, type AddTarget } from './add-asset'
 import { RoadmapDialog, SupportDialog } from './support'
 import { ux } from './strings-ux'
@@ -204,7 +204,8 @@ export function App() {
   }
 
   const ctx = { lang, profile, price, priceSrc, o, radar, go, mode, setProfile }
-  const pfCtx = { full, scope, setScope, newPortfolio: () => setPfDialog({}), editPortfolio: (id: string) => setPfDialog({ editId: id }) }
+  const [manage, setManage] = useState(false)
+  const pfCtx = { full, scope, setScope, newPortfolio: () => setPfDialog({}), managePortfolios: () => setManage(true) }
   const openSupport = () => {
     setMenuOpen(false)
     setDialog('support')
@@ -336,6 +337,7 @@ export function App() {
           onClose={(note) => { setAddTarget(null); if (note) setToast(note) }}
         />
       )}
+      {manage && <ManageDialog lang={lang} profile={full} setProfile={setProfile} valueOf={(id) => overview(scopeProfile(full, id), price, BOOK).netWorthEur} onEdit={(id) => setPfDialog({ editId: id })} onNew={() => setPfDialog({})} onClose={() => setManage(false)} onToast={setToast} />}
       {pfDialog && <PortfolioDialog lang={lang} profile={full} setProfile={setProfile} editId={pfDialog.editId} onClose={(made) => { setPfDialog(null); if (made && !pfDialog.editId) { setScope(made.id); setToast(u.pf.created(made.name)) } }} />}
       {dialog === 'support' && <SupportDialog lang={lang} onClose={() => setDialog(null)} />}
       {dialog === 'roadmap' && <RoadmapDialog lang={lang} onClose={() => setDialog(null)} />}
