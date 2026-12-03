@@ -1,45 +1,45 @@
 {
- "generated": "2026-11-29T19:44:18.800Z",
+ "generated": "2026-12-03T19:28:52.468Z",
  "quotes": {
   "brent": {
-   "value": 90.84,
-   "prev": 94.61,
-   "change_pct": -3.98,
-   "date": "2026-11-27",
+   "value": 90.45,
+   "prev": 95.33,
+   "change_pct": -5.12,
+   "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
   "spx": {
-   "value": 7297.49,
-   "prev": 7182.78,
-   "change_pct": 1.6,
-   "date": "2026-11-27",
+   "value": 7393.72,
+   "prev": 7401.26,
+   "change_pct": -0.1,
+   "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
   "us10y": {
-   "value": 4.936,
-   "prev": 4.848,
-   "change_pct": 1.82,
-   "date": "2026-11-27",
+   "value": 5.068,
+   "prev": 5.076,
+   "change_pct": -0.16,
+   "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
   },
-  "eurusd": {
-   "value": 1.0972,
-   "prev": 1.097,
-   "change_pct": 0.02,
-   "date": "2026-11-27",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
   "gold": {
-   "value": 3668.5,
-   "prev": 3535.8,
-   "change_pct": 3.75,
-   "date": "2026-11-27",
+   "value": 3781,
+   "prev": 3679.5,
+   "change_pct": 2.76,
+   "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
+  "eurusd": {
+   "value": 1.0823,
+   "prev": 1.0858,
+   "change_pct": -0.33,
+   "date": "2026-12-03",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   }
  },
  "inflation": {
@@ -57,18 +57,18 @@
    "source_url": "https://www.bls.gov/cpi/"
   },
   "ea": {
-   "value": 4,
-   "month": "2026-10",
-   "flash": false,
-   "status_flag": null,
+   "value": 3.7,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
    "source": "Eurostat, HICP euro area",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   },
   "sk": {
-   "value": 2.9,
-   "month": "2026-10",
-   "flash": false,
-   "status_flag": null,
+   "value": 2.2,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
    "source": "Eurostat, HICP SK",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
@@ -78,7 +78,7 @@
    "rate": "3.75–4.00%",
    "low": 3.75,
    "high": 4,
-   "date": "2026-11-25",
+   "date": "2026-12-02",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -94,9 +94,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 93,
+    "prob": 94,
     "meeting": "2026-12-09",
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-03",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -105,7 +105,7 @@
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-11-26",
+   "date": "2026-12-02",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -121,45 +121,18 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 80,
+    "prob": 79,
     "meeting": "2026-12-17",
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-03",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
-   }
-  },
-  "ecb": {
-   "rate": "2.50%",
-   "low": 2.5,
-   "high": 2.5,
-   "date": "2026-11-29",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-09-16",
-    "effective": true,
-    "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
-   },
-   "label": "Deposit facility rate",
-   "source": "European Central Bank",
-   "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
-   "next_meeting": "2026-12-17",
-   "calendar_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-   "expects": {
-    "scenario": "Hike 25 bp",
-    "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 98,
-    "meeting": "2026-12-17",
-    "as_of": "2026-11-29",
-    "source": "Kalshi prediction market",
-    "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
   },
   "boj": {
    "rate": "1.25%",
    "low": 1.25,
    "high": 1.25,
-   "date": "2026-11-25",
+   "date": "2026-12-01",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -175,11 +148,38 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 81,
+    "prob": 97,
     "meeting": "2026-12-18",
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-03",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
+   }
+  },
+  "ecb": {
+   "rate": "2.50%",
+   "low": 2.5,
+   "high": 2.5,
+   "date": "2026-12-03",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-09-16",
+    "effective": true,
+    "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+   },
+   "label": "Deposit facility rate",
+   "source": "European Central Bank",
+   "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+   "next_meeting": "2026-12-17",
+   "calendar_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "expects": {
+    "scenario": "Hike 25 bp",
+    "scenario_sk": "Zvýšenie o 25 bp",
+    "prob": 96,
+    "meeting": "2026-12-17",
+    "as_of": "2026-12-03",
+    "source": "Kalshi prediction market",
+    "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
   }
  },
