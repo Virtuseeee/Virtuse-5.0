@@ -37,9 +37,11 @@ jobs:
     env:
       SITE: Kimi_Agent_Virtuse%20MiCA%20Partners
       FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json
-      # written by i18n-tools/btc-returns/build_returns.py; PUBLISH = the part that goes to gh-pages
-      PAGES: bitcoin-returns btc-monthly-returns.html sitemap.xml i18n-tools/legacy/src/en/btc-monthly-returns.html i18n-tools/btc-returns/state.json
-      PUBLISH: bitcoin-returns btc-monthly-returns.html sitemap.xml
+      # written by i18n-tools/btc-returns/build_returns.py (EN + SK heatmap).
+      # PUBLISH = the part that goes to gh-pages. The SK source must be staged too:
+      # an unstaged edit blocks `git pull --rebase` and the data commit never lands.
+      PAGES: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html sitemap.xml i18n-tools/legacy/src/en/btc-monthly-returns.html i18n-tools/legacy/src/sk/btc-monthly-returns.html i18n-tools/btc-returns/state.json
+      PUBLISH: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html sitemap.xml
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -99,7 +101,17 @@ jobs:
         run: |
           mkdir -p pages/data
           for f in $FILES; do cp "main/$SITE/$f" "pages/$f"; done
-          for f in $PUBLISH; do cp -R "main/$SITE/$f" "pages/"; done
+          # A nested path (sk/btc-monthly-returns.html) must keep its directory.
+          # `cp file pages/` would save it as pages/btc-monthly-returns.html and replace the English page.
+          for f in $PUBLISH; do
+            src="main/$SITE/$f"
+            if [ -d "$src" ]; then
+              cp -R "$src" pages/
+            else
+              mkdir -p "pages/$(dirname "$f")"
+              cp "$src" "pages/$f"
+            fi
+          done
           cd pages
           git config user.name "virtuse-bot"
           git config user.email "actions@users.noreply.github.com"
