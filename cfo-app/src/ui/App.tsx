@@ -263,7 +263,7 @@ export function App() {
       <aside className="side">
         <div className="side-top">
           <div className="brand">
-            <span className="logo">Virtuse</span> <span className="muted">CFO</span>
+            <span className="logo">Sophie</span> <span className="muted">CFO</span>
           </div>
           <button className="icon close-menu" onClick={() => setMenuOpen(false)} aria-label={a.close}>×</button>
         </div>
@@ -308,7 +308,7 @@ export function App() {
       <main className={`main acc-${PAGE_ACC[page]}`}>
         <header className="mobile-top">
           <button className="icon" onClick={() => setMenuOpen(true)} aria-label={a.menu}>☰</button>
-          <span className="brand"><span className="logo">Virtuse</span> <span className="muted">CFO</span></span>
+          <span className="brand"><span className="logo">Sophie</span> <span className="muted">CFO</span></span>
           <span className="tag">{mode === 'demo' ? a.demoChip : a.ownChip}</span>
         </header>
         {scope !== 'all' && (

@@ -49,7 +49,7 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   if (!has(q, ADVICE) && has(q, EVALUATE)) {
     return {
       kind: 'advice',
-      lines: sk ? ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+      lines: sk ? ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
       sources: [],
     }
   }
@@ -57,8 +57,8 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
     return {
       kind: 'advice',
       lines: sk
-        ? ['Na toto vám neodpoviem: Virtuse CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
-        : ['I will not answer that: Virtuse CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
+        ? ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
+        : ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
       sources: [],
     }
   }
