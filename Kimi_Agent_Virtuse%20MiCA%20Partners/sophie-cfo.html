@@ -1023,6 +1023,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .sf-price { display: flex; align-items: baseline; gap: 8px; }
 .sf-price b { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
 .sf-price span { font-size: 14px; color: var(--muted); }
+.sf-plan-max .sf-kicker { color: var(--orange); }
 .sf-plan-sub { margin: 0; font-size: 14px; color: var(--muted); }
 
 .sf-cta { text-align: center; display: grid; justify-items: center; gap: 20px; }
@@ -1235,7 +1236,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     <div class="sf-head sf-center">
       <span class="sf-kicker">Pricing</span>
       <h2>Simple pricing, <span>serious capability.</span></h2>
-      <p>The app is free and needs no account. Pay only for the two parts that need a server: AI answers and the bank connection.</p>
+      <p>The app is free and needs no account. Pay only for what needs a server: AI answers and the bank connection.</p>
       <div class="sf-toggle" role="group" aria-label="Billing period">
         <button type="button" data-period="month" aria-pressed="true">Monthly</button>
         <button type="button" data-period="year" aria-pressed="false">Yearly <em>2 months free</em></button>
@@ -1270,18 +1271,19 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
         </ul>
         <a class="btn btn-primary" href="cfo/?utm_source=sophie&amp;utm_medium=pricing#data" data-cta="sophie_subscribe">Subscribe in the app</a>
       </article>
-      <article class="plan">
-        <span class="sf-kicker">Separate tool</span>
-        <h3>Verdict</h3>
-        <div class="sf-price"><b>€0</b><span>full report €14 once</span></div>
-        <p class="sf-plan-sub">A readiness score for one Bitcoin plan.</p>
+      <article class="plan sf-plan-max">
+        <span class="sf-kicker">Max</span>
+        <h3>Sophie CFO Max</h3>
+        <div class="sf-price"><b>€100</b><span>/ month</span></div>
+        <p class="sf-plan-sub">For power users running serious workflows. Billed monthly, cancel anytime.</p>
         <ul>
-          <li>Six areas, a score from 0 to 100</li>
-          <li>No account</li>
-          <li>Full report as a PDF, one payment</li>
-          <li>Not advice, recommends nothing</li>
+          <li>Everything in Pro</li>
+          <li>10× the monthly usage of Pro across Ask Sophie and Research</li>
+          <li>Personal Sophie setup with our founder, Ras Vasilisin</li>
+          <li>Early access to new features</li>
+          <li>Priority support</li>
         </ul>
-        <a class="btn btn-ghost" href="verdict.html?utm_source=sophie&amp;utm_medium=pricing">Open Verdict</a>
+        <button type="button" class="btn btn-ghost" data-consultation-trigger data-consultation-lang="en" data-cta="sophie_max">Get Max</button>
       </article>
     </div>
     <p class="sf-note sf-center">Prices include VAT. Card payment through Stripe, invoice by email. 14-day EU right of withdrawal. <a href="terms-and-conditions.html">Terms</a> · <a href="withdrawal.html">Withdrawal form</a></p>
