@@ -935,23 +935,34 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 </style>
 <style>
 /* WHAT SHE REPLACES: the hub's shelf (.shelf6), 8 cards in 4 columns */
-.sf-shelf8 { grid-template-columns: repeat(4, 1fr); }
-.sf-shelf8 a { min-height: 280px; }
-.sf-shelf8 h3 { font-size: 26px; }
-.sf-shelf8 p { font-size: 16px; }
-.sf-kicker-left::before { content: none; }
-.sf-kicker-left::after { content: none; }
+.sf-shelf a { min-height: 260px; }
+.sf-kicker.sf-kicker-left::before, .sf-kicker.sf-kicker-left::after { content: none; }
 
 /* SOPHIE CFO landing (sophie-cfo.html): panels after cfosilvia.com, in the hub's own design */
 .hero-sub { color: var(--muted); font-size: 18px; margin: 20px 0 0; max-width: 520px; }
-.hero-stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
-.hero-stats div { display: grid; gap: 4px; }
-.hero-stats b { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.hero-stats span { font-size: 13px; color: var(--muted); }
-.hero3 .alt a { color: var(--text); }
+.hero3 .hero-ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-metal { position: relative; overflow: hidden; isolation: isolate; padding: 15px 24px; font-size: 15px; color: #1a0e00; border: 1px solid rgba(255,210,150,0.55);
+  background: linear-gradient(180deg, #ffd08a 0%, #f9a53a 34%, #f7931a 52%, #c96d05 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 6px rgba(120,55,0,0.45), 0 10px 30px -10px rgba(247,147,26,0.7); transition: transform .15s, box-shadow .2s; }
+.btn-metal::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 45%; z-index: -1; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); animation: sfSheen 3.6s ease-in-out infinite; }
+.btn-metal svg { width: 14px; height: 14px; transition: transform .2s; }
+.btn-metal:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 6px rgba(120,55,0,0.45), 0 14px 36px -10px rgba(247,147,26,0.9); }
+.btn-metal:hover svg { transform: translateX(3px); }
+@keyframes sfSheen { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .btn-metal::after { animation: none; display: none; } }
+.hero3 .btn-ghost { padding: 15px 22px; font-size: 15px; }
+.hero-note { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); align-items: center; }
+.hero-note span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-note span::before { content: "✓"; color: var(--orange); font-size: 12px; }
+.hero-note a { color: var(--text); text-decoration: none; }
+.hero-note a:hover { text-decoration: underline; }
+/* the Sophie cube is copper, so it does not look like the hub's graphite one; the poster image is tinted to match */
+.hero-cube-img { filter: sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(0.95); }
 
-.sf-trust .co-set { display: flex; align-items: center; gap: 22px; padding-right: 22px; font-size: 13px; color: var(--muted); white-space: nowrap; }
-.sf-trust .co-set i { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); flex: none; }
+.sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.sf-trust span { display: inline-flex; align-items: center; }
+.sf-trust span + span::before { content: "•"; color: var(--orange); margin-inline: 16px; }
 
 .sf-head { display: grid; gap: 18px; max-width: 760px; margin-bottom: 48px; }
 .sf-head.sf-center { margin-inline: auto; text-align: center; justify-items: center; }
@@ -1038,7 +1049,6 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 
 @media (max-width: 1024px) {
   .sf-expect { grid-template-columns: 1fr 1fr; }
-  .sf-shelf8 { grid-template-columns: 1fr 1fr; }
   .sf-dash { grid-template-columns: 1fr 1fr; }
   .sf-w-nw { grid-row: auto; grid-column: span 2; }
   .sf-plans, .sf-safe { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
@@ -1046,15 +1056,14 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 @media (max-width: 640px) {
   .sf-head h2 { font-size: 30px; }
   .sf-expect { grid-template-columns: 1fr; }
-  .sf-shelf8 { grid-template-columns: 1fr; }
-  .sf-shelf8 a { min-height: 0; }
+  .sf-shelf a { min-height: 0; }
   .sf-dash { grid-template-columns: 1fr; padding: 10px; }
   .sf-w-nw, .sf-w-trio { grid-column: auto; }
   .sf-w-trio { grid-template-columns: 1fr; }
   .sf-assure { grid-template-columns: 1fr; gap: 8px; }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .hero-stats b { font-size: 24px; }
-  .hero-stats span { font-size: 12px; }
+  .hero3 .hero-ctas .btn { flex: 1 1 100%; }
+  .sf-trust { flex-direction: column; align-items: center; gap: 10px; }
+  .sf-trust span + span::before { content: none; }
 }
 </style>
 </head>
@@ -1101,16 +1110,11 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       <div class="eyebrow"><i></i>Sophie CFO · AI CFO for Bitcoiners</div>
       <h1>Build generational wealth <span class="grad">with Sophie.</span> <span>Your own AI CFO.</span></h1>
       <p class="hero-sub">Sophie is an AI CFO built for long-term Bitcoin holders. Bring every account, asset and debt into one picture and get clear answers about your own numbers, around the clock.</p>
-      <div class="hero-stats">
-        <div><b>€0</b><span>to start, no card</span></div>
-        <div><b>10</b><span>kinds of assets tracked</span></div>
-        <div><b>0</b><span>accounts to create</span></div>
-      </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="cfo/?utm_source=sophie&amp;utm_medium=hero" data-cta="sophie_open">Get started for free</a>
+        <a class="btn btn-metal" href="cfo/?utm_source=sophie&amp;utm_medium=hero" data-cta="sophie_open">Get started for free <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost" href="#pricing">See pricing</a>
       </div>
-      <p class="alt">Free to use. Calculated on your device. <a href="#privacy">How your data is kept</a>.</p>
+      <p class="hero-note"><span>Free to use</span><span>No card</span><span>Calculated on your device</span> <a href="#privacy">How your data is kept →</a></p>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <img class="hero-cube-img" src="img/hero-cube.webp" alt="" width="1168" height="960" decoding="async" fetchpriority="high">
@@ -1119,28 +1123,56 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     </div>
   </div>
 
-  <!-- 2. TRUST MARQUEE -->
-  <div class="ticker-band sf-trust" aria-label="How Sophie works">
-    <div class="co-ticker">
-      <div class="co-row">
-        <div class="co-set"><span>Read-only access</span><i></i><span>Calculated on your device</span><i></i><span>No account needed</span><i></i><span>Encrypted vault</span><i></i><span>Recommends nothing to buy or sell</span><i></i><span>Run by Virtuse Wealth Management, a.s. (EU)</span><i></i></div>
-        <div class="co-set" aria-hidden="true"><span>Read-only access</span><i></i><span>Calculated on your device</span><i></i><span>No account needed</span><i></i><span>Encrypted vault</span><i></i><span>Recommends nothing to buy or sell</span><i></i><span>Run by Virtuse Wealth Management, a.s. (EU)</span><i></i></div>
-      </div>
-    </div>
+  <!-- 2. TRUST STRIP (static) -->
+  <div class="sf-trust" aria-label="How Sophie works">
+    <span>Read-only access</span><span>Calculated on your device</span><span>No account needed</span><span>Encrypted vault</span><span>Recommends nothing to buy or sell</span>
   </div>
 
-  <!-- 3. WHAT YOU CAN EXPECT OF HER -->
+  <!-- 3. WHAT YOU CAN EXPECT OF HER (hub "How Virtuse works" design) -->
   <section id="expect">
-    <div class="sf-head">
-      <span class="sf-kicker">What you can expect of her</span>
-      <h2>Sophie has one client. <span>You are it.</span></h2>
-      <p>Most of what makes a good CFO great is not the maths. It is memory, patience, attention and the absence of an agenda. Sophie has all four, in amounts no person can keep up.</p>
+    <div class="sec-head one">
+      <div class="sec-copy">
+        <span class="sf-kicker sf-kicker-left">What you can expect of her</span>
+        <h2>Sophie has one client. <span>You are it.</span></h2>
+      </div>
     </div>
-    <div class="tiles sf-expect">
-      <article class="tile"><span class="sf-num">i.</span><h3>She remembers everything you give her.</h3><p>Every buy in your Kraken ledger, every fee, the rate on your mortgage, the goal you set for 2040. Kept in an encrypted vault on your device, so she never asks twice.</p></article>
-      <article class="tile"><span class="sf-num">ii.</span><h3>She has no agenda.</h3><p>She sells nothing and recommends nothing to buy or sell. No fund she earns more on, no product to push. She shows facts and calculations from your own numbers.</p></article>
-      <article class="tile"><span class="sf-num">iii.</span><h3>She thinks in decades.</h3><p>Bitcoin is a long game. Sophie measures your wealth against goals years away, not against today's price or a friend's portfolio at dinner.</p></article>
-      <article class="tile"><span class="sf-num">iv.</span><h3>She keeps watch.</h3><p>Radar checks the rules you set: cash below a floor, one asset above a share, Bitcoin fees above a level. When a rule is crossed, she tells you.</p></article>
+    <div class="how-log">
+      <div class="how-log-item">
+        <div class="how-log-marker"><span class="how-log-dot"></span></div>
+        <div class="how-log-body">
+          <span class="how-log-num">No. i</span>
+          <h3>She remembers everything you give her.</h3>
+          <p>Every buy in your Kraken ledger, every fee, the rate on your mortgage, the goal you set for 2040. Kept in an encrypted vault on your device.</p>
+          <a href="cfo/?utm_source=sophie&amp;utm_medium=expect#vault" class="how-card-cta">Open the vault <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="how-log-item">
+        <div class="how-log-marker"><span class="how-log-dot"></span></div>
+        <div class="how-log-body">
+          <span class="how-log-num">No. ii</span>
+          <h3>She has no agenda.</h3>
+          <p>She sells nothing and recommends nothing to buy or sell. No fund she earns more on, no product to push. Only facts from your own numbers.</p>
+          <a href="#privacy" class="how-card-cta">How she keeps it neutral <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="how-log-item">
+        <div class="how-log-marker"><span class="how-log-dot"></span></div>
+        <div class="how-log-body">
+          <span class="how-log-num">No. iii</span>
+          <h3>She thinks in decades.</h3>
+          <p>Bitcoin is a long game. Sophie measures your wealth against goals years away, not against today’s price.</p>
+          <a href="cfo/?utm_source=sophie&amp;utm_medium=expect#goals" class="how-card-cta">Set your first goal <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="how-log-item">
+        <div class="how-log-marker"><span class="how-log-dot"></span></div>
+        <div class="how-log-body">
+          <span class="how-log-num">No. iv</span>
+          <h3>She keeps watch.</h3>
+          <p>Radar checks the rules you set: cash below a floor, one asset above a share, Bitcoin fees above a level.</p>
+          <a href="cfo/?utm_source=sophie&amp;utm_medium=expect#radar" class="how-card-cta">Set up a radar <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1149,15 +1181,13 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     <div class="sec-head one">
       <div class="sec-copy">
         <span class="sf-kicker sf-kicker-left">What she replaces</span>
-        <h2>Sophie is, in practice, eight people. <span>Each one a page in the app.</span></h2>
+        <h2>Sophie is, in practice, six people. <span>Each one a page in the app.</span></h2>
       </div>
     </div>
-    <div class="shelf6 sf-shelf8">
+    <div class="shelf6 sf-shelf">
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#transactions" style="--c: var(--teal)"><div><h3>Bookkeeper</h3><p>Every transaction and fee, read from your exports.</p></div><div class="meta"><span>In the app</span><b>Transactions</b></div></a>
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#dashboard" style="--c: var(--orange)"><div><h3>CFO</h3><p>Net worth, cash and debts on one page.</p></div><div class="meta"><span>In the app</span><b>Dashboard</b></div></a>
-      <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#portfolio" style="--c: var(--blue)"><div><h3>Portfolio analyst</h3><p>Bitcoin, stocks and ETFs at today's prices.</p></div><div class="meta"><span>In the app</span><b>Portfolio</b></div></a>
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#radar" style="--c: var(--pink)"><div><h3>Risk officer</h3><p>Watches the rules you set and tells you when one is crossed.</p></div><div class="meta"><span>In the app</span><b>Radar</b></div></a>
-      <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#tax" style="--c: var(--indigo)"><div><h3>Tax assistant</h3><p>A rough tax estimate for a Slovak tax resident.</p></div><div class="meta"><span>Covers</span><b>Bitcoin, Slovakia</b></div></a>
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#goals" style="--c: var(--green)"><div><h3>Goal planner</h3><p>Goals years away, tracked against your numbers.</p></div><div class="meta"><span>In the app</span><b>Goals</b></div></a>
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#ask" style="--c: var(--purple)"><div><h3>Research desk</h3><p>Answers to questions about your own numbers.</p></div><div class="meta"><span>Included in</span><b>Pro, €9/month</b></div></a>
       <a href="cfo/?utm_source=sophie&amp;utm_medium=replaces#vault" style="--c: var(--yellow)"><div><h3>Record keeper</h3><p>Your whole profile, encrypted on your device.</p></div><div class="meta"><span>In the app</span><b>Vault</b></div></a>
@@ -1405,14 +1435,14 @@ function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
   pmrem.dispose();
   room.dispose(); // the baked env map is all we keep; free the room's geometry/materials
 
-  scene.add(new THREE.AmbientLight(0x1a1c22, 0.5));
-  const key = new THREE.DirectionalLight(0xf3f6ff, 3.2);
+  scene.add(new THREE.AmbientLight(0x2a1a0e, 0.5));
+  const key = new THREE.DirectionalLight(0xffe6cc, 3.0);
   key.position.set(-3.2, 4.2, 6.4);
   scene.add(key);
   const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
   fillLight.position.set(4, 1, 3);
   scene.add(fillLight);
-  const rimLight = new THREE.DirectionalLight(0xffffff, 0.48);
+  const rimLight = new THREE.DirectionalLight(0xffb24d, 0.9);
   rimLight.position.set(0, -4, -5);
   scene.add(rimLight);
   // Soft frontal sheen so camera-facing faces read as grey, not pure black.
@@ -1443,9 +1473,9 @@ function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
   }
 
   const materials = [
-    new THREE.MeshPhysicalMaterial({ color: 0x26272c, metalness: 0.9, roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.35 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x26272d, metalness: 0.75, roughness: 0.5, envMapIntensity: 1.15 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x1a1b20, roughness: 0.55, map: makeDotTexture(), envMapIntensity: 0.7 })
+    new THREE.MeshPhysicalMaterial({ color: 0xb8651c, metalness: 0.95, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.35 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x8a4512, metalness: 0.85, roughness: 0.42, envMapIntensity: 1.15 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x3a1d08, roughness: 0.55, map: makeDotTexture(), envMapIntensity: 0.7 })
   ];
 
   const geometry = new RoundedBoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE, 3, 0.07);
