@@ -1,45 +1,45 @@
 {
- "generated": "2026-12-03T19:28:52.468Z",
+ "generated": "2026-12-03T21:43:23.937Z",
  "quotes": {
+  "gold": {
+   "value": 3763.2,
+   "prev": 3679.5,
+   "change_pct": 2.27,
+   "date": "2026-12-03",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
   "brent": {
-   "value": 90.45,
+   "value": 90.09,
    "prev": 95.33,
-   "change_pct": -5.12,
+   "change_pct": -5.5,
    "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
+  "eurusd": {
+   "value": 1.082,
+   "prev": 1.0858,
+   "change_pct": -0.35,
+   "date": "2026-12-03",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
   "spx": {
-   "value": 7393.72,
+   "value": 7405.98,
    "prev": 7401.26,
-   "change_pct": -0.1,
+   "change_pct": 0.06,
    "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
   "us10y": {
-   "value": 5.068,
+   "value": 5.076,
    "prev": 5.076,
-   "change_pct": -0.16,
+   "change_pct": 0,
    "date": "2026-12-03",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
-  "gold": {
-   "value": 3781,
-   "prev": 3679.5,
-   "change_pct": 2.76,
-   "date": "2026-12-03",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "eurusd": {
-   "value": 1.0823,
-   "prev": 1.0858,
-   "change_pct": -0.33,
-   "date": "2026-12-03",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   }
  },
  "inflation": {
@@ -56,20 +56,20 @@
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
   },
-  "ea": {
-   "value": 3.7,
-   "month": "2026-11",
-   "flash": true,
-   "status_flag": "e",
-   "source": "Eurostat, HICP euro area",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
-  },
   "sk": {
    "value": 2.2,
    "month": "2026-11",
    "flash": true,
    "status_flag": "e",
    "source": "Eurostat, HICP SK",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "ea": {
+   "value": 3.7,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
+   "source": "Eurostat, HICP euro area",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
@@ -121,7 +121,7 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 79,
+    "prob": 80,
     "meeting": "2026-12-17",
     "as_of": "2026-12-03",
     "source": "Kalshi prediction market",
