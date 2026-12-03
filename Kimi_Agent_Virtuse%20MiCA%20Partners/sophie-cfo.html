@@ -957,8 +957,8 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .hero-note span::before { content: "✓"; color: var(--orange); font-size: 12px; }
 .hero-note a { color: var(--text); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
-/* the Sophie cube is soft light blue into grey, so it does not look like the hub's graphite one; the poster image is tinted to match */
-.hero-cube-img { filter: sepia(0.35) saturate(1.5) hue-rotate(170deg) brightness(1.1); }
+/* the Sophie cube is the hub graphite with a soft light-blue touch, so it does not look like the hub's graphite one; the poster image is tinted to match */
+.hero-cube-img { filter: sepia(0.2) saturate(1.4) hue-rotate(170deg) brightness(1.05); }
 
 .sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .sf-trust span { display: inline-flex; align-items: center; }
@@ -1435,14 +1435,14 @@ function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
   pmrem.dispose();
   room.dispose(); // the baked env map is all we keep; free the room's geometry/materials
 
-  scene.add(new THREE.AmbientLight(0x1a1d22, 0.5));
-  const key = new THREE.DirectionalLight(0xf3f6ff, 3.0);
+  scene.add(new THREE.AmbientLight(0x1a1c22, 0.5));
+  const key = new THREE.DirectionalLight(0xf3f6ff, 3.2);
   key.position.set(-3.2, 4.2, 6.4);
   scene.add(key);
   const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
   fillLight.position.set(4, 1, 3);
   scene.add(fillLight);
-  const rimLight = new THREE.DirectionalLight(0xcfe3f5, 0.6);
+  const rimLight = new THREE.DirectionalLight(0xa9d2f0, 0.75);
   rimLight.position.set(0, -4, -5);
   scene.add(rimLight);
   // Soft frontal sheen so camera-facing faces read as grey, not pure black.
@@ -1473,9 +1473,9 @@ function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
   }
 
   const materials = [
-    new THREE.MeshPhysicalMaterial({ color: 0x9fbfd6, metalness: 0.8, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.35 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x5c6670, metalness: 0.8, roughness: 0.46, envMapIntensity: 1.15 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x2c3035, roughness: 0.55, map: makeDotTexture(), envMapIntensity: 0.7 })
+    new THREE.MeshPhysicalMaterial({ color: 0x3e4c5c, metalness: 0.88, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.35 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x282a30, metalness: 0.75, roughness: 0.5, envMapIntensity: 1.15 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x1b1d22, roughness: 0.55, map: makeDotTexture(), envMapIntensity: 0.7 })
   ];
 
   const geometry = new RoundedBoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE, 3, 0.07);
