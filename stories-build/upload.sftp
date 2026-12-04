@@ -36,6 +36,7 @@
 -mkdir public_html/stories/binance-heist-who-pulled-it-off
 -mkdir public_html/stories/bitcoin-and-gold-are-outperforming
 -mkdir public_html/stories/bitcoin-beat-the-war-november-still-gets-a-vote
+-mkdir public_html/stories/bitcoin-below-56000-nsa-quantum-warning
 -mkdir public_html/stories/bitcoin-best-month-down-16-percent
 -mkdir public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013
 -mkdir public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin
@@ -265,6 +266,7 @@
 -mkdir public_html/sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje
 -mkdir public_html/sk/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds
 -mkdir public_html/sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000
+-mkdir public_html/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa
 -mkdir public_html/sk/stories/bitcoin-prave-nasiel-dno
 -mkdir public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate
 -mkdir public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2
@@ -505,6 +507,7 @@ put sk/stories/bitcoin-nie-je-len-investicia-ale-aj-utek-z-financneho-gulagu/ind
 put sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje/index.html public_html/sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje/index.html
 put sk/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html public_html/sk/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html
 put sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000/index.html public_html/sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000/index.html
+put sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/index.html public_html/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/index.html
 put sk/stories/bitcoin-prave-nasiel-dno/index.html public_html/sk/stories/bitcoin-prave-nasiel-dno/index.html
 put sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html
 put sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html
@@ -717,6 +720,7 @@ put stories/best-10-bitcoin-trading-strategies-for-2023/index.html public_html/s
 put stories/binance-heist-who-pulled-it-off/index.html public_html/stories/binance-heist-who-pulled-it-off/index.html
 put stories/bitcoin-and-gold-are-outperforming/index.html public_html/stories/bitcoin-and-gold-are-outperforming/index.html
 put stories/bitcoin-beat-the-war-november-still-gets-a-vote/index.html public_html/stories/bitcoin-beat-the-war-november-still-gets-a-vote/index.html
+put stories/bitcoin-below-56000-nsa-quantum-warning/index.html public_html/stories/bitcoin-below-56000-nsa-quantum-warning/index.html
 put stories/bitcoin-best-month-down-16-percent/index.html public_html/stories/bitcoin-best-month-down-16-percent/index.html
 put stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html
 put stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html
