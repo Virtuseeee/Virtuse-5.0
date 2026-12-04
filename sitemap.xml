@@ -10826,7 +10826,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10866,7 +10866,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -11160,6 +11160,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000/</loc>
     <lastmod>2026-09-21</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-prave-nasiel-dno/</loc>
@@ -11969,6 +11973,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-beat-the-war-november-still-gets-a-vote/</loc>
     <lastmod>2026-10-04</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-best-month-down-16-percent/</loc>
