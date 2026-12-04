@@ -49,6 +49,7 @@
 -mkdir public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag
 -mkdir public_html/stories/bitcoin-is-now-the-largest-financial-service-company
 -mkdir public_html/stories/bitcoin-just-bottomed
+-mkdir public_html/stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain
 -mkdir public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts
 -mkdir public_html/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds
 -mkdir public_html/stories/bitcoin-patience-is-a-virtue
@@ -270,6 +271,7 @@
 -mkdir public_html/sk/stories/bitcoin-prave-nasiel-dno
 -mkdir public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate
 -mkdir public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2
+-mkdir public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu
 -mkdir public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu
 -mkdir public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne
 -mkdir public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne
@@ -511,6 +513,7 @@ put sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/index.html public_html/sk/stor
 put sk/stories/bitcoin-prave-nasiel-dno/index.html public_html/sk/stories/bitcoin-prave-nasiel-dno/index.html
 put sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html
 put sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html
+put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html
 put sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html
 put sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html
 put sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html
@@ -733,6 +736,7 @@ put stories/bitcoin-is-an-antidote-against-cbdcs/index.html public_html/stories/
 put stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html
 put stories/bitcoin-is-now-the-largest-financial-service-company/index.html public_html/stories/bitcoin-is-now-the-largest-financial-service-company/index.html
 put stories/bitcoin-just-bottomed/index.html public_html/stories/bitcoin-just-bottomed/index.html
+put stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/index.html public_html/stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/index.html
 put stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html
 put stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html public_html/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html
 put stories/bitcoin-patience-is-a-virtue/index.html public_html/stories/bitcoin-patience-is-a-virtue/index.html

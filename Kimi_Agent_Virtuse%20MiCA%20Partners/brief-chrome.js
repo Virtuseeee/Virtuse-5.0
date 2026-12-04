@@ -170,7 +170,7 @@
   var DESKS = [
     { id: 'mining',   href: 'mining.html',      words: ['mining', 'miner', 'miners', 'hashrate', 'hash rate', 'difficulty', 'asic', 'asics', 'halving'] },
     { id: 'treasury', href: 'treasury.html',    words: ['treasury', 'treasuries', 'saylor', 'microstrategy', 'balance sheet', 'corporate', 'corporations'] },
-    { id: 'custody',  href: 'secure.html',      words: ['custody', 'self-custody', 'custodian', 'wallet', 'wallets', 'private key', 'private keys', 'inheritance', 'multisig', 'seed phrase'] },
+    { id: 'custody',  href: 'secure.html',      words: ['custody', 'self-custody', 'custodian', 'wallet', 'wallets', 'private key', 'private keys', 'inheritance', 'multisig', 'seed phrase', 'quantum', 'cryptography', 'rsa', 'elliptic curve'] },
     { id: 'policy',   href: 'tax.html',         words: ['regulation', 'regulators', 'mica', 'cbdc', 'cbdcs', 'digital euro', 'sec', 'law', 'laws', 'tax', 'taxes', 'ban', 'government', 'surveillance'] },
     { id: 'macro',    href: 'lending.html',     words: ['fed', 'warsh', 'powell', 'inflation', 'interest rates', 'rate hike', 'debt', 'dollar', 'gold', 'money printing', 'yield', 'yields', 'recession', 'dedollarization', 'de-dollarization'] },
     { id: 'markets',  href: 'buy-bitcoin.html', words: ['etf', 'etfs', 'ibit', 'blackrock', 'price', 'rally', 'sell-off', 'liquidations', 'support', 'resistance', 'flows', 'bull', 'bear'] }
