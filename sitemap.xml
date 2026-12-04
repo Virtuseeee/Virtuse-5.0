@@ -10826,7 +10826,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10866,7 +10866,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -11179,6 +11179,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/</loc>
     <lastmod>2021-01-12</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/</loc>
@@ -12031,6 +12035,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-just-bottomed/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-prave-nasiel-dno/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-just-bottomed/"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/</loc>
