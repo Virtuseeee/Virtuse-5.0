@@ -143,9 +143,7 @@
 @media (prefers-reduced-motion: reduce) { .sf-pause { display: none; } }
 /* Second half of two-tone headings: lighter so it stays readable */
 .sec-head h2 span, .sf-head h2 span { color: #a9b1ba; }
-/* This product page has its own main action: the nav button is not orange here */
-.nav-cta { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
-.nav-cta:hover { border-color: rgba(255,255,255,0.32); }
+/* Nav button opens the app on this page, so it keeps the orange of the main action */
 
 /* Track: sample of the app's Overview page (4 Dec) */
 .hero3 h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 1.02; letter-spacing: -0.03em; }
@@ -222,4 +220,5 @@
 .sf-faq details { margin-inline: auto; }
 .sf-faq details p a { color: var(--text); }
 @media (max-width: 900px) { .sf-steps { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .sf-nav-long { display: none; } }
 </style>

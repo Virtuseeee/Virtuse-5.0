@@ -77,5 +77,10 @@ for l in LANGS:
     assert c >= 2, (l, c)
     h = h.replace('href="%s/index.html"' % l, 'href="%s/cfo.html"' % l)
 
+# nav button: this page's own main action (Partner Finder stays in the Tools menu)
+a = '<a class="nav-cta" href="concierge.html?utm_source=concierge&amp;utm_medium=nav">Find partners</a>'
+assert h.count(a)==1, 'nav cta'
+h = h.replace(a, '<a class="nav-cta" href="cfo/?utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">Open Sophie<span class="sf-nav-long"> CFO</span></a>')
+
 open(site+'/sophie-cfo.html','w',encoding='utf-8').write(h)
 print(len(h))

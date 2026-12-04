@@ -1076,9 +1076,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 @media (prefers-reduced-motion: reduce) { .sf-pause { display: none; } }
 /* Second half of two-tone headings: lighter so it stays readable */
 .sec-head h2 span, .sf-head h2 span { color: #a9b1ba; }
-/* This product page has its own main action: the nav button is not orange here */
-.nav-cta { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
-.nav-cta:hover { border-color: rgba(255,255,255,0.32); }
+/* Nav button opens the app on this page, so it keeps the orange of the main action */
 
 /* Track: sample of the app's Overview page (4 Dec) */
 .hero3 h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 1.02; letter-spacing: -0.03em; }
@@ -1155,6 +1153,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .sf-faq details { margin-inline: auto; }
 .sf-faq details p a { color: var(--text); }
 @media (max-width: 900px) { .sf-steps { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .sf-nav-long { display: none; } }
 </style>
 </head>
 <body>
@@ -1188,7 +1187,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       <div class="lang-menu-panel" role="menu"><a href="sophie-cfo.html" class="lang-opt active" lang="en" hreflang="en" role="menuitem">English</a><a href="sk/cfo.html" class="lang-opt" lang="sk" hreflang="sk" role="menuitem">Slovenčina</a><a href="cs/cfo.html" class="lang-opt" lang="cs" hreflang="cs" role="menuitem">Čeština</a><a href="de/cfo.html" class="lang-opt" lang="de" hreflang="de" role="menuitem">Deutsch</a><a href="pl/cfo.html" class="lang-opt" lang="pl" hreflang="pl" role="menuitem">Polski</a><a href="hu/cfo.html" class="lang-opt" lang="hu" hreflang="hu" role="menuitem">Magyar</a><a href="fr/cfo.html" class="lang-opt" lang="fr" hreflang="fr" role="menuitem">Français</a><a href="es/cfo.html" class="lang-opt" lang="es" hreflang="es" role="menuitem">Español</a><a href="uk/cfo.html" class="lang-opt" lang="uk" hreflang="uk" role="menuitem">Українська</a><a href="ru/cfo.html" class="lang-opt" lang="ru" hreflang="ru" role="menuitem">Русский</a></div>
     </div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><line class="m1" x1="3" y1="7" x2="17" y2="7"/><line class="m2" x1="3" y1="13" x2="17" y2="13"/></svg></button>
-    <a class="nav-cta" href="concierge.html?utm_source=concierge&amp;utm_medium=nav">Find partners</a>
+    <a class="nav-cta" href="cfo/?utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">Open Sophie<span class="sf-nav-long"> CFO</span></a>
   </div>
 </header>
 
