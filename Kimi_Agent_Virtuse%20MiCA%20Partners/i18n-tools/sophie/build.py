@@ -1,29 +1,17 @@
-import re,sys
+"""Builds the Sophie CFO landing page in 10 languages from the homepages.
+
+Run from the site folder:  python3 i18n-tools/sophie/build.py . i18n-tools/sophie
+English: sophie-cfo.html. Other languages: <lang>/sophie-cfo.html, from
+body.<lang>.html + meta.<lang>.json (a language without those files is skipped).
+"""
+import re, sys, os, json
 site, sp = sys.argv[1], sys.argv[2]
-src = open(site+'/index.html', encoding='utf-8').read()
-body = open(sp+'/body.html', encoding='utf-8').read()
 css = open(sp+'/style.css', encoding='utf-8').read()
-T='Sophie CFO: your wealth in one place | Virtuse'
-D='Sophie CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month.'
-h = src
-h = re.sub(r'<title>.*?</title>', '<title>'+T+'</title>', h, 1)
-h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="'+D+'">\n<meta name="robots" content="noindex, follow">', h, 1)
-h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', h)
-h = h.replace('<link rel="canonical" href="https://virtuse.com/">\n','')
-h = h.replace('<meta property="og:url" content="https://virtuse.com/">\n','')
-h = re.sub(r'(og:title" content=")[^"]*', r'\g<1>'+T, h); h = re.sub(r'(twitter:title" content=")[^"]*', r'\g<1>'+T, h)
-h = re.sub(r'(og:description" content=")[^"]*', r'\g<1>'+D, h); h = re.sub(r'(twitter:description" content=")[^"]*', r'\g<1>'+D, h)
-h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
-# styles: append ours after the last head style
-i = h.index('</head>'); h = h[:i] + css + h[i:]
-# body: replace main content up to the footer
-a = h.index('<main class="wrap" id="top">'); b = h.index('  <footer class="footer-main">')
-h = h[:a] + body + h[b:]
-# drop the homepage-only fee slider script (first script after </main>)
-m = re.search(r'<script>\n\(function \(\) \{\n  var amt = .*?</script>\n', h, re.S); h = h[:m.start()] + h[m.end():]
-# footer language links point at homepages: keep; mark nothing as current
-h = h.replace(' aria-current="page"', '')
-toggle = '''<script>
+LANGS = ['sk','cs','de','pl','hu','fr','es','uk','ru']
+EN_META = {'title': 'Sophie CFO: your wealth in one place | Virtuse',
+  'description': 'Sophie CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month.',
+  'nav_desc': 'Your wealth in one place, calculated on your device', 'nav_open': 'Open Sophie', 'badge_new': 'New', 'app_lang_note': ''}
+TOGGLE = """<script>
 (function () {
   var btns = document.querySelectorAll('.sf-toggle button');
   btns.forEach(function (b) { b.addEventListener('click', function () {
@@ -33,24 +21,8 @@ toggle = '''<script>
   }); });
 })();
 </script>
-'''
-h = h.replace('<script type="importmap">', toggle + '<script type="importmap">', 1)
-# Sophie cube: hub graphite with a soft light-blue touch
-for a,b in [
-  ("color: 0x26272c, metalness: 0.9, roughness: 0.4", "color: 0x3e4c5c, metalness: 0.88, roughness: 0.38"),
-  ("color: 0x26272d, metalness: 0.75, roughness: 0.5", "color: 0x282a30, metalness: 0.75, roughness: 0.5"),
-  ("color: 0x1a1b20, roughness: 0.55", "color: 0x1b1d22, roughness: 0.55"),
-  ("new THREE.AmbientLight(0x1a1c22, 0.5)", "new THREE.AmbientLight(0x1a1c22, 0.5)"),
-  ("new THREE.DirectionalLight(0xf3f6ff, 3.2)", "new THREE.DirectionalLight(0xf3f6ff, 3.2)"),
-  ("new THREE.DirectionalLight(0xffffff, 0.48)", "new THREE.DirectionalLight(0xa9d2f0, 0.75)"),
-]:
-    assert h.count(a)==1, a
-    h=h.replace(a,b)
-a='<div class="nav-drop" id="nd-tools">'; assert h.count(a)==1
-h=h.replace(a, a+'''<a href="sophie-cfo.html" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">New</span></span><span class="nd-d">Your wealth in one place, calculated on your device</span></a>''')
-
-# pause / play for the asset-type rows
-pause = """<script>
+"""
+PAUSE = """<script>
 (function () {
   var b = document.querySelector('.sf-pause'), p = document.querySelector('.sf-pills');
   if (!b || !p) return;
@@ -62,28 +34,7 @@ pause = """<script>
 })();
 </script>
 """
-h = h.replace('<script type="importmap">', pause + '<script type="importmap">', 1)
-# footer Tools: Sophie CFO after Verdict
-a = '<h3>Tools</h3><a href="verdict.html">Verdict <span class="soon foot-badge">Free</span></a>'
-assert h.count(a)==1, 'footer tools'
-h = h.replace(a, a + '<a href="sophie-cfo.html">Sophie CFO</a>')
-# language links: English stays on this page, other languages go to their product page
-LANGS = ['sk','cs','de','pl','hu','fr','es','uk','ru']
-n0 = h.count('href="index.html" class="lang-opt'); h = h.replace('href="index.html" class="lang-opt', 'href="sophie-cfo.html" class="lang-opt')
-n1 = h.count('<a href="index.html" hreflang="en">'); h = h.replace('<a href="index.html" hreflang="en">', '<a href="sophie-cfo.html" hreflang="en">')
-assert n0 >= 1 and n1 == 1, (n0, n1)
-for l in LANGS:
-    c = h.count('href="%s/index.html"' % l)
-    assert c >= 2, (l, c)
-    h = h.replace('href="%s/index.html"' % l, 'href="%s/cfo.html"' % l)
-
-# nav button: this page's own main action (Partner Finder stays in the Tools menu)
-a = '<a class="nav-cta" href="concierge.html?utm_source=concierge&amp;utm_medium=nav">Find partners</a>'
-assert h.count(a)==1, 'nav cta'
-h = h.replace(a, '<a class="nav-cta" href="cfo/?utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">Open Sophie<span class="sf-nav-long"> CFO</span></a>')
-
-# tabs for the app screens
-tabs = """<script>
+TABS = """<script>
 (function () {
   var tabs = [].slice.call(document.querySelectorAll('.sf-app-tabs [role=tab]'));
   function pick(t, focus) {
@@ -100,7 +51,72 @@ tabs = """<script>
 })();
 </script>
 """
-h = h.replace('<script type="importmap">', tabs + '<script type="importmap">', 1)
+CUBE = [
+  ("color: 0x26272c, metalness: 0.9, roughness: 0.4", "color: 0x3e4c5c, metalness: 0.88, roughness: 0.38"),
+  ("color: 0x26272d, metalness: 0.75, roughness: 0.5", "color: 0x282a30, metalness: 0.75, roughness: 0.5"),
+  ("color: 0x1a1b20, roughness: 0.55", "color: 0x1b1d22, roughness: 0.55"),
+  ("new THREE.DirectionalLight(0xffffff, 0.48)", "new THREE.DirectionalLight(0xa9d2f0, 0.75)"),
+]
+LOCAL_PAGES = ['privacy-policy.html', 'terms-and-conditions.html', 'withdrawal.html', 'operator.html']
 
-open(site+'/sophie-cfo.html','w',encoding='utf-8').write(h)
-print(len(h))
+def esc(v): return v.replace('&', '&amp;').replace('"', '&quot;')
+
+def build(lang):
+    en = lang == 'en'
+    pre = '' if en else '../'
+    if en:
+        meta, body = EN_META, open(sp+'/body.html', encoding='utf-8').read()
+    else:
+        bp, mp = sp+'/body.%s.html' % lang, sp+'/meta.%s.json' % lang
+        if not (os.path.exists(bp) and os.path.exists(mp)): print(lang, 'skipped: no translation'); return False
+        meta, body = json.load(open(mp, encoding='utf-8')), open(bp, encoding='utf-8').read()
+    h = open(site + ('/index.html' if en else '/%s/index.html' % lang), encoding='utf-8').read()
+    T, D = esc(meta['title']), esc(meta['description'])
+    h = re.sub(r'<title>.*?</title>', lambda m: '<title>'+T+'</title>', h, 1)
+    h, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="'+D+'">\n<meta name="robots" content="noindex, follow">', h, 1); assert n == 1
+    h = re.sub(r'<meta name="robots" content="index[^"]*">\n?', '', h)
+    h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', h)
+    h, n1 = re.subn(r'<link rel="canonical" href="[^"]*">\n', '', h); h, n2 = re.subn(r'<meta property="og:url" content="[^"]*">\n', '', h); assert n1 == 1 and n2 == 1, (lang, n1, n2)
+    for k, v in (('og:title', T), ('twitter:title', T), ('og:description', D), ('twitter:description', D)):
+        h = re.sub('(' + k + r'" content=")[^"]*', lambda m: m.group(1) + v, h)
+    h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
+    assert 'application/ld+json' not in h, lang
+    # body for this language: paths, app language, Slovak screens, note about the app language
+    app_lang = 'sk' if lang == 'sk' else 'en'
+    body = body.replace('href="cfo/?', 'href="%scfo/?lang=%s&amp;' % (pre, app_lang))
+    assert 'cfo/?utm' not in body
+    if not en:
+        body = body.replace('src="img/', 'src="../img/').replace('srcset="img/', 'srcset="../img/').replace('src="logo-', 'src="../logo-')
+        for pg in LOCAL_PAGES:
+            if not os.path.exists('%s/%s/%s' % (site, lang, pg)): body = body.replace('href="%s' % pg, 'href="../%s' % pg)
+        body = body.replace('data-consultation-lang="en"', 'data-consultation-lang="%s"' % lang)
+    if lang == 'sk': body = re.sub(r'(img/sophie/app-[a-z]+)(-m)?\.webp', r'\1-sk\2.webp', body)
+    note = meta.get('app_lang_note', '')
+    assert body.count('<!--APPLANG-->') == 1, lang
+    body = body.replace('<!--APPLANG-->', (' ' + note) if note else '')
+    i = h.index('</head>'); h = h[:i] + css + h[i:]
+    a = h.index('<main class="wrap" id="top">'); b = h.index('  <footer class="footer-main">')
+    h = h[:a] + body + h[b:]
+    m = re.search(r'<script>\n\(function \(\) \{\n  var amt = .*?</script>\n', h, re.S); assert m, lang; h = h[:m.start()] + h[m.end():]
+    h = h.replace(' aria-current="page"', '')
+    h = h.replace('<script type="importmap">', TOGGLE + PAUSE + TABS + '<script type="importmap">', 1)
+    for x, y in CUBE:
+        assert h.count(x) == 1, (lang, x); h = h.replace(x, y)
+    # nav: Sophie item first in Tools; the nav button opens the app
+    a = '<div class="nav-drop" id="nd-tools">'; assert h.count(a) == 1
+    h = re.sub(r'<a href="[^"]*cfo\.html" id="navCfo">.*?</a>', '', h, flags=re.S)
+    h = h.replace(a, a + '<a href="sophie-cfo.html" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (meta['badge_new'], meta['nav_desc']))
+    h, n = re.subn(r'<a class="nav-cta" href="concierge\.html[^"]*">.*?</a>', lambda m: '<a class="nav-cta" href="%scfo/?lang=%s&amp;utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">%s<span class="sf-nav-long"> CFO</span></a>' % (pre, app_lang, meta['nav_open']), h, flags=re.S); assert n == 1, (lang, n)
+    # footer Tools: Sophie CFO after Verdict (replaces an older CFO link if the homepage has one)
+    h = re.sub(r'<a href="(?:sophie-)?cfo\.html">[^<]*CFO</a>', '', h)
+    h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="sophie-cfo.html">Sophie CFO</a>', h); assert n == 1, (lang, n)
+    # language links go to the same page in the other language
+    def lang_link(m):
+        return m.group(0).replace('index.html', 'sophie-cfo.html')
+    h, n1 = re.subn(r'<a href="[^"]*index\.html"[^>]*class="lang-opt[^>]*>', lang_link, h)
+    h, n2 = re.subn(r'<a href="[^"]*index\.html" hreflang="[a-z]{2}">', lang_link, h)
+    assert n1 >= 10 and n2 >= 9, (lang, n1, n2)
+    out = site + ('/sophie-cfo.html' if en else '/%s/sophie-cfo.html' % lang)
+    open(out, 'w', encoding='utf-8').write(h); print(lang, len(h)); return True
+
+for l in ['en'] + LANGS: build(l)
