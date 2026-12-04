@@ -1079,6 +1079,65 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 /* This product page has its own main action: the nav button is not orange here */
 .nav-cta { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
 .nav-cta:hover { border-color: rgba(255,255,255,0.32); }
+
+/* Track: sample of the app's Overview page (4 Dec) */
+.hero3 h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 1.02; letter-spacing: -0.03em; }
+.hero3 h1 .grad { display: block; }
+.sf-dash { display: block; padding: 0; overflow: hidden; }
+.sf-dash-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.sf-dash-bar b { color: var(--text); font-weight: 700; }
+.sf-dash-bar em { font-style: normal; font: 500 10px/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.sf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 16px 0; }
+.sf-stat { position: relative; overflow: hidden; background: var(--card); border-radius: 14px; padding: 18px 20px 54px; display: grid; gap: 8px; align-content: start; color: var(--c); min-width: 0; }
+.sf-stat::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, var(--c), transparent 60%); opacity: 0.08; pointer-events: none; }
+.sf-stat span { font: 500 10px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.sf-stat b { color: var(--text); font-size: clamp(20px, 2.1vw, 28px); font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sf-stat svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46px; display: block; }
+.sf-dash-cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; padding: 12px 16px 16px; align-items: stretch; }
+.sf-dash-col { display: grid; gap: 12px; min-width: 0; }
+.sf-w-h { color: var(--text); font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; }
+.sf-w-h::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--c); }
+.sf-rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.sf-rows li { position: relative; display: grid; grid-template-columns: 1fr auto 56px; gap: 12px; align-items: baseline; padding: 9px 0 11px; font-size: 14px; }
+.sf-rows li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.05); }
+.sf-rows b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sf-rows em { font-style: normal; color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.sf-rows i { position: absolute; left: 0; bottom: 0; height: 3px; min-width: 4px; border-radius: 2px; background: var(--orange); z-index: 1; }
+.sf-radar { list-style: none; margin: 10px 0 0; padding: 0; }
+.sf-radar li { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.sf-radar li:first-child { border-top: 0; }
+.sf-radar span { font: 500 10px/2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); }
+.sf-radar p { margin: 0; }
+.sf-radar small { display: block; color: var(--dim); font-size: 12.5px; margin-top: 2px; }
+.sf-radar em { font-style: normal; font: 500 9px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong, rgba(255,255,255,0.14)); border-radius: 999px; padding: 6px 9px; white-space: nowrap; }
+.sf-radar em.hot { color: var(--pink); border-color: color-mix(in srgb, var(--pink) 50%, transparent); }
+.sf-w-ask { display: flex; flex-direction: column; border: 1px solid color-mix(in srgb, var(--purple) 35%, transparent); }
+.sf-ask-box { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 14px; color: var(--dim); font-size: 14px; }
+.sf-a-note { margin-bottom: 16px; }
+.sf-ask-box i { font-style: normal; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--purple); color: #0d0902; font-weight: 700; }
+.sf-note.sf-center { text-align: center; max-width: 760px; margin-left: auto; margin-right: auto; }
+@media (max-width: 1024px) {
+  .sf-dash { grid-template-columns: none; }
+  .sf-stats { grid-template-columns: 1fr 1fr; }
+  .sf-dash-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sf-dash { padding: 0; }
+  .sf-stats { padding: 10px 10px 0; gap: 8px; }
+  .sf-stat { padding: 14px 14px 46px; }
+  .sf-dash-cols { padding: 8px 10px 10px; }
+  .sf-radar li { grid-template-columns: 1fr auto; }
+  .sf-radar li span { grid-column: 1 / -1; line-height: 1; }
+  .sf-rows li { grid-template-columns: 1fr auto 48px; gap: 8px; }
+}
+.sf-ask-like { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; }
+.sf-ask-like span { grid-column: 1 / -1; text-align: center; font-size: 12.5px; color: var(--dim); }
+.sf-ask-like i { font-style: normal; font-size: 13px; color: var(--muted); background: var(--inset); border-radius: 10px; padding: 10px 12px; }
+.sf-ask-box { margin-top: 10px; }
+@media (max-width: 640px) { .sf-ask-like { grid-template-columns: 1fr; } }
+.hero3 h1 > .w { color: var(--text); font-weight: 700; }
+.hero3 h1 .grad, .hero3 h1 .grad .w { font-weight: 700; }
+.sf-stat:not(:has(svg)) { padding-bottom: 18px; }
 </style>
 </head>
 <body>
@@ -1121,9 +1180,9 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
   <!-- 1. HERO: Sophie claims left, the hub cube right -->
   <div class="hero3 hero">
     <div>
-      <div class="eyebrow"><i></i>Sophie CFO · for long-term Bitcoin holders</div>
-      <h1>See all your wealth in one place <span class="grad">with Sophie CFO.</span> <span>Calculated on your device, from your own files.</span></h1>
-      <p class="hero-sub">Sophie CFO is a tool for long-term Bitcoin holders. Bring every account, asset and debt into one picture and get answers about your own numbers. AI answers are labelled and can contain errors.</p>
+      <div class="eyebrow"><i></i>Sophie CFO · for long-term investors and Bitcoin holders</div>
+      <h1>All your wealth. <span class="grad">One picture.</span></h1>
+      <p class="hero-sub">Sophie CFO is for investors and Bitcoin holders who think in years. She puts every account, asset and debt into one picture, calculated on your device, and answers questions about your own numbers. AI answers are labelled and can contain errors.</p>
       <div class="hero-ctas">
         <a class="btn btn-metal" href="cfo/?utm_source=sophie&amp;utm_medium=hero" data-cta="sophie_open">Get started for free <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost" href="#pricing">See pricing</a>
@@ -1251,32 +1310,48 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       </div>
     </div>
     <button type="button" class="sf-pause" aria-pressed="false" data-play="Play" data-pause="Pause">Pause</button>
-    <div class="sf-dash" aria-label="Sample Sophie CFO overview">
-      <div class="sf-w sf-w-nw">
-        <div class="sf-w-top"><span>Net worth</span><em>Sample data</em></div>
-        <div class="sf-big">€1,284,500</div>
-        <svg class="sf-spark" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 L30 54 L60 56 L90 47 L120 49 L150 38 L180 41 L210 30 L240 26 L270 18 L300 12" fill="none" stroke="#5faede" stroke-width="2"/><path d="M0 58 L30 54 L60 56 L90 47 L120 49 L150 38 L180 41 L210 30 L240 26 L270 18 L300 12 L300 70 L0 70Z" fill="rgba(95,174,222,0.08)"/></svg>
+    <div class="sf-dash" aria-label="Sample of the Overview page in Sophie CFO">
+      <div class="sf-dash-bar"><span><b>Sophie</b> CFO</span><em>Overview · sample data</em></div>
+      <div class="sf-stats">
+        <div class="sf-stat" style="--c: var(--orange)"><span>Net worth</span><b>€1,284,500</b><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6 L300 46 L0 46Z" fill="currentColor" opacity="0.12"/><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="sf-stat" style="--c: #5faede"><span>Assets (9)</span><b>€1,396,200</b><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6 L300 46 L0 46Z" fill="currentColor" opacity="0.12"/><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="sf-stat" style="--c: var(--green)"><span>Cash</span><b>€118,300</b></div>
+        <div class="sf-stat" style="--c: #818cf8"><span>Liabilities</span><b>−€111,700</b></div>
       </div>
-      <div class="sf-w sf-w-trio">
-        <div><span>Assets</span><b>€1,396,200</b></div>
-        <div><span>Cash</span><b>€118,300</b></div>
-        <div><span>Debts</span><b>€111,700</b></div>
-      </div>
-      <div class="sf-w sf-w-alloc">
-        <div class="sf-w-top"><span>Allocation</span><em>By asset class</em></div>
-        <div class="sf-bar" role="img" aria-label="Bitcoin 46 percent, real estate 31 percent, stocks and ETFs 14 percent, cash 9 percent"><i style="width:46%;background:#f7931a"></i><i style="width:31%;background:#5faede"></i><i style="width:14%;background:#8b949e"></i><i style="width:9%;background:#3fb950"></i></div>
-        <ul class="sf-legend"><li><i style="background:#f7931a"></i>Bitcoin <b>46%</b></li><li><i style="background:#5faede"></i>Real estate <b>31%</b></li><li><i style="background:#8b949e"></i>Stocks &amp; ETFs <b>14%</b></li><li><i style="background:#3fb950"></i>Cash <b>9%</b></li></ul>
-      </div>
-      <div class="sf-w sf-w-ask">
-        <div class="sf-w-top"><span>Ask Sophie</span><em>With a subscription</em></div>
-        <p class="sf-q">How much did I pay in fees on Kraken this year?</p>
-        <p class="sf-a">€214 across 37 buys, 0.41% of what you bought. Most of it came from instant buys in March.</p>
-        <p class="sf-q">Should I buy more before the end of the year?</p>
-        <p class="sf-a sf-a-decline">That is a decision about when to buy, so I cannot answer it. Your numbers show this: in 2026 you bought every month, €3,580 on average. A licensed adviser can help with timing.</p>
-        <p class="sf-a-note">AI answers are labelled and can contain errors. Sophie does not recommend what to do.</p>
+      <div class="sf-dash-cols">
+        <div class="sf-dash-col">
+          <div class="sf-w">
+            <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--orange)">Assets breakdown</span><em>Total €1,396,200</em></div>
+            <ul class="sf-rows">
+              <li><span>Bitcoin</span><b>€642,300</b><em>46.0%</em><i style="width:46%"></i></li>
+              <li><span>Real estate</span><b>€432,800</b><em>31.0%</em><i style="width:31%"></i></li>
+              <li><span>Stocks &amp; ETFs</span><b>€195,500</b><em>14.0%</em><i style="width:14%"></i></li>
+              <li><span>Cash</span><b>€118,300</b><em>8.5%</em><i style="width:8.5%"></i></li>
+              <li><span>Pension savings</span><b>€7,300</b><em>0.5%</em><i style="width:0.5%"></i></li>
+            </ul>
+          </div>
+          <div class="sf-w">
+            <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--pink)">Radar</span><em>Your own rules</em></div>
+            <ul class="sf-radar">
+              <li><span>Moves</span><p>Bitcoin moved −3.1% in a day (−€19,900).<small>Your daily-move threshold is 2.0%.</small></p><em class="hot">Notice</em></li>
+              <li><span>Share</span><p>Bitcoin is 46.0% of your assets.<small>Your rule: tell me above 50%.</small></p><em>For your information</em></li>
+              <li><span>Liabilities</span><p>Liabilities of €111,700 equal 8.0% of your assets.<small>From the liabilities you entered.</small></p><em>For your information</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sf-w sf-w-ask">
+          <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--purple)">Ask Sophie</span><em>With a subscription</em></div>
+          <p class="sf-q">How much did I pay in fees on Kraken this year?</p>
+          <p class="sf-a">€214 across 37 buys, 0.41% of what you bought. Most of it came from instant buys in March.</p>
+          <p class="sf-q">Should I buy more before the end of the year?</p>
+          <p class="sf-a sf-a-decline">That is a decision about when to buy, so I cannot answer it. Your numbers show this: in 2026 you bought every month, €3,580 on average. A licensed adviser can help with timing.</p>
+          <p class="sf-a-note">AI answers are labelled and can contain errors. Sophie does not recommend what to do.</p>
+          <div class="sf-ask-like" aria-hidden="true"><span>Ask questions like…</span><i>What is my net worth?</i><i>How are my assets split?</i><i>How much did I spend last month?</i><i>How much have I paid in fees?</i></div>
+          <div class="sf-ask-box" aria-hidden="true"><span>Ask about your numbers…</span><i>↑</i></div>
+        </div>
       </div>
     </div>
-    <p class="sf-note">Imports: Kraken, Interactive Brokers, Trading 212, XTB and bank statements in CSV. Everything else you type in. Sample figures, not a real customer.</p>
+    <p class="sf-note">Imports: Kraken, Interactive Brokers, Trading 212, XTB and bank statements in CSV. Everything else you type in. Sample figures, not a real customer. <a href="cfo/?utm_source=sophie&amp;utm_medium=track">Open the app with demo data →</a></p>
   </section>
 
   <!-- 6. PRICING -->
@@ -1338,7 +1413,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 
   <!-- 7. SUPERINTELLIGENCE BAND -->
   <section id="deserves" class="sf-cta">
-    <h2>Bring every account into one picture and ask Sophie about <span class="grad">your own numbers.</span></h2>
+    <h2>See it all. <span class="grad">Ask about your own numbers.</span></h2>
     <p>AI answers are labelled and can contain errors. Free to start, no account, no card.</p>
     <a class="btn btn-primary" href="cfo/?utm_source=sophie&amp;utm_medium=band" data-cta="sophie_open_band">Get started for free</a>
   </section>
@@ -1356,10 +1431,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       <article class="tile"><h3>AI sees rounded totals</h3><p>Your question and rounded totals.<br>No transactions, names, dates or exact amounts.</p></article>
       <article class="tile"><h3>Never sold</h3><p>No account, no profile on our server.<br>Your data is not a product.</p></article>
     </div>
-    <div class="sf-assure">
-      <b>Who runs it.</b>
-      <p>Sophie CFO is operated by Virtuse Wealth Management, a.s., in Slovakia. AI answers are written by our processor Anthropic (USA), from your question and rounded totals. Details in the <a href="privacy-policy.html#verdict-cfo">Privacy policy</a>. Sophie CFO shows facts and calculations from your own numbers and is not investment or tax advice. Found a security issue? Write to info@virtuse.com.</p>
-    </div>
+    <p class="sf-note sf-center">AI answers are written by our processor Anthropic (USA) from your question and rounded totals. Sophie CFO shows facts and calculations from your own numbers and is not investment or tax advice. <a href="privacy-policy.html#verdict-cfo">Privacy policy</a> · <a href="operator.html">Operator</a></p>
   </section>
 
   <footer class="footer-main">
