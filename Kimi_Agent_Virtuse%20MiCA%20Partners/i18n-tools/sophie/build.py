@@ -1,7 +1,7 @@
 """Builds the Sophie CFO landing page in 10 languages from the homepages.
 
 Run from the site folder:  python3 i18n-tools/sophie/build.py . i18n-tools/sophie
-English: sophie-cfo.html. Other languages: <lang>/sophie-cfo.html, from
+English: sophie-cfo.html. Other languages: <lang>/cfo.html (<lang>/sophie-cfo.html redirects there), from
 body.<lang>.html + meta.<lang>.json (a language without those files is skipped).
 """
 import re, sys, os, json
@@ -57,6 +57,18 @@ CUBE = [
   ("color: 0x1a1b20, roughness: 0.55", "color: 0x1b1d22, roughness: 0.55"),
   ("new THREE.DirectionalLight(0xffffff, 0.48)", "new THREE.DirectionalLight(0xa9d2f0, 0.75)"),
 ]
+STUB = """<!DOCTYPE html>
+<html lang="%(l)s">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<title>Sophie CFO | Virtuse</title>
+<meta http-equiv="refresh" content="0; url=/%(l)s/cfo.html">
+<script>location.replace('/%(l)s/cfo.html' + location.search + location.hash);</script>
+</head>
+<body><p><a href="/%(l)s/cfo.html">Sophie CFO</a></p></body>
+</html>
+"""
 LOCAL_PAGES = ['privacy-policy.html', 'terms-and-conditions.html', 'withdrawal.html', 'operator.html']
 
 def esc(v): return v.replace('&', '&amp;').replace('"', '&quot;')
@@ -64,6 +76,7 @@ def esc(v): return v.replace('&', '&amp;').replace('"', '&quot;')
 def build(lang):
     en = lang == 'en'
     pre = '' if en else '../'
+    own = 'sophie-cfo.html' if en else 'cfo.html'
     if en:
         meta, body = EN_META, open(sp+'/body.html', encoding='utf-8').read()
     else:
@@ -105,18 +118,22 @@ def build(lang):
     # nav: Sophie item first in Tools; the nav button opens the app
     a = '<div class="nav-drop" id="nd-tools">'; assert h.count(a) == 1
     h = re.sub(r'<a href="[^"]*cfo\.html" id="navCfo">.*?</a>', '', h, flags=re.S)
-    h = h.replace(a, a + '<a href="sophie-cfo.html" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (meta['badge_new'], meta['nav_desc']))
+    h = h.replace(a, a + '<a href="%s" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (own, meta['badge_new'], meta['nav_desc']))
     h, n = re.subn(r'<a class="nav-cta" href="concierge\.html[^"]*">.*?</a>', lambda m: '<a class="nav-cta" href="%scfo/?lang=%s&amp;utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">%s<span class="sf-nav-long"> CFO</span></a>' % (pre, app_lang, meta['nav_open']), h, flags=re.S); assert n == 1, (lang, n)
     # footer Tools: Sophie CFO after Verdict (replaces an older CFO link if the homepage has one)
     h = re.sub(r'<a href="(?:sophie-)?cfo\.html">[^<]*CFO</a>', '', h)
-    h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="sophie-cfo.html">Sophie CFO</a>', h); assert n == 1, (lang, n)
+    h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="%s">Sophie CFO</a>' % own, h); assert n == 1, (lang, n)
     # language links go to the same page in the other language
     def lang_link(m):
-        return m.group(0).replace('index.html', 'sophie-cfo.html')
+        # English lives at /sophie-cfo.html, every other language at <lang>/cfo.html
+        t = m.group(0); hl = re.search(r'hreflang="([a-z]{2})"', t).group(1)
+        return t.replace('index.html', 'sophie-cfo.html' if hl == 'en' else 'cfo.html')
     h, n1 = re.subn(r'<a href="[^"]*index\.html"[^>]*class="lang-opt[^>]*>', lang_link, h)
     h, n2 = re.subn(r'<a href="[^"]*index\.html" hreflang="[a-z]{2}">', lang_link, h)
     assert n1 >= 10 and n2 >= 9, (lang, n1, n2)
-    out = site + ('/sophie-cfo.html' if en else '/%s/sophie-cfo.html' % lang)
-    open(out, 'w', encoding='utf-8').write(h); print(lang, len(h)); return True
+    out = site + ('/sophie-cfo.html' if en else '/%s/cfo.html' % lang)
+    open(out, 'w', encoding='utf-8').write(h); print(lang, len(h))
+    if not en: open('%s/%s/sophie-cfo.html' % (site, lang), 'w', encoding='utf-8').write(STUB % {'l': lang})
+    return True
 
 for l in ['en'] + LANGS: build(l)
