@@ -425,7 +425,12 @@
     // language hub (stories/, sk/stories/, ru/stories/); article.html to its language's hub.
     ['crumbList', 'backLink', 'moreAll'].forEach(function (id) { $(id).href = ROOT + (HUB || L.listPage); });
     // Hub, legal pages and the service card point at the page language.
-    [].forEach.call(document.querySelectorAll('[data-hub]'), function (a) { a.href = ROOT + L.dir + a.getAttribute('data-hub'); });
+    [].forEach.call(document.querySelectorAll('[data-hub]'), function (a) {
+      var h = a.getAttribute('data-hub');
+      // Sophie CFO has its own page in English and Slovak only; other languages open the English one.
+      if (h.indexOf('sophie-cfo.html') === 0) { a.href = ROOT + (L.dir === 'sk/' ? 'sk/cfo.html' + h.slice(15) : h); return; }
+      a.href = ROOT + L.dir + h;
+    });
     $('ovAlt').href = ROOT + (L.concierge ? L.dir : '') + 'concierge.html?utm_source=concierge&utm_medium=article';
     applyBriefCta();
     if (window.VB_THEME_LABEL) window.VB_THEME_LABEL();
