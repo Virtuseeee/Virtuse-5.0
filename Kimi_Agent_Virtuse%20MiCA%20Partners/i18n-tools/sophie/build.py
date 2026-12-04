@@ -94,6 +94,8 @@ def build(lang):
         h = re.sub('(' + k + r'" content=")[^"]*', lambda m: m.group(1) + v, h)
     h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
     assert 'application/ld+json' not in h, lang
+    # the homepage's stage switch is not read on this page; paid plans are open
+    h, n = re.subn(r'<meta name="vb-cfo-stage" content="[^"]*">\n', '', h); assert n == 1, lang
     # body for this language: paths, app language, Slovak screens, note about the app language
     app_lang = 'sk' if lang == 'sk' else 'en'
     body = body.replace('href="cfo/?', 'href="%scfo/?lang=%s&amp;' % (pre, app_lang))
