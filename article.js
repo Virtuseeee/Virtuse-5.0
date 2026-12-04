@@ -427,7 +427,8 @@
     // Hub, legal pages and the service card point at the page language.
     [].forEach.call(document.querySelectorAll('[data-hub]'), function (a) {
       var h = a.getAttribute('data-hub');
-      a.href = ROOT + L.dir + h;
+      // Sophie CFO: English at /sophie-cfo.html, other languages at <lang>/cfo.html
+      a.href = ROOT + L.dir + (L.dir ? h.replace(/^sophie-cfo\.html/, 'cfo.html') : h);
     });
     $('ovAlt').href = ROOT + (L.concierge ? L.dir : '') + 'concierge.html?utm_source=concierge&utm_medium=article';
     applyBriefCta();
