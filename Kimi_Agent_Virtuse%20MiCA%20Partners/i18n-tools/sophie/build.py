@@ -82,5 +82,25 @@ a = '<a class="nav-cta" href="concierge.html?utm_source=concierge&amp;utm_medium
 assert h.count(a)==1, 'nav cta'
 h = h.replace(a, '<a class="nav-cta" href="cfo/?utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">Open Sophie<span class="sf-nav-long"> CFO</span></a>')
 
+# tabs for the app screens
+tabs = """<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.sf-app-tabs [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') pick(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') pick(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
+  });
+})();
+</script>
+"""
+h = h.replace('<script type="importmap">', tabs + '<script type="importmap">', 1)
+
 open(site+'/sophie-cfo.html','w',encoding='utf-8').write(h)
 print(len(h))

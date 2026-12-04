@@ -23,7 +23,6 @@
 .hero-note a { color: var(--text); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
 /* the Sophie cube is the hub graphite with a soft light-blue touch, so it does not look like the hub's graphite one; the poster image is tinted to match */
-.hero-cube-img { filter: sepia(0.2) saturate(1.4) hue-rotate(170deg) brightness(1.05); }
 
 .sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .sf-trust span { display: inline-flex; align-items: center; }
@@ -221,4 +220,24 @@
 .sf-faq details p a { color: var(--text); }
 @media (max-width: 900px) { .sf-steps { grid-template-columns: 1fr; } }
 @media (max-width: 359px) { .sf-nav-long { display: none; } }
+/* Real app screens (4 Dec, third round) */
+.sf-app-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.sf-app-tabs button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 9px 16px; font: 500 14px/1 var(--sans); cursor: pointer; }
+.sf-app-tabs button:hover { color: var(--text); }
+.sf-app-tabs button[aria-selected="true"] { background: var(--text); color: #08090a; border-color: var(--text); }
+.sf-app-frame { background: var(--inset); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.sf-app-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.sf-app-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.14); }
+.sf-app-bar span { margin-left: 10px; font: 500 11px/1 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-shot { margin: 0; }
+.sf-shot img { display: block; width: 100%; height: auto; }
+.sf-shot figcaption { padding: 14px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+.sf-plan-max .sf-price b { font-size: 34px; }
+.sf-plan-max .btn { margin-top: auto; }
+@media (max-width: 640px) {
+  .sf-app-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .sf-app-tabs button { flex: none; }
+  .sf-app-frame { max-width: 360px; margin-inline: auto; border-radius: 26px; }
+  .sf-app-bar span { display: none; }
+}
 </style>

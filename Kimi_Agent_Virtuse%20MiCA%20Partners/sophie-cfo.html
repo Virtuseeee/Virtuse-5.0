@@ -956,7 +956,6 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .hero-note a { color: var(--text); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
 /* the Sophie cube is the hub graphite with a soft light-blue touch, so it does not look like the hub's graphite one; the poster image is tinted to match */
-.hero-cube-img { filter: sepia(0.2) saturate(1.4) hue-rotate(170deg) brightness(1.05); }
 
 .sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .sf-trust span { display: inline-flex; align-items: center; }
@@ -1154,6 +1153,26 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
 .sf-faq details p a { color: var(--text); }
 @media (max-width: 900px) { .sf-steps { grid-template-columns: 1fr; } }
 @media (max-width: 359px) { .sf-nav-long { display: none; } }
+/* Real app screens (4 Dec, third round) */
+.sf-app-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.sf-app-tabs button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 9px 16px; font: 500 14px/1 var(--sans); cursor: pointer; }
+.sf-app-tabs button:hover { color: var(--text); }
+.sf-app-tabs button[aria-selected="true"] { background: var(--text); color: #08090a; border-color: var(--text); }
+.sf-app-frame { background: var(--inset); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.sf-app-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.sf-app-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.14); }
+.sf-app-bar span { margin-left: 10px; font: 500 11px/1 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-shot { margin: 0; }
+.sf-shot img { display: block; width: 100%; height: auto; }
+.sf-shot figcaption { padding: 14px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+.sf-plan-max .sf-price b { font-size: 34px; }
+.sf-plan-max .btn { margin-top: auto; }
+@media (max-width: 640px) {
+  .sf-app-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .sf-app-tabs button { flex: none; }
+  .sf-app-frame { max-width: 360px; margin-inline: auto; border-radius: 26px; }
+  .sf-app-bar span { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1206,7 +1225,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       <p class="hero-note"><span>Free to use</span><span>No card</span><span>Calculated on your device</span> <a href="#privacy">How your data is kept →</a></p>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <img class="hero-cube-img" src="img/hero-cube.webp" alt="" width="1168" height="960" decoding="async" fetchpriority="high">
+      <img class="hero-cube-img" src="img/sophie-cube.webp" alt="" width="1168" height="960" decoding="async" fetchpriority="high">
       <canvas id="cube"></canvas>
       <div class="hero-poster"><div class="cube-stage var-purpose"><div class="cube-scene"><div class="cube"><div class="cube-face front"></div><div class="cube-face back"></div><div class="cube-face right"></div><div class="cube-face left"></div><div class="cube-face top"></div><div class="cube-face bottom"></div></div></div></div></div>
     </div>
@@ -1341,47 +1360,33 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       </div>
     </div>
     <button type="button" class="sf-pause" aria-pressed="false" data-play="Play" data-pause="Pause">Pause</button>
-    <div class="sf-dash" aria-label="Sample of the Overview page in Sophie CFO">
-      <div class="sf-dash-bar"><span><b>Sophie</b> CFO</span><em>Overview · sample data</em></div>
-      <div class="sf-stats">
-        <div class="sf-stat" style="--c: var(--orange)"><span>Net worth</span><b>€1,284,500</b><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6 L300 46 L0 46Z" fill="currentColor" opacity="0.12"/><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-        <div class="sf-stat" style="--c: #5faede"><span>Assets (9)</span><b>€1,396,200</b><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6 L300 46 L0 46Z" fill="currentColor" opacity="0.12"/><path d="M0 40 L20 38 L40 39 L60 34 L80 35 L100 30 L120 31 L140 25 L160 27 L180 20 L200 22 L220 15 L240 17 L260 10 L280 12 L300 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-        <div class="sf-stat" style="--c: var(--green)"><span>Cash</span><b>€118,300</b></div>
-        <div class="sf-stat" style="--c: #818cf8"><span>Liabilities</span><b>−€111,700</b></div>
-      </div>
-      <div class="sf-dash-cols">
-        <div class="sf-dash-col">
-          <div class="sf-w">
-            <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--orange)">Assets breakdown</span><em>Total €1,396,200</em></div>
-            <ul class="sf-rows">
-              <li><span>Bitcoin</span><b>€642,300</b><em>46.0%</em><i style="width:46%"></i></li>
-              <li><span>Real estate</span><b>€432,800</b><em>31.0%</em><i style="width:31%"></i></li>
-              <li><span>Stocks &amp; ETFs</span><b>€195,500</b><em>14.0%</em><i style="width:14%"></i></li>
-              <li><span>Cash</span><b>€118,300</b><em>8.5%</em><i style="width:8.5%"></i></li>
-              <li><span>Pension savings</span><b>€7,300</b><em>0.5%</em><i style="width:0.5%"></i></li>
-            </ul>
-          </div>
-          <div class="sf-w">
-            <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--pink)">Radar</span><em>Your own rules</em></div>
-            <ul class="sf-radar">
-              <li><span>Moves</span><p>Bitcoin moved −3.1% in a day (−€19,900).<small>Your daily-move threshold is 2.0%.</small></p><em class="hot">Notice</em></li>
-              <li><span>Share</span><p>Bitcoin is 46.0% of your assets.<small>Your rule: tell me above 50%.</small></p><em>For your information</em></li>
-              <li><span>Liabilities</span><p>Liabilities of €111,700 equal 8.0% of your assets.<small>From the liabilities you entered.</small></p><em>For your information</em></li>
-            </ul>
-          </div>
-        </div>
-        <div class="sf-w sf-w-ask">
-          <div class="sf-w-top"><span class="sf-w-h" style="--c: var(--purple)">Ask Sophie</span><em>With a subscription</em></div>
-          <p class="sf-q">How much did I pay in fees on Kraken this year?</p>
-          <p class="sf-a">€214 across 37 buys, 0.41% of what you bought. Most of it came from instant buys in March.</p>
-          <p class="sf-q">Should I buy more before the end of the year?</p>
-          <p class="sf-a sf-a-decline">That is a decision about when to buy, so I cannot answer it. Your numbers show this: in 2026 you bought every month, €3,580 on average. A licensed adviser can help with timing.</p>
-          <p class="sf-a-note">AI answers are labelled and can contain errors. Sophie does not recommend what to do.</p>
-          <div class="sf-ask-like" aria-hidden="true"><span>Ask questions like…</span><i>What is my net worth?</i><i>How are my assets split?</i><i>How much did I spend last month?</i><i>How much have I paid in fees?</i></div>
-          <div class="sf-ask-box" aria-hidden="true"><span>Ask about your numbers…</span><i>↑</i></div>
-        </div>
+    <div class="sf-app">
+      <div class="sf-app-tabs" role="tablist" aria-label="Pages of the app"><button type="button" role="tab" id="sf-tab-portfolio" aria-controls="sf-shot-portfolio" aria-selected="true">Portfolio</button><button type="button" role="tab" id="sf-tab-ask" aria-controls="sf-shot-ask" aria-selected="false" tabindex="-1">Ask Sophie</button><button type="button" role="tab" id="sf-tab-transactions" aria-controls="sf-shot-transactions" aria-selected="false" tabindex="-1">Transactions</button><button type="button" role="tab" id="sf-tab-goals" aria-controls="sf-shot-goals" aria-selected="false" tabindex="-1">Goals</button><button type="button" role="tab" id="sf-tab-radar" aria-controls="sf-shot-radar" aria-selected="false" tabindex="-1">Radar</button></div>
+      <div class="sf-app-frame">
+        <div class="sf-app-bar" aria-hidden="true"><i></i><i></i><i></i><span>virtuse.com/cfo · demo data: Anna is not a real person</span></div>
+        <figure class="sf-shot" id="sf-shot-portfolio" role="tabpanel" aria-labelledby="sf-tab-portfolio">
+          <picture><source media="(max-width: 640px)" srcset="img/sophie/app-portfolio-m.webp" width="780" height="1300"><img src="img/sophie/app-portfolio.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, Portfolio page with demo data"></picture>
+          <figcaption>Everything you own at today’s prices: net worth, assets and liabilities, split by class.</figcaption>
+        </figure>
+        <figure class="sf-shot" id="sf-shot-ask" role="tabpanel" aria-labelledby="sf-tab-ask" hidden>
+          <picture><source media="(max-width: 640px)" srcset="img/sophie/app-ask-m.webp" width="780" height="1300"><img src="img/sophie/app-ask.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, Ask Sophie page with demo data"></picture>
+          <figcaption>Answers from your own numbers, with sources. Questions about buying, selling or timing are declined, as shown.</figcaption>
+        </figure>
+        <figure class="sf-shot" id="sf-shot-transactions" role="tabpanel" aria-labelledby="sf-tab-transactions" hidden>
+          <picture><source media="(max-width: 640px)" srcset="img/sophie/app-transactions-m.webp" width="780" height="1300"><img src="img/sophie/app-transactions.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, Transactions page with demo data"></picture>
+          <figcaption>Income, spending and the difference by month, from your bank statements.</figcaption>
+        </figure>
+        <figure class="sf-shot" id="sf-shot-goals" role="tabpanel" aria-labelledby="sf-tab-goals" hidden>
+          <picture><source media="(max-width: 640px)" srcset="img/sophie/app-goals-m.webp" width="780" height="1300"><img src="img/sophie/app-goals.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, Goals page with demo data"></picture>
+          <figcaption>Goals you set, measured on your own numbers.</figcaption>
+        </figure>
+        <figure class="sf-shot" id="sf-shot-radar" role="tabpanel" aria-labelledby="sf-tab-radar" hidden>
+          <picture><source media="(max-width: 640px)" srcset="img/sophie/app-radar-m.webp" width="780" height="1300"><img src="img/sophie/app-radar.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, Radar page with demo data"></picture>
+          <figcaption>Rules you set: a move, a share of your assets, fees or cash. Radar checks them each time you open the app.</figcaption>
+        </figure>
       </div>
     </div>
+    <p class="sf-note sf-center">Real screens from the app, with its demo profile. AI answers are labelled and can contain errors. Sophie does not recommend what to do.</p>
     <p class="sf-note">Imports: Kraken, Interactive Brokers, Trading 212, XTB and bank statements in CSV. Everything else you type in. Sample figures, not a real customer. <a href="cfo/?utm_source=sophie&amp;utm_medium=track">Open the app with demo data →</a></p>
   </section>
 
@@ -1442,15 +1447,8 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
       <article class="plan sf-plan-max">
         <span class="sf-kicker">Max</span>
         <h3>Sophie CFO Max</h3>
-        <div class="sf-price"><b>€100</b><span>/ month</span></div>
-        <p class="sf-plan-sub" data-month="For power users running serious workflows. Billed monthly, cancel anytime." data-year="Billed monthly only: there is no yearly Max plan. Cancel anytime.">For power users running serious workflows. Billed monthly, cancel anytime.</p>
-        <ul>
-          <li>Everything in Pro</li>
-          <li>10× the monthly usage of Pro across Ask Sophie and Research</li>
-          <li>Personal Sophie setup with our founder, Ras Vasilisin</li>
-          <li>Early access to new features</li>
-          <li>Priority support</li>
-        </ul>
+        <div class="sf-price"><b>On request</b></div>
+        <p class="sf-plan-sub">For larger or more complex wealth. Everything in Pro, set up with you personally. We agree the scope and the price before you pay anything.</p>
         <button type="button" class="btn btn-ghost" data-consultation-trigger data-consultation-lang="en" data-cta="sophie_max">Request a Max setup</button>
       </article>
     </div>
@@ -1522,6 +1520,22 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     var on = p.classList.toggle('is-paused');
     b.setAttribute('aria-pressed', String(on));
     b.textContent = on ? b.dataset.play : b.dataset.pause;
+  });
+})();
+</script>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.sf-app-tabs [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') pick(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') pick(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
   });
 })();
 </script>
