@@ -62,7 +62,8 @@ const pageFromHash = (): Page => {
 }
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('sk')
+  // The landing pages open the app with ?lang=en or ?lang=sk; without it the app starts in Slovak as before.
+  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'sk'))
   const a = app(lang)
   const [page, setPageState] = useState<Page>(pageFromHash)
   const [menuOpen, setMenuOpen] = useState(false)
