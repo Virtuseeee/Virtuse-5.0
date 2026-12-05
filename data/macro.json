@@ -1,21 +1,13 @@
 {
- "generated": "2026-12-05T03:45:17.579Z",
+ "generated": "2026-12-05T19:41:53.946Z",
  "quotes": {
   "gold": {
-   "value": 3820.1,
+   "value": 3783.3,
    "prev": 3770.9,
-   "change_pct": 1.3,
+   "change_pct": 0.33,
    "date": "2026-12-04",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "spx": {
-   "value": 7297.07,
-   "prev": 7405.98,
-   "change_pct": -1.47,
-   "date": "2026-12-04",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
   "eurusd": {
    "value": 1.0813,
@@ -26,12 +18,20 @@
    "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "brent": {
-   "value": 91.44,
+   "value": 91.63,
    "prev": 92.94,
-   "change_pct": -1.61,
+   "change_pct": -1.41,
    "date": "2026-12-04",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+  },
+  "spx": {
+   "value": 7297.07,
+   "prev": 7405.98,
+   "change_pct": -1.47,
+   "date": "2026-12-04",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
   "us10y": {
    "value": 5.022,
@@ -56,20 +56,20 @@
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
   },
-  "sk": {
-   "value": 2.2,
-   "month": "2026-11",
-   "flash": true,
-   "status_flag": "e",
-   "source": "Eurostat, HICP SK",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
-  },
   "ea": {
    "value": 3.7,
    "month": "2026-11",
    "flash": true,
    "status_flag": "e",
    "source": "Eurostat, HICP euro area",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "sk": {
+   "value": 2.2,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
+   "source": "Eurostat, HICP SK",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
