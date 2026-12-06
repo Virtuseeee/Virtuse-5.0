@@ -10826,7 +10826,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10866,7 +10866,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10903,6 +10903,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/page/9/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/page/10/</loc>
+    <lastmod>2020-06-15</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/ru/stories/</loc>
@@ -11104,6 +11108,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/binance-prisla-o-63-mld-bitcoin-vydrzal/</loc>
     <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-44500-po-rekordnej-kapitulacii/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-a-zlato-proti-krize/</loc>
@@ -11423,6 +11431,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/</loc>
     <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/americas-poorest-state-is-now-richer-than-france/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/americas-poorest-state-is-now-richer-than-france/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/kym-sa-hadate-o-ficovi-a-simeckovi-vo-frankfurte-vam-potichu-zatvaraju-financnu-pascu/</loc>
@@ -11931,6 +11942,13 @@
     <lastmod>2022-03-16</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/stories/americas-poorest-state-is-now-richer-than-france/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/americas-poorest-state-is-now-richer-than-france/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/kym-amerika-inovuje-europa-reguluje-ucet-platime-vsetci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/americas-poorest-state-is-now-richer-than-france/"/>
+  </url>
+  <url>
     <loc>https://virtuse.com/stories/are-bitcoin-sellers-exhausted/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -11969,6 +11987,10 @@
   <url>
     <loc>https://virtuse.com/stories/binance-heist-who-pulled-it-off/</loc>
     <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-and-gold-are-outperforming/</loc>
