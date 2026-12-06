@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T19:41:53.946Z",
+ "generated": "2026-12-06T19:42:03.895Z",
  "quotes": {
   "gold": {
    "value": 3783.3,
@@ -8,14 +8,6 @@
    "date": "2026-12-04",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "eurusd": {
-   "value": 1.0813,
-   "prev": 1.0844,
-   "change_pct": -0.29,
-   "date": "2026-12-04",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "brent": {
    "value": 91.63,
@@ -32,6 +24,14 @@
    "date": "2026-12-04",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
+  },
+  "eurusd": {
+   "value": 1.0824,
+   "prev": 1.0813,
+   "change_pct": 0.1,
+   "date": "2026-12-06",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "us10y": {
    "value": 5.022,
@@ -94,9 +94,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 96,
+    "prob": 97,
     "meeting": "2026-12-09",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-06",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -121,9 +121,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 79,
+    "prob": 80,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-06",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
@@ -148,9 +148,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 97,
+    "prob": 98,
     "meeting": "2026-12-18",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-06",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
@@ -159,7 +159,7 @@
    "rate": "2.50%",
    "low": 2.5,
    "high": 2.5,
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -177,7 +177,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 97,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-06",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
