@@ -1427,8 +1427,8 @@
       hero = [TOPIC].concat(items.filter(function (x) { return x.slug !== TOPIC.slug; }));
       hero.sort(function (a, b) { return dateMs(b.date) - dateMs(a.date); });
     }
-    /* One-off pin (Ras, 6 Dec 2026): this story leads the hero even when a newer story exists.
-       It falls away on its own when the story leaves the hero items (the topic's 48 h end). */
+    /* One-off pin (Ras, 7 Dec 2026, was the 44,500 story): this story leads the hero even when a newer item exists.
+       Remove it (or repoint it) when the next story should lead. */
     var pin = HERO_PIN && HERO_PIN[LANG];
     for (var k = 1; pin && k < hero.length; k++) {
       if (hero[k] && hero[k].slug === pin) { hero.unshift(hero.splice(k, 1)[0]); break; }
@@ -1455,7 +1455,7 @@
      from the day before is labelled with its date and a note that today's topic is on its way. The
      post before it is linked underneath. */
   var TOPIC = null, TOPIC_POSTS = null, lastMag = null;
-  var HERO_PIN = { en: 'bitcoin-44500-after-record-capitulation' };
+  var HERO_PIN = { en: 'five-charts-say-this-looks-like-every-bitcoin-bottom', sk: 'pat-grafov-toto-vyzera-ako-kazde-dno' };
   var TOPIC_SLUG = LANG === 'sk' ? 'tema-dna' : 'topic-of-the-day';
   function dayKey(ms) { return new Date(ms).toLocaleDateString('en-CA', { timeZone: DESK_TZ }); }
   function gmtMs(p) { return Date.parse(String((p && (p.date_gmt || p.date)) || '') + (p && p.date_gmt && !/Z$/.test(p.date_gmt) ? 'Z' : '')); }
