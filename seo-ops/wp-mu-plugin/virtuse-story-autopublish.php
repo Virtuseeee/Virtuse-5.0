@@ -208,6 +208,8 @@ function vb_autostory_render( $post, $lang, $folder, $root ) {
 		}
 	}
 
+	$body_slot = '<!-- vb-autostory-body-' . md5( uniqid( (string) $post->ID, true ) ) . ' -->';
+
 	$steps = array(
 		array( '/data-slug="[^"]*"/', 'data-slug="' . $e( $post->post_name ) . '"' ),
 		array( '/data-story="[^"]*"/', 'data-story="' . $e( $folder ) . '"' ),
@@ -256,10 +258,13 @@ function vb_autostory_render( $post, $lang, $folder, $root ) {
 				. ( '' !== $img['srcset'] ? ' srcset="' . $e( $img['srcset'] ) . '" sizes="(max-width: 712px) calc(100vw - 32px), 680px"' : '' )
 				. ' alt="' . $e( $img['alt'] ) . '" width="' . $img['w'] . '" height="' . $img['h'] . '" fetchpriority="high">',
 		),
+		// The body goes in as a placeholder and is filled in last, so the
+		// template checks below look only at what this plugin rewrote: the
+		// story's own text may link to any story, the template's included.
 		array(
 			'/(<div class="story-body" id="articleBody")[^>]*>.*?(<\/div>\s*<!-- STORIES-RELATED:START -->)/s',
-			function ( $m ) use ( $content, $mod_wp, $e ) {
-				return $m[1] . ' data-modified="' . $e( $mod_wp ) . "\">\n" . wp_kses_post( $content ) . "\n" . $m[2];
+			function ( $m ) use ( $body_slot, $mod_wp, $e ) {
+				return $m[1] . ' data-modified="' . $e( $mod_wp ) . "\">\n" . $body_slot . "\n" . $m[2];
 			},
 		),
 	);
@@ -320,10 +325,15 @@ function vb_autostory_render( $post, $lang, $folder, $root ) {
 	$prefix = ( 'en' === $lang ) ? '' : $lang . '-';
 	$html   = str_replace( 'utm_source=' . $prefix . $old_key . '&', 'utm_source=' . $prefix . $new_key . '&', $html );
 
-	// Nothing from the template story may survive.
+	// Nothing from the template story may survive (the body is not in yet).
 	if ( false !== strpos( $html, $old_folder ) ) {
 		return new WP_Error( 'vb_template', 'Template story path still present (' . $old_folder . ')' );
 	}
+	$parts = explode( $body_slot, $html );
+	if ( 2 !== count( $parts ) ) {
+		return new WP_Error( 'vb_template', 'Story body placeholder lost in ' . $template );
+	}
+	$html = $parts[0] . wp_kses_post( $content ) . $parts[1];
 	return preg_replace( '/^<!DOCTYPE html>/i', "<!DOCTYPE html>\n" . VB_AUTOSTORY_MARK, $html, 1 );
 }
 
