@@ -23,6 +23,11 @@ RewriteRule ^(.*)$ https://virtuse.com/$1 [R=301,L]
 RewriteRule ^brief/?$ https://virtuse.com/brief.html [R=301,L]
 RewriteRule ^sk/brief/?$ https://virtuse.com/sk/brief.html [R=301,L]
 
+# Extensionless tool URLs (keyword map, 2026-12-07): these returned 404.
+RewriteRule ^fear-greed/?$ https://virtuse.com/fear-greed.html [R=301,L]
+RewriteRule ^ma-200w/?$ https://virtuse.com/ma-200w.html [R=301,L]
+RewriteRule ^retirement-calculator/?$ https://virtuse.com/retirement-calculator.html [R=301,L]
+
 # /sk/news.html is the Slovak Brief since 2026-11-11 (no redirect).
 
 # Brief articles. The static page /stories/<slug>/ (sk/stories/) is the canonical copy.
