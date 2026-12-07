@@ -10844,7 +10844,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10884,7 +10884,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -11197,6 +11197,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-just-bottomed/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-prave-nasiel-dno/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-just-bottomed/"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/</loc>
@@ -12106,6 +12110,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-reclaimed-80000-after-the-fed-hike/</loc>

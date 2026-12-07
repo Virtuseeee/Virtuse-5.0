@@ -57,6 +57,7 @@
 -mkdir public_html/stories/bitcoin-patience-is-a-virtue
 -mkdir public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m
 -mkdir public_html/stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency
+-mkdir public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears
 -mkdir public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike
 -mkdir public_html/stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole
 -mkdir public_html/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver
@@ -273,6 +274,7 @@
 -mkdir public_html/sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000
 -mkdir public_html/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa
 -mkdir public_html/sk/stories/bitcoin-prave-nasiel-dno
+-mkdir public_html/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov
 -mkdir public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate
 -mkdir public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2
 -mkdir public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu
@@ -517,6 +519,7 @@ put sk/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html publ
 put sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000/index.html public_html/sk/stories/bitcoin-po-zvyseni-sadzieb-fedu-znova-nad-80000/index.html
 put sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/index.html public_html/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/index.html
 put sk/stories/bitcoin-prave-nasiel-dno/index.html public_html/sk/stories/bitcoin-prave-nasiel-dno/index.html
+put sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/index.html public_html/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/index.html
 put sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html public_html/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/index.html
 put sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html public_html/sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index.html
 put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html
@@ -751,6 +754,7 @@ put stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html public_
 put stories/bitcoin-patience-is-a-virtue/index.html public_html/stories/bitcoin-patience-is-a-virtue/index.html
 put stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/index.html public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/index.html
 put stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency/index.html public_html/stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency/index.html
+put stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html
 put stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html
 put stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole/index.html public_html/stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole/index.html
 put stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/index.html public_html/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/index.html
