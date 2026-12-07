@@ -16,11 +16,18 @@ PARTNERS = [
     dict(id='powermining', name='Power Mining', logo='logo-powermining.png', cls='clear', kind='home', url='https://shop.powermining.io/?ref=Virtuse'),
     dict(id='solosatoshi', name='Solo Satoshi', logo='logo-solosatoshi.png', cls='', kind='home', url='https://www.solosatoshi.com/aff/8822/'),
 ]
-# The live title is the page's promise (no data centre of your own). A rebuild
-# that still has the previous title in <head> is moved forward; a head that
-# already has EN_TITLE_NEW is left as it is.
-EN_TITLE_OLD = 'Bitcoin Mining Hosting &amp; Hardware Partners | Virtuse'
-EN_TITLE_NEW = 'Mine Bitcoin Without Your Own Data Centre | Virtuse'
+# EN head (title, description, og/twitter copies). The head is taken from the
+# live page; a head that still has an earlier version is moved forward.
+# 2026-12-07 (keyword map from GSC, handover approved by Ras): 62 "hosting"
+# queries, 709 impressions at about position 46, so the title says "hosting".
+EN_HEAD_OLD = [
+    ('Bitcoin Mining Hosting &amp; Hardware Partners | Virtuse', None),
+    ('Mine Bitcoin Without Your Own Data Centre | Virtuse',
+     'Mine Bitcoin without a data centre. Compare OneMiners hosting from $0.043/kWh, Abundant Mines, and Bitaxe hardware from Power Mining and Solo Satoshi.'),
+]
+EN_TITLE_NEW = 'Bitcoin Mining Hosting: Compare Hosts and Hardware | Virtuse'
+EN_DESC_NEW = ('Bitcoin mining hosting compared: OneMiners hosting from $0.043/kWh, Abundant Mines, '
+               'and Bitaxe home hardware from Power Mining and Solo Satoshi.')
 
 
 def build(L):
@@ -29,8 +36,11 @@ def build(L):
     page_path, home_path, root = C.paths(L, 'mining.html')
     old, home = open(page_path).read(), open(home_path).read()
     head = C.head(L, old, home, root)
-    if L == 'en':  # only one partner publishes a price; the title no longer leads with it
-        head = head.replace(EN_TITLE_OLD, EN_TITLE_NEW)
+    if L == 'en':  # only one partner publishes a price; the title does not lead with it
+        for title, desc in EN_HEAD_OLD:
+            head = head.replace(title, EN_TITLE_NEW)
+            if desc:
+                head = head.replace(desc, EN_DESC_NEW)
     nav, foot = C.chrome(home, 'mining.html')
     suffix = (' (%s)' % C.B.IN_EN[L]) if L in C.B.IN_EN else ''
     tax = '/bitcoin-tax/' if L == 'en' else '/%s/%s/' % (L, C.B.GUIDES[L][0])

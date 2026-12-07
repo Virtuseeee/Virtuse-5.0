@@ -46,6 +46,10 @@ Bitcoin kaufen in Österreich (DE): https://virtuse.com/de/bitcoin-kaufen/oester
 - Tax category: https://virtuse.com/tax.html
 - Stacking (live): https://virtuse.com/stacking.html
 - Loan copilot (live): https://virtuse.com/loan.html
+- Virtuse Brief (weekly Bitcoin newsletter, every Monday): https://virtuse.com/brief.html (EN), https://virtuse.com/sk/brief.html (SK)
+- Bitcoin 200-week moving average (chart since 2011, updated daily): https://virtuse.com/ma-200w.html
+- Bitcoin Fear and Greed Index (daily sentiment reading from Alternative.me, 0 to 100): https://virtuse.com/fear-greed.html
+- Bitcoin retirement calculator (in euros, runs in the browser): https://virtuse.com/retirement-calculator.html
 
 ## Bitcoin glossary (EN/SK)
 

@@ -34,7 +34,7 @@
   "rs5_t": "Know the tax in your country",
   "rs5_p": "Selling Bitcoin is taxed differently across Europe: Germany exempts coins held for more than a year, Slovakia taxes every sale. Read <a href=\"{href_tax_home}\">the Bitcoin tax guides</a> before you plan your withdrawals.",
   "q_much": "How much Bitcoin do I need to retire?",
-  "a_much": "It depends on your yearly spending, how long the money has to last and how fast Bitcoin grows. Retiring today at {age} and spending {s30} a year until {life}, this calculator gives about {n30_c} in the conservative scenario ({r_c} a year), {n30_b} in the base scenario ({r_b}) and {n30_o} in the optimistic one ({r_o}), with Bitcoin at {price} on {date}. Enter your own numbers above.",
+  "a_much": "It depends on your yearly spending, how long the money has to last and how fast Bitcoin grows. Retiring today at {age} and spending {s30} a year until {life}, this calculator gives about {n30_c} (conservative, {r_c} a year), {n30_b} (base, {r_b}) or {n30_o} (optimistic, {r_o}), with Bitcoin at {price} on {date}. Enter your numbers above.",
   "q_many": "How many Bitcoin do I need to retire?",
   "a_many": "For spending of {s50} a year from age {age} to {life}, the calculator gives about {n50_b} in the base scenario and {n50_c} in the conservative one. At {s20} a year it is {n20_b} and {n20_c}; at {s80} a year, {n80_b} and {n80_c}. These are hypothetical scenarios with Bitcoin at {price} on {date}, not forecasts. Retiring later lowers the number, because the stack can grow first.",
   "q_one": "Is 1 BTC enough to retire?",

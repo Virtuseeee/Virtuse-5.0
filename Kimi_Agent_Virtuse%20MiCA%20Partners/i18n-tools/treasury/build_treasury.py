@@ -58,6 +58,16 @@ def build(L):
   </div>'''.format(a=t('trust_1'), b=t('trust_2'), c=t('trust_3'), logos=logos)
 
     principles = ''.join('<li>%s<span>%s</span></li>' % (CHECK, t('pr_%d' % n)) for n in range(1, 4))
+    # Answer to "what is a Bitcoin treasury company?" (keyword map, 7 Dec 2026). Only in
+    # languages whose JSON has the keys; the answer stays at 60 words or fewer.
+    what = ''
+    if 'what_h2' in T:
+        what = ('''
+  <!-- 1b. WHAT IS A BITCOIN TREASURY COMPANY -->
+  <section id="what">
+    <div class="sec-head one"><div class="sec-copy"><h2>{h}</h2><p>{a}</p><p>{m}</p></div></div>
+  </section>
+'''.format(h=t('what_h2'), a=t('what_a'), m=t('what_more')))
     why = '''<ul class="tp-principles">{principles}</ul>
     <div class="why-grid">
       <a class="pcard2 indigo why-card why-art" href="{art}">
@@ -139,7 +149,7 @@ def build(L):
     <a class="tlink tp-details" href="#partners">{cta_details} <span aria-hidden="true">↓</span></a>
   </div>
   {trust}
-
+{what}
   <!-- 2. WHY COMPANIES HOLD BITCOIN -->
   <section id="why">
     <div class="sec-head one"><div class="sec-copy"><h2>{wh2a} <span>{wh2b}</span></h2></div></div>
@@ -183,7 +193,7 @@ def build(L):
 '''.format(nav=nav, eyebrow=t('eyebrow'), h1=t('h1'), h1g=t('h1_grey'), lead=t('lead'), panel=panel,
            call_btn=call(t('cta_call'), 'hp-cta'), cta_details=t('cta_details'),
            suffix_line=('\n    <p class="tp-call-lang">%s</p>' % suffix.strip()) if suffix else '',
-           trust=trust, wh2a=t('w_h2_a'), wh2b=t('w_h2_b'), why=why, hh2a=t('h_h2_a'), hh2b=t('h_h2_b'), steps=steps,
+           trust=trust, what=what, wh2a=t('w_h2_a'), wh2b=t('w_h2_b'), why=why, hh2a=t('h_h2_a'), hh2b=t('h_h2_b'), steps=steps,
            oh2a=t('who_h2_a'), oh2b=t('who_h2_b'), who=who, ph2a=t('p_h2_a'), ph2b=t('p_h2_b'), cards='\n'.join(cards),
            qh2a=t('q_h2_a'), qh2b=t('q_h2_b'), faq=faq, brief=C.brief(L, t, root, 'treasury_brief'), foot=foot)
     out = C.fix_links(L, head + body + C.scripts(root))

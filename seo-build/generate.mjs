@@ -5208,6 +5208,10 @@ ${Object.values(BUY_COUNTRY).map((pg) => `${pg.h1} (${pg.lang.toUpperCase()}): $
 - Tax category: ${ORIGIN}/tax.html
 - Stacking (live): ${ORIGIN}/stacking.html
 - Loan copilot (live): ${ORIGIN}/loan.html
+- Virtuse Brief (weekly Bitcoin newsletter, every Monday): ${ORIGIN}/brief.html (EN), ${ORIGIN}/sk/brief.html (SK)
+- Bitcoin 200-week moving average (chart since 2011, updated daily): ${ORIGIN}/ma-200w.html
+- Bitcoin Fear and Greed Index (daily sentiment reading from Alternative.me, 0 to 100): ${ORIGIN}/fear-greed.html
+- Bitcoin retirement calculator (in euros, runs in the browser): ${ORIGIN}/retirement-calculator.html
 
 ## Bitcoin glossary (EN/SK)
 
