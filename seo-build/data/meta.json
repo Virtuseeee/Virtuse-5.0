@@ -563,13 +563,17 @@
       "gainTax": "12 % zo ziskov z kryptomien (od roku 2024)",
       "exemption": "Bez dane po 2 rokoch držby",
       "filing": "Formulár JOPPD do konca februára (nie ročné priznanie)",
-      "note": "JOPPD podajte aj pri oslobodených predajoch. Straty sa započítavajú len v rámci toho istého roka."
+      "note": "JOPPD podajte aj pri oslobodených predajoch. Straty sa započítavajú len v rámci toho istého roka.",
+      "titleHook": "12 % a 2 roky",
+      "seoDescription": "Ako sa zdaňuje Bitcoin v Chorvátsku v roku 2026: 12 % zo ziskov, bez dane po 2 rokoch držby, formulár JOPPD do konca februára. Nejde o daňové poradenstvo."
     },
     "ro": {
       "gainTax": "16 % daň z príjmov zo ziskov z kryptomien (do roku 2025: 10 %)",
       "exemption": "Bez oslobodenia podľa doby držby",
       "filing": "Ročné priznanie (príjem z iných zdrojov)",
-      "note": "Sadzba pre zisky od roku 2026 stúpla z 10 % na 16 %. Zisky pod 200 lei za transakciu sú oslobodené do 600 lei ročne."
+      "note": "Sadzba pre zisky od roku 2026 stúpla z 10 % na 16 %. Zisky pod 200 lei za transakciu sú oslobodené do 600 lei ročne.",
+      "titleHook": "sadzba 16 %",
+      "seoDescription": "Ako sa zdaňuje Bitcoin v Rumunsku v roku 2026: 16 % daň zo ziskov (predtým 10 %), bez oslobodenia podľa doby držby. Nejde o daňové poradenstvo."
     },
     "bg": {
       "gainTax": "10 % jednotná daň zo ziskov",
