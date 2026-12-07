@@ -18,6 +18,11 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://virtuse.com/$1 [R=301,L]
 
+# Brief signup landing (2026-12-07): short links for X, Facebook and bios.
+# /brief -> /brief.html, /sk/brief -> /sk/brief.html; the query string (utm_*) is kept.
+RewriteRule ^brief/?$ https://virtuse.com/brief.html [R=301,L]
+RewriteRule ^sk/brief/?$ https://virtuse.com/sk/brief.html [R=301,L]
+
 # /sk/news.html is the Slovak Brief since 2026-11-11 (no redirect).
 
 # Brief articles. The static page /stories/<slug>/ (sk/stories/) is the canonical copy.
