@@ -1,7 +1,7 @@
 // Brief referral program: the use cases. See domain.js for the rules, store.js for the keys.
 //
 //   createReferrals(...).linkFor(email, lang)   personal invite URL (welcome email, invite page)
-//   createReferrals(...).credit(email, ref)     a brand-new Brief contact signed up with a code
+//   createReferrals(...).credit(email, ref, now) a brand-new Brief contact signed up with a code
 //   createReferrals(...).forget(email)          the referrer left the Brief
 //   sendInvite                                  POST /subscribe { ..., invite: true }
 //   runReferrals                                daily cron: confirm after 7 days, hand out rewards
@@ -37,13 +37,14 @@ export function createReferrals({ env, resend }) {
     linkFor,
 
     // Returns true when the sign-up was recorded as a pending referral.
-    async credit(email, ref) {
+    // now: the request clock (ctx.now), so the 7-day hold is measured on the same clock as the cron.
+    async credit(email, ref, now = Date.now()) {
       if (typeof ref !== 'string' || !REFERRAL_CODE_RE.test(ref)) return false;
       const rec = await store.get(ref);
       if (!rec) return false; // unknown code
       if (lower(rec.email) === lower(email)) return false; // own link
       if (await store.referredBy(email)) return false; // counted before
-      rec.pending.push({ email, at: Date.now() });
+      rec.pending.push({ email, at: now });
       await store.put(ref, rec);
       await store.markReferred(email, ref);
       await store.addToIndex(ref);

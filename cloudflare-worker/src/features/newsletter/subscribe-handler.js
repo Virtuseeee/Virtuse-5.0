@@ -11,7 +11,7 @@ import { json } from '../../http/responses.js';
 import { welcomeLang } from './welcome.js';
 import { sendInvite } from '../referral/handler.js';
 
-export async function handleSubscribe({ request, env, origin, services }) {
+export async function handleSubscribe({ request, env, origin, now, services }) {
   const body = await readJson(request, SIGNUP_MAX_BYTES);
   if (body.tooLarge) return json(413, { error: 'Request too large.' }, origin);
   if (!body.ok) return json(400, { error: 'Invalid JSON body' }, origin);
@@ -43,7 +43,7 @@ export async function handleSubscribe({ request, env, origin, services }) {
   try {
     const result = await services.brief.join(email, lang);
     if (ref !== undefined && result?.created) {
-      try { await services.referrals.credit(email, ref); } catch (e) { console.error(e); }
+      try { await services.referrals.credit(email, ref, now); } catch (e) { console.error(e); }
     }
     return json(200, { ok: true }, origin);
   } catch (e) {
