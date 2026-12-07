@@ -1,45 +1,45 @@
 {
- "generated": "2026-12-06T19:42:03.895Z",
+ "generated": "2026-12-07T22:47:41.182Z",
  "quotes": {
-  "gold": {
-   "value": 3783.3,
-   "prev": 3770.9,
-   "change_pct": 0.33,
-   "date": "2026-12-04",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
   "brent": {
-   "value": 91.63,
-   "prev": 92.94,
-   "change_pct": -1.41,
-   "date": "2026-12-04",
+   "value": 89.44,
+   "prev": 91.63,
+   "change_pct": -2.39,
+   "date": "2026-12-07",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
+  "us10y": {
+   "value": 5.004,
+   "prev": 5.022,
+   "change_pct": -0.36,
+   "date": "2026-12-07",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
   "spx": {
-   "value": 7297.07,
-   "prev": 7405.98,
-   "change_pct": -1.47,
-   "date": "2026-12-04",
+   "value": 7222.54,
+   "prev": 7297.07,
+   "change_pct": -1.02,
+   "date": "2026-12-07",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
+  "gold": {
+   "value": 3805.7,
+   "prev": 3783.3,
+   "change_pct": 0.59,
+   "date": "2026-12-07",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
   "eurusd": {
-   "value": 1.0824,
+   "value": 1.0871,
    "prev": 1.0813,
-   "change_pct": 0.1,
-   "date": "2026-12-06",
+   "change_pct": 0.53,
+   "date": "2026-12-07",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
-  "us10y": {
-   "value": 5.022,
-   "prev": 5.076,
-   "change_pct": -1.06,
-   "date": "2026-12-04",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
   }
  },
  "inflation": {
@@ -56,20 +56,20 @@
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
   },
-  "ea": {
-   "value": 3.7,
-   "month": "2026-11",
-   "flash": true,
-   "status_flag": "e",
-   "source": "Eurostat, HICP euro area",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
-  },
   "sk": {
    "value": 2.2,
    "month": "2026-11",
    "flash": true,
    "status_flag": "e",
    "source": "Eurostat, HICP SK",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "ea": {
+   "value": 3.7,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
+   "source": "Eurostat, HICP euro area",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
@@ -78,7 +78,7 @@
    "rate": "3.75–4.00%",
    "low": 3.75,
    "high": 4,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -94,9 +94,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 97,
+    "prob": 98,
     "meeting": "2026-12-09",
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -105,7 +105,7 @@
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -121,9 +121,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 80,
+    "prob": 85,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
@@ -132,7 +132,7 @@
    "rate": "1.25%",
    "low": 1.25,
    "high": 1.25,
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -150,7 +150,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 98,
     "meeting": "2026-12-18",
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
@@ -159,7 +159,7 @@
    "rate": "2.50%",
    "low": 2.5,
    "high": 2.5,
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -177,7 +177,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 97,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
