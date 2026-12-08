@@ -1,13 +1,21 @@
 {
- "generated": "2026-12-08T07:50:09.375Z",
+ "generated": "2026-12-08T10:53:37.978Z",
  "quotes": {
   "gold": {
-   "value": 3803.7,
+   "value": 3803,
    "prev": 3784.8,
-   "change_pct": 0.5,
+   "change_pct": 0.48,
    "date": "2026-12-08",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
+  "brent": {
+   "value": 90.27,
+   "prev": 89.89,
+   "change_pct": 0.42,
+   "date": "2026-12-08",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
   "spx": {
    "value": 7222.54,
@@ -17,22 +25,6 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
-  "brent": {
-   "value": 89.91,
-   "prev": 89.89,
-   "change_pct": 0.02,
-   "date": "2026-12-08",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
-  },
-  "eurusd": {
-   "value": 1.0866,
-   "prev": 1.0822,
-   "change_pct": 0.41,
-   "date": "2026-12-08",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
   "us10y": {
    "value": 5.004,
    "prev": 5.022,
@@ -40,6 +32,14 @@
    "date": "2026-12-07",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "eurusd": {
+   "value": 1.0855,
+   "prev": 1.0822,
+   "change_pct": 0.31,
+   "date": "2026-12-08",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   }
  },
  "inflation": {
@@ -94,7 +94,7 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 98,
+    "prob": 97,
     "meeting": "2026-12-09",
     "as_of": "2026-12-08",
     "source": "Kalshi prediction market",
@@ -105,7 +105,7 @@
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -175,7 +175,7 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 99,
+    "prob": 96,
     "meeting": "2026-12-17",
     "as_of": "2026-12-08",
     "source": "Kalshi prediction market",
