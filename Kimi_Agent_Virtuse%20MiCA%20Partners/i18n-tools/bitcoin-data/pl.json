@@ -120,5 +120,21 @@
  "g_note": "Całkowita stopa zwrotu w USD (złoto przez ETF GLD); wskaźnik używa ceny kontraktów terminowych na złoto. Aktualizacja codziennie.",
  "g_cta": "Bitcoin vs złoto, srebro i surowce",
  "c_gold": "Bitcoin vs złoto",
- "c_gold_p": "Złoto, srebro, ropa i miedź rok po roku, plus wskaźnik BTC/złoto."
+ "c_gold_p": "Złoto, srebro, ropa i miedź rok po roku, plus wskaźnik BTC/złoto.",
+ "nav_overview": "Przegląd",
+ "nav_search": "Szukaj wykresu",
+ "nav_all": "Wszystkie wykresy",
+ "nav_none": "Żaden wykres nie pasuje do wyszukiwania.",
+ "nav_label": "Kategorie wykresów",
+ "se_h2_a": "Nastroje i momentum.",
+ "se_h2_b": "Jak rynek czuje się teraz.",
+ "cy_h2_a": "Cykle i wycena.",
+ "cy_h2_b": "Gdzie jest cena w długim terminie.",
+ "r_h2_a": "Ryzyko i zwrot.",
+ "r_h2_b": "Bitcoin obok innych aktywów.",
+ "i_h2_a": "Instytucje.",
+ "i_h2_b": "Spółki publiczne posiadające Bitcoina.",
+ "i_tr": "Spółki z Bitcoinem w skarbcu",
+ "t_h2_a": "Kalkulatory.",
+ "t_h2_b": "Obliczenia na własnych liczbach."
 }

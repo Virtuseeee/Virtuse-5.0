@@ -124,5 +124,21 @@
  "c_fvb": "Fondy vs Bitcoin",
  "c_fvb_p": "Druhý pilier, podielové fondy a ETF vedľa Bitcoinu v eurách.",
  "c_rp": "Realizovaná cena",
- "c_rp_p": "Priemerná nákupná cena trhu vedľa ceny."
+ "c_rp_p": "Priemerná nákupná cena trhu vedľa ceny.",
+ "nav_overview": "Prehľad",
+ "nav_search": "Hľadať graf",
+ "nav_all": "Všetky grafy",
+ "nav_none": "Hľadaniu nezodpovedá žiadny graf.",
+ "nav_label": "Kategórie grafov",
+ "se_h2_a": "Nálada a momentum.",
+ "se_h2_b": "Ako sa trh práve cíti.",
+ "cy_h2_a": "Cykly a ocenenie.",
+ "cy_h2_b": "Kde je cena z dlhodobého pohľadu.",
+ "r_h2_a": "Riziko a výnos.",
+ "r_h2_b": "Bitcoin vedľa iných aktív.",
+ "i_h2_a": "Inštitúcie.",
+ "i_h2_b": "Verejné firmy, ktoré držia Bitcoin.",
+ "i_tr": "Firemné treasury",
+ "t_h2_a": "Kalkulačky.",
+ "t_h2_b": "Prepočítajte si vlastné čísla."
 }

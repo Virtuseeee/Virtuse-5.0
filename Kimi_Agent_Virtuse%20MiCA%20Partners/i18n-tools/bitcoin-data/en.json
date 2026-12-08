@@ -124,5 +124,21 @@
  "c_fvb": "Funds vs Bitcoin",
  "c_fvb_p": "Pension funds, mutual funds and ETFs next to Bitcoin in euros.",
  "c_rp": "Realized price",
- "c_rp_p": "The market's average cost basis next to the price."
+ "c_rp_p": "The market's average cost basis next to the price.",
+ "nav_overview": "Overview",
+ "nav_search": "Search charts",
+ "nav_all": "All charts",
+ "nav_none": "No chart matches your search.",
+ "nav_label": "Chart categories",
+ "se_h2_a": "Sentiment and momentum.",
+ "se_h2_b": "How the market feels right now.",
+ "cy_h2_a": "Cycles and valuation.",
+ "cy_h2_b": "Where the price stands in the long run.",
+ "r_h2_a": "Risk and return.",
+ "r_h2_b": "Bitcoin next to other assets.",
+ "i_h2_a": "Institutions.",
+ "i_h2_b": "Public companies that hold Bitcoin.",
+ "i_tr": "Treasury companies",
+ "t_h2_a": "Calculators.",
+ "t_h2_b": "Run your own numbers."
 }

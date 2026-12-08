@@ -69,6 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site-v2.min.css?v=24">
+<link rel="stylesheet" href="../bd-hub.css?v=1">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
 <script>window.VB_I18N = {"openMenu": "Открыть меню", "closeMenu": "Закрыть меню", "latestBrief": "Последний Brief · ", "min": " мин", "coverImage": "Обложка: ", "badEmail": "Введите действительный адрес электронной почты.", "sending": "Отправка...", "subscribed": "Готово. Brief выходит в понедельник.", "error": "Что-то пошло не так. Попробуйте ещё раз.", "netError": "Ошибка сети. Попробуйте ещё раз.", "briefLangNote": " (на английском)"};</script>
 </head>
@@ -107,39 +108,74 @@
   </div>
 </header>
 
-<main class="wrap bd-v3" id="top">
+<main class="wrap bd-v3 bd-hub" id="top">
 
-  <!-- 1. HERO + key metrics -->
-  <div class="buy-hero2">
-    <div class="eyebrow"><i></i>Онлайн · сеть и рынок Биткоина</div>
-    <h1>Биткоин онлайн. <span class="h1-grey">Цена, сеть и предложение в одном месте.</span></h1>
-    <p class="sp-lead">Публичные данные сети и рынка Биткоина, обновление каждую минуту. Без регистрации.</p>
-    <div class="bd-panel"><div class="bd-keys" data-g="price net">
+<!-- BD-HUB:START -->
+<div class="bh-shell">
+  <aside class="bh-side" id="bhSide">
+    <div class="bh-search"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="bhSearch" type="search" placeholder="Поиск графика" aria-label="Поиск графика" autocomplete="off"></div>
+    <a class="bh-home" href="#top"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>Обзор</a>
+    <nav aria-label="Категории графиков"><div class="bh-grp bd-acc-orange"><a class="bh-cat" href="#market"><i></i>Цена и рынок<span>4</span></a><ul><li><a href="#bdPrice">Цена</a></li><li><a href="btc-monthly-returns.html">Месячная доходность</a></li><li><a href="../trading-volume.html">Объём торгов</a></li><li><a href="btc-dominance.html">Доминирование BTC</a></li></ul></div><div class="bh-grp bd-acc-pink"><a class="bh-cat" href="#sentiment"><i></i>Настроения и моментум<span>1</span></a><ul><li><a href="../fear-greed.html">Страх и жадность</a></li></ul></div><div class="bh-grp bd-acc-indigo"><a class="bh-cat" href="#cycles"><i></i>Циклы и оценка<span>3</span></a><ul><li><a href="rainbow-chart.html">Радужный график</a></li><li><a href="ma-200w.html">200-недельная скользящая средняя</a></li><li><a href="root-cycles.html">Корневые циклы</a></li></ul></div><div class="bh-grp bd-acc-teal"><a class="bh-cat" href="#risk"><i></i>Риск и доходность<span>3</span></a><ul><li><a href="#macro">Биткоин и другие активы</a></li><li><a href="asset-returns.html">Доходность активов</a></li><li><a href="bitcoin-vs-gold.html">Биткоин vs золото</a></li></ul></div><div class="bh-grp bd-acc-blue"><a class="bh-cat" href="#network"><i></i>Сеть и майнинг<span>5</span></a><ul><li><a href="#network">Сложность сети</a></li><li><a href="#network">Следующая корректировка сложности</a></li><li><a href="#network">Последний блок</a></li><li><a href="#network">Комиссии сейчас</a></li><li><a href="/ru/bitcoin-indeks-komissiy/">Индекс комиссий Биткоина</a></li></ul></div><div class="bh-grp bd-acc-yellow"><a class="bh-cat" href="#supply"><i></i>Предложение и халвинг<span>2</span></a><ul><li><a href="#supply">Предложение в обращении</a></li><li><a href="#supply">Следующий халвинг</a></li></ul></div><div class="bh-grp bd-acc-green"><a class="bh-cat" href="#tools"><i></i>Калькуляторы<span>3</span></a><ul><li><a href="/ru/bitcoin-kalkulyator-dca/">Калькулятор DCA</a></li><li><a href="stacking.html">Stacking Strategist</a></li><li><a href="retirement-calculator.html">Пенсионный калькулятор</a></li></ul></div></nav>
+    <p class="bh-none" hidden>Ни один график не соответствует поиску.</p>
+  </aside>
+  <div class="bh-main">
+  <div class="bh-chips"><button type="button" id="bhToggle" aria-expanded="false" aria-controls="bhSide">Все графики</button><a href="#market">Цена и рынок</a><a href="#sentiment">Настроения и моментум</a><a href="#cycles">Циклы и оценка</a><a href="#risk">Риск и доходность</a><a href="#network">Сеть и майнинг</a><a href="#supply">Предложение и халвинг</a><a href="#tools">Калькуляторы</a></div>
+  <div class="bh-head">
+    <div>
+      <div class="eyebrow"><i></i>Онлайн · сеть и рынок Биткоина</div>
+      <h1>Биткоин онлайн. <span class="h1-grey">Цена, сеть и предложение в одном месте.</span></h1>
+      <p class="sp-lead">Публичные данные сети и рынка Биткоина, обновление каждую минуту. Без регистрации.</p>
+    </div>
+    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Загрузка…</span> · Источники <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
+  </div>
+  <div class="bd-panel"><div class="bd-keys" data-g="price net">
       <div class="bd-m bd-key bd-price bd-acc-orange" data-k="price"><span class="bd-l">Цена
         <span class="bd-cur" role="group" aria-label="USD / EUR"><button type="button" data-cur="USD">USD</button><button type="button" data-cur="EUR">EUR</button></span></span>
         <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s"><em class="bd-chg" data-k="chg"></em> 24 ч</span></div>
-      <div class="bd-m bd-key bd-acc-blue" data-k="height"><span class="bd-l">Высота блока</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="height">Последний блок</span></div><div class="bd-m bd-key bd-acc-blue" data-k="fee"><span class="bd-l">Быстрая комиссия</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="fee">Следующий блок, sat/vB</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Хешрейт</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">Среднее за 3 дня</span></div>
-    </div></div>
-    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Загрузка…</span> · Источники <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
-  </div>
-
-  <section id="market" class="bd-acc-orange">
-    <div class="sec-head one"><div class="sec-copy"><h2>Цена и рынок. <span>Сколько сегодня стоит один Биткоин.</span></h2></div></div>
-    <div class="bd-grid bd-market">
-      <div class="bd-card bd-chartcard">
+      <div class="bd-m bd-key bd-acc-orange" data-k="mcap"><span class="bd-l">Рыночная капитализация</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Цена × предложение в обращении</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Хешрейт</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">Среднее за 3 дня</span></div>
+      <div class="bd-m bd-key bd-acc-yellow"><span class="bd-l">Следующий халвинг</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
+    </div>
+    <div class="bh-keys2" data-g="price net"><div class="bd-m " data-k="height"><span class="bd-l">Высота блока</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="fee"><span class="bd-l">Следующий блок, sat/vB</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="sats"><span class="bd-l">Сатоши за 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="supply"><span class="bd-l">Предложение в обращении</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div></div>
+  <div class="bh-row">
+      <div class="bd-card bd-chartcard bd-acc-orange" id="bdPrice">
         <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Цена за последние 90 дн.</span><span class="seg bd-range" role="group"><button type="button" class="seg-btn" data-days="30">30 д</button><button type="button" class="seg-btn on" data-days="90">90 д</button></span></div>
         <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
         <div class="bd-axis"><span id="bdMin"></span><span id="bdMax"></span></div>
       </div>
-      <div class="bd-stack"><div class="bd-m " data-k="mcap"><span class="bd-l">Рыночная капитализация</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Цена × предложение в обращении</span></div><div class="bd-m " data-k="sats"><span class="bd-l">Сатоши за 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div>
+      <div class="bd-card bh-ytd bd-acc-purple" id="macro" data-g="macro"><span class="bd-l">Биткоин и другие активы</span><span class="bd-s">С начала года, в USD.</span>
+        <dl><div><dt>Биткоин</dt><dd data-k="ytd-BTC"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Золото</dt><dd data-k="ytd-GLD"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Крупные компании США (S&amp;P 500)</dt><dd data-k="ytd-SPY"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Облигации США</dt><dd data-k="ytd-BND"><span class="sk" aria-hidden="true"></span></dd></div></dl>
+        <a class="bh-more" href="asset-returns.html">Доходность всех классов активов <span aria-hidden="true">→</span></a></div>
     </div>
     <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Источники <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Повторить</button></p>
-    <p class="bd-links"><span>Другие рыночные графики:</span> <a href="btc-monthly-returns.html">Месячная доходность</a> · <a href="../trading-volume.html">Объём торгов</a> · <a href="../fear-greed.html">Страх и жадность</a></p>
+    <p class="bd-note">Совокупная доходность с начала года (ETF-заменители: GLD, SPY, BND). Прошлые результаты не являются надёжным показателем будущих результатов.</p>
+
+  <section id="market" class="bd-acc-orange">
+    <div class="sec-head one"><div class="sec-copy"><h2>Цена и рынок. <span>Сколько сегодня стоит один Биткоин.</span></h2></div></div>
+    <span id="charts"></span><div class="bd-charts"><a class="bd-chart" href="btc-monthly-returns.html"><em>Данные</em><b>Месячная доходность</b><span>Доходность Биткоина за каждый месяц с 2010 года.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="../trading-volume.html"><em>Данные</em><b>Объём торгов</b><span>Ежедневный спотовый объём на крупных биржах.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="btc-dominance.html"><em>Данные</em><b>Доминирование BTC</b><span>Доля Биткоина в общей капитализации криптовалютного рынка, для контекста.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="sentiment" class="bd-acc-pink">
+    <div class="sec-head one"><div class="sec-copy"><h2>Настроения и моментум. <span>Как рынок чувствует себя сейчас.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="../fear-greed.html"><em>Данные</em><b>Страх и жадность</b><span>Индекс настроений рынка, обновляется ежедневно.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="cycles" class="bd-acc-indigo">
+    <div class="sec-head one"><div class="sec-copy"><h2>Циклы и оценка. <span>Где цена в долгосрочной перспективе.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="rainbow-chart.html"><em>Данные</em><b>Радужный график</b><span>Долгосрочные ценовые полосы в логарифмическом масштабе.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="ma-200w.html"><em>Данные</em><b>200-недельная скользящая средняя</b><span>Цена относительно её 200-недельной средней.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="root-cycles.html"><em>Данные</em><b>Корневые циклы</b><span>Циклы халвинга на графике с корневой шкалой.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="risk" class="bd-acc-teal">
+    <div class="sec-head one"><div class="sec-copy"><h2>Риск и доходность. <span>Биткоин рядом с другими активами.</span></h2></div></div>
+    <div class="bd-macro bd-gold bd-acc-yellow" id="gold" data-g="gold">
+      <div class="bd-m" data-k="g-ytd"><span class="bd-l">С начала года</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Биткоин · золото</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 год</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Биткоин · золото</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC в золоте</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
+    </div>
+    <p class="bd-note">Совокупная доходность в USD (золото через ETF GLD); соотношение использует цену фьючерсов на золото. Обновляется ежедневно.</p>
+    <div class="bd-charts"><a class="bd-chart" href="asset-returns.html"><em>Данные</em><b>Доходность активов</b><span>Биткоин против 22 классов активов, год за годом.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="bitcoin-vs-gold.html"><em>Данные</em><b>Биткоин vs золото</b><span>Золото, серебро, нефть и медь год за годом, плюс соотношение BTC/золото.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
 
   <section id="network" class="bd-acc-blue">
     <div class="sec-head one"><div class="sec-copy"><h2>Сеть и майнинг. <span>Безопасность, комиссии и последний блок.</span></h2></div></div>
-    <div class="bd-grid bd-net">
+    <div class="bd-grid bd-net" data-g="net">
       <div class="bd-m bd-card" data-k="diff"><span class="bd-l">Сложность сети</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="diff">Текущая эпоха</span></div>
       <div class="bd-card bd-adj"><span class="bd-l">Следующая корректировка сложности</span><b class="bd-v" data-k="adj"><span class="sk" aria-hidden="true"></span></b>
         <div class="bd-bar"><i data-k="adjbar"></i></div>
@@ -156,37 +192,21 @@
 
   <section id="supply" class="bd-acc-yellow">
     <div class="sec-head one"><div class="sec-copy"><h2>Предложение и халвинг. <span>21 миллион по фиксированному графику.</span></h2></div></div>
-    <div class="bd-grid bd-supply">
+    <div class="bd-grid bd-supply" data-g="supply">
       <div class="bd-card"><span class="bd-l">Предложение в обращении</span><b class="bd-v" data-k="supply"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">из 21 000 000 BTC, рассчитано по высоте блока</span>
         <div class="bd-bar"><i data-k="supbar"></i></div><span class="bd-s"><b data-k="suppct"></b> эмитировано</span></div>
       <div class="bd-card"><span class="bd-l">Следующий халвинг</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
     </div>
     <p class="bd-src" data-g="supply"><i class="bd-dot"></i><span class="bd-time"></span> · Источники <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> <button type="button" class="bd-retry" hidden>Повторить</button></p>
-    <p class="bd-links"><span>Долгосрочные графики:</span> <a href="rainbow-chart.html">Радужный график</a> · <a href="ma-200w.html">200-недельная скользящая средняя</a> · <a href="root-cycles.html">Корневые циклы</a></p>
   </section>
 
-  <section id="macro" class="bd-acc-purple">
-    <div class="sec-head one"><div class="sec-copy"><h2>Биткоин и другие активы. <span>С начала года, в USD.</span></h2></div></div>
-    <div class="bd-macro" data-g="macro">
-      <div class="bd-m" data-k="ytd-BTC"><span class="bd-l">Биткоин</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-GLD"><span class="bd-l">Золото</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-SPY"><span class="bd-l">Крупные компании США (S&amp;P 500)</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-BND"><span class="bd-l">Облигации США</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div>
-    </div>
-    <p class="bd-note">Совокупная доходность с начала года (ETF-заменители: GLD, SPY, BND). Прошлые результаты не являются надёжным показателем будущих результатов.</p>
-    <a class="hp-cta" href="asset-returns.html">Доходность всех классов активов <span aria-hidden="true">→</span></a>
+  <section id="tools" class="bd-acc-green">
+    <div class="sec-head one"><div class="sec-copy"><h2>Калькуляторы. <span>Посчитайте на своих цифрах.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart bd-tool" href="/ru/bitcoin-kalkulyator-dca/"><em>Инструмент</em><b>Калькулятор DCA</b><span>Какой результат дала бы ежемесячная покупка Биткоина с любого года начиная с 2014.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="stacking.html"><em>Инструмент</em><b>Stacking Strategist</b><span>Спланируйте накопление Биткоина и посмотрите, сколько это стоит.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="retirement-calculator.html"><em>Инструмент</em><b>Пенсионный калькулятор</b><span>Как ежемесячный план покупки Биткоина может накапливаться со временем.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
-
-  <section id="gold" class="bd-acc-yellow">
-    <div class="sec-head one"><div class="sec-copy"><h2>Биткоин и золото. <span>Унций золота за один Биткоин, доходность с 2016 года.</span></h2></div></div>
-    <div class="bd-macro bd-gold" data-g="gold">
-      <div class="bd-m" data-k="g-ytd"><span class="bd-l">С начала года</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Биткоин · золото</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 год</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Биткоин · золото</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC в золоте</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
-    </div>
-    <p class="bd-note">Совокупная доходность в USD (золото через ETF GLD); соотношение использует цену фьючерсов на золото. Обновляется ежедневно.</p>
-    <a class="hp-cta" href="bitcoin-vs-gold.html">Биткоин vs золото, серебро и сырьё <span aria-hidden="true">→</span></a>
-  </section>
-
-  <section id="charts">
-    <div class="sec-head one"><div class="sec-copy"><h2>Графики и инструменты. <span>Подробнее.</span></h2></div></div>
-    <div class="bd-charts"><a class="bd-chart bd-acc-teal" href="btc-monthly-returns.html"><em>Данные</em><b>Месячная доходность</b><span>Доходность Биткоина за каждый месяц с 2010 года.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-purple" href="asset-returns.html"><em>Данные</em><b>Доходность активов</b><span>Биткоин против 22 классов активов, год за годом.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-yellow" href="bitcoin-vs-gold.html"><em>Данные</em><b>Биткоин vs золото</b><span>Золото, серебро, нефть и медь год за годом, плюс соотношение BTC/золото.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="../trading-volume.html"><em>Данные</em><b>Объём торгов</b><span>Ежедневный спотовый объём на крупных биржах.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-pink" href="../fear-greed.html"><em>Данные</em><b>Страх и жадность</b><span>Индекс настроений рынка, обновляется ежедневно.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-indigo" href="rainbow-chart.html"><em>Данные</em><b>Радужный график</b><span>Долгосрочные ценовые полосы в логарифмическом масштабе.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-green" href="ma-200w.html"><em>Данные</em><b>200-недельная скользящая средняя</b><span>Цена относительно её 200-недельной средней.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-orange" href="root-cycles.html"><em>Данные</em><b>Корневые циклы</b><span>Циклы халвинга на графике с корневой шкалой.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="btc-dominance.html"><em>Данные</em><b>Доминирование BTC</b><span>Доля Биткоина в общей капитализации криптовалютного рынка, для контекста.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="/ru/bitcoin-kalkulyator-dca/"><em>Инструмент</em><b>Калькулятор DCA</b><span>Какой результат дала бы ежемесячная покупка Биткоина с любого года начиная с 2014.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="stacking.html"><em>Инструмент</em><b>Stacking Strategist</b><span>Спланируйте накопление Биткоина и посмотрите, сколько это стоит.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-teal" href="retirement-calculator.html"><em>Инструмент</em><b>Пенсионный калькулятор</b><span>Как ежемесячный план покупки Биткоина может накапливаться со временем.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
-  </section>
+  </div>
+</div>
+<!-- BD-HUB:END -->
 
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Только Биткоин, каждый понедельник.</span></h2></div></div>
@@ -243,6 +263,7 @@
 <script type="application/json" id="bdI18n">{"updated": "Обновлено", "fees_equal": "Комиссии: {n} sat/vB для всех приоритетов", "stale": "С задержкой", "unavailable": "Данные недоступны", "retry": "Повторить", "n_block_ago": "добыт {t} назад", "n_unknown": "Неизвестный пул", "s_halving_sub": "блоков осталось · ориентировочно {d}", "p_chart": "Цена за последние {n} дн.", "p_sats": "Сатоши за 1 $", "p_sats_eur": "Сатоши за 1 €", "u_s": "с", "u_min": "мин", "u_h": "ч", "u_days": "дн.", "u_years": "лет", "locale": "ru-RU", "pct": "%", "cur": "EUR", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "../data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "../data/bitcoin-vs-commodities.json", "g_oz": "унц."}</script>
 <script src="../data-freshness.js?v=1" defer></script>
 <script src="../btc-data.js?v=6" defer></script>
+<script src="../bd-hub.js?v=1" defer></script>
 <script src="../site-v2.js?v=20" defer></script>
 <script src="../concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

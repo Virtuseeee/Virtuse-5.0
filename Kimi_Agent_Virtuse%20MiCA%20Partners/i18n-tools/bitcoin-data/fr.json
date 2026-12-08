@@ -120,5 +120,21 @@
  "g_note": "Rendement total en USD (or via l'ETF GLD) ; le ratio utilise le prix des contrats à terme sur l'or. Mise à jour quotidienne.",
  "g_cta": "Bitcoin vs or, argent et matières premières",
  "c_gold": "Bitcoin vs or",
- "c_gold_p": "Or, argent, pétrole et cuivre année par année, plus le ratio BTC/or."
+ "c_gold_p": "Or, argent, pétrole et cuivre année par année, plus le ratio BTC/or.",
+ "nav_overview": "Vue d'ensemble",
+ "nav_search": "Rechercher un graphique",
+ "nav_all": "Tous les graphiques",
+ "nav_none": "Aucun graphique ne correspond à votre recherche.",
+ "nav_label": "Catégories de graphiques",
+ "se_h2_a": "Sentiment et momentum.",
+ "se_h2_b": "L'humeur du marché en ce moment.",
+ "cy_h2_a": "Cycles et valorisation.",
+ "cy_h2_b": "Où se situe le prix sur le long terme.",
+ "r_h2_a": "Risque et rendement.",
+ "r_h2_b": "Bitcoin à côté des autres actifs.",
+ "i_h2_a": "Institutions.",
+ "i_h2_b": "Sociétés cotées qui détiennent du Bitcoin.",
+ "i_tr": "Sociétés de trésorerie",
+ "t_h2_a": "Calculateurs.",
+ "t_h2_b": "Faites le calcul avec vos propres chiffres."
 }

@@ -120,5 +120,21 @@
  "g_note": "Gesamtrendite in USD (Gold über den ETF GLD); das Verhältnis nutzt den Gold-Futures-Preis. Täglich aktualisiert.",
  "g_cta": "Bitcoin vs. Gold, Silber und Rohstoffe",
  "c_gold": "Bitcoin vs. Gold",
- "c_gold_p": "Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis."
+ "c_gold_p": "Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis.",
+ "nav_overview": "Übersicht",
+ "nav_search": "Chart suchen",
+ "nav_all": "Alle Charts",
+ "nav_none": "Kein Chart passt zu Ihrer Suche.",
+ "nav_label": "Chart-Kategorien",
+ "se_h2_a": "Stimmung und Momentum.",
+ "se_h2_b": "Wie der Markt gerade gestimmt ist.",
+ "cy_h2_a": "Zyklen und Bewertung.",
+ "cy_h2_b": "Wo der Preis langfristig steht.",
+ "r_h2_a": "Risiko und Rendite.",
+ "r_h2_b": "Bitcoin neben anderen Anlagen.",
+ "i_h2_a": "Institutionen.",
+ "i_h2_b": "Börsennotierte Unternehmen, die Bitcoin halten.",
+ "i_tr": "Treasury-Unternehmen",
+ "t_h2_a": "Rechner.",
+ "t_h2_b": "Rechnen Sie mit Ihren eigenen Zahlen."
 }
