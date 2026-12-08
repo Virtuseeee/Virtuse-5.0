@@ -60,6 +60,7 @@
 -mkdir public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears
 -mkdir public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike
 -mkdir public_html/stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole
+-mkdir public_html/stories/bitcoin-treasury-firms-split-buyers-and-sellers
 -mkdir public_html/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver
 -mkdir public_html/stories/buffett-bought-gold-and-sold-banks-and-you-should-too
 -mkdir public_html/stories/buffett-is-hedging-against-endless-pandemic
@@ -281,6 +282,7 @@
 -mkdir public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu
 -mkdir public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne
 -mkdir public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne
+-mkdir public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju
 -mkdir public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov
 -mkdir public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete
 -mkdir public_html/sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu
@@ -526,6 +528,7 @@ put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_ht
 put sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html
 put sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html
 put sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html
+put sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html
 put sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html
 put sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html
 put sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu/index.html public_html/sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu/index.html
@@ -757,6 +760,7 @@ put stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-curre
 put stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html
 put stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html
 put stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole/index.html public_html/stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole/index.html
+put stories/bitcoin-treasury-firms-split-buyers-and-sellers/index.html public_html/stories/bitcoin-treasury-firms-split-buyers-and-sellers/index.html
 put stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/index.html public_html/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/index.html
 put stories/buffett-bought-gold-and-sold-banks-and-you-should-too/index.html public_html/stories/buffett-bought-gold-and-sold-banks-and-you-should-too/index.html
 put stories/buffett-is-hedging-against-endless-pandemic/index.html public_html/stories/buffett-is-hedging-against-endless-pandemic/index.html
