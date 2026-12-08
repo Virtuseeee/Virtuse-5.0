@@ -69,6 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site-v2.min.css?v=24">
+<link rel="stylesheet" href="../bd-hub.css?v=1">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
 <script>window.VB_I18N = {"openMenu": "Menü öffnen", "closeMenu": "Menü schließen", "latestBrief": "Neuester Brief · ", "min": " Min.", "coverImage": "Titelbild: ", "badEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.", "sending": "Wird gesendet...", "subscribed": "Sie sind dabei. Der Brief kommt am Montag.", "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", "netError": "Netzwerkfehler. Bitte versuchen Sie es erneut.", "briefLangNote": " (auf Englisch)"};</script>
 </head>
@@ -107,39 +108,74 @@
   </div>
 </header>
 
-<main class="wrap bd-v3" id="top">
+<main class="wrap bd-v3 bd-hub" id="top">
 
-  <!-- 1. HERO + key metrics -->
-  <div class="buy-hero2">
-    <div class="eyebrow"><i></i>Live · Bitcoin-Netzwerk &amp; Markt</div>
-    <h1>Bitcoin, live. <span class="h1-grey">Preis, Netzwerk und Umlaufmenge an einem Ort.</span></h1>
-    <p class="sp-lead">Öffentliche Daten aus dem Bitcoin-Netzwerk und vom Markt, jede Minute aktualisiert. Kein Konto erforderlich.</p>
-    <div class="bd-panel"><div class="bd-keys" data-g="price net">
+<!-- BD-HUB:START -->
+<div class="bh-shell">
+  <aside class="bh-side" id="bhSide">
+    <div class="bh-search"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="bhSearch" type="search" placeholder="Chart suchen" aria-label="Chart suchen" autocomplete="off"></div>
+    <a class="bh-home" href="#top"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>Übersicht</a>
+    <nav aria-label="Chart-Kategorien"><div class="bh-grp bd-acc-orange"><a class="bh-cat" href="#market"><i></i>Preis und Markt<span>4</span></a><ul><li><a href="#bdPrice">Preis</a></li><li><a href="btc-monthly-returns.html">Monatliche Renditen</a></li><li><a href="trading-volume.html">Handelsvolumen</a></li><li><a href="btc-dominance.html">Marktanteil von Bitcoin</a></li></ul></div><div class="bh-grp bd-acc-pink"><a class="bh-cat" href="#sentiment"><i></i>Stimmung und Momentum<span>1</span></a><ul><li><a href="fear-greed.html">Angst &amp; Gier</a></li></ul></div><div class="bh-grp bd-acc-indigo"><a class="bh-cat" href="#cycles"><i></i>Zyklen und Bewertung<span>3</span></a><ul><li><a href="rainbow-chart.html">Regenbogen-Chart</a></li><li><a href="ma-200w.html">200-Wochen-GD</a></li><li><a href="root-cycles.html">Wurzelzyklen-Modell</a></li></ul></div><div class="bh-grp bd-acc-teal"><a class="bh-cat" href="#risk"><i></i>Risiko und Rendite<span>3</span></a><ul><li><a href="#macro">Bitcoin im Vergleich zu anderen Anlagen</a></li><li><a href="asset-returns.html">Anlagerenditen</a></li><li><a href="bitcoin-vs-gold.html">Bitcoin vs. Gold</a></li></ul></div><div class="bh-grp bd-acc-blue"><a class="bh-cat" href="#network"><i></i>Netzwerk und Mining<span>5</span></a><ul><li><a href="#network">Netzwerk-Schwierigkeit</a></li><li><a href="#network">Nächste Schwierigkeitsanpassung</a></li><li><a href="#network">Neuester Block</a></li><li><a href="#network">Aktuelle Gebühren</a></li><li><a href="/de/bitcoin-gebuehrenindex/">Bitcoin-Gebührenindex</a></li></ul></div><div class="bh-grp bd-acc-yellow"><a class="bh-cat" href="#supply"><i></i>Umlaufmenge und Halving<span>2</span></a><ul><li><a href="#supply">Umlaufmenge</a></li><li><a href="#supply">Nächstes Halving</a></li></ul></div><div class="bh-grp bd-acc-green"><a class="bh-cat" href="#tools"><i></i>Rechner<span>3</span></a><ul><li><a href="/de/bitcoin-dca-rechner/">DCA-Rechner</a></li><li><a href="stacking.html">Stacking Strategist</a></li><li><a href="retirement-calculator.html">Ruhestandsrechner</a></li></ul></div></nav>
+    <p class="bh-none" hidden>Kein Chart passt zu Ihrer Suche.</p>
+  </aside>
+  <div class="bh-main">
+  <div class="bh-chips"><button type="button" id="bhToggle" aria-expanded="false" aria-controls="bhSide">Alle Charts</button><a href="#market">Preis und Markt</a><a href="#sentiment">Stimmung und Momentum</a><a href="#cycles">Zyklen und Bewertung</a><a href="#risk">Risiko und Rendite</a><a href="#network">Netzwerk und Mining</a><a href="#supply">Umlaufmenge und Halving</a><a href="#tools">Rechner</a></div>
+  <div class="bh-head">
+    <div>
+      <div class="eyebrow"><i></i>Live · Bitcoin-Netzwerk &amp; Markt</div>
+      <h1>Bitcoin, live. <span class="h1-grey">Preis, Netzwerk und Umlaufmenge an einem Ort.</span></h1>
+      <p class="sp-lead">Öffentliche Daten aus dem Bitcoin-Netzwerk und vom Markt, jede Minute aktualisiert. Kein Konto erforderlich.</p>
+    </div>
+    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Wird geladen…</span> · Quellen <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
+  </div>
+  <div class="bd-panel"><div class="bd-keys" data-g="price net">
       <div class="bd-m bd-key bd-price bd-acc-orange" data-k="price"><span class="bd-l">Preis
         <span class="bd-cur" role="group" aria-label="USD / EUR"><button type="button" data-cur="USD">USD</button><button type="button" data-cur="EUR">EUR</button></span></span>
         <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s"><em class="bd-chg" data-k="chg"></em> 24 h</span></div>
-      <div class="bd-m bd-key bd-acc-blue" data-k="height"><span class="bd-l">Blockhöhe</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="height">Neuester Block</span></div><div class="bd-m bd-key bd-acc-blue" data-k="fee"><span class="bd-l">Schnelle Gebühr</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="fee">Nächster Block, sat/vB</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Hashrate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">3-Tage-Durchschnitt</span></div>
-    </div></div>
-    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Wird geladen…</span> · Quellen <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
-  </div>
-
-  <section id="market" class="bd-acc-orange">
-    <div class="sec-head one"><div class="sec-copy"><h2>Preis und Markt. <span>Was ein Bitcoin heute kostet.</span></h2></div></div>
-    <div class="bd-grid bd-market">
-      <div class="bd-card bd-chartcard">
+      <div class="bd-m bd-key bd-acc-orange" data-k="mcap"><span class="bd-l">Marktkapitalisierung</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Preis × Umlaufmenge</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Hashrate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">3-Tage-Durchschnitt</span></div>
+      <div class="bd-m bd-key bd-acc-yellow"><span class="bd-l">Nächstes Halving</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
+    </div>
+    <div class="bh-keys2" data-g="price net"><div class="bd-m " data-k="height"><span class="bd-l">Blockhöhe</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="fee"><span class="bd-l">Nächster Block, sat/vB</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="sats"><span class="bd-l">Sats pro 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="supply"><span class="bd-l">Umlaufmenge</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div></div>
+  <div class="bh-row">
+      <div class="bd-card bd-chartcard bd-acc-orange" id="bdPrice">
         <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Preis, letzte 90 Tage</span><span class="seg bd-range" role="group"><button type="button" class="seg-btn" data-days="30">30 T</button><button type="button" class="seg-btn on" data-days="90">90 T</button></span></div>
         <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
         <div class="bd-axis"><span id="bdMin"></span><span id="bdMax"></span></div>
       </div>
-      <div class="bd-stack"><div class="bd-m " data-k="mcap"><span class="bd-l">Marktkapitalisierung</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Preis × Umlaufmenge</span></div><div class="bd-m " data-k="sats"><span class="bd-l">Sats pro 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div>
+      <div class="bd-card bh-ytd bd-acc-purple" id="macro" data-g="macro"><span class="bd-l">Bitcoin im Vergleich zu anderen Anlagen</span><span class="bd-s">Seit Jahresbeginn, in USD.</span>
+        <dl><div><dt>Bitcoin</dt><dd data-k="ytd-BTC"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Gold</dt><dd data-k="ytd-GLD"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>US-Standardwerte (S&amp;P 500)</dt><dd data-k="ytd-SPY"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>US-Anleihen</dt><dd data-k="ytd-BND"><span class="sk" aria-hidden="true"></span></dd></div></dl>
+        <a class="bh-more" href="asset-returns.html">Alle Renditen nach Anlageklasse ansehen <span aria-hidden="true">→</span></a></div>
     </div>
     <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Quellen <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Erneut versuchen</button></p>
-    <p class="bd-links"><span>Weitere Markt-Charts:</span> <a href="btc-monthly-returns.html">Monatliche Renditen</a> · <a href="trading-volume.html">Handelsvolumen</a> · <a href="fear-greed.html">Angst &amp; Gier</a></p>
+    <p class="bd-note">Gesamtrendite seit Jahresbeginn (ETF als Näherung: GLD, SPY, BND). Die Wertentwicklung in der Vergangenheit ist kein verlässlicher Indikator für künftige Ergebnisse.</p>
+
+  <section id="market" class="bd-acc-orange">
+    <div class="sec-head one"><div class="sec-copy"><h2>Preis und Markt. <span>Was ein Bitcoin heute kostet.</span></h2></div></div>
+    <span id="charts"></span><div class="bd-charts"><a class="bd-chart" href="btc-monthly-returns.html"><em>Daten</em><b>Monatliche Renditen</b><span>Die Rendite von Bitcoin für jeden Monat seit 2010.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="trading-volume.html"><em>Daten</em><b>Handelsvolumen</b><span>Tägliches Spot-Volumen der großen Börsen.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="btc-dominance.html"><em>Daten</em><b>Marktanteil von Bitcoin</b><span>Der Anteil von Bitcoin an der gesamten Krypto-Marktkapitalisierung, zur Einordnung.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="sentiment" class="bd-acc-pink">
+    <div class="sec-head one"><div class="sec-copy"><h2>Stimmung und Momentum. <span>Wie der Markt gerade gestimmt ist.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="fear-greed.html"><em>Daten</em><b>Angst &amp; Gier</b><span>Index der Marktstimmung, täglich aktualisiert.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="cycles" class="bd-acc-indigo">
+    <div class="sec-head one"><div class="sec-copy"><h2>Zyklen und Bewertung. <span>Wo der Preis langfristig steht.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="rainbow-chart.html"><em>Daten</em><b>Regenbogen-Chart</b><span>Langfristige Preisbänder auf logarithmischer Skala.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="ma-200w.html"><em>Daten</em><b>200-Wochen-GD</b><span>Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="root-cycles.html"><em>Daten</em><b>Wurzelzyklen-Modell</b><span>Halving-Zyklen auf einem Chart mit Wurzelskala.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="risk" class="bd-acc-teal">
+    <div class="sec-head one"><div class="sec-copy"><h2>Risiko und Rendite. <span>Bitcoin neben anderen Anlagen.</span></h2></div></div>
+    <div class="bd-macro bd-gold bd-acc-yellow" id="gold" data-g="gold">
+      <div class="bd-m" data-k="g-ytd"><span class="bd-l">Seit Jahresbeginn</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · Gold</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 Jahr</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · Gold</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC in Gold</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
+    </div>
+    <p class="bd-note">Gesamtrendite in USD (Gold über den ETF GLD); das Verhältnis nutzt den Gold-Futures-Preis. Täglich aktualisiert.</p>
+    <div class="bd-charts"><a class="bd-chart" href="asset-returns.html"><em>Daten</em><b>Anlagerenditen</b><span>Bitcoin im Vergleich zu 22 Anlageklassen, Jahr für Jahr.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="bitcoin-vs-gold.html"><em>Daten</em><b>Bitcoin vs. Gold</b><span>Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
 
   <section id="network" class="bd-acc-blue">
     <div class="sec-head one"><div class="sec-copy"><h2>Netzwerk und Mining. <span>Sicherheit, Gebühren und der neueste Block.</span></h2></div></div>
-    <div class="bd-grid bd-net">
+    <div class="bd-grid bd-net" data-g="net">
       <div class="bd-m bd-card" data-k="diff"><span class="bd-l">Netzwerk-Schwierigkeit</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="diff">Aktuelle Epoche</span></div>
       <div class="bd-card bd-adj"><span class="bd-l">Nächste Schwierigkeitsanpassung</span><b class="bd-v" data-k="adj"><span class="sk" aria-hidden="true"></span></b>
         <div class="bd-bar"><i data-k="adjbar"></i></div>
@@ -156,37 +192,21 @@
 
   <section id="supply" class="bd-acc-yellow">
     <div class="sec-head one"><div class="sec-copy"><h2>Umlaufmenge und Halving. <span>21 Millionen, nach festem Zeitplan.</span></h2></div></div>
-    <div class="bd-grid bd-supply">
+    <div class="bd-grid bd-supply" data-g="supply">
       <div class="bd-card"><span class="bd-l">Umlaufmenge</span><b class="bd-v" data-k="supply"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">von 21.000.000 BTC, berechnet aus der Blockhöhe</span>
         <div class="bd-bar"><i data-k="supbar"></i></div><span class="bd-s"><b data-k="suppct"></b> ausgegeben</span></div>
       <div class="bd-card"><span class="bd-l">Nächstes Halving</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
     </div>
     <p class="bd-src" data-g="supply"><i class="bd-dot"></i><span class="bd-time"></span> · Quellen <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> <button type="button" class="bd-retry" hidden>Erneut versuchen</button></p>
-    <p class="bd-links"><span>Langfristige Charts:</span> <a href="rainbow-chart.html">Regenbogen-Chart</a> · <a href="ma-200w.html">200-Wochen-GD</a> · <a href="root-cycles.html">Wurzelzyklen-Modell</a></p>
   </section>
 
-  <section id="macro" class="bd-acc-purple">
-    <div class="sec-head one"><div class="sec-copy"><h2>Bitcoin im Vergleich zu anderen Anlagen. <span>Seit Jahresbeginn, in USD.</span></h2></div></div>
-    <div class="bd-macro" data-g="macro">
-      <div class="bd-m" data-k="ytd-BTC"><span class="bd-l">Bitcoin</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-GLD"><span class="bd-l">Gold</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-SPY"><span class="bd-l">US-Standardwerte (S&amp;P 500)</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-BND"><span class="bd-l">US-Anleihen</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div>
-    </div>
-    <p class="bd-note">Gesamtrendite seit Jahresbeginn (ETF als Näherung: GLD, SPY, BND). Die Wertentwicklung in der Vergangenheit ist kein verlässlicher Indikator für künftige Ergebnisse.</p>
-    <a class="hp-cta" href="asset-returns.html">Alle Renditen nach Anlageklasse ansehen <span aria-hidden="true">→</span></a>
+  <section id="tools" class="bd-acc-green">
+    <div class="sec-head one"><div class="sec-copy"><h2>Rechner. <span>Rechnen Sie mit Ihren eigenen Zahlen.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart bd-tool" href="/de/bitcoin-dca-rechner/"><em>Tool</em><b>DCA-Rechner</b><span>Was ein monatlicher Bitcoin-Sparplan seit einem beliebigen Jahr ab 2014 ergeben hätte.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="stacking.html"><em>Tool</em><b>Stacking Strategist</b><span>Planen Sie Ihren Bitcoin-Aufbau und sehen Sie, was er kostet.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="retirement-calculator.html"><em>Tool</em><b>Ruhestandsrechner</b><span>Wie sich ein monatlicher Bitcoin-Plan über die Zeit summieren könnte.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
-
-  <section id="gold" class="bd-acc-yellow">
-    <div class="sec-head one"><div class="sec-copy"><h2>Bitcoin vs. Gold. <span>Unzen Gold je Bitcoin, Renditen seit 2016.</span></h2></div></div>
-    <div class="bd-macro bd-gold" data-g="gold">
-      <div class="bd-m" data-k="g-ytd"><span class="bd-l">Seit Jahresbeginn</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · Gold</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 Jahr</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · Gold</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC in Gold</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
-    </div>
-    <p class="bd-note">Gesamtrendite in USD (Gold über den ETF GLD); das Verhältnis nutzt den Gold-Futures-Preis. Täglich aktualisiert.</p>
-    <a class="hp-cta" href="bitcoin-vs-gold.html">Bitcoin vs. Gold, Silber und Rohstoffe <span aria-hidden="true">→</span></a>
-  </section>
-
-  <section id="charts">
-    <div class="sec-head one"><div class="sec-copy"><h2>Charts und Tools. <span>Tiefer einsteigen.</span></h2></div></div>
-    <div class="bd-charts"><a class="bd-chart bd-acc-teal" href="btc-monthly-returns.html"><em>Daten</em><b>Monatliche Renditen</b><span>Die Rendite von Bitcoin für jeden Monat seit 2010.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-purple" href="asset-returns.html"><em>Daten</em><b>Anlagerenditen</b><span>Bitcoin im Vergleich zu 22 Anlageklassen, Jahr für Jahr.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-yellow" href="bitcoin-vs-gold.html"><em>Daten</em><b>Bitcoin vs. Gold</b><span>Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="trading-volume.html"><em>Daten</em><b>Handelsvolumen</b><span>Tägliches Spot-Volumen der großen Börsen.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-pink" href="fear-greed.html"><em>Daten</em><b>Angst &amp; Gier</b><span>Index der Marktstimmung, täglich aktualisiert.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-indigo" href="rainbow-chart.html"><em>Daten</em><b>Regenbogen-Chart</b><span>Langfristige Preisbänder auf logarithmischer Skala.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-green" href="ma-200w.html"><em>Daten</em><b>200-Wochen-GD</b><span>Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-orange" href="root-cycles.html"><em>Daten</em><b>Wurzelzyklen-Modell</b><span>Halving-Zyklen auf einem Chart mit Wurzelskala.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="btc-dominance.html"><em>Daten</em><b>Marktanteil von Bitcoin</b><span>Der Anteil von Bitcoin an der gesamten Krypto-Marktkapitalisierung, zur Einordnung.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="/de/bitcoin-dca-rechner/"><em>Tool</em><b>DCA-Rechner</b><span>Was ein monatlicher Bitcoin-Sparplan seit einem beliebigen Jahr ab 2014 ergeben hätte.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="stacking.html"><em>Tool</em><b>Stacking Strategist</b><span>Planen Sie Ihren Bitcoin-Aufbau und sehen Sie, was er kostet.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-teal" href="retirement-calculator.html"><em>Tool</em><b>Ruhestandsrechner</b><span>Wie sich ein monatlicher Bitcoin-Plan über die Zeit summieren könnte.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
-  </section>
+  </div>
+</div>
+<!-- BD-HUB:END -->
 
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Nur Bitcoin, jeden Montag.</span></h2></div></div>
@@ -243,6 +263,7 @@
 <script type="application/json" id="bdI18n">{"updated": "Aktualisiert", "fees_equal": "Gebühren: {n} sat/vB für alle Prioritäten", "stale": "Verzögert", "unavailable": "Daten nicht verfügbar", "retry": "Erneut versuchen", "n_block_ago": "vor {t} geschürft", "n_unknown": "Unbekannter Pool", "s_halving_sub": "Blöcke verbleibend · ca. {d}", "p_chart": "Preis, letzte {n} Tage", "p_sats": "Sats pro $1", "p_sats_eur": "Sats pro 1 €", "u_s": "s", "u_min": "Min.", "u_h": "Std.", "u_days": "Tage", "u_years": "Jahre", "locale": "de-DE", "pct": " %", "cur": "EUR", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "../data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "../data/bitcoin-vs-commodities.json", "g_oz": "oz"}</script>
 <script src="../data-freshness.js?v=1" defer></script>
 <script src="../btc-data.js?v=6" defer></script>
+<script src="../bd-hub.js?v=1" defer></script>
 <script src="../site-v2.js?v=20" defer></script>
 <script src="../concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

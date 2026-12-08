@@ -69,6 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site-v2.min.css?v=24">
+<link rel="stylesheet" href="../bd-hub.css?v=1">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
 <script>window.VB_I18N = {"openMenu": "Otvoriť menu", "closeMenu": "Zavrieť menu", "latestBrief": "Najnovší Brief · ", "min": " min", "coverImage": "Titulný obrázok: ", "badEmail": "Zadajte platnú e-mailovú adresu.", "sending": "Odosielam...", "subscribed": "Hotovo, odber je aktívny. Brief vychádza v pondelok.", "error": "Niečo sa pokazilo. Skúste to prosím znova.", "netError": "Chyba siete. Skúste to prosím znova.", "briefLangNote": " (v angličtine)"};</script>
 </head>
@@ -107,39 +108,74 @@
   </div>
 </header>
 
-<main class="wrap bd-v3" id="top">
+<main class="wrap bd-v3 bd-hub" id="top">
 
-  <!-- 1. HERO + key metrics -->
-  <div class="buy-hero2">
-    <div class="eyebrow"><i></i>Naživo · sieť a trh Bitcoinu</div>
-    <h1>Bitcoin naživo. <span class="h1-grey">Cena, sieť a ponuka na jednom mieste.</span></h1>
-    <p class="sp-lead">Verejné dáta zo siete a trhu Bitcoinu, obnovované každú minútu. Bez registrácie.</p>
-    <div class="bd-panel"><div class="bd-keys" data-g="price net">
+<!-- BD-HUB:START -->
+<div class="bh-shell">
+  <aside class="bh-side" id="bhSide">
+    <div class="bh-search"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="bhSearch" type="search" placeholder="Hľadať graf" aria-label="Hľadať graf" autocomplete="off"></div>
+    <a class="bh-home" href="#top"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>Prehľad</a>
+    <nav aria-label="Kategórie grafov"><div class="bh-grp bd-acc-orange"><a class="bh-cat" href="#market"><i></i>Cena a trh<span>4</span></a><ul><li><a href="#bdPrice">Cena</a></li><li><a href="btc-monthly-returns.html">Mesačné výnosy</a></li><li><a href="trading-volume.html">Objem obchodovania</a></li><li><a href="btc-dominance.html">Trhový podiel Bitcoinu</a></li></ul></div><div class="bh-grp bd-acc-pink"><a class="bh-cat" href="#sentiment"><i></i>Nálada a momentum<span>1</span></a><ul><li><a href="fear-greed.html">Strach a chamtivosť</a></li></ul></div><div class="bh-grp bd-acc-indigo"><a class="bh-cat" href="#cycles"><i></i>Cykly a ocenenie<span>4</span></a><ul><li><a href="rainbow-chart.html">Dúhový graf</a></li><li><a href="ma-200w.html">200-týždňový kĺzavý priemer</a></li><li><a href="realized-price.html">Realizovaná cena</a></li><li><a href="root-cycles.html">Odmocninové cykly</a></li></ul></div><div class="bh-grp bd-acc-teal"><a class="bh-cat" href="#risk"><i></i>Riziko a výnos<span>4</span></a><ul><li><a href="#macro">Bitcoin a iné aktíva</a></li><li><a href="asset-returns.html">Výnosy aktív</a></li><li><a href="bitcoin-vs-gold.html">Bitcoin vs. zlato</a></li><li><a href="fondy-vs-bitcoin.html">Fondy vs Bitcoin</a></li></ul></div><div class="bh-grp bd-acc-blue"><a class="bh-cat" href="#network"><i></i>Sieť a ťažba<span>5</span></a><ul><li><a href="#network">Náročnosť siete</a></li><li><a href="#network">Ďalšia úprava náročnosti</a></li><li><a href="#network">Posledný blok</a></li><li><a href="#network">Poplatky práve teraz</a></li><li><a href="/sk/bitcoin-index-poplatkov/">Index poplatkov za Bitcoin</a></li></ul></div><div class="bh-grp bd-acc-yellow"><a class="bh-cat" href="#supply"><i></i>Ponuka a halving<span>2</span></a><ul><li><a href="#supply">Ponuka v obehu</a></li><li><a href="#supply">Ďalší halving</a></li></ul></div><div class="bh-grp bd-acc-green"><a class="bh-cat" href="#tools"><i></i>Kalkulačky<span>3</span></a><ul><li><a href="/sk/bitcoin-dca-kalkulacka/">DCA kalkulačka</a></li><li><a href="stacking.html">Stacking Strategist</a></li><li><a href="retirement-calculator.html">Dôchodková kalkulačka</a></li></ul></div></nav>
+    <p class="bh-none" hidden>Hľadaniu nezodpovedá žiadny graf.</p>
+  </aside>
+  <div class="bh-main">
+  <div class="bh-chips"><button type="button" id="bhToggle" aria-expanded="false" aria-controls="bhSide">Všetky grafy</button><a href="#market">Cena a trh</a><a href="#sentiment">Nálada a momentum</a><a href="#cycles">Cykly a ocenenie</a><a href="#risk">Riziko a výnos</a><a href="#network">Sieť a ťažba</a><a href="#supply">Ponuka a halving</a><a href="#tools">Kalkulačky</a></div>
+  <div class="bh-head">
+    <div>
+      <div class="eyebrow"><i></i>Naživo · sieť a trh Bitcoinu</div>
+      <h1>Bitcoin naživo. <span class="h1-grey">Cena, sieť a ponuka na jednom mieste.</span></h1>
+      <p class="sp-lead">Verejné dáta zo siete a trhu Bitcoinu, obnovované každú minútu. Bez registrácie.</p>
+    </div>
+    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Načítava sa…</span> · Zdroje <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
+  </div>
+  <div class="bd-panel"><div class="bd-keys" data-g="price net">
       <div class="bd-m bd-key bd-price bd-acc-orange" data-k="price"><span class="bd-l">Cena
         <span class="bd-cur" role="group" aria-label="USD / EUR"><button type="button" data-cur="USD">USD</button><button type="button" data-cur="EUR">EUR</button></span></span>
         <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s"><em class="bd-chg" data-k="chg"></em> 24 h</span></div>
-      <div class="bd-m bd-key bd-acc-blue" data-k="height"><span class="bd-l">Výška bloku</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="height">Posledný blok</span></div><div class="bd-m bd-key bd-acc-blue" data-k="fee"><span class="bd-l">Rýchly poplatok</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="fee">Ďalší blok, sat/vB</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Hashrate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">3-dňový priemer</span></div>
-    </div></div>
-    <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Načítava sa…</span> · Zdroje <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
-  </div>
-
-  <section id="market" class="bd-acc-orange">
-    <div class="sec-head one"><div class="sec-copy"><h2>Cena a trh. <span>Koľko dnes stojí jeden bitcoin.</span></h2></div></div>
-    <div class="bd-grid bd-market">
-      <div class="bd-card bd-chartcard">
+      <div class="bd-m bd-key bd-acc-orange" data-k="mcap"><span class="bd-l">Trhová kapitalizácia</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Cena × ponuka v obehu</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Hashrate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">3-dňový priemer</span></div>
+      <div class="bd-m bd-key bd-acc-yellow"><span class="bd-l">Ďalší halving</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
+    </div>
+    <div class="bh-keys2" data-g="price net"><div class="bd-m " data-k="height"><span class="bd-l">Výška bloku</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="fee"><span class="bd-l">Ďalší blok, sat/vB</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="sats"><span class="bd-l">Satoshi za 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="supply"><span class="bd-l">Ponuka v obehu</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div></div>
+  <div class="bh-row">
+      <div class="bd-card bd-chartcard bd-acc-orange" id="bdPrice">
         <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Cena za posledných 90 dní</span><span class="seg bd-range" role="group"><button type="button" class="seg-btn" data-days="30">30 d</button><button type="button" class="seg-btn on" data-days="90">90 d</button></span></div>
         <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
         <div class="bd-axis"><span id="bdMin"></span><span id="bdMax"></span></div>
       </div>
-      <div class="bd-stack"><div class="bd-m " data-k="mcap"><span class="bd-l">Trhová kapitalizácia</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Cena × ponuka v obehu</span></div><div class="bd-m " data-k="sats"><span class="bd-l">Satoshi za 1 €</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div>
+      <div class="bd-card bh-ytd bd-acc-purple" id="macro" data-g="macro"><span class="bd-l">Bitcoin a iné aktíva</span><span class="bd-s">Od začiatku roka, v USD.</span>
+        <dl><div><dt>Bitcoin</dt><dd data-k="ytd-BTC"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Zlato</dt><dd data-k="ytd-GLD"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Veľké americké firmy (S&amp;P 500)</dt><dd data-k="ytd-SPY"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Americké dlhopisy</dt><dd data-k="ytd-BND"><span class="sk" aria-hidden="true"></span></dd></div></dl>
+        <a class="bh-more" href="asset-returns.html">Pozrieť výnosy všetkých tried aktív <span aria-hidden="true">→</span></a></div>
     </div>
     <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Zdroje <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Skúsiť znova</button></p>
-    <p class="bd-links"><span>Ďalšie trhové grafy:</span> <a href="btc-monthly-returns.html">Mesačné výnosy</a> · <a href="trading-volume.html">Objem obchodovania</a> · <a href="fear-greed.html">Strach a chamtivosť</a></p>
+    <p class="bd-note">Celkový výnos od začiatku roka (ETF ako zástupcovia: GLD, SPY, BND). Minulá výkonnosť nie je spoľahlivým ukazovateľom budúcich výsledkov.</p>
+
+  <section id="market" class="bd-acc-orange">
+    <div class="sec-head one"><div class="sec-copy"><h2>Cena a trh. <span>Koľko dnes stojí jeden bitcoin.</span></h2></div></div>
+    <span id="charts"></span><div class="bd-charts"><a class="bd-chart" href="btc-monthly-returns.html"><em>Dáta</em><b>Mesačné výnosy</b><span>Výnos Bitcoinu za každý mesiac od roku 2010.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="trading-volume.html"><em>Dáta</em><b>Objem obchodovania</b><span>Denný spotový objem na hlavných burzách.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="btc-dominance.html"><em>Dáta</em><b>Trhový podiel Bitcoinu</b><span>Podiel Bitcoinu na celkovej trhovej kapitalizácii kryptomien, pre kontext.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="sentiment" class="bd-acc-pink">
+    <div class="sec-head one"><div class="sec-copy"><h2>Nálada a momentum. <span>Ako sa trh práve cíti.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="fear-greed.html"><em>Dáta</em><b>Strach a chamtivosť</b><span>Index nálady na trhu, aktualizovaný denne.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="cycles" class="bd-acc-indigo">
+    <div class="sec-head one"><div class="sec-copy"><h2>Cykly a ocenenie. <span>Kde je cena z dlhodobého pohľadu.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart" href="rainbow-chart.html"><em>Dáta</em><b>Dúhový graf</b><span>Dlhodobé cenové pásma v logaritmickej mierke.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="ma-200w.html"><em>Dáta</em><b>200-týždňový kĺzavý priemer</b><span>Cena v porovnaní s jej 200-týždňovým priemerom.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="realized-price.html"><em>Dáta</em><b>Realizovaná cena</b><span>Priemerná nákupná cena trhu vedľa ceny.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="root-cycles.html"><em>Dáta</em><b>Odmocninové cykly</b><span>Halvingové cykly v grafe s odmocninovou mierkou.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </section>
+
+  <section id="risk" class="bd-acc-teal">
+    <div class="sec-head one"><div class="sec-copy"><h2>Riziko a výnos. <span>Bitcoin vedľa iných aktív.</span></h2></div></div>
+    <div class="bd-macro bd-gold bd-acc-yellow" id="gold" data-g="gold">
+      <div class="bd-m" data-k="g-ytd"><span class="bd-l">Od začiatku roka</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · zlato</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 rok</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · zlato</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC v zlate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
+    </div>
+    <p class="bd-note">Celkový výnos v USD (zlato cez ETF GLD); pomer používa cenu zlata na futures. Aktualizované denne.</p>
+    <div class="bd-charts"><a class="bd-chart" href="asset-returns.html"><em>Dáta</em><b>Výnosy aktív</b><span>Bitcoin v porovnaní s 22 triedami aktív, rok po roku.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="bitcoin-vs-gold.html"><em>Dáta</em><b>Bitcoin vs. zlato</b><span>Zlato, striebro, ropa a meď rok po roku, plus pomer BTC/zlato.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="fondy-vs-bitcoin.html"><em>Dáta</em><b>Fondy vs Bitcoin</b><span>Druhý pilier, podielové fondy a ETF vedľa Bitcoinu v eurách.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
 
   <section id="network" class="bd-acc-blue">
     <div class="sec-head one"><div class="sec-copy"><h2>Sieť a ťažba. <span>Bezpečnosť, poplatky a posledný blok.</span></h2></div></div>
-    <div class="bd-grid bd-net">
+    <div class="bd-grid bd-net" data-g="net">
       <div class="bd-m bd-card" data-k="diff"><span class="bd-l">Náročnosť siete</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="diff">Aktuálna epocha</span></div>
       <div class="bd-card bd-adj"><span class="bd-l">Ďalšia úprava náročnosti</span><b class="bd-v" data-k="adj"><span class="sk" aria-hidden="true"></span></b>
         <div class="bd-bar"><i data-k="adjbar"></i></div>
@@ -156,37 +192,21 @@
 
   <section id="supply" class="bd-acc-yellow">
     <div class="sec-head one"><div class="sec-copy"><h2>Ponuka a halving. <span>21 miliónov podľa pevného harmonogramu.</span></h2></div></div>
-    <div class="bd-grid bd-supply">
+    <div class="bd-grid bd-supply" data-g="supply">
       <div class="bd-card"><span class="bd-l">Ponuka v obehu</span><b class="bd-v" data-k="supply"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">z 21 000 000 BTC, vypočítané z výšky bloku</span>
         <div class="bd-bar"><i data-k="supbar"></i></div><span class="bd-s"><b data-k="suppct"></b> vydané</span></div>
       <div class="bd-card"><span class="bd-l">Ďalší halving</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
     </div>
     <p class="bd-src" data-g="supply"><i class="bd-dot"></i><span class="bd-time"></span> · Zdroje <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> <button type="button" class="bd-retry" hidden>Skúsiť znova</button></p>
-    <p class="bd-links"><span>Dlhodobé grafy:</span> <a href="rainbow-chart.html">Dúhový graf</a> · <a href="ma-200w.html">200-týždňový kĺzavý priemer</a> · <a href="root-cycles.html">Odmocninové cykly</a></p>
   </section>
 
-  <section id="macro" class="bd-acc-purple">
-    <div class="sec-head one"><div class="sec-copy"><h2>Bitcoin a iné aktíva. <span>Od začiatku roka, v USD.</span></h2></div></div>
-    <div class="bd-macro" data-g="macro">
-      <div class="bd-m" data-k="ytd-BTC"><span class="bd-l">Bitcoin</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-GLD"><span class="bd-l">Zlato</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-SPY"><span class="bd-l">Veľké americké firmy (S&amp;P 500)</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m" data-k="ytd-BND"><span class="bd-l">Americké dlhopisy</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div>
-    </div>
-    <p class="bd-note">Celkový výnos od začiatku roka (ETF ako zástupcovia: GLD, SPY, BND). Minulá výkonnosť nie je spoľahlivým ukazovateľom budúcich výsledkov.</p>
-    <a class="hp-cta" href="asset-returns.html">Pozrieť výnosy všetkých tried aktív <span aria-hidden="true">→</span></a>
+  <section id="tools" class="bd-acc-green">
+    <div class="sec-head one"><div class="sec-copy"><h2>Kalkulačky. <span>Prepočítajte si vlastné čísla.</span></h2></div></div>
+    <div class="bd-charts"><a class="bd-chart bd-tool" href="/sk/bitcoin-dca-kalkulacka/"><em>Nástroj</em><b>DCA kalkulačka</b><span>Ako by dopadol pravidelný mesačný nákup Bitcoinu od ľubovoľného roka od 2014.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="stacking.html"><em>Nástroj</em><b>Stacking Strategist</b><span>Naplánujte si nákup Bitcoinu a pozrite sa, koľko stojí.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool" href="retirement-calculator.html"><em>Nástroj</em><b>Dôchodková kalkulačka</b><span>Ako by mohol mesačný plán nákupu Bitcoinu časom narásť.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
-
-  <section id="gold" class="bd-acc-yellow">
-    <div class="sec-head one"><div class="sec-copy"><h2>Bitcoin a zlato. <span>Unce zlata za jeden bitcoin, výnosy od roku 2016.</span></h2></div></div>
-    <div class="bd-macro bd-gold" data-g="gold">
-      <div class="bd-m" data-k="g-ytd"><span class="bd-l">Od začiatku roka</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · zlato</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 rok</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · zlato</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC v zlate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
-    </div>
-    <p class="bd-note">Celkový výnos v USD (zlato cez ETF GLD); pomer používa cenu zlata na futures. Aktualizované denne.</p>
-    <a class="hp-cta" href="bitcoin-vs-gold.html">Bitcoin vs. zlato, striebro a komodity <span aria-hidden="true">→</span></a>
-  </section>
-
-  <section id="charts">
-    <div class="sec-head one"><div class="sec-copy"><h2>Grafy a nástroje. <span>Pozrite sa hlbšie.</span></h2></div></div>
-    <div class="bd-charts"><a class="bd-chart bd-acc-teal" href="btc-monthly-returns.html"><em>Dáta</em><b>Mesačné výnosy</b><span>Výnos Bitcoinu za každý mesiac od roku 2010.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-purple" href="asset-returns.html"><em>Dáta</em><b>Výnosy aktív</b><span>Bitcoin v porovnaní s 22 triedami aktív, rok po roku.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-yellow" href="bitcoin-vs-gold.html"><em>Dáta</em><b>Bitcoin vs. zlato</b><span>Zlato, striebro, ropa a meď rok po roku, plus pomer BTC/zlato.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-orange" href="fondy-vs-bitcoin.html"><em>Dáta</em><b>Fondy vs Bitcoin</b><span>Druhý pilier, podielové fondy a ETF vedľa Bitcoinu v eurách.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="trading-volume.html"><em>Dáta</em><b>Objem obchodovania</b><span>Denný spotový objem na hlavných burzách.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-pink" href="fear-greed.html"><em>Dáta</em><b>Strach a chamtivosť</b><span>Index nálady na trhu, aktualizovaný denne.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-indigo" href="rainbow-chart.html"><em>Dáta</em><b>Dúhový graf</b><span>Dlhodobé cenové pásma v logaritmickej mierke.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-green" href="ma-200w.html"><em>Dáta</em><b>200-týždňový kĺzavý priemer</b><span>Cena v porovnaní s jej 200-týždňovým priemerom.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-orange" href="root-cycles.html"><em>Dáta</em><b>Odmocninové cykly</b><span>Halvingové cykly v grafe s odmocninovou mierkou.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-acc-blue" href="btc-dominance.html"><em>Dáta</em><b>Trhový podiel Bitcoinu</b><span>Podiel Bitcoinu na celkovej trhovej kapitalizácii kryptomien, pre kontext.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="/sk/bitcoin-dca-kalkulacka/"><em>Nástroj</em><b>DCA kalkulačka</b><span>Ako by dopadol pravidelný mesačný nákup Bitcoinu od ľubovoľného roka od 2014.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-green" href="stacking.html"><em>Nástroj</em><b>Stacking Strategist</b><span>Naplánujte si nákup Bitcoinu a pozrite sa, koľko stojí.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart bd-tool bd-acc-teal" href="retirement-calculator.html"><em>Nástroj</em><b>Dôchodková kalkulačka</b><span>Ako by mohol mesačný plán nákupu Bitcoinu časom narásť.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
-  </section>
+  </div>
+</div>
+<!-- BD-HUB:END -->
 
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Iba Bitcoin, každý pondelok.</span></h2></div></div>
@@ -251,6 +271,7 @@
 <script type="application/json" id="bdI18n">{"updated": "Aktualizované", "fees_equal": "Poplatky: {n} sat/vB pri všetkých prioritách", "stale": "Oneskorené", "unavailable": "Dáta nie sú dostupné", "retry": "Skúsiť znova", "n_block_ago": "vyťažený pred {t}", "n_unknown": "Neznámy pool", "s_halving_sub": "zostávajúcich blokov · odhad {d}", "p_chart": "Cena za posledných {n} dní", "p_sats": "Satoshi za 1 $", "p_sats_eur": "Satoshi za 1 €", "u_s": "s", "u_min": "min", "u_h": "h", "u_days": "dní", "u_years": "rokov", "locale": "sk-SK", "pct": " %", "cur": "EUR", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "../data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "../data/bitcoin-vs-commodities.json", "g_oz": "oz"}</script>
 <script src="../data-freshness.js?v=1" defer></script>
 <script src="../btc-data.js?v=6" defer></script>
+<script src="../bd-hub.js?v=1" defer></script>
 <script src="../site-v2.js?v=20" defer></script>
 <script src="../concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
