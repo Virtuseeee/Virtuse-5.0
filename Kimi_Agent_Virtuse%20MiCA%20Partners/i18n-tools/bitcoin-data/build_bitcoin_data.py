@@ -26,6 +26,7 @@ MAIN = '<main class="wrap bd-v3 bd-hub" id="top">'
 # Funds vs Bitcoin and Realized price exist only in EN and SK
 FVB = {'en': 'funds-vs-bitcoin.html', 'sk': 'fondy-vs-bitcoin.html'}
 RP = ('en', 'sk')
+BC = ('en', 'sk')      # pages built by i18n-tools/btc-charts/build_charts.py
 # historical DCA calculator (seo-build page, own folder per language)
 DCA = {'en': '/bitcoin-dca-calculator/', 'de': '/de/bitcoin-dca-rechner/', 'sk': '/sk/bitcoin-dca-kalkulacka/', 'cs': '/cs/bitcoin-dca-kalkulacka/', 'pl': '/pl/bitcoin-kalkulator-dca/',
        'hu': '/hu/bitcoin-dca-kalkulator/', 'uk': '/uk/bitcoin-kalkuliator-dca/', 'ru': '/ru/bitcoin-kalkulyator-dca/', 'fr': '/fr/bitcoin-calculateur-dca/', 'es': '/es/bitcoin-calculadora-dca/'}
@@ -79,7 +80,13 @@ def build(L):
     mkt = [('btc-monthly-returns.html', 'c_monthly'), ('trading-volume.html', 'c_volume'), ('btc-dominance.html', 'c_dom')]
     sent = [('fear-greed.html', 'c_fear')]
     cyc = [('rainbow-chart.html', 'c_rainbow'), ('ma-200w.html', 'c_wma')] + ([('realized-price.html', 'c_rp')] if L in RP else []) + [('root-cycles.html', 'c_root')]
+    if L in BC:
+        mkt += [('ma-50-200d.html', 'c_ma50'), ('quarterly-returns.html', 'c_qr')]
+        sent += [('rsi.html', 'c_rsi'), ('days-since-ath.html', 'c_dsa')]
+        cyc += [('bear-markets.html', 'c_bear')]
     risk = [('asset-returns.html', 'c_assets'), ('bitcoin-vs-gold.html', 'c_gold')] + ([(FVB[L], 'c_fvb')] if L in FVB else [])
+    if L in BC:
+        risk += [('sharpe-ratio.html', 'c_sharpe')]
     tools = [(DCA[L], 'c_dca'), ('stacking.html', 'c_stack'), ('retirement-calculator.html', 'c_retire')]
     tr = re.search(r'<div class="tr-wrap" id="treasuries">.*?</p>\s*</div>', old, re.S)
 

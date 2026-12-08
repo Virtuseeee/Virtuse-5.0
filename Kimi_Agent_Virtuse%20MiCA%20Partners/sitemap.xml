@@ -4486,6 +4486,116 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
   </url>
 <!-- RP:END -->
+<!-- BC:START -->
+  <url>
+    <loc>https://virtuse.com/ma-50-200d.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50-200d.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50-200d.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50-200d.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/ma-50-200d.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50-200d.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50-200d.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50-200d.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/quarterly-returns.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/quarterly-returns.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/quarterly-returns.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/quarterly-returns.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/quarterly-returns.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/quarterly-returns.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/quarterly-returns.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/quarterly-returns.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/rsi.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/rsi.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/rsi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/rsi.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/rsi.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/rsi.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/rsi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/rsi.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/days-since-ath.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/days-since-ath.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/days-since-ath.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/days-since-ath.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/days-since-ath.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/days-since-ath.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/days-since-ath.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/days-since-ath.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/bear-markets.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/bear-markets.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/bear-markets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/bear-markets.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/bear-markets.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/bear-markets.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/bear-markets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/bear-markets.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sharpe-ratio.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/sharpe-ratio.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/sharpe-ratio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/sharpe-ratio.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/sharpe-ratio.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/sharpe-ratio.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/sharpe-ratio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/sharpe-ratio.html"/>
+  </url>
+<!-- BC:END -->
 <!-- TOOLS:START -->
   <url>
     <loc>https://virtuse.com/concierge.html</loc>
