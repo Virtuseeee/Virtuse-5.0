@@ -4466,6 +4466,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/creators.html"/>
   </url>
 <!-- CREATORS:END -->
+<!-- RP:START -->
+  <url>
+    <loc>https://virtuse.com/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+<!-- RP:END -->
 <!-- TOOLS:START -->
   <url>
     <loc>https://virtuse.com/concierge.html</loc>
@@ -10924,7 +10944,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/10/</loc>
-    <lastmod>2020-06-15</lastmod>
+    <lastmod>2020-07-16</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/ru/stories/</loc>
@@ -11696,6 +11716,10 @@
     <lastmod>2022-02-21</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/</loc>
     <lastmod>2026-05-26</lastmod>
   </url>
@@ -12453,6 +12477,10 @@
   <url>
     <loc>https://virtuse.com/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/</loc>
     <lastmod>2022-02-17</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/sec-delays-decisions-on-spot-bitcoin-etfs/</loc>
