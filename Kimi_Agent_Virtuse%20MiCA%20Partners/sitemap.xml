@@ -4595,6 +4595,42 @@
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/sharpe-ratio.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/sharpe-ratio.html"/>
   </url>
+  <url>
+    <loc>https://virtuse.com/us-m2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/us-m2.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/us-m2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/us-m2.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/us-m2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/us-m2.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/us-m2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/us-m2.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/equities-correlation.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/equities-correlation.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/equities-correlation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/equities-correlation.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/equities-correlation.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/equities-correlation.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/equities-correlation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/equities-correlation.html"/>
+  </url>
 <!-- BC:END -->
 <!-- TOOLS:START -->
   <url>

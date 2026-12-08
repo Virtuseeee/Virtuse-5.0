@@ -1,6 +1,7 @@
 name: Asset returns
 
-# Also rebuilds data/macro.json + data/btc-treasuries.json (macro-build/).
+# Also rebuilds data/macro.json + data/btc-treasuries.json (macro-build/), data/realized-price.json
+# (realized-build/) and data/btc-m2-equities.json (btc-charts-build/) for the Bitcoin Data chart pages.
 # Rebuilds data/asset-returns.json (the table on asset-returns.html) from
 # Yahoo Finance, and data/btc-monthly-returns.json (the heatmap on
 # btc-monthly-returns.html) from CoinMetrics, every weekday after the US close, commits it to main and
@@ -21,6 +22,8 @@ on:
       - 'asset-returns-build/build.mjs'
       - 'btc-monthly-build/build.mjs'
       - 'macro-build/**'
+      - 'realized-build/build.mjs'
+      - 'btc-charts-build/build.mjs'
       - 'Kimi_Agent_Virtuse%20MiCA%20Partners/i18n-tools/btc-returns/build_returns.py'
       - '.github/workflows/asset-returns.yml'
 
@@ -36,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE: Kimi_Agent_Virtuse%20MiCA%20Partners
-      FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json
+      FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json data/realized-price.json data/btc-m2-equities.json
       # written by i18n-tools/btc-returns/build_returns.py (EN + SK heatmap).
       # PUBLISH = the part that goes to gh-pages. The SK source must be staged too:
       # an unstaged edit blocks `git pull --rebase` and the data commit never lands.
@@ -70,6 +73,19 @@ jobs:
         working-directory: main
         continue-on-error: true
         run: node macro-build/build.mjs
+
+      # Daily price and realized price (CoinMetrics) for realized-price.html and the
+      # chart pages in btc-charts.js; US M2 (FRED) and S&P 500 / Nasdaq 100 closes
+      # (Yahoo Finance) for us-m2.html and equities-correlation.html. Must not block.
+      - name: Build realized price data
+        working-directory: main
+        continue-on-error: true
+        run: node realized-build/build.mjs
+
+      - name: Build M2 and equities data
+        working-directory: main
+        continue-on-error: true
+        run: node btc-charts-build/build.mjs
 
       # Month and year pages: only when a month has closed since the last build.
       - name: Build Bitcoin returns pages

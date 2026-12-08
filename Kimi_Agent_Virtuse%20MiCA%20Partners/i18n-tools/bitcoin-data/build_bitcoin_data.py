@@ -86,7 +86,7 @@ def build(L):
         cyc += [('bear-markets.html', 'c_bear')]
     risk = [('asset-returns.html', 'c_assets'), ('bitcoin-vs-gold.html', 'c_gold')] + ([(FVB[L], 'c_fvb')] if L in FVB else [])
     if L in BC:
-        risk += [('sharpe-ratio.html', 'c_sharpe')]
+        risk += [('sharpe-ratio.html', 'c_sharpe'), ('us-m2.html', 'c_m2'), ('equities-correlation.html', 'c_corr')]
     tools = [(DCA[L], 'c_dca'), ('stacking.html', 'c_stack'), ('retirement-calculator.html', 'c_retire')]
     tr = re.search(r'<div class="tr-wrap" id="treasuries">.*?</p>\s*</div>', old, re.S)
 
