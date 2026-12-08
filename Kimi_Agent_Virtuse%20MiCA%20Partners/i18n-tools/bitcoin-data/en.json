@@ -122,5 +122,7 @@
  "c_gold": "Bitcoin vs gold",
  "c_gold_p": "Gold, silver, oil and copper year by year, plus the BTC/gold ratio.",
  "c_fvb": "Funds vs Bitcoin",
- "c_fvb_p": "Pension funds, mutual funds and ETFs next to Bitcoin in euros."
+ "c_fvb_p": "Pension funds, mutual funds and ETFs next to Bitcoin in euros.",
+ "c_rp": "Realized price",
+ "c_rp_p": "The market's average cost basis next to the price."
 }
