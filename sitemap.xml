@@ -10844,7 +10844,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10852,7 +10852,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-10-12</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -10884,7 +10884,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -10892,11 +10892,11 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/2/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/3/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/4/</loc>
@@ -11225,6 +11225,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/</loc>
@@ -12122,6 +12126,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-slips-back-under-80000-ahead-of-warsh-at-jackson-hole/</loc>
     <lastmod>2026-08-28</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/</loc>
