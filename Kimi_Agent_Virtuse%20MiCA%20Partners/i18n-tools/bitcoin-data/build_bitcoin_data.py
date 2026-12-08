@@ -17,7 +17,7 @@ CSS_VERSION, JS_VERSION = C.csp_tight.speed.SITE_CSS_V, C.csp_tight.speed.SITE_J
 # accent per chart/tool page (Services colours); each sub-page carries the same accent (legacy/build_legacy.py PAGE_ACC)
 CHART_ACC = {'btc-monthly-returns.html': 'teal', 'asset-returns.html': 'purple', 'bitcoin-vs-gold.html': 'yellow', 'trading-volume.html': 'blue',
              'fear-greed.html': 'pink', 'rainbow-chart.html': 'indigo', 'ma-200w.html': 'green', 'root-cycles.html': 'orange',
-             'btc-dominance.html': 'blue', 'retirement-calculator.html': 'teal',
+             'btc-dominance.html': 'blue', 'retirement-calculator.html': 'teal', 'realized-price.html': 'orange',
              'funds-vs-bitcoin.html': 'orange', 'fondy-vs-bitcoin.html': 'orange'}
 
 
@@ -131,6 +131,9 @@ def build(L):
     FVB = {'en': 'funds-vs-bitcoin.html', 'sk': 'fondy-vs-bitcoin.html'}
     if L in FVB:
         charts.insert(3, (FVB[L], 'c_fvb'))
+    # Realized price exists only in EN and SK (i18n-tools/realized-price), card right after the 200-week MA
+    if L in ('en', 'sk'):
+        charts.insert(charts.index(('ma-200w.html', 'c_wma')) + 1, ('realized-price.html', 'c_rp'))
     grid = ''.join('<a class="bd-chart bd-acc-%s" href="%s"><em>%s</em><b>%s</b><span>%s</span><i aria-hidden="true">%s</i></a>' % (
         CHART_ACC[h], h, t('c_data'), t(k), t(k + '_p'), C.ARROW) for h, k in charts)
     # historical DCA calculator (seo-build page, own folder per language)
