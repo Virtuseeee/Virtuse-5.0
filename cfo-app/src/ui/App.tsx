@@ -30,6 +30,7 @@ import { withBtcChange } from '../core/prices'
 import { loadSealed, open as openSealed } from '../core/vault'
 import { start } from './strings-start'
 import { StartCard } from './start'
+import { startConsent, useConsent } from './consent'
 import { app, type Page } from './strings-app'
 
 const ALL_PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
@@ -119,7 +120,10 @@ export function App() {
   const [priceSrc, setPriceSrc] = useState<PriceSrc>('close')
   const [pricePending, setPricePending] = useState(true)
   const setPrice = (n: number, src: PriceSrc = 'manual') => { setPriceState(n); setPriceSrc(src) }
+  // CoinGecko and Google Fonts only after consent in the cookie bar; without it the last close stays.
+  const consent = useConsent()
   useEffect(() => {
+    if (!consent) { setPricePending(false); return }
     let live = true
     const KEY = 'vcfo-btceur'
     // One source for Bitcoin: the live price and its 24-hour change come from the same CoinGecko call,
@@ -145,7 +149,7 @@ export function App() {
       .catch(() => { /* the last close from the price file stays */ })
       .finally(() => { if (live) setPricePending(false) })
     return () => { live = false }
-  }, [])
+  }, [consent])
   const [prefs, setPrefsState] = useState(readPrefs)
   const [pendingQuestion, setPendingQuestion] = useState('')
   const [pendingMode, setPendingMode] = useState<'chat' | 'radar'>('chat')
@@ -191,6 +195,8 @@ export function App() {
     document.documentElement.lang = lang
     try { localStorage.setItem(LANG_KEY, lang) } catch { /* storage blocked */ }
   }, [lang])
+  // The site's cookie bar, after <html lang> is set so it speaks the app's language.
+  useEffect(() => { startConsent() }, [])
   // A section in the address (#data/bank-connect): scroll to it and move the focus there once it is on the page.
   useEffect(() => {
     if (!section) return

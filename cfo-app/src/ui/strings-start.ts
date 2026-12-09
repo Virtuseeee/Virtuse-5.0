@@ -34,6 +34,7 @@ const SK = {
   chgClose: (d: string) => `Denná zmena Bitcoinu: posledná uzávierka k ${d}, cenník Virtuse.`,
   chartSrc: 'Graf 30 a 90 dní: denné ceny CoinGecko.',
   pulseLink: 'Čo sa dnes pohlo na trhu: Virtuse Brief Pulse →',
+  consentNeeded: 'Živú cenu z CoinGecko načítame až po súhlase s analytikou v nastaveniach cookies.',
   briefOnly: 'Virtuse Brief: všetky vydania →',
   // Manual assets
   name: 'Názov',
@@ -71,6 +72,7 @@ const EN: Text = {
   chgClose: (d) => `Bitcoin's daily change: last close on ${d}, Virtuse price file.`,
   chartSrc: '30 and 90 day chart: CoinGecko daily prices.',
   pulseLink: "What moved today: Virtuse Brief Pulse →",
+  consentNeeded: 'The live price from CoinGecko loads only after you accept analytics in the cookie settings.',
   briefOnly: 'Virtuse Brief: all issues →',
   name: 'Name',
   kind: 'Type',

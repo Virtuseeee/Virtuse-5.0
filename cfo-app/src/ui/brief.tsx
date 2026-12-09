@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import * as F from '../core/format'
 import type { Lang } from '../core/format'
 import { ux } from './strings-ux'
+import { useConsent } from './consent'
 
 export interface Issue { date: string; title: string; excerpt?: string; slug: string; image?: string; og_image?: string; read_min?: number; essay?: boolean }
 
@@ -44,7 +45,9 @@ export const newsUrl = (lang: Lang, hash = '') => `${SITE}/${lang === 'sk' ? 'sk
 /** BTC/EUR daily closes for 90 days from CoinGecko, one request per 10 minutes. */
 export function useBtc90(): number[] | null {
   const [c, setC] = useState<number[] | null>(null)
+  const consent = useConsent()
   useEffect(() => {
+    if (!consent) return
     const KEY = 'vcfo-btceur90'
     try {
       const sv = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
@@ -61,7 +64,7 @@ export function useBtc90(): number[] | null {
       })
       .catch(() => {})
     return () => { live = false }
-  }, [])
+  }, [consent])
   return c
 }
 

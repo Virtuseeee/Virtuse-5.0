@@ -16,6 +16,7 @@ import { strings } from './strings'
 import { app } from './strings-app'
 import { subText } from './strings-sub'
 import { start } from './strings-start'
+import { openConsent, thirdPartyOk } from './consent'
 import { mustPay } from '../core/subscription'
 import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, toBankAccount, type BankInfo } from '../core/bank-link'
 
@@ -102,12 +103,17 @@ export function Fact({ k, v }: { k: string; v: string }) {
 export function PriceBox({ lang, price, setPrice, book, src }: { lang: Lang; price: number; setPrice: (n: number, src?: PriceSrc) => void; book: PriceBook; src: PriceSrc }) {
   const t = strings(lang)
   const [err, setErr] = useState(false)
+  const [ask, setAsk] = useState(false)
   async function load() {
     setErr(false)
+    // CoinGecko only after consent in the cookie bar: otherwise open its settings.
+    if (!thirdPartyOk()) { setAsk(true); openConsent(); return }
+    setAsk(false)
     try {
       const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur')
       const j = (await r.json()) as { bitcoin?: { eur?: number } }
       if (!j.bitcoin?.eur) throw new Error('no price')
+      setLiveAt(Date.now())
       setPrice(Math.round(j.bitcoin.eur), 'live')
     } catch {
       setErr(true)
@@ -120,7 +126,7 @@ export function PriceBox({ lang, price, setPrice, book, src }: { lang: Lang; pri
         <input type="number" min={1} step={100} value={price} onChange={(e) => setPrice(Math.max(1, Number(e.target.value) || 1))} />
       </label>
       <button className="ghost" onClick={load}>{t.loadPrice}</button>
-      <span className="muted small">{err ? t.priceFail : `${priceLabel(src, lang)}. ${t.priceHint}`}</span>
+      <span className="muted small">{ask ? start(lang).consentNeeded : err ? t.priceFail : `${priceLabel(src, lang)}. ${t.priceHint}`}</span>
       <p className="muted small sources">{t.sources(F.date(book.fx.date, lang), F.date(book.prices.instruments[0]?.date ?? book.fx.date, lang), book.prices.instruments.length)}</p>
     </section>
   )
