@@ -120,5 +120,7 @@
  "g_note": "Celkový výnos v USD (zlato přes ETF GLD); poměr používá cenu zlata na futures. Aktualizováno denně.",
  "g_cta": "Bitcoin vs. zlato, stříbro a komodity",
  "c_gold": "Bitcoin vs. zlato",
- "c_gold_p": "Zlato, stříbro, ropa a měď rok po roce, plus poměr BTC/zlato."
+ "c_gold_p": "Zlato, stříbro, ropa a měď rok po roce, plus poměr BTC/zlato.",
+ "c_rp": "Realizovaná cena",
+ "c_rp_p": "Průměrná nákupní cena trhu vedle ceny."
 }

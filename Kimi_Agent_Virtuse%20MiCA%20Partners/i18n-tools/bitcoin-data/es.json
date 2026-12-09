@@ -120,5 +120,7 @@
  "g_note": "Rentabilidad total en USD (oro a través del ETF GLD); el ratio usa el precio de los futuros del oro. Actualizado a diario.",
  "g_cta": "Bitcoin vs oro, plata y materias primas",
  "c_gold": "Bitcoin vs oro",
- "c_gold_p": "Oro, plata, petróleo y cobre año a año, más el ratio BTC/oro."
+ "c_gold_p": "Oro, plata, petróleo y cobre año a año, más el ratio BTC/oro.",
+ "c_rp": "Precio realizado",
+ "c_rp_p": "El coste medio del mercado junto al precio."
 }

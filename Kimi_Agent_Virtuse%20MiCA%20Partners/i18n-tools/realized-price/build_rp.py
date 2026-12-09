@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build realized-price.html (Bitcoin price vs realized price; design v2) in EN and SK.
+"""Build realized-price.html (Bitcoin price vs realized price; design v2) in all 10 languages.
 
-usage: python3 build_rp.py [en sk]       (texts: <lang>.json next to this file)
+usage: python3 build_rp.py [en de sk ...]       (texts: <lang>.json next to this file)
 
 Data: data/realized-price.json, rebuilt daily by realized-build/build.mjs (GitHub Action
 asset-returns.yml; CoinMetrics PriceUSD / CapMVRVCur). The tiles and the table of periods below
@@ -9,8 +9,7 @@ the realized price are rendered here from that file, so crawlers and no-JS reade
 numbers; /realized-price.js then re-renders them from the live JSON (raw.githubusercontent
 first, the local copy as fallback) and draws the chart. Strings the script needs are the "c_*"
 keys, inlined as JSON. Also maintains the page's <url> blocks in sitemap.xml (markers RP:START/END).
-Other languages: add <lang>.json and the language to LANGS; the hub card (bitcoin-data.html)
-is added per language by hand, like Funds vs Bitcoin.
+Hub card on bitcoin-data.html: strings c_rp / c_rp_p in i18n-tools/bitcoin-data/<lang>.json.
 """
 import datetime, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +17,10 @@ TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
-LANGS = ['en', 'sk']
+LANGS = ['en', 'de', 'sk', 'cs', 'pl', 'hu', 'uk', 'ru', 'fr', 'es']   # hreflang order as fee-index
+# historical DCA calculator (seo-build page, own folder per language), as on bitcoin-data.html
+DCA = {'en': '/bitcoin-dca-calculator/', 'de': '/de/bitcoin-dca-rechner/', 'sk': '/sk/bitcoin-dca-kalkulacka/', 'cs': '/cs/bitcoin-dca-kalkulacka/', 'pl': '/pl/bitcoin-kalkulator-dca/',
+       'hu': '/hu/bitcoin-dca-kalkulator/', 'uk': '/uk/bitcoin-kalkuliator-dca/', 'ru': '/ru/bitcoin-kalkulyator-dca/', 'fr': '/fr/bitcoin-calculateur-dca/', 'es': '/es/bitcoin-calculadora-dca/'}
 PAGE = 'realized-price.html'
 JS_V = '1'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
@@ -100,6 +102,8 @@ def _num(v, L, d=0):
     ip, _, fp = s.partition('.')
     if L == 'en':
         ip = format(int(ip), ',')
+    elif L in ('de', 'es'):
+        ip = format(int(ip), ',').replace(',', '.')
     else:
         g = ''
         while len(ip) > 3:
@@ -148,7 +152,7 @@ def build(L):
 
     def page_url(p):
         return loc + p if L == 'en' or os.path.exists(os.path.join(SITE, L, p)) else '/' + p
-    dca = '/bitcoin-dca-calculator/' if L == 'en' else '/sk/bitcoin-dca-kalkulacka/'
+    dca = DCA[L]
     faq_html = '\n    '.join('<details%s><summary>%s</summary><p>%s</p></details>' % (' open' if i == 0 else '', esc(q, False), a) for i, (q, a) in enumerate(faq))
     rel = [(page_url('ma-200w.html'), 'rel_wma'), (page_url('rainbow-chart.html'), 'rel_rainbow'), (page_url('bitcoin-data.html'), 'rel_data'),
            (page_url('btc-monthly-returns.html'), 'rel_monthly'), (dca, 'rel_dca'), (page_url('buy-bitcoin.html'), 'rel_buy')]
