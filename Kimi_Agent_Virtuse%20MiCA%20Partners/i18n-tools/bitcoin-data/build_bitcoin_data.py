@@ -28,8 +28,8 @@ import v2common as C
 AR_RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json'
 GOLD_RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json'
 SKEL = '<span class="sk" aria-hidden="true"></span>'
-HUB_V = '3'   # cache-buster of bd-hub.css / bd-hub.js (page-only files, not part of the sitewide ?v=)
-DATA_V = '7'  # btc-data.js
+HUB_V = '4'   # cache-buster of bd-hub.css / bd-hub.js (page-only files, not part of the sitewide ?v=)
+DATA_V = '8'  # btc-data.js
 TR_V = '3'    # btc-treasuries.js
 START, END = '<!-- BD-HUB:START -->', '<!-- BD-HUB:END -->'
 MAIN = '<main class="wrap bd-v3 bd-hub" id="top">'
@@ -65,7 +65,7 @@ def treasuries(L, T, root):
             '      <h3 class="tr-title">%s</h3>\n'
             '      <p class="tr-meta">%s</p>\n'
             '      <label class="tr-search-label">%s <input class="tr-search" type="search" placeholder="%s" autocomplete="off"></label>\n'
-            '      <div class="tr-scroll">\n'
+            '      <div class="tr-scroll" tabindex="0" role="region" aria-label="%s">\n'
             '        <table class="tr-table">\n'
             '          <thead><tr>%s</tr></thead>\n'
             '          <tbody></tbody>\n'
@@ -74,7 +74,7 @@ def treasuries(L, T, root):
             '      <button class="tr-more" type="button" hidden>%s</button>\n'
             '      <p class="bd-note">%s</p>\n'
             '    </div>') % (html.escape(json.dumps(cfg, ensure_ascii=False)), e('tr_title'), e('tr_loading'), e('tr_search'), e('tr_ph'),
-                            head, html.escape(html.unescape(T['tr_more_all'].replace('{n} ', ''))), e('tr_note'))
+                            e('tr_title'), head, html.escape(html.unescape(T['tr_more_all'].replace('{n} ', ''))), e('tr_note'))
 
 
 def brief_section(L, out):
@@ -92,20 +92,32 @@ def brief_section(L, out):
     return out
 
 
+# accent of each old-template data page (build_legacy.py imports it for the page's <main> class)
+CHART_ACC = {'btc-monthly-returns.html': 'teal', 'asset-returns.html': 'purple', 'bitcoin-vs-gold.html': 'yellow', 'trading-volume.html': 'blue',
+             'fear-greed.html': 'pink', 'rainbow-chart.html': 'indigo', 'ma-200w.html': 'green', 'root-cycles.html': 'orange',
+             'btc-dominance.html': 'blue', 'retirement-calculator.html': 'teal', 'realized-price.html': 'orange',
+             'funds-vs-bitcoin.html': 'orange', 'fondy-vs-bitcoin.html': 'orange'}
+
 BACK_A, BACK_B = '<!-- BD-BACK:START -->', '<!-- BD-BACK:END -->'
 
 
 def backlinks(L, T, hrefs):
-    """'Back to Bitcoin Data' at the top of each chart page of the hub (same folder only), right after <main>."""
-    folder = os.path.dirname(C.paths(L, 'bitcoin-data.html')[0])
-    block = BACK_A + '<p class="bd-back" style="margin:20px 0 0;font-size:14px;line-height:1.4"><a href="bitcoin-data.html" style="color:var(--muted);text-decoration:none">← %s</a></p>' % T['back'] + BACK_B
+    """'Back to Bitcoin Data' at the top of each chart, calculator and fee-index page of the hub, right after <main>.
+    hrefs are as the hub links them: a page next to the hub ('rsi.html') or a root path ('/sk/bitcoin-index-poplatkov/')."""
+    hub = C.paths(L, 'bitcoin-data.html')[0]
+    site = os.path.dirname(C.paths('en', 'bitcoin-data.html')[0])
     n = 0
     for h in hrefs:
-        if '/' in h or not h.endswith('.html'):
+        if h.startswith('/'):
+            f = os.path.join(site, h.lstrip('/'), 'index.html') if h.endswith('/') else os.path.join(site, h.lstrip('/'))
+        elif '/' in h or not h.endswith('.html'):
             continue
-        f = os.path.join(folder, h)
+        else:
+            f = os.path.join(os.path.dirname(hub), h)
         if not os.path.exists(f):
             continue
+        rel = os.path.relpath(hub, os.path.dirname(f))
+        block = BACK_A + '<p class="bd-back" style="margin:20px 0 0;font-size:14px;line-height:1.4"><a href="%s" style="color:var(--muted);text-decoration:none">\u2190 %s</a></p>' % (rel, T['back']) + BACK_B
         s = open(f).read()
         if BACK_A in s:
             s2 = re.sub(re.escape(BACK_A) + '.*?' + re.escape(BACK_B), lambda m: block, s, count=1, flags=re.S)
@@ -129,7 +141,7 @@ def build(L):
     fees = '/bitcoin-fee-index/' if L == 'en' else '/%s/%s/' % (L, C.B.GUIDES[L][1])
     i18n = {k: T[k] for k in ('updated', 'fees_equal', 'stale', 'unavailable', 'retry', 'n_block_ago', 'n_unknown', 's_halving_sub',
                               'p_chart', 'p_sats', 'p_sats_eur', 'u_s', 'u_min', 'u_h', 'u_days', 'u_years',
-                              'p_min', 'p_max', 'p_aria', 'sources', 'src_one', 'asof')}
+                              'p_min', 'p_max', 'p_aria', 'sources', 'src_one', 'asof', 'g_ytd_asof')}
     i18n.update({k: T[k] for k in ('tz', 'big') if k in T})   # optional: zone and large numbers written out (Slovak)
     i18n.update(locale=C.B.LOCALE.get(L, 'en-US'), pct='\u00a0%' if L in C.PCT_SPACE else '%', cur=cur, raw=AR_RAW, local=root + 'data/asset-returns.json', goldRaw=GOLD_RAW, goldLocal=root + 'data/bitcoin-vs-commodities.json', g_oz=T['g_oz'])
     i18n = {k: (v if not isinstance(v, str) else html.unescape(v)) for k, v in i18n.items()}  # the script sets textContent
@@ -318,7 +330,7 @@ def build(L):
     for needle in ('bd-hub.css', 'bd-hub.js', START, END, MAIN, 'id="bdSpark"', 'id="brief"', 'btc-data.js?v=' + DATA_V):
         assert out.count(needle) == 1, '%s: expected exactly one %r, found %d' % (page_path, needle, out.count(needle))
     open(page_path, 'w').write(out)
-    n = backlinks(L, T, [h for h, k in mkt + sent + cyc + risk])
+    n = backlinks(L, T, [h for h, k in mkt + sent + cyc + risk + tools] + [fees])
     print('%s: %d bytes, back link on %d chart pages' % (L, len(out), n))
 
 

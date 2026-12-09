@@ -167,6 +167,7 @@
  "p_chart_err": "Le graphique du prix n'a pas pu être chargé.",
  "src_one": "Source",
  "asof": "au {d}",
+ "g_ytd_asof": "Valeurs depuis le début de l'année au {d}",
  "net_err": "Les données du réseau Bitcoin (mempool.space) n'ont pas pu être chargées. Les données du réseau et de l'offre manquent pour le moment.",
  "back": "Retour aux Données Bitcoin"
 }

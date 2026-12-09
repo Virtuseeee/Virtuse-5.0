@@ -183,7 +183,7 @@
   "og_alt": "Virtuse: dny od historického maxima Bitcoinu, denně od roku 2010.",
   "ds_name": "Dny od historického maxima Bitcoinu",
   "ds_desc": "Pro každý den od roku 2010 počet dní od nejvyšší denní závěrečné ceny Bitcoinu v USD do toho dne.",
-  "crumb_page": "Dny od maxima",
+  "crumb_page": "Dny od historického maxima",
   "eyebrow": "Bitcoin data · Nálada a momentum",
   "h1": "Dny od historického maxima Bitcoinu",
   "h1_grey": "Jak dlouho je cena pod svým rekordem.",

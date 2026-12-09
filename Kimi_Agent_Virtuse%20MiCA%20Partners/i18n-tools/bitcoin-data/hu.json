@@ -167,6 +167,7 @@
  "p_chart_err": "Az árfolyamgrafikont nem sikerült betölteni.",
  "src_one": "Forrás",
  "asof": "állapot: {d}",
+ "g_ytd_asof": "Az év eleje óta mért értékek dátuma: {d}",
  "net_err": "A Bitcoin-hálózat adatait (mempool.space) nem sikerült betölteni. A hálózati és a kínálati adatok egyelőre hiányoznak.",
  "back": "Vissza: Bitcoin-adatok"
 }

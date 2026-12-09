@@ -167,6 +167,7 @@
  "p_chart_err": "Der Preischart konnte nicht geladen werden.",
  "src_one": "Quelle",
  "asof": "Stand {d}",
+ "g_ytd_asof": "Werte seit Jahresbeginn: Stand {d}",
  "net_err": "Daten aus dem Bitcoin-Netzwerk (mempool.space) konnten nicht geladen werden. Netzwerk- und Angebotsdaten fehlen vorerst.",
  "back": "Zurück zu Bitcoin-Daten",
  "tr_title": "Unternehmen mit Bitcoin in der Bilanz",

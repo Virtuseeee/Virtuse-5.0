@@ -303,19 +303,19 @@
   "method_p1": "Štvrťroky sa riadia kalendárom (január až marec a tak ďalej) v čase UTC. Prvý štvrťrok v dátach, tretí štvrťrok 2010, nemá skorší záver a je vynechaný."
  },
  "sharpe": {
-  "title": "Sharpe ratio Bitcoinu: kĺzavo za 1 rok a 4 roky | Virtuse",
-  "description": "Kĺzavé Sharpe ratio Bitcoinu od roku 2011: výnos na jednotku volatility za jeden rok a štyri roky, s dnešnými hodnotami a metodikou.",
-  "og_alt": "Virtuse: kĺzavé Sharpe ratio Bitcoinu za jednoročné a štvorročné okno.",
-  "ds_name": "Kĺzavé Sharpe ratio Bitcoinu",
-  "ds_desc": "Kĺzavé jednoročné a štvorročné Sharpe ratio denných výnosov Bitcoinu v USD, bezriziková sadzba nula, od roku 2011.",
-  "crumb_page": "Sharpe ratio",
+  "title": "Sharpeho pomer Bitcoinu: kĺzavo za 1 rok a 4 roky | Virtuse",
+  "description": "Kĺzavý Sharpeho pomer Bitcoinu od roku 2011: výnos na jednotku volatility za jeden rok a štyri roky, s dnešnými hodnotami a metodikou.",
+  "og_alt": "Virtuse: kĺzavý Sharpeho pomer Bitcoinu za jednoročné a štvorročné okno.",
+  "ds_name": "Kĺzavý Sharpeho pomer Bitcoinu",
+  "ds_desc": "Kĺzavý jednoročný a štvorročný Sharpeho pomer denných výnosov Bitcoinu v USD, bezriziková sadzba nula, od roku 2011.",
+  "crumb_page": "Sharpeho pomer",
   "eyebrow": "Bitcoin dáta · Riziko a výnos",
-  "h1": "Sharpe ratio Bitcoinu",
+  "h1": "Sharpeho pomer Bitcoinu",
   "h1_grey": "Výnos na jednotku rizika, kĺzavo.",
-  "lead": "Sharpe ratio delí priemerný výnos jeho volatilitou. Vyššie číslo znamená viac výnosu na každú jednotku cenových výkyvov v danom okne; záporné znamená, že okno skončilo v strate.",
+  "lead": "Sharpeho pomer, teda pomer výnosu k riziku, delí priemerný výnos jeho volatilitou. Vyššie číslo znamená viac výnosu na každú jednotku cenových výkyvov v danom okne; záporné znamená, že okno skončilo v strate.",
   "t": [
-   "Sharpe ratio, 1 rok",
-   "Sharpe ratio, 4 roky",
+   "Sharpeho pomer, 1 rok",
+   "Sharpeho pomer, 4 roky",
    "Výnos, 1 rok",
    "Volatilita, 1 rok"
   ],
@@ -324,13 +324,13 @@
   "c_annualised": "v ročnom vyjadrení",
   "c_s_1y": "Okno 1 rok",
   "c_s_4y": "Okno 4 roky",
-  "chart_h2_a": "Kĺzavé Sharpe ratio.",
+  "chart_h2_a": "Kĺzavý Sharpeho pomer.",
   "chart_h2_b": "Okná 1 rok a 4 roky.",
   "chart_note": "Počíta sa z denných výnosov s bezrizikovou sadzbou nula a prepočítava sa na rok druhou odmocninou z 365, pretože Bitcoin sa obchoduje každý deň.",
-  "c_chart_aria": "Graf: kĺzavé Sharpe ratio Bitcoinu za jednoročné a štvorročné okno",
+  "c_chart_aria": "Graf: kĺzavý Sharpeho pomer Bitcoinu za jednoročné a štvorročné okno",
   "faq": [
    [
-    "Čo je Sharpe ratio?",
+    "Čo je Sharpeho pomer?",
     "Ukazovateľ, ktorý v roku 1966 predstavil William F. Sharpe: výnos nad bezrizikovú sadzbu delený smerodajnou odchýlkou výnosov."
    ],
    [
@@ -339,7 +339,7 @@
    ],
    [
     "Čo znamená záporná hodnota?",
-    "Priemerný denný výnos v okne bol pod nulou. Veľkosť záporného Sharpe ratio sa ťažko interpretuje, preto ju čítajte jednoducho ako stratové okno."
+    "Priemerný denný výnos v okne bol pod nulou. Veľkosť záporného Sharpeho pomeru sa ťažko interpretuje, preto ho čítajte jednoducho ako stratové okno."
    ]
   ],
   "method_p1": "Pre každý deň: priemer denných percentuálnych zmien v okne delený ich výberovou smerodajnou odchýlkou, vynásobený √365. Dlaždica volatility je táto smerodajná odchýlka vynásobená √365."

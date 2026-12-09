@@ -160,7 +160,7 @@
   "og_alt": "Virtuse: days since Bitcoin's all-time high, daily since 2010.",
   "ds_name": "Days since Bitcoin's all-time high",
   "ds_desc": "For each day since 2010, the number of days since Bitcoin's highest daily close in USD up to that day.",
-  "crumb_page": "Days since the high",
+  "crumb_page": "Days since the all-time high",
   "eyebrow": "Bitcoin Data · Sentiment and momentum",
   "h1": "Days since Bitcoin's all-time high",
   "h1_grey": "How long the price has been below its record.",

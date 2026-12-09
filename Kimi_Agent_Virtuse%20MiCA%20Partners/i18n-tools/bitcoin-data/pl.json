@@ -167,6 +167,7 @@
  "p_chart_err": "Nie udało się wczytać wykresu ceny.",
  "src_one": "Źródło",
  "asof": "stan na {d}",
+ "g_ytd_asof": "Wartości od początku roku na dzień {d}",
  "net_err": "Nie udało się wczytać danych z sieci Bitcoin (mempool.space). Na razie brakuje danych o sieci i podaży.",
  "back": "Wróć do: Dane Bitcoina"
 }
