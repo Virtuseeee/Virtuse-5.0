@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08T21:13:14.415Z",
- "asOf": "2026-12-08",
+ "generated": "2026-12-09T07:00:36.454Z",
+ "asOf": "2026-12-09",
  "years": [
   2016,
   2017,
@@ -27,9 +27,9 @@
   "2023": 1.10682,
   "2024": 1.04062,
   "2025": 1.17473,
-  "2026": 1.0866
+  "2026": 1.08566
  },
- "yearsElapsed": 10.9394,
+ "yearsElapsed": 10.9405,
  "source": "Yahoo Finance adjusted close (total return, dividends reinvested), in USD. EUR-listed ETFs converted with EUR/USD; the page converts every row to EUR on request.",
  "rows": [
   {
@@ -46,10 +46,10 @@
     1.5542,
     1.2105,
     -0.0634,
-    -0.4581
+    -0.4559
    ],
-   "cumulative": 109.1445,
-   "annualized": 0.5371
+   "cumulative": 109.5768,
+   "annualized": 0.5374
   },
   {
    "ticker": "DBC",
@@ -65,10 +65,10 @@
     -0.0619,
     0.0218,
     0.081,
-    0.3204
+    0.3211
    ],
-   "cumulative": 1.614,
-   "annualized": 0.0918
+   "cumulative": 1.6153,
+   "annualized": 0.0919
   },
   {
    "ticker": "QQQ",
@@ -103,9 +103,9 @@
     0.1134,
     0.1417,
     0.1568,
-    0.2359
+    0.236
    ],
-   "cumulative": 2.3055,
+   "cumulative": 2.3057,
    "annualized": 0.1155
   },
   {
@@ -122,10 +122,10 @@
     0.145,
     0.1006,
     0.1661,
-    0.0262
+    0.027
    ],
-   "cumulative": 1.8763,
-   "annualized": 0.1014
+   "cumulative": 1.8785,
+   "annualized": 0.1015
   },
   {
    "ticker": "IWM",
@@ -141,9 +141,9 @@
     0.1683,
     0.1138,
     0.1266,
-    0.1062
+    0.1063
    ],
-   "cumulative": 1.7525,
+   "cumulative": 1.7527,
    "annualized": 0.097
   },
   {
@@ -162,7 +162,7 @@
     0.1772,
     0.0705
    ],
-   "cumulative": 3.225,
+   "cumulative": 3.2249,
    "annualized": 0.1408
   },
   {
@@ -179,9 +179,9 @@
     0.1607,
     0.1364,
     0.0719,
-    0.1055
+    0.1056
    ],
-   "cumulative": 1.9774,
+   "cumulative": 1.9777,
    "annualized": 0.1049
   },
   {
@@ -198,9 +198,9 @@
     0.0926,
     0.1059,
     0.2561,
-    0.0048
+    0.005
    ],
-   "cumulative": 1.2144,
+   "cumulative": 1.2148,
    "annualized": 0.0754
   },
   {
@@ -217,10 +217,10 @@
     0.1836,
     0.0349,
     0.3155,
-    0.0739
+    0.0742
    ],
-   "cumulative": 1.369,
-   "annualized": 0.082
+   "cumulative": 1.3697,
+   "annualized": 0.0821
   },
   {
    "ticker": "IWF",
@@ -236,10 +236,10 @@
     0.4259,
     0.3312,
     0.1833,
-    -0.0791
+    -0.0793
    ],
-   "cumulative": 3.786,
-   "annualized": 0.1539
+   "cumulative": 3.7846,
+   "annualized": 0.1538
   },
   {
    "ticker": "VNQ",
@@ -255,9 +255,9 @@
     0.1185,
     0.0481,
     0.0325,
-    0.115
+    0.1149
    ],
-   "cumulative": 0.841,
+   "cumulative": 0.8408,
    "annualized": 0.0574
   },
   {
@@ -293,9 +293,9 @@
     0.1154,
     0.0797,
     0.0859,
-    -0.0069
+    -0.0068
    ],
-   "cumulative": 0.685,
+   "cumulative": 0.6853,
    "annualized": 0.0489
   },
   {
@@ -331,9 +331,9 @@
     0.038,
     0.0165,
     0.0676,
-    -0.0168
+    -0.0167
    ],
-   "cumulative": 0.3098,
+   "cumulative": 0.3099,
    "annualized": 0.025
   },
   {
@@ -388,9 +388,9 @@
     0.1269,
     0.2666,
     0.6368,
-    -0.1304
+    -0.1305
    ],
-   "cumulative": 2.3967,
+   "cumulative": 2.3965,
    "annualized": 0.1183
   },
   {
@@ -408,10 +408,10 @@
     0.2716,
     0.0358,
     0.3781,
-    0.0174
+    0.0176
    ],
-   "cumulative": 1.5398,
-   "annualized": 0.0889
+   "cumulative": 1.5402,
+   "annualized": 0.089
   },
   {
    "ticker": "VGK",
@@ -428,10 +428,10 @@
     0.2019,
     0.0187,
     0.3584,
-    0.0589
+    0.0595
    ],
-   "cumulative": 1.4659,
-   "annualized": 0.086
+   "cumulative": 1.4673,
+   "annualized": 0.0861
   },
   {
    "ticker": "EUNH",
@@ -448,10 +448,10 @@
     0.1092,
     -0.0434,
     0.1379,
-    -0.0807
+    -0.0866
    ],
-   "cumulative": -0.0063,
-   "annualized": -0.0006
+   "cumulative": -0.0127,
+   "annualized": -0.0012
   },
   {
    "ticker": "EUN5",
@@ -468,10 +468,10 @@
     0.116,
     -0.0164,
     0.1629,
-    -0.0722
+    -0.0767
    ],
-   "cumulative": 0.1372,
-   "annualized": 0.0118
+   "cumulative": 0.1317,
+   "annualized": 0.0114
   }
  ]
 }
