@@ -120,5 +120,7 @@
  "g_note": "Całkowita stopa zwrotu w USD (złoto przez ETF GLD); wskaźnik używa ceny kontraktów terminowych na złoto. Aktualizacja codziennie.",
  "g_cta": "Bitcoin vs złoto, srebro i surowce",
  "c_gold": "Bitcoin vs złoto",
- "c_gold_p": "Złoto, srebro, ropa i miedź rok po roku, plus wskaźnik BTC/złoto."
+ "c_gold_p": "Złoto, srebro, ropa i miedź rok po roku, plus wskaźnik BTC/złoto.",
+ "c_rp": "Cena zrealizowana",
+ "c_rp_p": "Średnia cena zakupu rynku obok ceny."
 }

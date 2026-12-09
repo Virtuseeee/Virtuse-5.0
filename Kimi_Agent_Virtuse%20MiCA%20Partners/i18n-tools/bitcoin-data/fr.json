@@ -120,5 +120,7 @@
  "g_note": "Rendement total en USD (or via l'ETF GLD) ; le ratio utilise le prix des contrats à terme sur l'or. Mise à jour quotidienne.",
  "g_cta": "Bitcoin vs or, argent et matières premières",
  "c_gold": "Bitcoin vs or",
- "c_gold_p": "Or, argent, pétrole et cuivre année par année, plus le ratio BTC/or."
+ "c_gold_p": "Or, argent, pétrole et cuivre année par année, plus le ratio BTC/or.",
+ "c_rp": "Prix réalisé",
+ "c_rp_p": "Le prix de revient moyen du marché à côté du prix."
 }

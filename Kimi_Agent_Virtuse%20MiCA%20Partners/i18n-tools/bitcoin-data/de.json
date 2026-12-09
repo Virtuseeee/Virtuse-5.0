@@ -120,5 +120,7 @@
  "g_note": "Gesamtrendite in USD (Gold über den ETF GLD); das Verhältnis nutzt den Gold-Futures-Preis. Täglich aktualisiert.",
  "g_cta": "Bitcoin vs. Gold, Silber und Rohstoffe",
  "c_gold": "Bitcoin vs. Gold",
- "c_gold_p": "Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis."
+ "c_gold_p": "Gold, Silber, Öl und Kupfer Jahr für Jahr, plus das BTC/Gold-Verhältnis.",
+ "c_rp": "Realized Price",
+ "c_rp_p": "Der durchschnittliche Einstandspreis des Marktes neben dem Preis."
 }

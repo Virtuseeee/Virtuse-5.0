@@ -120,5 +120,7 @@
  "g_note": "Teljes hozam USD-ben (arany a GLD ETF-en keresztül); az arány az arany határidős árát használja. Naponta frissül.",
  "g_cta": "Bitcoin vs arany, ezüst és nyersanyagok",
  "c_gold": "Bitcoin vs arany",
- "c_gold_p": "Arany, ezüst, olaj és réz évről évre, plusz a BTC/arany arány."
+ "c_gold_p": "Arany, ezüst, olaj és réz évről évre, plusz a BTC/arany arány.",
+ "c_rp": "Realizált ár",
+ "c_rp_p": "A piac átlagos bekerülési ára az ár mellett."
 }
