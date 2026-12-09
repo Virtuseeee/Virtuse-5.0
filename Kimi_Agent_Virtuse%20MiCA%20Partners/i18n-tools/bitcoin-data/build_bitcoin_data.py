@@ -102,7 +102,8 @@ BACK_A, BACK_B = '<!-- BD-BACK:START -->', '<!-- BD-BACK:END -->'
 
 
 def backlinks(L, T, hrefs):
-    """'Back to Bitcoin Data' at the top of each chart, calculator and fee-index page of the hub, right after <main>.
+    """'Back to Bitcoin Data' at the top of each chart, calculator and fee-index page of the hub, right after <main>
+    (44px tall link: tap target on phones; the 8px margin keeps the text where the old 20px margin put it).
     hrefs are as the hub links them: a page next to the hub ('rsi.html') or a root path ('/sk/bitcoin-index-poplatkov/')."""
     hub = C.paths(L, 'bitcoin-data.html')[0]
     site = os.path.dirname(C.paths('en', 'bitcoin-data.html')[0])
@@ -117,7 +118,7 @@ def backlinks(L, T, hrefs):
         if not os.path.exists(f):
             continue
         rel = os.path.relpath(hub, os.path.dirname(f))
-        block = BACK_A + '<p class="bd-back" style="margin:20px 0 0;font-size:14px;line-height:1.4"><a href="%s" style="color:var(--muted);text-decoration:none">\u2190 %s</a></p>' % (rel, T['back']) + BACK_B
+        block = BACK_A + '<p class="bd-back" style="margin:8px 0 0;font-size:14px;line-height:1.4"><a href="%s" style="display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none">\u2190 %s</a></p>' % (rel, T['back']) + BACK_B
         s = open(f).read()
         if BACK_A in s:
             s2 = re.sub(re.escape(BACK_A) + '.*?' + re.escape(BACK_B), lambda m: block, s, count=1, flags=re.S)

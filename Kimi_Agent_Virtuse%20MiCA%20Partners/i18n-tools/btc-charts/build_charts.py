@@ -110,6 +110,19 @@ process.stdout.write(JSON.stringify(out));
 '''
 
 
+
+_LD = {}
+def long_date(iso, L):
+    """The data date as btc-charts.js writes it (toLocaleDateString, month as a word), so the HTML before the
+    script runs reads the same: "8. decembra 2026", not "8. 12. 2026" (Slovak text rules)."""
+    key = (iso, L)
+    if key not in _LD:
+        loc = B.LOCALE.get(L, 'en-US')
+        _LD[key] = subprocess.run(['node', '-e', "process.stdout.write(new Date(process.argv[1] + 'T00:00:00Z').toLocaleDateString(process.argv[2], "
+                                   "{day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}))", iso, loc],
+                                  check=True, capture_output=True, text=True).stdout
+    return _LD[key]
+
 def texts(L):
     """Per chart: shared strings + this builder's common strings + the chart's own."""
     hub = json.load(open(os.path.join(TOOLS, 'bitcoin-data', L + '.json')))
@@ -255,7 +268,7 @@ def build(L, ch, t, pre):
 <script type="application/json" id="bc-i18n">{i18n}</script>
 <script type="application/json" id="bc-cfg">{cfg}</script>
 '''.format(nav=nav, accent=accent, eyebrow=t['eyebrow'], h1=t['h1'], h1g=t['h1_grey'], lead=t['lead'], tiles=tiles,
-           asof=t['c_asof'].replace('{d}', F.date_str(pre['asOf'], L)), src_short=t.get('src_short', 'CoinMetrics'), noscript=t['noscript'],
+           asof=t['c_asof'].replace('{d}', long_date(pre['asOf'], L)), src_short=t.get('src_short', 'CoinMetrics'), noscript=t['noscript'],
            chead=head2(t['chart_h2_a'], t['chart_h2_b']), chart=chart, cnote=t['chart_note'], tsec=tsec,
            qhead=head2(t['faq_h2_a'], t['faq_h2_b']), faq=faq_html,
            mhead=head2(t['method_h2_a'], t['method_h2_b']), m1=t['method_p1'], msrc=t['method_src'],
