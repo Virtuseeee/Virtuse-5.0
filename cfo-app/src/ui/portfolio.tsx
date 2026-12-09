@@ -96,7 +96,7 @@ function useOpts(setOpts: (o: Opt[]) => void, opts: Opt[]) {
 }
 
 function Empty({ title, lead, cta, onClick }: { title: string; lead: string; cta: string; onClick: () => void }) {
-  return <section className="card empty-state"><h2>{title}</h2><p className="muted">{lead}</p><button onClick={onClick}>+ {cta}</button></section>
+  return <section className="card empty-state"><h2>{title}</h2><p className="muted">{lead}</p><button className="btn-metal" onClick={onClick}>+ {cta}</button></section>
 }
 
 function NoMatch({ lang, clear }: { lang: Lang; clear: () => void }) {
@@ -191,7 +191,7 @@ function AccountsTab({ lang, profile, price, openAdd, go, full, setProfile, q, k
           {manual.map((m) => <ManualRow key={m.id} m={m} lang={lang} price={price} onClick={() => openAdd({ side: 'asset', editId: m.id })} />)}
         </AccGroup>
       )}
-      <p className="muted small"><button className="link" onClick={() => go('data')}>{ux(lang).bankImport[0]} →</button></p>
+      <p className="muted small"><button className="link" onClick={() => go('data', 'import')}>{ux(lang).bankImport[0]} →</button></p>
     </>
   )
 }
@@ -212,7 +212,7 @@ function ManualRow({ m, lang, price, onClick }: { m: ManualAsset; lang: Lang; pr
       <button className="row-btn" onClick={onClick} aria-label={`${u.edit}: ${m.name}`}>
         <Icon d={typeIcon('asset', manualType(m))} />
         <span><b>{m.name}</b><small className="basis">{detailLine(m, lang) || u.srcManual}</small></span>
-        <b>{F.eur(manualValueEur(m, price, BOOK), lang)}</b>
+        <b>{F.eurExact(manualValueEur(m, price, BOOK), lang)}</b>
       </button>
     </li>
   )
@@ -235,7 +235,7 @@ function AssetsTab({ lang, profile, price, o, openAdd, q, kind, clear, setOpts }
   const shown = rows.length + btcTyped.length + ASSET_CATEGORIES.reduce((n, c) => n + byCat(c).length, 0)
   return (
     <>
-      <div className="row between"><span className="muted small">{a.allAssets}: <b>{F.eur(o.assetsEur, lang)}</b></span><button onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button></div>
+      <div className="row between"><span className="muted small">{a.allAssets}: <b>{F.eur(o.assetsEur, lang)}</b></span><button className="btn-metal" onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button></div>
       {shown === 0 && <NoMatch lang={lang} clear={clear} />}
       {(rows.length > 0 || btcTyped.length > 0) && (
         <section className="card table-card acc-green">
@@ -248,7 +248,7 @@ function AssetsTab({ lang, profile, price, o, openAdd, q, kind, clear, setOpts }
                   <td><b>{r.symbol}</b>{r.name && <small className="basis">{r.name}</small>}</td>
                   <td>{r.where}</td>
                   <td className="r">{r.symbol === 'BTC' ? F.btc(r.quantity, lang) : F.qty(r.quantity, lang)}</td>
-                  <td className="r"><b>{F.eur(r.valueEur, lang)}</b></td>
+                  <td className="r"><b>{r.key.startsWith('manual:') ? F.eurExact(r.valueEur, lang) : F.eur(r.valueEur, lang)}</b></td>
                   <td className="r">{F.pct(r.sharePct, lang)}</td>
                   <td className={`r ${dayClass(r.changePct)}`}>{r.changePct === undefined ? '–' : signed(r.changePct, lang)}</td>
                   <td><small className={`basis b-${r.basis}`}>{basisLabel(r)}</small></td>
@@ -303,7 +303,7 @@ function DebtsTab({ lang, profile, o, openAdd, q, kind, clear, setOpts }: TCtx &
                   <button className="row-btn" onClick={() => openAdd({ side: 'liability', editId: l.id })} aria-label={`${u.edit}: ${l.name}`}>
                     <Icon d={typeIcon('liability', dt)} />
                     <span><b>{l.name}</b><small className="basis">{line}</small></span>
-                    <b className="down">−{F.eur(l.balanceEur, lang)}</b>
+                    <b className="down">−{F.eurExact(l.balanceEur, lang)}</b>
                   </button>
                 </li>
               )

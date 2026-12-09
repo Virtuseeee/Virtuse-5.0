@@ -1,4 +1,4 @@
-// Brief referral program (2026-12-02, Ras: 3 confirmed referrals = 1 month of Virtuse CFO free).
+// Brief referral program (2026-12-02, Ras: 3 confirmed referrals = 1 month of Sophie CFO free).
 //
 // Every Brief subscriber has a referral code: the first 10 hex characters of
 // HMAC-SHA256(UNSUB_SECRET, "ref:" + lower-cased address). Nobody can work out
@@ -7,7 +7,7 @@
 //
 // A referral counts when someone signs up through the invite page with that code
 // as a brand-new Brief contact and is still subscribed REFERRAL_HOLD_DAYS later.
-// Every REFERRALS_PER_REWARD confirmed referrals earn one month of Virtuse CFO.
+// Every REFERRALS_PER_REWARD confirmed referrals earn one month of Sophie CFO.
 
 import { hmacSha256Hex, sha256Hex } from '../../shared/crypto.js';
 

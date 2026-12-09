@@ -10,13 +10,14 @@ import type { Lang } from '../core/format'
 import { dayMoveEur, portfolioRows } from '../core/holdings'
 import { btcHistory } from '../core/history'
 import { assetCategories, debtCategories, manualBtc } from '../core/manual'
-import { toEur } from '../core/prices'
+import { findInstrument, toEur } from '../core/prices'
 import { skTaxYears } from '../core/tax-sk'
 import { unrealized } from '../core/unrealized'
 import { FLAGS } from '../core/flags'
 import type { AddTarget } from './add-asset'
-import { Spark, issueUrl, newsUrl, useBtc90, useIssues, usePulse } from './brief'
-import { Fact, BOOK, priceLabel, type PriceSrc } from './parts'
+import { Spark, newsUrl, useBtc90, usePulse } from './brief'
+import { Fact, BOOK, btcChangeNote, closeNote, priceLabel, type PriceSrc } from './parts'
+import { start } from './strings-start'
 import { HistoryCard, RadarRow, dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
 import { app } from './strings-app'
@@ -104,13 +105,12 @@ export function DashboardPage(props: DashCtx) {
             </select>
           </label>
           <button className="ghost" onClick={() => setCustom(true)}>{u.customize}</button>
-          <button onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button>
+          <button className="btn-metal" onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button>
           <button className="ghost" onClick={() => openAdd({ side: 'liability' })}>+ {u.addLiability}</button>
         </div>
       </header>
-      {mode === 'demo' && <p className="muted small demo-line">{strings(lang).demoBanner}</p>}
 
-      <div className={`veil-wrap ${hasData ? '' : 'veiled'}`}>
+      <div>
         {hasData ? (
           <section className="tiles4">
             <HeadTile lang={lang} acc="orange" label={u.tiles.net} of={u.pctOf.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
@@ -119,23 +119,11 @@ export function DashboardPage(props: DashCtx) {
             <HeadTile lang={lang} acc="indigo" label={u.tiles.debts} value={o.liabilitiesEur} change={null} negative onClick={() => props.openPortfolio(3)} />
           </section>
         ) : (
-          <>
-            {/* Made-up figures behind the blur, only to show what the tiles look like. */}
-            <section className="tiles4 veil" aria-hidden="true">
-              {([['orange', u.tiles.net, 356500, 8280, SAMPLE_UP], ['blue', u.tiles.assets(3), 410000, 9100, SAMPLE_UP], ['teal', u.tiles.cash, 32000, null, null], ['indigo', u.tiles.debts, 53500, null, null]] as const).map(([acc, label, v, ch, sp]) => (
-                <div key={label} className={`kpi head-tile acc-${acc}`}>
-                  <span className="k">{label}</span><span className="v">{F.eur(v, lang)}</span>
-                  <span className={`s ${ch ? 'up' : 'dimmed'}`}>{ch ? `+${F.eur(ch, lang)}` : '–'}</span>
-                  {sp && <Spark values={[...sp]} h={40} />}
-                </div>
-              ))}
-            </section>
-            <div className="veil-cta">
-              <h2>{u.blur.net}</h2>
-              <p className="muted">{u.blur.netLead}</p>
-              <div className="row"><button onClick={() => openAdd({ side: 'asset', type: 'bank' })}>{u.blur.connectAccount}</button><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{u.blur.byHand}</button></div>
-            </div>
-          </>
+          <section className="card empty-head">
+            <h2>{u.blur.net}</h2>
+            <p className="muted">{u.blur.netLead}</p>
+            <div className="row"><button className="btn-metal" onClick={() => openAdd({ side: 'asset', type: 'bank' })}>{u.blur.connectAccount}</button><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{u.blur.byHand}</button></div>
+          </section>
         )}
       </div>
       {hasData && o.bitcoin.btc > 0 && <p className="muted small snap-note price-note" role="status">{u.btcPriceNote(F.eur(props.price, lang), priceLabel(props.priceSrc, lang))}{props.pricePending ? ` ${u.btcPriceWait}` : ''}</p>}
@@ -168,7 +156,6 @@ function HeadTile({ lang, label, value, change, spark, onClick, acc, negative, o
   )
 }
 
-const SAMPLE_UP = [100, 96, 92, 88, 85, 83, 81, 84, 90, 97, 104] as const
 
 type WProps = DashCtx & { id: WidgetId; rows: ReturnType<typeof portfolioRows>; cats: ReturnType<typeof assetCategories>; cash: number }
 
@@ -201,7 +188,7 @@ function Widget(p: WProps) {
       return (
         <section className="card">
           <h2>{u.widgets.assets}</h2>
-          {p.cats.length === 0 ? <Veiled lang={lang} total={[a.allAssets, 269000]} rows={u.blur.sampleAssets} title={u.noAssets} lead={u.blur.assetsLead} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset' })} /> : (
+          {p.cats.length === 0 ? <EmptyW title={u.noAssets} lead={u.blur.assetsLead} cta={u.addAsset} onClick={() => p.openAdd({ side: 'asset' })} /> : (
             <>
               <div className="lrow strong"><span>{a.allAssets}</span><b>{F.eur(o.assetsEur, lang)}</b></div>
               <ul className="bars">{p.cats.map((c) => <BarRow key={c.key} lang={lang} label={u.categories[c.key]} value={c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(2)} />)}</ul>
@@ -215,7 +202,7 @@ function Widget(p: WProps) {
       return (
         <section className="card">
           <h2>{u.widgets.debts}</h2>
-          {d.length === 0 ? <Veiled lang={lang} neg total={[a.allLiabilities, 53500]} rows={u.blur.sampleDebts} title={u.noDebts} lead={u.blur.debtsLead} cta={u.addLiability} onClick={() => p.openAdd({ side: 'liability' })} /> : (
+          {d.length === 0 ? <EmptyW title={u.noDebts} lead={u.blur.debtsLead} cta={u.addLiability} onClick={() => p.openAdd({ side: 'liability' })} /> : (
             <>
               <div className="lrow strong"><span>{a.allLiabilities}</span><b className="down">−{F.eur(o.liabilitiesEur, lang)}</b></div>
               <ul className="bars">{d.map((c) => <BarRow key={c.key} lang={lang} label={u.debtTypes[c.key][0]} value={-c.valueEur} pct={c.pct} onClick={() => p.openPortfolio(3)} />)}</ul>
@@ -248,7 +235,7 @@ function Widget(p: WProps) {
               ))}
             </div>
           )}
-          <p className="muted small">{a.pricesAsOf(F.date(BOOK.prices.instruments[0]?.date ?? BOOK.fx.date, lang))}</p>
+          <p className="muted small">{[closeNote([...top, ...bottom].filter((r) => r.symbol !== 'BTC').map((r) => findInstrument({ symbol: r.symbol }, BOOK)?.date), lang), [...top, ...bottom].some((r) => r.symbol === 'BTC') ? btcChangeNote(lang) : ''].filter(Boolean).join(' ')}</p>
         </section>
       )
     }
@@ -305,26 +292,6 @@ function BarRow({ lang, label, value, pct, onClick }: { lang: Lang; label: strin
         <i role="progressbar" aria-label={`${label} ${F.pct(pct, lang)}`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><s style={{ width: `${pct}%` }} /></i>
       </button>
     </li>
-  )
-}
-
-/** A sample breakdown behind a blur, with the call to action on top (as in CFO Silvia). */
-function Veiled({ lang, total, rows, title, lead, cta, onClick, neg }: { lang: Lang; total: [string, number]; rows: [string, number, number][]; title: string; lead: string; cta: string; onClick: () => void; neg?: boolean }) {
-  return (
-    <div className="veil-box">
-      <div className="veil" aria-hidden="true">
-        <div className="lrow strong"><span>{total[0]}</span><b>{neg ? '−' : ''}{F.eur(total[1], lang)}</b></div>
-        <ul className="bars">{rows.map(([label, v, pct]) => (
-          <li key={label}><div className="bar-row"><span>{label}</span><b>{neg ? '−' : ''}{F.eur(v, lang)}</b><em>{F.pct(pct, lang)}</em><i><s style={{ width: `${pct}%` }} /></i></div></li>
-        ))}</ul>
-      </div>
-      <button className="veil-hit" onClick={onClick} aria-label={cta} />
-      <div className="veil-cta">
-        <h3>{title}</h3>
-        <p>{lead}</p>
-        <button onClick={onClick}>{cta}</button>
-      </div>
-    </div>
   )
 }
 
@@ -418,9 +385,9 @@ function ago(iso: string | undefined, lang: Lang): string {
   if (!iso) return ''
   const h = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 3_600_000))
   if (h < 1) return lang === 'sk' ? 'práve teraz' : 'just now'
-  if (h < 24) return lang === 'sk' ? `pred ${h} h` : `${h} h ago`
+  if (h < 24) return lang === 'sk' ? `pred ${h} ${h === 1 ? 'hodinou' : 'hodinami'}` : `${h} h ago`
   const d = Math.round(h / 24)
-  return lang === 'sk' ? `pred ${d} d` : `${d} d ago`
+  return lang === 'sk' ? `pred ${d} ${d === 1 ? 'dňom' : 'dňami'}` : `${d} d ago`
 }
 
 function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; priceSrc: PriceSrc }) {
@@ -428,8 +395,9 @@ function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; pric
   const btc = useBtc90()
   const pulse = usePulse()
   const list = MARKET.filter((id) => id !== 'BTC').map((id) => BOOK.prices.instruments.find((i) => i.id === id)).filter((x): x is NonNullable<typeof x> => !!x).slice(0, 3)
-  const spans: [string, number][] = [['1D', 2], ['30D', 31], ['90D', 91]]
-  const moved = lang === 'sk' ? pulse?.what_moved_sk ?? pulse?.what_moved : pulse?.what_moved
+  const spans: [string, number][] = lang === 'sk' ? [['1 deň', 2], ['30 dní', 31], ['90 dní', 91]] : [['1D', 2], ['30D', 31], ['90D', 91]]
+  // One daily change for Bitcoin on the whole page: the live 24 hours (or the last close), from the price book.
+  const btcDay = BOOK.prices.instruments.find((i) => i.id === 'BTC')?.changePct
   return (
     <section className="card">
       <h2>{u.widgets.market}</h2>
@@ -437,9 +405,9 @@ function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; pric
       {btc && (
         <>
           <div className="mk-tiles">
-            {spans.map(([label, n]) => {
+            {spans.map(([label, n], k) => {
               const cut = btc.slice(-Math.min(n, btc.length))
-              const chg = (cut[cut.length - 1] / cut[0] - 1) * 100
+              const chg = k === 0 && btcDay !== undefined ? btcDay : (cut[cut.length - 1] / cut[0] - 1) * 100
               return (
                 <div key={label}>
                   <span className="k">{label}</span><em className={dayClass(chg)}>{chg >= 0 ? '↑' : '↓'} {F.pct(Math.abs(chg), lang, 2)}</em>
@@ -450,11 +418,12 @@ function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; pric
           </div>
         </>
       )}
-      {moved && <p className="mk-text">{moved}</p>}
+      <p className="muted small">{btcChangeNote(lang)}{btc ? ` ${start(lang).chartSrc}` : ''}</p>
+      <a className="link-a small" href={newsUrl(lang, '#pulse')} target="_blank" rel="noopener">{start(lang).pulseLink}</a>
       <ul className="items market">{list.map((i) => (
         <li key={i.id}><span><b>{i.id === 'SXR8' ? 'S&P 500' : i.id === 'EQQQ' ? 'Nasdaq-100' : i.id}</b><small className="basis">{i.name}</small></span><em>{F.money(i.price, i.currency, lang)}</em><b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}</b></li>
       ))}</ul>
-      <p className="muted small">{u.marketUpdated(F.date(list[0]?.date ?? BOOK.fx.date, lang))}{pulse ? ` · Virtuse Brief Pulse ${ago(pulse.updated, lang)}` : ''}</p>
+      <p className="muted small">{closeNote(list.map((i) => i.date), lang)} {lang === 'sk' ? 'Zdroj: ECB a Yahoo Finance.' : 'Source: ECB and Yahoo Finance.'}{pulse ? ` · Virtuse Brief Pulse ${ago(pulse.updated, lang)}` : ''}</p>
     </section>
   )
 }
@@ -462,8 +431,6 @@ function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; pric
 function NewsCard({ lang }: { lang: Lang }) {
   const u = ux(lang)
   const pulse = usePulse()
-  const issues = useIssues(lang)
-  const latest = issues?.[0]
   return (
     <section className="card">
       <div className="card-head"><h2>{u.widgets.news}</h2><a className="link-a" href={newsUrl(lang, '#pulse')} target="_blank" rel="noopener">{u.newsAll}</a></div>
@@ -472,12 +439,8 @@ function NewsCard({ lang }: { lang: Lang }) {
         <ul className="news">{pulse.items.slice(0, 3).map((i) => (
           <li key={i.url}><a href={i.url} target="_blank" rel="noopener noreferrer"><span>{lang === 'sk' ? i.title_sk ?? i.title : i.title}</span><small>{lang === 'sk' && !i.title_sk ? `${u.enTag} · ` : ''}{i.source}{i.tag ? ` · ${i.tag}` : ''}{i.published ? ` · ${ago(i.published, lang)}` : ''}</small></a></li>
         ))}</ul>
-      ) : issues && issues.length > 0 ? (
-        <ul className="news">{issues.slice(0, 4).map((i) => (
-          <li key={i.slug}><a href={issueUrl(i, lang)} target="_blank" rel="noopener"><span>{i.title}</span><small>Virtuse Brief · {F.date(i.date, lang)}</small></a></li>
-        ))}</ul>
       ) : <p className="muted small">{u.newsNone}</p>}
-      {pulse && latest && <a className="brief-line" href={issueUrl(latest, lang)} target="_blank" rel="noopener"><span className="k">{u.briefLatest(F.date(latest.date, lang), latest.read_min ?? 3)}</span><b>{latest.title}</b></a>}
+      <a className="brief-line" href={newsUrl(lang)} target="_blank" rel="noopener"><b>{start(lang).briefOnly}</b></a>
     </section>
   )
 }
@@ -572,7 +535,7 @@ function Spending({ lang, profile }: WProps) {
       {list.length === 0 ? <p className="muted small">{u.spendNone}</p> : (
         <>
           <ul className="cf-bars">{list.map(([c, v]) => <li key={c}><span>{a.cats[c]}</span><i><em style={{ width: `${(v / max) * 100}%` }} /></i><b>{F.eur(v, lang)}</b></li>)}</ul>
-          <p className="muted small">{m}</p>
+          <p className="muted small">{m ? F.month(m, lang) : ''}</p>
         </>
       )}
     </section>

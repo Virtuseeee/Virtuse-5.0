@@ -63,6 +63,16 @@ export function clearSub(store: Store | null = storage()): void {
   try { store?.removeItem(STORE_KEY) } catch { /* nothing to clear */ }
 }
 
+/** True only when this device holds a paid, active subscription. Checked before every paid call, so nothing is sent without one. */
+export function subActive(store: Store | null = storage()): boolean {
+  return loadSub(store)?.active === true
+}
+
+/** True when a paid call must not be sent: the subscription is on for this site and this device has no active one. */
+export function mustPay(host: string, store: Store | null = storage(), on: boolean = FLAGS.paid): boolean {
+  return !!subEndpoint(host, on) && !subActive(store)
+}
+
 /** The key to send with a paid call, or undefined. */
 export function subKey(store: Store | null = storage()): string | undefined {
   return loadSub(store)?.key

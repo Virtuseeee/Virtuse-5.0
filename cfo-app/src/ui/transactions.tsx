@@ -78,9 +78,9 @@ export function TransactionsPage(p: TCtx) {
             {months.length === 0 ? <p className="muted small">{t.noSpend}</p> : (
               <div className="mbars" role="img" aria-label={t.byMonth}>
                 {months.map((m) => (
-                  <div key={m.month} className="mbar" title={`${m.month}: ${t.income} ${F.eur(m.incomeEur, lang)}, ${t.spending} ${F.eur(m.spendingEur, lang)}`}>
+                  <div key={m.month} className="mbar" title={`${F.month(m.month, lang)}: ${t.income} ${F.eur(m.incomeEur, lang)}, ${t.spending} ${F.eur(m.spendingEur, lang)}`}>
                     <div className="pair"><i className="in" style={{ height: `${(m.incomeEur / peak) * 100}%` }} /><i className="out" style={{ height: `${(m.spendingEur / peak) * 100}%` }} /></div>
-                    <span>{m.month.slice(5)}/{m.month.slice(2, 4)}</span>
+                    <span>{F.month(m.month, lang, true)}</span>
                   </div>
                 ))}
               </div>
@@ -160,7 +160,7 @@ function ConnectCard({ lang, mode, go, openAdd, full, scope, onTxs, onBank, onBr
         <PortfolioSelect lang={lang} profile={full} value={pf} onChange={setPf} label={u.pf.addTo} />
         <div className="src-grid">
           {u.acct.sources.filter(([k]) => k !== 'csv').map(([k, h, sub]) => (
-            <button key={k} type="button" className="src-card" onClick={() => go('data')}>
+            <button key={k} type="button" className="src-card" onClick={() => go('data', k === 'bank' ? 'bank-connect' : 'import')}>
               <span className={`src-logo s-${k}`} aria-hidden="true">{k === 'bank' ? <Icon d={BANK_ICON} /> : h.replace(/[^A-Z0-9]/g, '').slice(0, 2) || h.slice(0, 2)}</span>
               <b>{h}</b><small>{sub}</small>
             </button>
@@ -168,7 +168,7 @@ function ConnectCard({ lang, mode, go, openAdd, full, scope, onTxs, onBank, onBr
         </div>
         <p className="or"><span>{u.acct.or}</span></p>
         <button type="button" className="src-card manual" onClick={() => openAdd({ side: 'asset' })}><b>{u.acct.manual}</b><small>{u.acct.manualLead}</small></button>
-        <p className="muted small lock">{t.secure} <button className="link" onClick={() => go('data')}>({t.moreSecure})</button></p>
+        <p className="muted small lock">{t.secure} <button className="link" onClick={() => go('data', 'leaves')}>({t.moreSecure})</button></p>
       </div>
       <div className="c2-or" aria-hidden="true"><span>{u.acct.or}</span></div>
       <div className="c2-side">

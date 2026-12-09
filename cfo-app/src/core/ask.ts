@@ -14,7 +14,7 @@ import { skTaxYears } from './tax-sk'
 import { cashFlow, type Category } from './bank'
 
 export interface Answer {
-  kind: 'answer' | 'advice' | 'unknown'
+  kind: 'answer' | 'advice' | 'unknown' | 'pay'
   /** Written by the AI model from rounded totals (AI Act art. 50 label). */
   ai?: boolean
   lines: string[]
@@ -31,7 +31,16 @@ export const EVALUATE = /\b(privela|prilis (vela|malo|vysok\w*|nizk\w*|rizikov\w
 
 const has = (q: string, re: RegExp) => re.test(q)
 
-export function ask(question: string, profile: Profile, priceEur: number, book: PriceBook | null, lang: Lang): Answer {
+/** `priceNote` names the Bitcoin price the numbers use (live or last close); it is added next to the price file in the sources. */
+export function ask(question: string, profile: Profile, priceEur: number, book: PriceBook | null, lang: Lang, priceNote?: string): Answer {
+  const a = answerOf(question, profile, priceEur, book, lang)
+  if (!priceNote || !book) return a
+  const file = lang === 'sk' ? 'Cenník Virtuse' : 'Virtuse price file'
+  const at = a.sources.findIndex((x) => x.startsWith(file))
+  return at < 0 ? a : { ...a, sources: [...a.sources.slice(0, at), priceNote, ...a.sources.slice(at)] }
+}
+
+function answerOf(question: string, profile: Profile, priceEur: number, book: PriceBook | null, lang: Lang): Answer {
   const q = fold(question)
   const sk = lang === 'sk'
   const o = overview(profile, priceEur, book)
@@ -49,7 +58,7 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
   if (!has(q, ADVICE) && has(q, EVALUATE)) {
     return {
       kind: 'advice',
-      lines: sk ? ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+      lines: sk ? ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
       sources: [],
     }
   }
@@ -57,8 +66,8 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
     return {
       kind: 'advice',
       lines: sk
-        ? ['Na toto vám neodpoviem: Virtuse CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
-        : ['I will not answer that: Virtuse CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
+        ? ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
+        : ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
       sources: [],
     }
   }
@@ -86,7 +95,7 @@ export function ask(question: string, profile: Profile, priceEur: number, book: 
     const y = skTaxYears(profile.txs)[0]
     if (!y) return out([sk ? 'V načítaných údajoch nie je žiadny predaj Bitcoinu, takže z nich nevzniká daň. Presun do vlastnej peňaženky nie je predaj.' : 'The loaded data has no Bitcoin sale, so there is nothing to tax from it. Moving coins to your own wallet is not a sale.'], [src.kraken])
     const lines = [
-      sk ? `Rok ${y.year}: predaje ${eur(y.proceedsEur)}, náklady podľa FIFO ${eur(y.costEur)}, zisk ${eur(y.netEur)}.` : `${y.year}: sales ${eur(y.proceedsEur)}, FIFO cost ${eur(y.costEur)}, gain ${eur(y.netEur)}.`,
+      sk ? `Rok ${y.year}: predaje ${eur(y.proceedsEur)}, náklady podľa metódy najstarších nákupov ${eur(y.costEur)}, zisk ${eur(y.netEur)}.` : `${y.year}: sales ${eur(y.proceedsEur)}, FIFO cost ${eur(y.costEur)}, gain ${eur(y.netEur)}.`,
     ]
     if (y.incomeTaxEur !== null) lines.push(sk ? `Odhad dane z príjmov ${eur(y.incomeTaxEur, 2)} a zdravotných odvodov ${eur(y.healthEur ?? 0, 2)}, ak nemáte iné ostatné príjmy podľa § 8.` : `Estimated income tax ${eur(y.incomeTaxEur, 2)} and health contributions ${eur(y.healthEur ?? 0, 2)}, if you have no other § 8 income.`)
     lines.push(sk ? `Daňové priznanie typu B do ${F.date(y.dueDate, lang)}. Je to odhad, nie daňové poradenstvo; podrobnosti na obrazovke Dane.` : `Type B return due ${F.date(y.dueDate, lang)}. An estimate, not tax advice; details on the Tax screen.`)

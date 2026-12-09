@@ -1,5 +1,5 @@
 {
-  "_note": "About page texts. Placeholders the builder fills: {n} = partner count from data/partners.json, {date} = AS_OF date formatted for the language. No em/en dashes anywhere. Keep the founder bio meaning exactly (approved by Ras 13 Oct 2026). Brand and product names stay in English: Virtuse, Virtuse Brief, Virtuse CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
+  "_note": "About page texts. Placeholders the builder fills: {n} = partner count from data/partners.json, {date} = AS_OF date formatted for the language. No em/en dashes anywhere. Keep the founder bio meaning exactly (approved by Ras 13 Oct 2026). Brand and product names stay in English: Virtuse, Virtuse Brief, Sophie CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
   "title": "Rólunk: független Bitcoin-hub 2018 óta | Virtuse",
   "og_title": "A Virtuse-ról: független hub Bitcoin-szolgáltatásokhoz",
   "description": "A Virtuse független összehasonlító hub Bitcoin-szolgáltatásokhoz, alapítója Rastislav Vasilisin (2018). Csak Bitcoin. Nem őrzünk ügyfélpénzt és kulcsokat.",
@@ -93,7 +93,7 @@
   "x_taxrep_p": "Szoftverek Bitcoin-adójelentésekhez.",
   "x_bots_t": "Botok",
   "x_bots_p": "Automatizált kereskedés és DCA.",
-  "cfo_label": "Virtuse CFO",
-  "cfo_text": "A Verdict ingyenes; a díjaudit a Virtuse CFO-val érkezik. Fizetős csomagok indulás után: havi 9 € vagy évi 90 €.",
+  "cfo_label": "Sophie CFO",
+  "cfo_text": "A Verdict ingyenes; a díjaudit a Sophie CFO része. Fizetős csomagok: havi 9 € vagy évi 90 €.",
   "cfo_link": "Értesítést kérek →"
 }

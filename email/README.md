@@ -4,7 +4,7 @@
 |---|---|
 | `welcome-template.html` | EN welcome email after a Brief signup. The Cloudflare Worker (`cloudflare-worker/`) embeds it at build time and sends it with a signed unsubscribe link. |
 | `welcome-template-sk.html` | The same in Slovak (signups with `lang: "sk"`). |
-| `waitlist-strings.json` | Texts of the Virtuse CFO waitlist confirmation email in 10 languages (Worker). |
+| `waitlist-strings.json` | Texts of the Sophie CFO waitlist confirmation email in 10 languages (Worker). |
 
 After changing a template: `cd cloudflare-worker && npm test`, then deploy the Worker with `deploy_worker.sh` (it deploys origin/main). See `cloudflare-worker/README.md`.
 

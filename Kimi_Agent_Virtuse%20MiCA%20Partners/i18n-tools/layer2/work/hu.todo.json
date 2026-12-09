@@ -1424,12 +1424,12 @@
   "tr": "Az ország adószabályainak ellenőrzése"
  },
  {
-  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Nagyobb Bitcoin-pozíciót kezel? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Virtuse CFO-val érkezik. Fizetős csomagok indulás után: havi {0} vagy évi {1}."
+  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Nagyobb Bitcoin-pozíciót kezel? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Sophie CFO része. Fizetős csomagok: havi {0} vagy évi {1}."
  },
  {
-  "en": "Get notified",
-  "tr": "Értesítést kérek"
+  "en": "See pricing",
+  "tr": "Árak megtekintése"
  },
  {
   "en": "Route",
@@ -1500,8 +1500,8 @@
   "tr": "Narancssárga = várható érték · szaggatott = összes befektetés"
  },
  {
-  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Nagyobb allokációt tervez? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Virtuse CFO-val érkezik. Fizetős csomagok indulás után: havi {0} vagy évi {1}."
+  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Nagyobb allokációt tervez? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Sophie CFO része. Fizetős csomagok: havi {0} vagy évi {1}."
  },
  {
   "en": "Fee arbitrage",
@@ -1588,8 +1588,8 @@
   "tr": "Adójelentések a Lukkával"
  },
  {
-  "en": "Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "A Verdict ingyenes; a díjaudit a Virtuse CFO-val érkezik. Fizetős csomagok indulás után: havi {0} vagy évi {1}."
+  "en": "Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "A Verdict ingyenes; a díjaudit a Sophie CFO része. Fizetős csomagok: havi {0} vagy évi {1}."
  },
  {
   "en": "What happens to my sats? · Readiness check",
