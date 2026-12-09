@@ -486,7 +486,7 @@ export function localizeStatic(html, lang, root, deskId) {
   if (ui.followVirtuse == null) ui.followVirtuse = 'LinkedIn';
   let h = html.replace(/(<([a-z]+)\b[^>]*\bdata-ui="(\w+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, t, close) =>
     (ui[key] != null ? open + esc(ui[key]) + close : m));
-  h = h.replace(/href="[^"]*"([^>]*?)\sdata-hub="([^"]+)"/g, (m, mid, v) => `href="${root}${L.dir}${v}"${mid} data-hub="${v}"`);
+  h = h.replace(/href="[^"]*"([^>]*?)\sdata-hub="([^"]+)"/g, (m, mid, v) => `href="${root}${L.dir}${L.dir ? v.replace(/^sophie-cfo\.html/, 'cfo.html') : v}"${mid} data-hub="${v}"`); // Sophie CFO: English at /sophie-cfo.html, other languages at <lang>/cfo.html (same rule in article.js)
   h = h.replace(/href="[^"]*"(\s+id="(?:navBlog|footBlog)")/g, (m, id) => `href="${root}${L.listPage}"${id}`);
   h = h.replace(/(<button class="theme-toggle" id="themeToggle"[^>]*?)aria-label="[^"]*" title="[^"]*"/,
     (m, a) => `${a}aria-label="${esc(ui.toLight)}" title="${esc(ui.toLight)}"`);
