@@ -131,9 +131,8 @@ def build(L):
     FVB = {'en': 'funds-vs-bitcoin.html', 'sk': 'fondy-vs-bitcoin.html'}
     if L in FVB:
         charts.insert(3, (FVB[L], 'c_fvb'))
-    # Realized price exists only in EN and SK (i18n-tools/realized-price), card right after the 200-week MA
-    if L in ('en', 'sk'):
-        charts.insert(charts.index(('ma-200w.html', 'c_wma')) + 1, ('realized-price.html', 'c_rp'))
+    # Realized price (i18n-tools/realized-price, all languages): card right after the 200-week MA
+    charts.insert(charts.index(('ma-200w.html', 'c_wma')) + 1, ('realized-price.html', 'c_rp'))
     grid = ''.join('<a class="bd-chart bd-acc-%s" href="%s"><em>%s</em><b>%s</b><span>%s</span><i aria-hidden="true">%s</i></a>' % (
         CHART_ACC[h], h, t('c_data'), t(k), t(k + '_p'), C.ARROW) for h, k in charts)
     # historical DCA calculator (seo-build page, own folder per language)
