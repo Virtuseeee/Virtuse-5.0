@@ -79,6 +79,62 @@
   ],
   "method_p1": "Einfache gleitende Durchschnitte: das arithmetische Mittel der letzten 50 und der letzten 200 täglichen Schlusskurse. Eine Kreuzung ist der erste Tag, an dem die Differenz zwischen beiden das Vorzeichen wechselt."
  },
+ "ma50w": {
+  "title": "Bitcoin 50-Wochen-Durchschnitt: Chart | Virtuse",
+  "description": "Der Bitcoin-Preis gegenüber seinem gleitenden 50-Wochen-Durchschnitt seit 2011: jeder Wochenschluss, der ihn kreuzte, und wo der Preis heute steht.",
+  "og_alt": "Virtuse: Bitcoin-Preis mit gleitendem 50-Wochen-Durchschnitt, logarithmische Skala.",
+  "ds_name": "Bitcoin-Preis mit gleitendem 50-Wochen-Durchschnitt",
+  "ds_desc": "Täglicher Bitcoin-Preis in USD mit einfachem gleitendem 50-Wochen-Durchschnitt und den Wochenschlüssen, die ihn kreuzten, seit 2011.",
+  "crumb_page": "50-Wochen-Durchschnitt",
+  "eyebrow": "Bitcoin-Daten · Zyklen und Bewertung",
+  "h1": "Bitcoin 50-Wochen-Durchschnitt",
+  "h1_grey": "Der Preis gegenüber seinem Mittel des letzten Jahres.",
+  "lead": "Der gleitende 50-Wochen-Durchschnitt ist das Mittel der letzten 50 Wochenschlusskurse, also etwa eines Jahres. Die Seite zeigt ihn neben dem Preis und listet jede Woche, in der der Schlusskurs auf die andere Seite wechselte.",
+  "t": [
+   "Bitcoin-Preis",
+   "50-Wochen-Durchschnitt",
+   "Lage des Preises",
+   "Wochen über dem Durchschnitt"
+  ],
+  "c_price_vs": "Preis {p} gegenüber dem Durchschnitt",
+  "c_above": "Über dem Durchschnitt",
+  "c_below": "Unter dem Durchschnitt",
+  "c_since_d": "seit dem Wochenschluss vom {d}",
+  "c_share_sub": "der Wochenschlüsse seit 2011",
+  "c_up": "Schluss darüber",
+  "c_down": "Schluss darunter",
+  "c_s_50w": "50-Wochen-Durchschnitt",
+  "c_s_gap": "Preis gegenüber Durchschnitt",
+  "chart_h2_a": "Preis und 50-Wochen-Durchschnitt.",
+  "chart_h2_b": "USD, logarithmische Skala.",
+  "chart_note": "Tagesschlusskurse. Der Durchschnitt jedes Tages nutzt den Schlusskurs dieses Tages und die 49 Schlusskurse in 7-Tage-Schritten davor. Ein grüner Punkt markiert einen Wochenschluss über dem Durchschnitt nach einem darunter, ein roter Punkt das Gegenteil.",
+  "c_chart_aria": "Diagramm: Bitcoin-Preis mit gleitendem 50-Wochen-Durchschnitt in USD, logarithmische Skala",
+  "table_h2_a": "Jede Kreuzung.",
+  "table_h2_b": "Wochenschlüsse seit 2011.",
+  "table_lead": "Es zählen nur Sonntagsschlusskurse (UTC). Ein Rutsch unter den Durchschnitt innerhalb der Woche erscheint hier nur, wenn die Woche auch dort schloss.",
+  "table_note": "Eine Kreuzung beschreibt, was der Preis bereits getan hat. Sie sagt nicht, was er als Nächstes tun wird.",
+  "cols": [
+   "Wochenschluss",
+   "Kreuzung",
+   "Preis",
+   "50-Wochen-Durchschnitt"
+  ],
+  "faq": [
+   [
+    "Was ist der 50-Wochen-Durchschnitt?",
+    "Das arithmetische Mittel der letzten 50 Wochenschlusskurse. Er umfasst etwa ein Jahr, bewegt sich daher langsam und glättet einzelne Wochen."
+   ],
+   [
+    "Was unterscheidet ihn vom 200-Wochen-Durchschnitt?",
+    "Der 200-Wochen-Durchschnitt umfasst etwa vier Jahre und bewegt sich viel langsamer. Der 50-Wochen-Durchschnitt reagiert früher auf einen Richtungswechsel, und der Preis kreuzt ihn deutlich häufiger."
+   ],
+   [
+    "Sagt eine Kreuzung den Preis voraus?",
+    "Nicht verlässlich. Der Durchschnitt besteht aus vergangenen Schlusskursen, daher kommt eine Kreuzung immer nach der Bewegung, die sie ausgelöst hat. Die Tabelle listet jede vergangene Kreuzung, damit Sie es selbst prüfen können."
+   ]
+  ],
+  "method_p1": "Einfacher gleitender Durchschnitt der Wochenschlusskurse: für jeden Tag das Mittel aus dem Schlusskurs dieses Tages und den Kursen 7, 14, ... 343 Tage davor (50 Werte). Eine Kreuzung ist ein Sonntagsschluss (UTC) auf der anderen Seite des Durchschnitts als der vorige Sonntagsschluss. Der Anteil der Wochen darüber zählt Sonntagsschlüsse ab den ersten vollständigen 50 Wochen der Daten."
+ },
  "rsi": {
   "title": "Bitcoin-RSI auf Tagesbasis (14 Tage): Chart | Virtuse",
   "description": "Der Relative-Stärke-Index von Bitcoin über 14 Tage seit 2010: der heutige Wert, wie oft er über 70 oder unter 30 lag und wie er berechnet wird.",

@@ -80,6 +80,8 @@
  "c_rainbow_p": "Long-term price bands on a log scale.",
  "c_wma": "200-week moving average",
  "c_wma_p": "Price against its 200-week average.",
+ "c_ma50w": "50-week moving average",
+ "c_ma50w_p": "Price against its 50-week average and every weekly cross.",
  "c_root": "Root-scale cycles",
  "c_root_p": "Halving cycles on a root-scale chart.",
  "c_dom": "Bitcoin market share",

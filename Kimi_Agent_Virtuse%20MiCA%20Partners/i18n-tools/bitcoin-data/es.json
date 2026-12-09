@@ -80,6 +80,8 @@
  "c_rainbow_p": "Bandas de precio de largo plazo en escala logarítmica.",
  "c_wma": "MM 200 sem.",
  "c_wma_p": "El precio frente a su media de 200 semanas.",
+ "c_ma50w": "MM 50 sem.",
+ "c_ma50w_p": "El precio frente a su media de 50 semanas y cada cruce semanal.",
  "c_root": "Ciclos en escala raíz",
  "c_root_p": "Los ciclos de halving en un gráfico de escala raíz.",
  "c_ma50": "Media de 50 y 200 días",

@@ -80,6 +80,8 @@
  "c_rainbow_p": "Dlouhodobá cenová pásma v logaritmickém měřítku.",
  "c_wma": "200týdenní klouzavý průměr",
  "c_wma_p": "Cena v porovnání s jejím 200týdenním průměrem.",
+ "c_ma50w": "50týdenní klouzavý průměr",
+ "c_ma50w_p": "Cena vůči 50týdennímu průměru a každé týdenní křížení.",
  "c_root": "Odmocninové cykly",
  "c_root_p": "Halvingové cykly v grafu s odmocninovým měřítkem.",
  "c_ma50": "50denní a 200denní průměr",

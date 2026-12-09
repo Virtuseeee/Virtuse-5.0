@@ -80,6 +80,8 @@
  "c_rainbow_p": "Dlhodobé cenové pásma v logaritmickej mierke.",
  "c_wma": "200-týždňový kĺzavý priemer",
  "c_wma_p": "Cena v porovnaní s jej 200-týždňovým priemerom.",
+ "c_ma50w": "50-týždňový kĺzavý priemer",
+ "c_ma50w_p": "Cena oproti 50-týždňovému priemeru a každé týždenné kríženie.",
  "c_root": "Odmocninové cykly",
  "c_root_p": "Halvingové cykly v grafe s odmocninovou mierkou.",
  "c_dom": "Trhový podiel Bitcoinu",

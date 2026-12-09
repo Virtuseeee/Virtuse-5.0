@@ -79,6 +79,62 @@
   ],
   "method_p1": "Proste średnie kroczące: średnia arytmetyczna z ostatnich 50 i z ostatnich 200 dziennych cen zamknięcia. Przecięcie to pierwszy dzień, w którym różnica między nimi zmienia znak."
  },
+ "ma50w": {
+  "title": "50-tygodniowa średnia krocząca Bitcoina | Virtuse",
+  "description": "Cena Bitcoina względem 50-tygodniowej średniej kroczącej od 2011 roku: każde tygodniowe zamknięcie, które ją przecięło, i gdzie cena jest dziś.",
+  "og_alt": "Virtuse: cena Bitcoina z 50-tygodniową średnią kroczącą, skala logarytmiczna.",
+  "ds_name": "Cena Bitcoina z 50-tygodniową średnią kroczącą",
+  "ds_desc": "Dzienna cena Bitcoina w USD z prostą 50-tygodniową średnią kroczącą i tygodniowymi zamknięciami, które ją przecięły, od 2011 roku.",
+  "crumb_page": "50-tygodniowa średnia krocząca",
+  "eyebrow": "Dane Bitcoina · Cykle i wycena",
+  "h1": "50-tygodniowa średnia krocząca Bitcoina",
+  "h1_grey": "Cena względem swojej średniej z ostatniego roku.",
+  "lead": "50-tygodniowa średnia krocząca to średnia z ostatnich 50 tygodniowych cen zamknięcia, czyli mniej więcej roku. Strona pokazuje ją obok ceny i wymienia każdy tydzień, w którym cena zamknęła się po drugiej stronie.",
+  "t": [
+   "Cena Bitcoina",
+   "Średnia 50-tygodniowa",
+   "Położenie ceny",
+   "Tygodnie powyżej średniej"
+  ],
+  "c_price_vs": "cena {p} względem średniej",
+  "c_above": "Powyżej średniej",
+  "c_below": "Poniżej średniej",
+  "c_since_d": "od tygodniowego zamknięcia {d}",
+  "c_share_sub": "tygodniowych zamknięć od 2011 roku",
+  "c_up": "Zamknięcie powyżej",
+  "c_down": "Zamknięcie poniżej",
+  "c_s_50w": "Średnia 50-tygodniowa",
+  "c_s_gap": "Cena względem średniej",
+  "chart_h2_a": "Cena i średnia 50-tygodniowa.",
+  "chart_h2_b": "USD, skala logarytmiczna.",
+  "chart_note": "Dzienne ceny zamknięcia. Średnia dla każdego dnia wykorzystuje cenę zamknięcia z tego dnia i 49 cen zamknięcia w krokach co 7 dni przed nim. Zielony punkt oznacza tygodniowe zamknięcie powyżej średniej po zamknięciu poniżej, czerwony punkt odwrotnie.",
+  "c_chart_aria": "Wykres: cena Bitcoina z 50-tygodniową średnią kroczącą w USD, skala logarytmiczna",
+  "table_h2_a": "Każde przecięcie.",
+  "table_h2_b": "Tygodniowe zamknięcia od 2011 roku.",
+  "table_lead": "Liczą się tylko niedzielne ceny zamknięcia (UTC), więc spadek poniżej średniej w trakcie tygodnia pojawi się tu tylko wtedy, gdy tydzień również tam się zamknął.",
+  "table_note": "Przecięcie opisuje to, co cena już zrobiła. Nie mówi, co zrobi dalej.",
+  "cols": [
+   "Zamknięcie tygodnia",
+   "Przecięcie",
+   "Cena",
+   "Średnia 50-tygodniowa"
+  ],
+  "faq": [
+   [
+    "Czym jest 50-tygodniowa średnia krocząca?",
+    "Średnią arytmetyczną z ostatnich 50 tygodniowych cen zamknięcia. Obejmuje mniej więcej rok, więc porusza się powoli i wygładza pojedyncze tygodnie."
+   ],
+   [
+    "Czym różni się od średniej 200-tygodniowej?",
+    "Średnia 200-tygodniowa obejmuje mniej więcej cztery lata i porusza się znacznie wolniej. Średnia 50-tygodniowa szybciej reaguje na zmianę kierunku, a cena przecina ją znacznie częściej."
+   ],
+   [
+    "Czy przecięcie przewiduje cenę?",
+    "Nie w wiarygodny sposób. Średnia powstaje z przeszłych cen zamknięcia, więc przecięcie zawsze następuje po ruchu, który je wywołał. Tabela wymienia każde przeszłe przecięcie, aby można było to sprawdzić samodzielnie."
+   ]
+  ],
+  "method_p1": "Prosta średnia krocząca tygodniowych cen zamknięcia: dla każdego dnia średnia z ceny zamknięcia tego dnia oraz cen sprzed 7, 14, ... 343 dni (50 wartości). Przecięcie to niedzielne zamknięcie (UTC) po innej stronie średniej niż poprzednie niedzielne zamknięcie. Udział tygodni powyżej liczy niedzielne zamknięcia od pierwszych pełnych 50 tygodni danych."
+ },
  "rsi": {
   "title": "Dzienny RSI Bitcoina (14 dni): wykres | Virtuse",
   "description": "14-dniowy wskaźnik siły względnej Bitcoina od 2010 roku: dzisiejsza wartość, jak często był powyżej 70 lub poniżej 30 i jak się go oblicza.",

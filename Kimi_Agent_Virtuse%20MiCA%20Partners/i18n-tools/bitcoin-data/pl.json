@@ -80,6 +80,8 @@
  "c_rainbow_p": "Długoterminowe pasma cenowe w skali logarytmicznej.",
  "c_wma": "200-tygodniowa średnia krocząca",
  "c_wma_p": "Cena na tle jej 200-tygodniowej średniej.",
+ "c_ma50w": "50-tygodniowa średnia krocząca",
+ "c_ma50w_p": "Cena względem 50-tygodniowej średniej i każde tygodniowe przecięcie.",
  "c_root": "Cykle w skali pierwiastkowej",
  "c_root_p": "Cykle halvingu na wykresie w skali pierwiastkowej.",
  "c_ma50": "Średnia 50- i 200-dniowa",

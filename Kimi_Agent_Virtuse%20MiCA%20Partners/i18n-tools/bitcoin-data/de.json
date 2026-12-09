@@ -80,6 +80,8 @@
  "c_rainbow_p": "Langfristige Preisbänder auf logarithmischer Skala.",
  "c_wma": "200-Wochen-GD",
  "c_wma_p": "Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.",
+ "c_ma50w": "50-Wochen-Durchschnitt",
+ "c_ma50w_p": "Preis gegenüber dem 50-Wochen-Durchschnitt und jede Wochenkreuzung.",
  "c_root": "Wurzelzyklen-Modell",
  "c_root_p": "Halving-Zyklen auf einem Chart mit Wurzelskala.",
  "c_ma50": "50- und 200-Tage-Durchschnitt",

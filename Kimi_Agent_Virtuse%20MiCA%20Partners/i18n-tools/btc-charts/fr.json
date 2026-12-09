@@ -80,6 +80,62 @@
   ],
   "method_p1": "Moyennes mobiles simples : la moyenne arithmétique des 50 dernières et des 200 dernières clôtures quotidiennes. Un croisement est le premier jour où la différence entre les deux change de signe."
  },
+ "ma50w": {
+  "title": "Moyenne mobile 50 semaines du Bitcoin | Virtuse",
+  "description": "Le prix du Bitcoin face à sa moyenne mobile sur 50 semaines depuis 2011 : chaque clôture hebdomadaire qui l'a croisée et le niveau du prix aujourd'hui.",
+  "og_alt": "Virtuse : prix du Bitcoin avec sa moyenne mobile sur 50 semaines, échelle logarithmique.",
+  "ds_name": "Prix du Bitcoin avec sa moyenne mobile sur 50 semaines",
+  "ds_desc": "Prix quotidien du Bitcoin en USD avec sa moyenne mobile simple sur 50 semaines et les clôtures hebdomadaires qui l'ont croisée, depuis 2011.",
+  "crumb_page": "MM 50 semaines",
+  "eyebrow": "Données Bitcoin · Cycles et valorisation",
+  "h1": "Moyenne mobile 50 semaines du Bitcoin",
+  "h1_grey": "Le prix face à sa moyenne de la dernière année.",
+  "lead": "La moyenne mobile sur 50 semaines est la moyenne des 50 dernières clôtures hebdomadaires, soit environ un an. La page l'affiche à côté du prix et liste chaque semaine où la clôture est passée de l'autre côté.",
+  "t": [
+   "Prix du Bitcoin",
+   "Moyenne 50 semaines",
+   "Position du prix",
+   "Semaines au-dessus"
+  ],
+  "c_price_vs": "prix : {p} par rapport à la moyenne",
+  "c_above": "Au-dessus de la moyenne",
+  "c_below": "Sous la moyenne",
+  "c_since_d": "depuis la clôture hebdomadaire du {d}",
+  "c_share_sub": "des clôtures hebdomadaires depuis 2011",
+  "c_up": "Clôture au-dessus",
+  "c_down": "Clôture en dessous",
+  "c_s_50w": "Moyenne 50 semaines",
+  "c_s_gap": "Prix face à la moyenne",
+  "chart_h2_a": "Prix et moyenne 50 semaines.",
+  "chart_h2_b": "USD, échelle logarithmique.",
+  "chart_note": "Clôtures quotidiennes. La moyenne de chaque jour utilise la clôture de ce jour et les 49 clôtures prises tous les 7 jours avant lui. Un point vert marque une clôture hebdomadaire au-dessus de la moyenne après une clôture en dessous, un point rouge l'inverse.",
+  "c_chart_aria": "Graphique : prix du Bitcoin avec sa moyenne mobile sur 50 semaines en USD, échelle logarithmique",
+  "table_h2_a": "Chaque croisement.",
+  "table_h2_b": "Clôtures hebdomadaires depuis 2011.",
+  "table_lead": "Seules les clôtures du dimanche (UTC) comptent : un passage sous la moyenne en cours de semaine n'apparaît ici que si la semaine a aussi clôturé en dessous.",
+  "table_note": "Un croisement décrit ce que le prix a déjà fait. Il ne dit pas ce qu'il fera ensuite.",
+  "cols": [
+   "Clôture hebdomadaire",
+   "Croisement",
+   "Prix",
+   "Moyenne 50 semaines"
+  ],
+  "faq": [
+   [
+    "Qu'est-ce que la moyenne mobile sur 50 semaines ?",
+    "La moyenne arithmétique des 50 dernières clôtures hebdomadaires. Elle couvre environ un an, elle évolue donc lentement et lisse les semaines isolées."
+   ],
+   [
+    "En quoi diffère-t-elle de la moyenne sur 200 semaines ?",
+    "La moyenne sur 200 semaines couvre environ quatre ans et évolue bien plus lentement. Celle sur 50 semaines réagit plus tôt à un changement de direction, et le prix la croise bien plus souvent."
+   ],
+   [
+    "Un croisement prédit-il le prix ?",
+    "Pas de manière fiable. La moyenne est construite à partir de clôtures passées, un croisement arrive donc toujours après le mouvement qui l'a provoqué. Le tableau liste chaque croisement passé pour que vous puissiez vérifier vous-même."
+   ]
+  ],
+  "method_p1": "Moyenne mobile simple des clôtures hebdomadaires : pour chaque jour, la moyenne de la clôture de ce jour et des clôtures 7, 14, ... 343 jours plus tôt (50 valeurs). Un croisement est une clôture du dimanche (UTC) située de l'autre côté de la moyenne par rapport à la clôture du dimanche précédent. La part des semaines au-dessus compte les clôtures du dimanche à partir des 50 premières semaines complètes de données."
+ },
  "rsi": {
   "title": "RSI quotidien du Bitcoin (14 jours) | Virtuse",
   "description": "L'indice de force relative à 14 jours du Bitcoin depuis 2010 : valeur du jour, fréquence au-dessus de 70 ou sous 30, et mode de calcul.",

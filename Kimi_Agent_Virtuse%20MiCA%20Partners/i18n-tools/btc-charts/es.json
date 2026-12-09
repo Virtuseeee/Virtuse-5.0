@@ -80,6 +80,62 @@
   ],
   "method_p1": "Medias móviles simples: la media aritmética de los últimos 50 y de los últimos 200 cierres diarios. Un cruce es el primer día en que la diferencia entre ambas cambia de signo."
  },
+ "ma50w": {
+  "title": "Media móvil de 50 semanas de Bitcoin | Virtuse",
+  "description": "El precio de Bitcoin frente a su media móvil de 50 semanas desde 2011: cada cierre semanal que la cruzó y dónde está hoy el precio.",
+  "og_alt": "Virtuse: precio de Bitcoin con su media móvil de 50 semanas, escala logarítmica.",
+  "ds_name": "Precio de Bitcoin con su media móvil de 50 semanas",
+  "ds_desc": "Precio diario de Bitcoin en USD con su media móvil simple de 50 semanas y los cierres semanales que la cruzaron, desde 2011.",
+  "crumb_page": "MM 50 sem.",
+  "eyebrow": "Datos de Bitcoin · Ciclos y valoración",
+  "h1": "Media móvil de 50 semanas de Bitcoin",
+  "h1_grey": "El precio frente a su media del último año.",
+  "lead": "La media móvil de 50 semanas es el promedio de los últimos 50 cierres semanales, es decir, de aproximadamente un año. La página la muestra junto al precio y enumera cada semana en que el cierre pasó al otro lado.",
+  "t": [
+   "Precio de Bitcoin",
+   "Media de 50 semanas",
+   "Posición del precio",
+   "Semanas por encima"
+  ],
+  "c_price_vs": "precio {p} frente a la media",
+  "c_above": "Por encima de la media",
+  "c_below": "Por debajo de la media",
+  "c_since_d": "desde el cierre semanal del {d}",
+  "c_share_sub": "de los cierres semanales desde 2011",
+  "c_up": "Cierre por encima",
+  "c_down": "Cierre por debajo",
+  "c_s_50w": "Media de 50 semanas",
+  "c_s_gap": "Precio frente a la media",
+  "chart_h2_a": "Precio y media de 50 semanas.",
+  "chart_h2_b": "USD, escala logarítmica.",
+  "chart_note": "Cierres diarios. La media de cada día usa el cierre de ese día y los 49 cierres tomados cada 7 días antes. Un punto verde marca un cierre semanal por encima de la media tras uno por debajo, un punto rojo lo contrario.",
+  "c_chart_aria": "Gráfico: precio de Bitcoin con su media móvil de 50 semanas en USD, escala logarítmica",
+  "table_h2_a": "Cada cruce.",
+  "table_h2_b": "Cierres semanales desde 2011.",
+  "table_lead": "Solo cuentan los cierres del domingo (UTC), así que una caída por debajo de la media durante la semana solo aparece aquí si la semana también cerró allí.",
+  "table_note": "Un cruce describe lo que el precio ya hizo. No dice lo que hará después.",
+  "cols": [
+   "Cierre semanal",
+   "Cruce",
+   "Precio",
+   "Media de 50 semanas"
+  ],
+  "faq": [
+   [
+    "¿Qué es la media móvil de 50 semanas?",
+    "La media aritmética de los últimos 50 cierres semanales. Cubre aproximadamente un año, por lo que se mueve despacio y suaviza las semanas aisladas."
+   ],
+   [
+    "¿En qué se diferencia de la media de 200 semanas?",
+    "La media de 200 semanas cubre unos cuatro años y se mueve mucho más despacio. La de 50 semanas reacciona antes a un cambio de dirección y el precio la cruza con mucha más frecuencia."
+   ],
+   [
+    "¿Un cruce predice el precio?",
+    "No de forma fiable. La media se construye con cierres pasados, así que un cruce siempre llega después del movimiento que lo causó. La tabla enumera cada cruce pasado para que pueda comprobarlo usted mismo."
+   ]
+  ],
+  "method_p1": "Media móvil simple de cierres semanales: para cada día, la media del cierre de ese día y de los cierres de 7, 14, ... 343 días antes (50 valores). Un cruce es un cierre de domingo (UTC) al otro lado de la media respecto al cierre del domingo anterior. La proporción de semanas por encima cuenta los cierres de domingo desde las primeras 50 semanas completas de datos."
+ },
  "rsi": {
   "title": "RSI diario de Bitcoin (14 días): gráfico | Virtuse",
   "description": "El índice de fuerza relativa de 14 días de Bitcoin desde 2010: el valor de hoy, cuántas veces superó 70 o bajó de 30 y cómo se calcula.",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Bitcoin Data chart pages that are calculated from the daily price (design v2), EN and SK:
-ma-50-200d, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation, mvrv-z-score, us-etf-average-price.
+ma-50-200d, ma-50w, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation, mvrv-z-score, us-etf-average-price.
 
 usage: python3 build_charts.py [en sk ...]      (texts: <lang>.json next to this file)
 
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = F.LANGS   # en, de, sk, cs, pl, hu, uk, ru, fr, es (hreflang order)
-JS_V = '4'
+JS_V = '5'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
 # charts that load a second data file -> (file in data/, what the Dataset measures besides the Bitcoin price)
@@ -36,6 +36,7 @@ raw2 = lambda ch: RAW.replace('realized-price.json', EXTRA[ch][0])
 CHARTS = {
     'ma':     ('ma-50-200d.html',        'orange', 'c_ma50',   True,  True),
     'qr':     ('quarterly-returns.html', 'orange', 'c_qr',     False, False),
+    'ma50w':  ('ma-50w.html',            'indigo', 'c_ma50w',  True,  True),
     'rsi':    ('rsi.html',               'pink',   'c_rsi',    True,  True),
     'dsa':    ('days-since-ath.html',    'pink',   'c_dsa',    True,  True),
     'bear':   ('bear-markets.html',      'indigo', 'c_bear',   True,  False),
@@ -181,7 +182,7 @@ def build(L, ch, t, pre):
         i + 1, t['t'][i], v, s) for i, (v, s) in enumerate(pre['tiles']))
     thead = '<thead><tr>%s</tr></thead>' % ''.join('<th scope="col">%s</th>' % c for c in t.get('cols', []))
     table = '<div class="bc-wrap%s"><table class="bc-table bc-t-%s">%s<tbody id="bcRows">%s</tbody></table></div>' % (
-        ' scroll' if ch == 'ma' else '', ch, thead, pre['rows']) if pre['rows'] else ''
+        ' scroll' if ch in ('ma', 'ma50w') else '', ch, thead, pre['rows']) if pre['rows'] else ''
 
     head2 = lambda a, b: '<div class="sec-head one"><div class="sec-copy"><h2>%s <span>%s</span></h2></div></div>' % (a, b)
     if has_chart:

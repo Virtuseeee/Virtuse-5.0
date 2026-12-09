@@ -16,7 +16,12 @@
   "h1": "50-dňový a 200-dňový kĺzavý priemer Bitcoinu",
   "h1_grey": "Dve trendové čiary, ktoré obchodníci sledujú najčastejšie.",
   "lead": "Kĺzavý priemer je priemerná záverečná cena za posledných 50 alebo 200 dní. Stránka ukazuje oba vedľa ceny a označuje každý deň, keď sa prekrížili.",
-  "t": ["Cena Bitcoinu", "50-dňový priemer", "200-dňový priemer", "Posledné kríženie"],
+  "t": [
+   "Cena Bitcoinu",
+   "50-dňový priemer",
+   "200-dňový priemer",
+   "Posledné kríženie"
+  ],
   "c_price_vs": "cena {p} voči priemeru",
   "c_golden": "Zlatý kríž",
   "c_death": "Smrtiaci kríž",
@@ -30,13 +35,82 @@
   "table_h2_b": "Od roku 2011.",
   "table_lead": "200-dňový priemer potrebuje 200 dní dát, preto sa prvé kríženie objavuje až v roku 2011.",
   "table_note": "Kríženie opisuje, čo cena už urobila. Nehovorí, čo urobí ďalej.",
-  "cols": ["Dátum", "Kríženie", "Cena v ten deň"],
+  "cols": [
+   "Dátum",
+   "Kríženie",
+   "Cena v ten deň"
+  ],
   "faq": [
-   ["Čo je zlatý kríž?", "Deň, keď 50-dňový priemer uzavrie nad 200-dňovým. Znamená to, že posledných 50 dní bolo v priemere drahších ako posledných 200."],
-   ["Čo je smrtiaci kríž?", "Opak: 50-dňový priemer uzavrie pod 200-dňovým. Názov je dramatický, definícia je obyčajná aritmetika."],
-   ["Predpovedajú kríženia cenu?", "Nie spoľahlivo. Oba priemery sa počítajú z minulých záverečných cien, takže kríženie vždy príde až po pohybe, ktorý ho spôsobil. Tabuľka na tejto stránke uvádza každé minulé kríženie, aby ste si to mohli overiť sami."]
+   [
+    "Čo je zlatý kríž?",
+    "Deň, keď 50-dňový priemer uzavrie nad 200-dňovým. Znamená to, že posledných 50 dní bolo v priemere drahších ako posledných 200."
+   ],
+   [
+    "Čo je smrtiaci kríž?",
+    "Opak: 50-dňový priemer uzavrie pod 200-dňovým. Názov je dramatický, definícia je obyčajná aritmetika."
+   ],
+   [
+    "Predpovedajú kríženia cenu?",
+    "Nie spoľahlivo. Oba priemery sa počítajú z minulých záverečných cien, takže kríženie vždy príde až po pohybe, ktorý ho spôsobil. Tabuľka na tejto stránke uvádza každé minulé kríženie, aby ste si to mohli overiť sami."
+   ]
   ],
   "method_p1": "Jednoduché kĺzavé priemery: aritmetický priemer posledných 50 a posledných 200 denných záverečných cien. Kríženie je prvý deň, keď rozdiel medzi nimi zmení znamienko."
+ },
+ "ma50w": {
+  "title": "50-týždňový kĺzavý priemer Bitcoinu: graf | Virtuse",
+  "description": "Cena Bitcoinu oproti 50-týždňovému kĺzavému priemeru od roku 2011: každé týždenné uzavretie, ktoré ho prekrížilo, a kde je cena dnes.",
+  "og_alt": "Virtuse: cena Bitcoinu s 50-týždňovým kĺzavým priemerom, logaritmická mierka.",
+  "ds_name": "Cena Bitcoinu s 50-týždňovým kĺzavým priemerom",
+  "ds_desc": "Denná cena Bitcoinu v USD s jednoduchým 50-týždňovým kĺzavým priemerom a týždennými uzavretiami, ktoré ho prekrížili, od roku 2011.",
+  "crumb_page": "50-týždňový kĺzavý priemer",
+  "eyebrow": "Bitcoin dáta · Cykly a ocenenie",
+  "h1": "50-týždňový kĺzavý priemer Bitcoinu",
+  "h1_grey": "Cena oproti svojmu priemeru za posledný rok.",
+  "lead": "50-týždňový kĺzavý priemer je priemer posledných 50 týždenných záverečných cien, teda zhruba jedného roka. Stránka ho ukazuje vedľa ceny a uvádza každý týždeň, keď sa cena uzavrela na druhej strane.",
+  "t": [
+   "Cena Bitcoinu",
+   "50-týždňový priemer",
+   "Kde je cena",
+   "Týždne nad priemerom"
+  ],
+  "c_price_vs": "cena {p} voči priemeru",
+  "c_above": "Nad priemerom",
+  "c_below": "Pod priemerom",
+  "c_since_d": "od týždenného uzavretia {d}",
+  "c_share_sub": "týždenných uzavretí od roku 2011",
+  "c_up": "Uzavretie nad priemerom",
+  "c_down": "Uzavretie pod priemerom",
+  "c_s_50w": "50-týždňový priemer",
+  "c_s_gap": "Cena voči priemeru",
+  "chart_h2_a": "Cena a 50-týždňový priemer.",
+  "chart_h2_b": "USD, logaritmická mierka.",
+  "chart_note": "Denné záverečné ceny. Priemer pre každý deň používa záverečnú cenu toho dňa a 49 záverečných cien v 7-dňových krokoch pred ním. Zelený bod označuje týždenné uzavretie nad priemerom po uzavretí pod ním, červený bod opak.",
+  "c_chart_aria": "Graf: cena Bitcoinu s 50-týždňovým kĺzavým priemerom v USD, logaritmická mierka",
+  "table_h2_a": "Každé kríženie.",
+  "table_h2_b": "Týždenné uzavretia od roku 2011.",
+  "table_lead": "Počítajú sa iba nedeľné záverečné ceny (svetový čas UTC), takže pokles pod priemer počas týždňa sa tu objaví, len ak sa tam týždeň aj uzavrel.",
+  "table_note": "Kríženie opisuje, čo cena už urobila. Nehovorí, čo urobí ďalej.",
+  "cols": [
+   "Týždenné uzavretie",
+   "Kríženie",
+   "Cena",
+   "50-týždňový priemer"
+  ],
+  "faq": [
+   [
+    "Čo je 50-týždňový kĺzavý priemer?",
+    "Aritmetický priemer posledných 50 týždenných záverečných cien. Pokrýva zhruba rok, preto sa hýbe pomaly a jednotlivé týždne vyhladzuje."
+   ],
+   [
+    "V čom sa líši od 200-týždňového priemeru?",
+    "200-týždňový priemer pokrýva zhruba štyri roky a hýbe sa oveľa pomalšie. 50-týždňový priemer zareaguje na zmenu smeru skôr a cena ho kríži oveľa častejšie."
+   ],
+   [
+    "Predpovedá kríženie cenu?",
+    "Nie spoľahlivo. Priemer je zostavený z minulých záverečných cien, preto kríženie vždy prichádza až po pohybe, ktorý ho spôsobil. Tabuľka uvádza každé minulé kríženie, aby ste si to mohli overiť sami."
+   ]
+  ],
+  "method_p1": "Jednoduchý kĺzavý priemer týždenných záverečných cien: pre každý deň priemer záverečnej ceny toho dňa a cien 7, 14, ... 343 dní pred ním (50 hodnôt). Kríženie je nedeľná záverečná cena (svetový čas UTC) na inej strane priemeru ako predchádzajúca nedeľná. Podiel týždňov nad priemerom počíta nedeľné záverečné ceny od prvých úplných 50 týždňov dát."
  },
  "rsi": {
   "title": "Denné RSI Bitcoinu (14 dní): graf | Virtuse",
@@ -49,7 +123,12 @@
   "h1": "Denné RSI Bitcoinu",
   "h1_grey": "Index relatívnej sily, 14 dní.",
   "lead": "RSI porovnáva veľkosť nedávnych denných rastov s nedávnymi dennými poklesmi na stupnici od 0 do 100. Hodnoty nad 70 alebo pod 30 označujú nezvyčajne silný pohyb jedným smerom.",
-  "t": ["RSI (14) dnes", "Dni nad 70", "Dni pod 30", "Cena Bitcoinu"],
+  "t": [
+   "RSI (14) dnes",
+   "Dni nad 70",
+   "Dni pod 30",
+   "Cena Bitcoinu"
+  ],
   "c_z_hi": "nad 70",
   "c_z_mid": "medzi 30 a 70",
   "c_z_lo": "pod 30",
@@ -60,9 +139,18 @@
   "chart_note": "Vyfarbené pásma sú zaužívané hranice: nad 70 sa bežne hovorí o prekúpenom trhu, pod 30 o prepredanom. Sú to konvencie, nie signály.",
   "c_chart_aria": "Graf: denné RSI (14) Bitcoinu od roku 2010 na stupnici od 0 do 100",
   "faq": [
-   ["Čo je RSI?", "Index relatívnej sily, ktorý v roku 1978 predstavil J. Welles Wilder. Vezme priemerný rast a priemerný pokles za posledných 14 dní a ich pomer prevedie na číslo od 0 do 100."],
-   ["Čo znamenajú hodnoty 70 a 30?", "Sú to pôvodné Wilderove hranice. Nad 70 nedávne rasty jasne prevažujú nad poklesmi, pod 30 je to naopak. Bitcoin sa na silných trhoch držal nad 70 celé týždne, takže vysoká hodnota sama o sebe hovorí málo o tom, čo príde."],
-   ["Prečo 14 dní?", "Je to predvolená hodnota, ktorú navrhol Wilder a ktorú používa väčšina grafických nástrojov. Hodnoty sú vďaka tomu porovnateľné."]
+   [
+    "Čo je RSI?",
+    "Index relatívnej sily, ktorý v roku 1978 predstavil J. Welles Wilder. Vezme priemerný rast a priemerný pokles za posledných 14 dní a ich pomer prevedie na číslo od 0 do 100."
+   ],
+   [
+    "Čo znamenajú hodnoty 70 a 30?",
+    "Sú to pôvodné Wilderove hranice. Nad 70 nedávne rasty jasne prevažujú nad poklesmi, pod 30 je to naopak. Bitcoin sa na silných trhoch držal nad 70 celé týždne, takže vysoká hodnota sama o sebe hovorí málo o tom, čo príde."
+   ],
+   [
+    "Prečo 14 dní?",
+    "Je to predvolená hodnota, ktorú navrhol Wilder a ktorú používa väčšina grafických nástrojov. Hodnoty sú vďaka tomu porovnateľné."
+   ]
   ],
   "method_p1": "Wilderovo vyhladzovanie: prvý priemerný rast a priemerný pokles sú obyčajné priemery prvých 14 denných zmien; potom každý nový deň vstupuje s váhou 1/14. RSI = 100 − 100 / (1 + priemerný rast / priemerný pokles)."
  },
@@ -77,7 +165,12 @@
   "h1": "Dni od historického maxima Bitcoinu",
   "h1_grey": "Ako dlho je cena pod svojím rekordom.",
   "lead": "Vždy, keď Bitcoin uzavrie na novom rekorde, počítadlo sa vráti na nulu. Medzi rekordmi počíta dni.",
-  "t": ["Dni od maxima", "Historické maximum", "Cena voči maximu", "Najdlhšie obdobie"],
+  "t": [
+   "Dni od maxima",
+   "Historické maximum",
+   "Cena voči maximu",
+   "Najdlhšie obdobie"
+  ],
   "c_s_days": "Dni od maxima",
   "c_s_vs_ath": "voči maximu",
   "chart_h2_a": "Dni od posledného rekordu.",
@@ -88,11 +181,25 @@
   "table_h2_b": "Od jedného rekordu k ďalšiemu.",
   "table_lead": "Osem najdlhších období bez nového rekordného záveru.",
   "table_note": "Minulé obdobia nehovoria, ako dlho potrvá to súčasné.",
-  "cols": ["Rekord dňa", "Ďalší rekord", "Dni", "Rekordná cena"],
+  "cols": [
+   "Rekord dňa",
+   "Ďalší rekord",
+   "Dni",
+   "Rekordná cena"
+  ],
   "faq": [
-   ["Čo sa tu počíta ako historické maximum?", "Najvyššia denná záverečná cena v amerických dolároch podľa referenčného kurzu CoinMetrics. Burzy môžu uvádzať mierne iné číslo a dátum, pretože zverejňujú maximá počas dňa."],
-   ["Čo mi počítadlo hovorí?", "Jedným číslom, ako dlho je človek, ktorý kúpil na rekorde, pod svojou nákupnou cenou. Opisuje minulosť a nič nepredpovedá."],
-   ["Aké bolo najdlhšie čakanie?", "Tabuľka na tejto stránke uvádza najdlhšie obdobia a prepočítava sa z najnovších dát."]
+   [
+    "Čo sa tu počíta ako historické maximum?",
+    "Najvyššia denná záverečná cena v amerických dolároch podľa referenčného kurzu CoinMetrics. Burzy môžu uvádzať mierne iné číslo a dátum, pretože zverejňujú maximá počas dňa."
+   ],
+   [
+    "Čo mi počítadlo hovorí?",
+    "Jedným číslom, ako dlho je človek, ktorý kúpil na rekorde, pod svojou nákupnou cenou. Opisuje minulosť a nič nepredpovedá."
+   ],
+   [
+    "Aké bolo najdlhšie čakanie?",
+    "Tabuľka na tejto stránke uvádza najdlhšie obdobia a prepočítava sa z najnovších dát."
+   ]
   ],
   "method_p1": "Pre každý deň stránka nájde najvyššiu záverečnú cenu do toho dňa a spočíta dni od nej. Neskorší záver rovný rekordu počítadlo nevynuluje, iba vyšší."
  },
@@ -107,7 +214,12 @@
   "h1": "Medvedie trhy Bitcoinu v porovnaní",
   "h1_grey": "Každý pokles o 50 % a viac od roku 2010.",
   "lead": "Každá čiara sa začína na rekordnom závere a sleduje cenu nadol ako percento z tohto rekordu až po ďalší rekord. Súčasný pokles je oranžový.",
-  "t": ["Cena voči maximu", "Dni od maxima", "Najhlbší pokles", "Medián dní po dno"],
+  "t": [
+   "Cena voči maximu",
+   "Dni od maxima",
+   "Najhlbší pokles",
+   "Medián dní po dno"
+  ],
   "c_from_high": "maximum z {d}",
   "c_peak_of": "po maxime z {d}",
   "c_median_n": "{n} ukončených období",
@@ -120,11 +232,27 @@
   "table_h2_b": "Od najnovšieho.",
   "table_lead": "Maximá a dná sú denné záverečné ceny v amerických dolároch.",
   "table_note": "Minulé poklesy nehovoria, aký hlboký alebo dlhý by bol ďalší.",
-  "cols": ["Maximum dňa", "Maximum", "Dno dňa", "Najhlbší pokles", "Dni po dno", "Dni po nové maximum"],
+  "cols": [
+   "Maximum dňa",
+   "Maximum",
+   "Dno dňa",
+   "Najhlbší pokles",
+   "Dni po dno",
+   "Dni po nové maximum"
+  ],
   "faq": [
-   ["Čo sa na tejto stránke počíta ako medvedí trh?", "Pokles aspoň o 50 % z rekordného záveru, meraný na denných záverečných cenách. Pravidlo 20 %, bežné na akciových trhoch, by Bitcoin označovalo takmer neustále, preto stránka používa prísnejšiu hranicu a uvádza ju."],
-   ["Prečo sú v rokoch 2013 a 2021 dve obdobia?", "Pretože pravidlo je mechanické. V oboch rokoch cena klesla o viac ako 50 % z rekordu a neskôr dosiahla nový, takže každý pokles je samostatné obdobie."],
-   ["Ukazuje graf, kedy sa súčasný pokles skončí?", "Nie. Ukazuje, ako prebiehali predchádzajúce obdobia. Nič v nich neurčuje to ďalšie."]
+   [
+    "Čo sa na tejto stránke počíta ako medvedí trh?",
+    "Pokles aspoň o 50 % z rekordného záveru, meraný na denných záverečných cenách. Pravidlo 20 %, bežné na akciových trhoch, by Bitcoin označovalo takmer neustále, preto stránka používa prísnejšiu hranicu a uvádza ju."
+   ],
+   [
+    "Prečo sú v rokoch 2013 a 2021 dve obdobia?",
+    "Pretože pravidlo je mechanické. V oboch rokoch cena klesla o viac ako 50 % z rekordu a neskôr dosiahla nový, takže každý pokles je samostatné obdobie."
+   ],
+   [
+    "Ukazuje graf, kedy sa súčasný pokles skončí?",
+    "Nie. Ukazuje, ako prebiehali predchádzajúce obdobia. Nič v nich neurčuje to ďalšie."
+   ]
   ],
   "method_p1": "Stránka prechádza denné záverečné ceny, pamätá si rekord a najnižší záver po ňom a obdobie zaznamená, keď po poklese o 50 % alebo viac príde nový rekord. Posledné obdobie zostáva otvorené až do nového rekordu."
  },
@@ -139,18 +267,38 @@
   "h1": "Štvrťročné výnosy Bitcoinu",
   "h1_grey": "Každý štvrťrok od roku 2010.",
   "lead": "Každá bunka je zmena od posledného záveru predchádzajúceho štvrťroka po posledný záver daného štvrťroka, v amerických dolároch.",
-  "t": ["Tento štvrťrok zatiaľ", "Kladné štvrťroky", "Najlepší štvrťrok", "Najhorší štvrťrok"],
+  "t": [
+   "Tento štvrťrok zatiaľ",
+   "Kladné štvrťroky",
+   "Najlepší štvrťrok",
+   "Najhorší štvrťrok"
+  ],
   "c_x_of_y": "{x} z {y} ukončených štvrťrokov",
   "c_avg": "Priemer",
   "c_median": "Medián",
   "chart_h2_a": "Výnosy podľa štvrťrokov.",
   "chart_h2_b": "Od záveru po záver, USD.",
   "chart_note": "* Prebiehajúci štvrťrok. Nevstupuje do priemeru, mediánu ani do dlaždíc pre kladné, najlepší a najhorší štvrťrok. Niekoľko veľmi veľkých raných štvrťrokov ťahá priemer nahor; medián je prostredná hodnota.",
-  "cols": ["Rok", "Q1", "Q2", "Q3", "Q4"],
+  "cols": [
+   "Rok",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
   "faq": [
-   ["Ako sa počíta štvrťročný výnos?", "Posledná denná záverečná cena štvrťroka delená poslednou dennou záverečnou cenou predchádzajúceho štvrťroka, mínus jedna. Bitcoin nevypláca dividendy, takže zmena ceny a celkový výnos sú to isté."],
-   ["Prečo sa priemer a medián tak líšia?", "V rokoch 2011 a 2013 mal Bitcoin štvrťroky s rastom o niekoľko sto percent a viac. Zdvíhajú priemer vysoko nad to, ako vyzeral typický štvrťrok. Medián na veľkosť extrémov neprihliada."],
-   ["Je niektorý štvrťrok spoľahlivo lepší ako ostatné?", "Tabuľka má pre každý štvrťrok menej ako dvadsať hodnôt a tie sa výrazne líšia. To je príliš málo na to, aby sa ktorýkoľvek štvrťrok dal označiť za spoľahlivý."]
+   [
+    "Ako sa počíta štvrťročný výnos?",
+    "Posledná denná záverečná cena štvrťroka delená poslednou dennou záverečnou cenou predchádzajúceho štvrťroka, mínus jedna. Bitcoin nevypláca dividendy, takže zmena ceny a celkový výnos sú to isté."
+   ],
+   [
+    "Prečo sa priemer a medián tak líšia?",
+    "V rokoch 2011 a 2013 mal Bitcoin štvrťroky s rastom o niekoľko sto percent a viac. Zdvíhajú priemer vysoko nad to, ako vyzeral typický štvrťrok. Medián na veľkosť extrémov neprihliada."
+   ],
+   [
+    "Je niektorý štvrťrok spoľahlivo lepší ako ostatné?",
+    "Tabuľka má pre každý štvrťrok menej ako dvadsať hodnôt a tie sa výrazne líšia. To je príliš málo na to, aby sa ktorýkoľvek štvrťrok dal označiť za spoľahlivý."
+   ]
   ],
   "method_p1": "Štvrťroky sa riadia kalendárom (január až marec a tak ďalej) v čase UTC. Prvý štvrťrok v dátach, tretí štvrťrok 2010, nemá skorší záver a je vynechaný."
  },
@@ -165,7 +313,12 @@
   "h1": "Sharpe ratio Bitcoinu",
   "h1_grey": "Výnos na jednotku rizika, kĺzavo.",
   "lead": "Sharpe ratio delí priemerný výnos jeho volatilitou. Vyššie číslo znamená viac výnosu na každú jednotku cenových výkyvov v danom okne; záporné znamená, že okno skončilo v strate.",
-  "t": ["Sharpe ratio, 1 rok", "Sharpe ratio, 4 roky", "Výnos, 1 rok", "Volatilita, 1 rok"],
+  "t": [
+   "Sharpe ratio, 1 rok",
+   "Sharpe ratio, 4 roky",
+   "Výnos, 1 rok",
+   "Volatilita, 1 rok"
+  ],
   "c_w_1y": "posledných 365 dní",
   "c_w_4y": "posledných 1 460 dní",
   "c_annualised": "v ročnom vyjadrení",
@@ -176,9 +329,18 @@
   "chart_note": "Počíta sa z denných výnosov s bezrizikovou sadzbou nula a prepočítava sa na rok druhou odmocninou z 365, pretože Bitcoin sa obchoduje každý deň.",
   "c_chart_aria": "Graf: kĺzavé Sharpe ratio Bitcoinu za jednoročné a štvorročné okno",
   "faq": [
-   ["Čo je Sharpe ratio?", "Ukazovateľ, ktorý v roku 1966 predstavil William F. Sharpe: výnos nad bezrizikovú sadzbu delený smerodajnou odchýlkou výnosov."],
-   ["Prečo je tu bezriziková sadzba nula?", "Aby bol výpočet prehľadný a rovnaký pre celú históriu. Pri kladnej bezrizikovej sadzbe by bola každá hodnota o niečo nižšia."],
-   ["Čo znamená záporná hodnota?", "Priemerný denný výnos v okne bol pod nulou. Veľkosť záporného Sharpe ratio sa ťažko interpretuje, preto ju čítajte jednoducho ako stratové okno."]
+   [
+    "Čo je Sharpe ratio?",
+    "Ukazovateľ, ktorý v roku 1966 predstavil William F. Sharpe: výnos nad bezrizikovú sadzbu delený smerodajnou odchýlkou výnosov."
+   ],
+   [
+    "Prečo je tu bezriziková sadzba nula?",
+    "Aby bol výpočet prehľadný a rovnaký pre celú históriu. Pri kladnej bezrizikovej sadzbe by bola každá hodnota o niečo nižšia."
+   ],
+   [
+    "Čo znamená záporná hodnota?",
+    "Priemerný denný výnos v okne bol pod nulou. Veľkosť záporného Sharpe ratio sa ťažko interpretuje, preto ju čítajte jednoducho ako stratové okno."
+   ]
   ],
   "method_p1": "Pre každý deň: priemer denných percentuálnych zmien v okne delený ich výberovou smerodajnou odchýlkou, vynásobený √365. Dlaždica volatility je táto smerodajná odchýlka vynásobená √365."
  },
@@ -193,7 +355,12 @@
   "h1": "Bitcoin a peňažná zásoba M2 v USA",
   "h1_grey": "Cena vedľa množstva dolárov.",
   "lead": "M2 je ukazovateľ americkej centrálnej banky Fed, ktorý meria peniaze v rukách verejnosti: hotovosť, bežné a sporiace vklady, malé termínované vklady a retailové fondy peňažného trhu. Graf ho ukazuje vedľa ceny Bitcoinu.",
-  "t": ["M2 v USA", "M2, 12 mesiacov", "Bitcoin, 12 mesiacov", "M2 od roku 2010"],
+  "t": [
+   "M2 v USA",
+   "M2, 12 mesiacov",
+   "Bitcoin, 12 mesiacov",
+   "M2 od roku 2010"
+  ],
   "src_short": "CoinMetrics, FRED",
   "c_tril": "bilióna USD",
   "c_12m_to": "údaj za {m}",
@@ -206,11 +373,25 @@
   "table_h2_b": "M2 a Bitcoin.",
   "table_lead": "M2 v decembri každého roka, jeho zmena oproti predchádzajúcemu decembru a zmena ceny Bitcoinu medzi koncami tých istých dvoch mesiacov.",
   "table_note": "* Aktuálny rok sa počíta od minulého decembra po posledný zverejnený mesiac M2. To, že sa dva rady v niektorých rokoch hýbu rovnakým smerom, neznamená, že jeden spôsobuje druhý.",
-  "cols": ["Rok", "M2 (bilióny USD)", "Zmena M2", "Zmena Bitcoinu"],
+  "cols": [
+   "Rok",
+   "M2 (bilióny USD)",
+   "Zmena M2",
+   "Zmena Bitcoinu"
+  ],
   "faq": [
-   ["Čo je M2?", "M2 podľa Fedu tvorí M1 (obeživo a likvidné vklady) plus termínované vklady do 100 000 amerických dolárov a zostatky retailových fondov peňažného trhu. Údaj na tejto stránke je sezónne očistený mesačný priemer v amerických dolároch."],
-   ["Hýbe rast M2 cenou Bitcoinu?", "Na to dáta na tejto stránke odpovedať nevedia. Oba rady dlhodobo rástli a tabuľka ukazuje roky, keď sa hýbali spolu, aj roky, keď nie. Rovnaký smer nie je dôkazom príčiny."],
-   ["Prečo čiara M2 končí skôr ako cena?", "Fed zverejňuje M2 raz mesačne, spravidla štvrtý utorok, za predchádzajúci mesiac. Cena Bitcoinu sa aktualizuje denne."]
+   [
+    "Čo je M2?",
+    "M2 podľa Fedu tvorí M1 (obeživo a likvidné vklady) plus termínované vklady do 100 000 amerických dolárov a zostatky retailových fondov peňažného trhu. Údaj na tejto stránke je sezónne očistený mesačný priemer v amerických dolároch."
+   ],
+   [
+    "Hýbe rast M2 cenou Bitcoinu?",
+    "Na to dáta na tejto stránke odpovedať nevedia. Oba rady dlhodobo rástli a tabuľka ukazuje roky, keď sa hýbali spolu, aj roky, keď nie. Rovnaký smer nie je dôkazom príčiny."
+   ],
+   [
+    "Prečo čiara M2 končí skôr ako cena?",
+    "Fed zverejňuje M2 raz mesačne, spravidla štvrtý utorok, za predchádzajúci mesiac. Cena Bitcoinu sa aktualizuje denne."
+   ]
   ],
   "method_p1": "Každý deň v grafe nesie údaj M2 za svoj kalendárny mesiac. Zmena za 12 mesiacov porovnáva posledný zverejnený mesiac s rovnakým mesiacom pred rokom; zmena Bitcoinu za 12 mesiacov porovnáva jeho záverečné ceny v posledný deň týchto dvoch mesiacov. Údaje sú nominálne, neočistené o infláciu.",
   "method_src": "Zdroje: M2 v USA z databázy FRED banky Federal Reserve Bank of St. Louis, séria M2SL (Rada guvernérov Federálneho rezervného systému, publikácia H.6), mesačne a sezónne očistené. Cena Bitcoinu z komunitných dát CoinMetrics, denný referenčný kurz PriceUSD od 18. júla 2010. Oba súbory sú zverejnené ako JSON a stránka z nich všetko počíta vo vašom prehliadači."
@@ -226,7 +407,12 @@
   "h1": "Korelácia Bitcoinu s akciami",
   "h1_grey": "Ako často sa Bitcoin a americké akcie hýbu spolu.",
   "lead": "Korelácia nadobúda hodnoty od −1 do +1. Pri hodnotách blízko +1 idú denné pohyby dvoch aktív väčšinou rovnakým smerom, pri 0 spolu nesúvisia, pod 0 idú väčšinou opačným smerom.",
-  "t": ["S&amp;P 500, 90 dní", "Nasdaq 100, 90 dní", "S&amp;P 500, priemer", "S&amp;P 500, maximum"],
+  "t": [
+   "S&amp;P 500, 90 dní",
+   "Nasdaq 100, 90 dní",
+   "S&amp;P 500, priemer",
+   "S&amp;P 500, maximum"
+  ],
   "src_short": "CoinMetrics, Yahoo Finance",
   "c_w_90": "posledných 90 obchodných dní",
   "c_all_days": "všetky dni od roku 2010",
@@ -240,11 +426,25 @@
   "table_h2_b": "Jedno číslo za kalendárny rok.",
   "table_lead": "Korelácia denných výnosov v rámci každého kalendárneho roka, počítaná iba z obchodných dní daného roka.",
   "table_note": "* Aktuálny rok nie je úplný. Minulá korelácia nehovorí, ako sa budú aktíva spolu hýbať v budúcnosti.",
-  "cols": ["Rok", "S&amp;P 500", "Nasdaq 100", "Obchodné dni"],
+  "cols": [
+   "Rok",
+   "S&amp;P 500",
+   "Nasdaq 100",
+   "Obchodné dni"
+  ],
   "faq": [
-   ["Čo znamená korelácia 0,5?", "Denné výnosy dvoch aktív išli v danom okne väčšinou rovnakým smerom, no zďaleka nie vždy. Po umocnení na druhú vyjde 0,25: približne štvrtina premenlivosti jedného radu štatisticky súvisí s druhým."],
-   ["Prečo iba obchodné dni, keď sa Bitcoin obchoduje každý deň?", "Akciové indexy cez víkendy a americké sviatky nemajú cenu. Stránka páruje zmenu indexu za každý americký obchodný deň so zmenou Bitcoinu od predchádzajúceho obchodného dňa, takže víkendové pohyby Bitcoinu sú zahrnuté v jeho pondelkovom údaji."],
-   ["Znamená vysoká korelácia, že Bitcoin nasleduje akciový trh?", "Nie. Korelácia opisuje, ako sa dva rady hýbali spolu v minulosti, a neukazuje, ktorý z nich, ak vôbec, ovplyvňuje ten druhý. Graf ukazuje, že hodnota sa v čase výrazne menila."]
+   [
+    "Čo znamená korelácia 0,5?",
+    "Denné výnosy dvoch aktív išli v danom okne väčšinou rovnakým smerom, no zďaleka nie vždy. Po umocnení na druhú vyjde 0,25: približne štvrtina premenlivosti jedného radu štatisticky súvisí s druhým."
+   ],
+   [
+    "Prečo iba obchodné dni, keď sa Bitcoin obchoduje každý deň?",
+    "Akciové indexy cez víkendy a americké sviatky nemajú cenu. Stránka páruje zmenu indexu za každý americký obchodný deň so zmenou Bitcoinu od predchádzajúceho obchodného dňa, takže víkendové pohyby Bitcoinu sú zahrnuté v jeho pondelkovom údaji."
+   ],
+   [
+    "Znamená vysoká korelácia, že Bitcoin nasleduje akciový trh?",
+    "Nie. Korelácia opisuje, ako sa dva rady hýbali spolu v minulosti, a neukazuje, ktorý z nich, ak vôbec, ovplyvňuje ten druhý. Graf ukazuje, že hodnota sa v čase výrazne menila."
+   ]
   ],
   "method_p1": "Pre každý americký obchodný deň stránka vezme percentuálnu zmenu Bitcoinu a indexu od predchádzajúceho obchodného dňa a vypočíta Pearsonovu koreláciu posledných 90 takých dvojíc. Hodnoty indexov sú cenové indexy bez dividend.",
   "method_src": "Zdroje: denné záverečné hodnoty indexov S&amp;P 500 (^GSPC) a Nasdaq 100 (^NDX) z Yahoo Finance. Cena Bitcoinu z komunitných dát CoinMetrics, denný referenčný kurz PriceUSD od 18. júla 2010. Oba súbory sú zverejnené ako JSON a stránka z nich všetko počíta vo vašom prehliadači."
@@ -260,7 +460,12 @@
   "h1": "MVRV Z-skóre Bitcoinu",
   "h1_grey": "Trhová hodnota oproti tomu, čo držitelia zaplatili.",
   "lead": "Trhová kapitalizácia oceňuje každú mincu dnešnou cenou. Realizovaná kapitalizácia oceňuje každú mincu cenou z dňa, keď sa naposledy pohla na blockchaine. Z-skóre ukazuje, ako ďaleko sú od seba, v smerodajných odchýlkach trhovej kapitalizácie.",
-  "t": ["MVRV Z-skóre", "Pomer MVRV", "Trhová kapitalizácia", "Realizovaná kapitalizácia"],
+  "t": [
+   "MVRV Z-skóre",
+   "Pomer MVRV",
+   "Trhová kapitalizácia",
+   "Realizovaná kapitalizácia"
+  ],
   "c_std": "v smerodajných odchýlkach",
   "c_ratio_sub": "trhová / realizovaná kapitalizácia",
   "c_tril": "bilióna USD",
@@ -274,11 +479,25 @@
   "table_h2_b": "Najnižšie, najvyššie a koncoročné skóre.",
   "table_lead": "Rozpätie Z-skóre v každom kalendárnom roku a jeho hodnota v posledný deň roka.",
   "table_note": "* Aktuálny rok nie je úplný; posledný stĺpec ukazuje najnovšiu hodnotu. Riadok 2011 sa začína 19. júla 2011, prvým dňom so skóre. Minulé extrémy skóre nehovoria, kam pôjde cena.",
-  "cols": ["Rok", "Najnižšie", "Najvyššie", "Koniec roka"],
+  "cols": [
+   "Rok",
+   "Najnižšie",
+   "Najvyššie",
+   "Koniec roka"
+  ],
   "faq": [
-   ["Čo je MVRV Z-skóre?", "Trhová kapitalizácia mínus realizovaná kapitalizácia, delené smerodajnou odchýlkou trhovej kapitalizácie za celú históriu do daného dňa. Nadväzuje na pomer MVRV, ktorý v roku 2018 predstavili Murad Mahmudov a David Puell."],
-   ["Čím sa líši od pomeru MVRV?", "Pomer delí trhovú kapitalizáciu realizovanou. Z-skóre berie ich rozdiel a škáluje ho tým, ako veľmi sa trhová kapitalizácia historicky menila, takže hodnoty z rôznych cyklov sa dajú ľahšie porovnať."],
-   ["Hovorí vysoké alebo nízke skóre, kedy kúpiť alebo predať?", "Nie. Skóre opisuje rozdiel medzi aktuálnou cenou a priemernou nákupnou cenou mincí podľa blockchainu. Minulé vrcholy a dná skóre nastali na rôznych úrovniach a nič nezaručuje, že sa vzor zopakuje."]
+   [
+    "Čo je MVRV Z-skóre?",
+    "Trhová kapitalizácia mínus realizovaná kapitalizácia, delené smerodajnou odchýlkou trhovej kapitalizácie za celú históriu do daného dňa. Nadväzuje na pomer MVRV, ktorý v roku 2018 predstavili Murad Mahmudov a David Puell."
+   ],
+   [
+    "Čím sa líši od pomeru MVRV?",
+    "Pomer delí trhovú kapitalizáciu realizovanou. Z-skóre berie ich rozdiel a škáluje ho tým, ako veľmi sa trhová kapitalizácia historicky menila, takže hodnoty z rôznych cyklov sa dajú ľahšie porovnať."
+   ],
+   [
+    "Hovorí vysoké alebo nízke skóre, kedy kúpiť alebo predať?",
+    "Nie. Skóre opisuje rozdiel medzi aktuálnou cenou a priemernou nákupnou cenou mincí podľa blockchainu. Minulé vrcholy a dná skóre nastali na rôznych úrovniach a nič nezaručuje, že sa vzor zopakuje."
+   ]
   ],
   "method_p1": "Pre každý deň: trhová kapitalizácia mínus realizovaná kapitalizácia, delené populačnou smerodajnou odchýlkou všetkých denných trhových kapitalizácií od 18. júla 2010 do daného dňa. Realizovaná kapitalizácia je trhová kapitalizácia vynásobená realizovanou cenou a vydelená cenou. Skóre sa začína 366. dňom dát.",
   "method_src": "Zdroj: komunitné dáta CoinMetrics, denné metriky CapMrktCurUSD (trhová kapitalizácia), CapMVRVCur (pomer MVRV) a PriceUSD od 18. júla 2010. Dáta sú zverejnené ako JSON a stránka z nich všetko počíta vo vašom prehliadači."
@@ -294,7 +513,12 @@
   "h1": "Priemerná cena amerických bitcoinových ETF",
   "h1_grey": "Priemerná cena obchodov s ETF od ich spustenia.",
   "lead": "Americké spotové bitcoinové ETF každý deň zobchodujú určitú sumu v dolároch pri vtedajšej cene Bitcoinu. Keď cenu každého dňa zvážime touto sumou, dostaneme jednu priemernú cenu za celé obchodovanie od spustenia fondov.",
-  "t": ["Priemerná cena (VWAP)", "Cena voči priemeru", "Cena Bitcoinu", "Zobchodované od spustenia"],
+  "t": [
+   "Priemerná cena (VWAP)",
+   "Cena voči priemeru",
+   "Cena Bitcoinu",
+   "Zobchodované od spustenia"
+  ],
   "src_short": "CoinMetrics, Yahoo Finance",
   "c_since": "od {d}",
   "c_bil": "miliardy USD",
@@ -307,11 +531,26 @@
   "table_h2_b": "Priemerná cena a podiel na obchodovaní.",
   "table_lead": "Rovnaký výpočet pre každý fond zvlášť, zoradené podľa dolárového objemu od spustenia.",
   "table_note": "Názvy fondov podľa Yahoo Finance. Priemer fondu je vyšší alebo nižší najmä podľa toho, kedy sa sústredil jeho objem obchodov.",
-  "cols": ["Ticker", "Fond", "Priemerná cena", "Podiel na objeme", "Cena voči priemeru"],
+  "cols": [
+   "Ticker",
+   "Fond",
+   "Priemerná cena",
+   "Podiel na objeme",
+   "Cena voči priemeru"
+  ],
   "faq": [
-   ["Čo je objemovo vážená priemerná cena?", "Celková zobchodovaná suma v dolároch delená celkovým zobchodovaným množstvom. Tu sa denný dolárový objem ETF prepočíta na bitcoiny záverečnou cenou daného dňa a súčet dolárov sa vydelí súčtom bitcoinov."],
-   ["Je to nákupná cena investorov do ETF?", "Nie celkom. Skutočná nákupná cena by sledovala každý podiel od nákupu po predaj, alebo aspoň denné čisté prílevy do fondov. Táto stránka namiesto toho používa verejný objem obchodov, takže je hrubým vodidlom k cenovým úrovniam, na ktorých prebehla väčšina obchodov s ETF."],
-   ["Ktoré fondy sú zahrnuté?", "Americké spotové bitcoinové ETF uvedené v tabuľke na tejto stránke, od 11. januára 2024, ich prvého obchodného dňa ako spotových ETF. Fondy spustené neskôr sa počítajú od svojho prvého obchodného dňa."]
+   [
+    "Čo je objemovo vážená priemerná cena?",
+    "Celková zobchodovaná suma v dolároch delená celkovým zobchodovaným množstvom. Tu sa denný dolárový objem ETF prepočíta na bitcoiny záverečnou cenou daného dňa a súčet dolárov sa vydelí súčtom bitcoinov."
+   ],
+   [
+    "Je to nákupná cena investorov do ETF?",
+    "Nie celkom. Skutočná nákupná cena by sledovala každý podiel od nákupu po predaj, alebo aspoň denné čisté prílevy do fondov. Táto stránka namiesto toho používa verejný objem obchodov, takže je hrubým vodidlom k cenovým úrovniam, na ktorých prebehla väčšina obchodov s ETF."
+   ],
+   [
+    "Ktoré fondy sú zahrnuté?",
+    "Americké spotové bitcoinové ETF uvedené v tabuľke na tejto stránke, od 11. januára 2024, ich prvého obchodného dňa ako spotových ETF. Fondy spustené neskôr sa počítajú od svojho prvého obchodného dňa."
+   ]
   ],
   "method_p1": "Pre každý obchodný deň a fond: objem v podieloch vynásobený záverečnou cenou podielu dáva dolárový objem. Po vydelení záverečnou cenou Bitcoinu v ten deň vznikne ekvivalent v bitcoinoch. Priemerná cena je priebežný súčet dolárov delený priebežným súčtom ekvivalentov v bitcoinoch. Poplatky fondov a ceny počas dňa sa nezohľadňujú.",
   "method_src": "Zdroje: denný objem a záverečné ceny podielov ETF z Yahoo Finance. Cena Bitcoinu z komunitných dát CoinMetrics, denný referenčný kurz PriceUSD. Oba súbory sú zverejnené ako JSON a stránka z nich všetko počíta vo vašom prehliadači."

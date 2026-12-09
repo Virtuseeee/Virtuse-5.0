@@ -80,6 +80,8 @@
  "c_rainbow_p": "Hosszú távú ársávok logaritmikus skálán.",
  "c_wma": "200 hetes mozgóátlag",
  "c_wma_p": "Az ár a 200 hetes átlagához képest.",
+ "c_ma50w": "50 hetes mozgóátlag",
+ "c_ma50w_p": "Az ár az 50 hetes átlaghoz képest és minden heti kereszteződés.",
  "c_root": "Gyökérskálás ciklusok",
  "c_root_p": "Felezési ciklusok gyökérskálás grafikonon.",
  "c_ma50": "50 és 200 napos átlag",

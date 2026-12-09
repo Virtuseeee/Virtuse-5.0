@@ -166,6 +166,7 @@ def build(L):
     if L in BC:
         mkt += [('ma-50-200d.html', 'c_ma50'), ('quarterly-returns.html', 'c_qr')]
         sent += [('rsi.html', 'c_rsi'), ('days-since-ath.html', 'c_dsa')]
+        cyc.insert(2, ('ma-50w.html', 'c_ma50w'))   # next to the 200-week average
         cyc += [('bear-markets.html', 'c_bear'), ('mvrv-z-score.html', 'c_mvrv'), ('us-etf-average-price.html', 'c_etf')]
     risk = [('asset-returns.html', 'c_assets'), ('bitcoin-vs-gold.html', 'c_gold')] + ([(FVB[L], 'c_fvb')] if L in FVB else [])
     if L in BC:
