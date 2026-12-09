@@ -1,17 +1,17 @@
 {
  "eyebrow": "Živě · síť a trh Bitcoinu",
- "h1": "Bitcoin živě.",
- "h1_grey": "Cena, síť a nabídka na jednom místě.",
+ "h1": "Bitcoin data.",
+ "h1_grey": "Cena, síť a nabídka živě na jednom místě.",
  "lead": "Veřejná data ze sítě a trhu Bitcoinu, obnovovaná každou minutu. Bez registrace.",
  "k_price": "Cena",
- "k_24h": "24 h",
+ "k_24h": "24 hodin",
  "k_height": "Výška bloku",
  "k_height_sub": "Poslední blok",
  "k_fee": "Rychlý poplatek",
  "k_fee_sub": "Další blok, sat/vB",
  "k_hash": "Hashrate",
  "k_hash_sub": "3denní průměr",
- "updated": "Aktualizováno",
+ "updated": "Aktualizováno v",
  "sources": "Zdroje",
  "stale": "Zpožděno",
  "unavailable": "Data nejsou dostupná",
@@ -24,8 +24,8 @@
  "p_sats": "Satoshi za 1 $",
  "p_sats_eur": "Satoshi za 1 €",
  "p_chart": "Cena za posledních {n} dní",
- "p_30": "30 d",
- "p_90": "90 d",
+ "p_30": "30 dní",
+ "p_90": "90 dní",
  "p_links": "Další tržní grafy:",
  "n_h2_a": "Síť a těžba.",
  "n_h2_b": "Bezpečnost, poplatky a poslední blok.",
@@ -43,8 +43,8 @@
  "n_unknown": "Neznámý pool",
  "n_fees": "Poplatky právě teď",
  "n_fee_fast": "Další blok",
- "n_fee_30": "~30 minut",
- "n_fee_60": "~1 hodina",
+ "n_fee_30": "Přibližně 30 minut",
+ "n_fee_60": "Přibližně 1 hodina",
  "n_fee_min": "Minimální poplatek pro přenos",
  "fees_equal": "Poplatky: {n} sat/vB u všech priorit",
  "n_links": "Související:",
@@ -113,9 +113,18 @@
  "c_stack": "Stacking Strategist",
  "c_stack_p": "Naplánujte si nákup Bitcoinu a podívejte se, kolik stojí.",
  "disclaimer": "Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství.",
- "u_s": "s",
- "u_min": "min",
- "u_h": "h",
+ "u_s": [
+  "sekundou",
+  "sekundami"
+ ],
+ "u_min": [
+  "minutou",
+  "minutami"
+ ],
+ "u_h": [
+  "hodinou",
+  "hodinami"
+ ],
  "u_days": "dní",
  "u_years": "let",
  "b_h2_a": "Virtuse Brief.",
@@ -136,7 +145,7 @@
  "g_1y": "1 rok",
  "g_ratio": "1 BTC ve zlatě",
  "g_sub": "Bitcoin · zlato",
- "g_oz": "oz",
+ "g_oz": "unce",
  "g_note": "Celkový výnos v USD (zlato přes ETF GLD); poměr používá cenu zlata na futures. Aktualizováno denně.",
  "g_cta": "Bitcoin vs. zlato, stříbro a komodity",
  "c_gold": "Bitcoin vs. zlato",
@@ -198,6 +207,24 @@
    "milion",
    "miliony",
    "milionů"
+  ]
+ },
+ "tz": [
+  "středoevropského času",
+  "středoevropského letního času"
+ ],
+ "big": {
+  "bn": [
+   "miliardy",
+   "miliarda",
+   "miliardy",
+   "miliard"
+  ],
+  "tn": [
+   "bilionu",
+   "bilion",
+   "biliony",
+   "bilionů"
   ]
  }
 }

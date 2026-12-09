@@ -138,3 +138,4 @@
 .tr-more[hidden]{display:none}
 @media (max-width: 900px) { .tr-search, .tr-more { min-height: 44px; } .tr-search { flex: 1 1 auto; } }
 .bd-hub .bd-retry { min-height: 36px; }
+@media (max-width: 900px) { .bd-hub .bd-retry { min-height: 44px; } }

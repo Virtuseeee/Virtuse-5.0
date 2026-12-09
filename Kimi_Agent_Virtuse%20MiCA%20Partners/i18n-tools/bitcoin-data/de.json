@@ -1,7 +1,7 @@
 {
  "eyebrow": "Live · Bitcoin-Netzwerk &amp; Markt",
- "h1": "Bitcoin, live.",
- "h1_grey": "Preis, Netzwerk und Umlaufmenge an einem Ort.",
+ "h1": "Bitcoin-Daten.",
+ "h1_grey": "Preis, Netzwerk und Umlaufmenge live an einem Ort.",
  "lead": "Öffentliche Daten aus dem Bitcoin-Netzwerk und vom Markt, jede Minute aktualisiert. Kein Konto erforderlich.",
  "k_price": "Preis",
  "k_24h": "24 h",
@@ -154,7 +154,7 @@
  "r_h2_b": "Bitcoin neben anderen Anlagen.",
  "i_h2_a": "Institutionen.",
  "i_h2_b": "Börsennotierte Unternehmen, die Bitcoin halten.",
- "i_tr": "Treasury-Unternehmen",
+ "i_tr": "Unternehmen mit Bitcoin in der Bilanz",
  "t_h2_a": "Rechner.",
  "t_h2_b": "Rechnen Sie mit Ihren eigenen Zahlen.",
  "c_rp": "Realized Price",

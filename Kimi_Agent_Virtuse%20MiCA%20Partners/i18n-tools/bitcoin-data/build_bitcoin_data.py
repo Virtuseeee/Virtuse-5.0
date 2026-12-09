@@ -28,7 +28,7 @@ import v2common as C
 AR_RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json'
 GOLD_RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json'
 SKEL = '<span class="sk" aria-hidden="true"></span>'
-HUB_V = '2'   # cache-buster of bd-hub.css / bd-hub.js (page-only files, not part of the sitewide ?v=)
+HUB_V = '3'   # cache-buster of bd-hub.css / bd-hub.js (page-only files, not part of the sitewide ?v=)
 DATA_V = '7'  # btc-data.js
 TR_V = '3'    # btc-treasuries.js
 START, END = '<!-- BD-HUB:START -->', '<!-- BD-HUB:END -->'
