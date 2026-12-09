@@ -20,6 +20,19 @@
 <title>Sophie CFO: váš majetok na jednom mieste | Virtuse</title>
 <meta name="description" content="Sophie CFO spojí Bitcoin, akcie, nehnuteľnosti, hotovosť a dlhy do jedného obrazu, počítaného vo vašom zariadení. Zadarmo, bez účtu. AI od 9 € mesačne.">
 <meta name="robots" content="noindex, follow">
+<link rel="alternate" hreflang="en" href="https://virtuse.com/sophie-cfo.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/cfo.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/cfo.html">
+<link rel="alternate" hreflang="de" href="https://virtuse.com/de/cfo.html">
+<link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/cfo.html">
+<link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/cfo.html">
+<link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/cfo.html">
+<link rel="alternate" hreflang="es" href="https://virtuse.com/es/cfo.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/cfo.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/cfo.html">
+<link rel="alternate" hreflang="x-default" href="https://virtuse.com/sophie-cfo.html">
+<link rel="canonical" href="https://virtuse.com/sk/cfo.html">
+<meta property="og:url" content="https://virtuse.com/sk/cfo.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
@@ -556,6 +569,50 @@ html.anim .bars-wait .fill { width: 0 !important; }
 @media (max-width: 640px) {
   .tasks { grid-template-columns: 1fr 1fr; }
 }
+
+/* v5: section rhythm matched to the live homepage (100px sections, 60px under headings, no hairlines) */
+section { padding-block: 100px; border-top: 0; }
+.sec-head { margin-bottom: 60px; }
+.hero3 { padding-block: 80px 100px; }
+.ticker-band { padding-block: 60px; border-top: 0; }
+#finder { padding-block: 60px; }
+.notes-end { border-top: 0; padding-block: 60px; }
+footer { margin-top: 40px; }
+@media (max-width: 768px) {
+  section { padding-block: 60px; }
+  .sec-head { margin-bottom: 36px; }
+  .hero3 { padding-block: 32px 60px; }
+  .ticker-band { padding-block: 40px; }
+  #finder { padding-block: 40px; }
+}
+
+/* v6: five principles (3 + 2), corrections, languages band */
+.slim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.slim-card { background: var(--card); border-radius: 16px; padding: 24px 28px; display: grid; gap: 6px; align-content: start; }
+.slim-card .problem-fig { margin-bottom: 8px; }
+.slim-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.slim-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.slim-card a { color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 6px; }
+.slim-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.corr-wrap { overflow-x: auto; }
+.corr { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+.corr th { text-align: left; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); padding: 0 20px 14px 0; border-bottom: 1px solid var(--line); }
+.corr td { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.corr td.d { font: 13px var(--mono); color: var(--muted); white-space: nowrap; }
+.corr td.w { color: var(--muted); }
+.corr .was { text-decoration: line-through; color: var(--dim); }
+.corr-foot { margin-top: 22px; font-size: 14px; }
+.corr-foot a { color: var(--text); }
+.langs-band { padding-block: 0; }
+.langs-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.langs-row h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.langs-row h3 span { font-weight: 400; color: var(--muted); }
+.langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang { font: 500 13px var(--mono); border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; color: var(--muted); text-decoration: none; }
+.lang:hover { color: var(--text); border-color: var(--muted); }
+.shelf-disclose { margin-top: 22px; font-size: 13px; color: var(--muted); max-width: 820px; }
+@media (max-width: 960px) { .slim-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; } }
+
 
 /* v5: section rhythm matched to the live homepage (100px sections, 60px under headings, no hairlines) */
 section { padding-block: 100px; border-top: 0; }
@@ -1173,6 +1230,12 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
   .sf-app-frame { max-width: 360px; margin-inline: auto; border-radius: 26px; }
   .sf-app-bar span { display: none; }
 }
+/* review of 9 Dec 2026: tap targets of at least 44 px, section rhythm and card radius of the Services pages */
+.sf-app-tabs button, .sf-toggle button, .sf-pause { min-height: 46px; box-sizing: border-box; }
+.sf-pause { padding-inline: 18px; }
+main .btn { min-height: 46px; box-sizing: border-box; }
+.plans .plan { border-radius: 16px; }
+@media (min-width: 769px) { section { padding-block: 70px; } }
 </style>
 </head>
 <body>
@@ -1217,7 +1280,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     <div>
       <div class="eyebrow"><i></i>Sophie CFO · pre dlhodobých investorov a držiteľov Bitcoinu</div>
       <h1>Celý váš majetok. <span class="grad">Jeden obraz.</span></h1>
-      <p class="hero-sub">Sophie CFO je pre investorov a držiteľov Bitcoinu, ktorí uvažujú v rokoch. Spojí každý účet, majetok a dlh do jedného obrazu, počítaného vo vašom zariadení, a odpovedá na otázky o vašich vlastných číslach. Odpovede umelej inteligencie sú označené a môžu obsahovať chyby.</p>
+      <p class="hero-sub">Sophie CFO je pre investorov a držiteľov Bitcoinu, ktorí uvažujú v rokoch. Spojí každý účet, majetok a dlh do jedného obrazu, počítaného vo vašom zariadení, a odpovedá na otázky o vašich vlastných číslach.</p>
       <div class="hero-ctas">
         <a class="btn btn-metal" href="../cfo/?lang=sk&amp;utm_source=sophie&amp;utm_medium=hero" data-cta="sophie_open">Začať zadarmo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost" href="#pricing">Pozrieť ceny</a>
@@ -1363,7 +1426,7 @@ html.anim .footer-wordmark.in .wl, html.anim .footer-wordmark.in .footer-wordmar
     <div class="sf-app">
       <div class="sf-app-tabs" role="tablist" aria-label="Stránky aplikácie"><button type="button" role="tab" id="sf-tab-portfolio" aria-controls="sf-shot-portfolio" aria-selected="true">Portfólio</button><button type="button" role="tab" id="sf-tab-ask" aria-controls="sf-shot-ask" aria-selected="false" tabindex="-1">Opýtajte sa Sophie</button><button type="button" role="tab" id="sf-tab-transactions" aria-controls="sf-shot-transactions" aria-selected="false" tabindex="-1">Transakcie</button><button type="button" role="tab" id="sf-tab-goals" aria-controls="sf-shot-goals" aria-selected="false" tabindex="-1">Ciele</button><button type="button" role="tab" id="sf-tab-radar" aria-controls="sf-shot-radar" aria-selected="false" tabindex="-1">Radar</button></div>
       <div class="sf-app-frame">
-        <div class="sf-app-bar" aria-hidden="true"><i></i><i></i><i></i><span>virtuse.com/cfo · ukážkové údaje: Anna nie je skutočná osoba</span></div>
+        <div class="sf-app-bar" aria-hidden="true"><i></i><i></i><i></i><span>virtuse.com/sophie-cfo · ukážkové údaje: Anna nie je skutočná osoba</span></div>
         <figure class="sf-shot" id="sf-shot-portfolio" role="tabpanel" aria-labelledby="sf-tab-portfolio">
           <picture><source media="(max-width: 640px)" srcset="../img/sophie/app-portfolio-sk-m.webp" width="780" height="1300"><img src="../img/sophie/app-portfolio-sk.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Sophie CFO, stránka Portfólio s ukážkovými údajmi"></picture>
           <figcaption>Všetko, čo vlastníte, v dnešných cenách: čistý majetok, aktíva a záväzky, rozdelené podľa tried.</figcaption>
@@ -1558,8 +1621,9 @@ if (cubeHost && window.matchMedia('(min-width: 768px)').matches && !window.match
     import('three/addons/geometries/RoundedBoxGeometry.js'),
     import('three/addons/environments/RoomEnvironment.js')
   ]).then(([THREE, geo, env]) => initCube(THREE, geo.RoundedBoxGeometry, env.RoomEnvironment)).catch(() => {});
-  const idle = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 300));
-  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+  const evs = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'];
+  const start = () => { evs.forEach((e) => window.removeEventListener(e, start)); (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 100)); };
+  evs.forEach((e) => window.addEventListener(e, start, { passive: true }));
 }
 
 function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
@@ -1994,7 +2058,7 @@ document.querySelectorAll('#verdict a, #how a[href*="verdict.html"]').forEach(fu
 });
 </script>
 <script src="../verdict-demo.js?v=1" defer></script>
-<script src="../consultation-lazy.js?v=5" defer></script>
+<script src="../consultation-lazy.js?v=6" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
 </body>
 </html>
