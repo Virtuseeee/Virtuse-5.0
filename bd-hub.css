@@ -1,7 +1,8 @@
 /* Bitcoin Data hub (bitcoin-data.html, since Wave 0, Dec 2026): left category menu + dashboard.
    Page-only file so site-v2.css and its sitewide ?v= stay untouched. Markup: i18n-tools/bitcoin-data/build_bitcoin_data.py.
    Cards, labels, accents (.bd-m, .bd-card, .bd-chart, .bd-acc-*) still come from site-v2.css. */
-.bd-hub.wrap { max-width: 1440px; }
+/* same 1200px grid as the header (.wrap in site-v2.css): menu 224px + 28px gap, content column 948px */
+.bd-hub.wrap { max-width: 1200px; }
 .bd-hub > :not(.bh-shell) { max-width: 1200px; margin-inline: auto; }
 .bh-shell { --bh-top: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 0 28px; align-items: start; }
 
@@ -126,6 +127,7 @@
 .tr-search-label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px}
 .tr-search{flex:0 1 320px;min-width:0;background:var(--card);border:1px solid var(--line-strong);color:var(--text);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}
 .tr-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tr-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .tr-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
 .tr-table th,.tr-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .tr-table thead th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--card)}
@@ -139,3 +141,7 @@
 @media (max-width: 900px) { .tr-search, .tr-more { min-height: 44px; } .tr-search { flex: 1 1 auto; } }
 .bd-hub .bd-retry { min-height: 36px; }
 @media (max-width: 900px) { .bd-hub .bd-retry { min-height: 44px; } }
+.bd-hub .bd-src[hidden] { display: none; }
+.bd-hub .bd-v small { font-size: .55em; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+/* the halving line under the countdown is filled by the script: keep its two lines from the start (layout shift) */
+@media (min-width: 1181px) { .bd-hub .bd-keys [data-k="halvsub"] { min-height: 40px; } }

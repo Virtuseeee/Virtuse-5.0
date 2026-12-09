@@ -27,9 +27,18 @@
     var B = I.big;
     if (B) {
       var tn = n >= 1e12, r = Math.round(n / (tn ? 1e12 : 1e9) * 10) / 10;
-      return nf(r, 1, 0) + '\u00a0' + word(B[tn ? 'tn' : 'bn'], r) + '\u00a0' + (c === 'EUR' ? '€' : c);
+      return nf(r, 1, 0) + '<small>\u00a0' + word(B[tn ? 'tn' : 'bn'], r) + '\u00a0' + (c === 'EUR' ? '€' : c) + '</small>';
     }
-    return new Intl.NumberFormat(LOC, { style: 'currency', currency: c, notation: 'compact', maximumFractionDigits: 2, currencyDisplay: 'narrowSymbol' }).format(n);
+    // the unit after the number ("Mrd. €", "млрд €") in small type, so the value stays on one line in a narrow card
+    // and the key row keeps the height it had before the data came (layout shift)
+    var parts = new Intl.NumberFormat(LOC, { style: 'currency', currency: c, notation: 'compact', maximumFractionDigits: 2, currencyDisplay: 'narrowSymbol' }).formatToParts(n);
+    var head = '', tail = '', seen = false;
+    parts.forEach(function (x) {
+      var num = /^(integer|group|decimal|fraction|minusSign)$/.test(x.type);
+      if (num) seen = true;
+      if (!seen || num && !tail) head += x.value; else tail += x.value;
+    });
+    return tail.replace(/\s/g, '').length > 1 ? esc(head) + '<small>' + esc(tail.replace(/^\s+/, '\u00a0')) + '</small>' : esc(head + tail);
   }
   function pct(n, d, sign) { return (sign && n > 0 ? '+' : '') + nf(n, d) + I.pct; }
   // set() writes HTML, so text that comes from an outside API goes through esc() first.
@@ -60,6 +69,9 @@
   // timestamps, stale (> 5 min) and error states per section
   function paint() {
     var now = Date.now();
+    // one notice for the whole page when mempool.space does not answer (price, network and supply all come from it)
+    var n = q('#bdNotice'), down = (groups.net.fail && !groups.net.ok) && (groups.supply.fail && !groups.supply.ok);
+    if (n) n.hidden = !down;
     qa('.bd-src').forEach(function (p) {
       var gs = p.getAttribute('data-g').split(' '), last = Math.min.apply(null, gs.map(function (g) { return groups[g].ok || 0; }));
       var anyFail = gs.some(function (g) { return groups[g].fail; });
@@ -69,6 +81,8 @@
       if (last) t.textContent = I.updated + ' ' + clock(last) + (now - last > STALE ? ' · ' + I.stale : '');
       else if (anyFail) t.textContent = I.unavailable;
       if (btn) btn.hidden = !(anyFail && (!last || now - last > STALE));
+      // while the notice is up it carries the message and the retry button: a failing line of its groups stays quiet
+      p.hidden = !!(n && down && anyFail && !last && gs.every(function (g) { return g === 'price' || g === 'net' || g === 'supply'; }));
     });
     // a slot that never loaded shows a dash; the section line (and for mempool.space the notice at the top) says why
     qa('.sk').forEach(function (s) {
@@ -76,9 +90,6 @@
       var gs = (box.getAttribute('data-g') || sectionGroup(box)).split(' ');
       if (gs.some(function (g) { return groups[g] && groups[g].fail && !groups[g].ok; })) s.outerHTML = '<span class="bd-na" title="' + esc(I.unavailable) + '">–</span>';
     });
-    // one notice for the whole page when mempool.space does not answer (price, network and supply all come from it)
-    var n = q('#bdNotice');
-    if (n) n.hidden = !((groups.net.fail && !groups.net.ok) && (groups.supply.fail && !groups.supply.ok));
   }
   function sectionGroup(sec) { return { market: 'price', network: 'net', supply: 'supply', macro: 'macro' }[sec.id] || 'price'; }
 
@@ -229,13 +240,20 @@
     Promise.all(settled).then(function (r) { if (r.indexOf(1) >= 0) ok('net'); else fail('net'); });
   }
 
+  // asset-returns.json is read once: the macro panel and the gold card's year-to-date pair show the same numbers
+  var arP = null;
+  function assetReturns() { return arP || (arP = j(I.raw).catch(function () { return j(I.local); }).catch(function (e) { arP = null; throw e; })); }
+  function ytdOf(d, tk) {
+    var r = null; (d && d.rows || []).forEach(function (x) { if (x.ticker === tk) r = x; });
+    return r && r.returns && r.returns.length ? r.returns[r.returns.length - 1] * 100 : null;
+  }
+
   function loadMacro() {
     var box = q('[data-g="macro"]'); if (!box) return;
-    j(I.raw).catch(function () { return j(I.local); }).then(function (d) {
+    assetReturns().then(function (d) {
       var by = {}; (d.rows || []).forEach(function (r) { by[r.ticker] = r; });
       ['BTC', 'GLD', 'SPY', 'BND'].forEach(function (tk) {
-        var r = by[tk]; if (!r || !r.returns || !r.returns.length) return;
-        var y = r.returns[r.returns.length - 1] * 100;
+        var y = ytdOf(d, tk); if (y == null) return;
         set('ytd-' + tk, '<span class="' + (y >= 0 ? 'up' : 'down') + '">' + pct(y, 1, true) + '</span>');
       });
       asOfLine('macro', d);
@@ -247,15 +265,22 @@
   // Bitcoin vs gold teaser: data/bitcoin-vs-commodities.json (commodities-build, daily)
   function loadGold() {
     var box = q('[data-g="gold"]'); if (!box) return;
-    j(I.goldRaw).catch(function () { return j(I.goldLocal); }).then(function (d) {
-      var by = {}; (d.assets || []).forEach(function (a) { by[a.id] = a; });
-      var pair = function (k) {
-        var b = by.btc.periods[k].usd * 100, g = by.gold.periods[k].usd * 100;
+    var ar = assetReturns().catch(function () { return null; });
+    j(I.goldRaw).catch(function () { return j(I.goldLocal); }).then(function (d) { return ar.then(function (a) { return [d, a]; }); }).then(function (both) {
+      var d = both[0], a = both[1];
+      var by = {}; (d.assets || []).forEach(function (x) { by[x.id] = x; });
+      var two = function (b, g) {
         return '<span class="' + (b >= 0 ? 'up' : 'down') + '">' + pct(b, 1, true) + '</span> <span class="bd-vs">·</span> <span class="' + (g >= 0 ? 'up' : 'down') + '">' + pct(g, 1, true) + '</span>';
       };
-      set('g-ytd', pair('ytd')); set('g-1y', pair('y1'));
+      // year to date from asset-returns.json (BTC and the gold ETF GLD), so it matches the macro panel above;
+      // 1 year and the ratio stay on bitcoin-vs-commodities.json
+      var yb = ytdOf(a, 'BTC'), yg = ytdOf(a, 'GLD'), fromAr = yb != null && yg != null;
+      set('g-ytd', fromAr ? two(yb, yg) : two(by.btc.periods.ytd.usd * 100, by.gold.periods.ytd.usd * 100));
+      set('g-1y', two(by.btc.periods.y1.usd * 100, by.gold.periods.y1.usd * 100));
       set('g-ratio', nf(d.ratio.gold.current, 1) + ' <small>' + esc(I.g_oz) + '</small>');
       asOfLine('gold', d);
+      var line = q('[data-asof="gold"]');
+      if (fromAr && line && a.asOf && a.asOf !== d.asOf) line.textContent += '. ' + I.g_ytd_asof.replace('{d}', isoDate(a.asOf));
       if (window.VBFresh) VBFresh.show(box, d.asOf);
       ok('gold');
     }).catch(function () { var e = q('[data-asof="gold"]'); if (e) e.textContent = I.unavailable; fail('gold'); });
