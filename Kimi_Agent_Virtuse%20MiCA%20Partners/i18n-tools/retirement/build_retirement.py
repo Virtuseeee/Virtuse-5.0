@@ -450,7 +450,7 @@ def build(L):
     dca = '/bitcoin-dca-calculator/' if L == 'en' else '/%s/%s/' % (L, B.GUIDES[L][2])
     links = {
         'tax': tax,
-        'cfo': page_url('cfo.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=cfo#waitForm',
+        'cfo': page_url('cfo.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=cfo#pricing',
         'pf': page_url('concierge.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=start-stacking',
         'verdict': page_url('verdict.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=verdict',
         'dca': dca, 'secure': page_url('secure.html'), 'returns': page_url('btc-monthly-returns.html'), 'plan': '#plan',

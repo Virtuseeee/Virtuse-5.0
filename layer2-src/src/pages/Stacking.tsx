@@ -157,7 +157,7 @@ const FEE_INDEX_PATH: Record<Lang, string> = {
   es: '/es/bitcoin-indice-comisiones/',
 };
 const cfoHref = (lang: Lang) =>
-  `${lang === 'en' ? '/cfo.html' : `/${lang}/cfo.html`}?utm_source=stacking&utm_medium=cta&utm_campaign=cfo#waitForm`;
+  `${lang === 'en' ? '/sophie-cfo.html' : `/${lang}/cfo.html`}?utm_source=stacking&utm_medium=cta&utm_campaign=cfo#pricing`;
 
 // true on phone widths (the x axis shows fewer year labels there)
 function useNarrow(): boolean {
@@ -449,14 +449,14 @@ export default function Stacking() {
         </div>
       </div>
 
-      {/* Virtuse CFO, only for larger plans */}
+      {/* Sophie CFO, only for larger plans */}
       {showCfo && (
         <div className="l2-panel l2-glow l2-acc-orange mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-ink">
             {tv(lang,
-              'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.',
-              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov príde s Virtuse CFO. Platené plány po spustení: {0}/mesiac alebo {1}/rok.',
-              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků přijde s Virtuse CFO. Placené plány po spuštění: {0}/měsíc nebo {1}/rok.',
+              'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
+              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov príde so Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků přijde se Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
               [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
           </p>
           <a
@@ -464,7 +464,7 @@ export default function Stacking() {
             data-cta="cfo"
             className="flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-white/30 hover:bg-panel-hover"
           >
-            {t(lang, 'Get notified', 'Dajte mi vedieť', 'Dejte mi vědět')} <ArrowRight className="h-4 w-4" />
+            {t(lang, 'See pricing', 'Pozrieť ceny', 'Zobrazit ceny')} <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       )}

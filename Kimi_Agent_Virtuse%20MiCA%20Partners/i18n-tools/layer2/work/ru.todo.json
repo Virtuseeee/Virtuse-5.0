@@ -1424,12 +1424,12 @@
   "tr": "Проверить налоговые правила вашей страны"
  },
  {
-  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Управляете более крупной позицией в Биткоине? Verdict: проверьте бесплатно, что вы упустили в своём решении. Затем CFO следит за комиссиями и рисками. Verdict бесплатный; аудит комиссий появится в Virtuse CFO. Платные планы после запуска: {0}/мес. или {1}/год."
+  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Управляете более крупной позицией в Биткоине? Verdict: проверьте бесплатно, что вы упустили в своём решении. Затем CFO следит за комиссиями и рисками. Verdict бесплатен; аудит комиссий появится в Sophie CFO. Платные тарифы: {0}/мес. или {1}/год."
  },
  {
-  "en": "Get notified",
-  "tr": "Сообщить мне"
+  "en": "See pricing",
+  "tr": "Посмотреть цены"
  },
  {
   "en": "Route",
@@ -1500,8 +1500,8 @@
   "tr": "Оранжевая линия = прогнозируемая стоимость · пунктир = всего инвестировано"
  },
  {
-  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Планируете более крупную аллокацию? Verdict: проверьте бесплатно, что вы упустили в своём решении. Затем CFO следит за комиссиями и рисками. Verdict бесплатный; аудит комиссий появится в Virtuse CFO. Платные планы после запуска: {0}/мес. или {1}/год."
+  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Планируете более крупную аллокацию? Verdict: проверьте бесплатно, что вы упустили в своём решении. Затем CFO следит за комиссиями и рисками. Verdict бесплатен; аудит комиссий появится в Sophie CFO. Платные тарифы: {0}/мес. или {1}/год."
  },
  {
   "en": "Fee arbitrage",
@@ -1588,8 +1588,8 @@
   "tr": "Налоговые отчёты через Lukka"
  },
  {
-  "en": "Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Verdict бесплатный; аудит комиссий появится в Virtuse CFO. Платные планы после запуска: {0}/мес. или {1}/год."
+  "en": "Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Verdict бесплатен; аудит комиссий появится в Sophie CFO. Платные тарифы: {0}/мес. или {1}/год."
  },
  {
   "en": "What happens to my sats? · Readiness check",

@@ -1,5 +1,5 @@
 {
-  "_note": "Teksty strony O nas. Symbole zastępcze uzupełnia builder: {n} = liczba partnerów z data/partners.json, {date} = data AS_OF sformatowana dla języka. Bez półpauz i pauz. Sens biogramu założyciela zachować dokładnie (zatwierdzony przez Rasa 13.10.2026). Nazwy marek i produktów zostają po angielsku: Virtuse, Virtuse Brief, Virtuse CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
+  "_note": "Teksty strony O nas. Symbole zastępcze uzupełnia builder: {n} = liczba partnerów z data/partners.json, {date} = data AS_OF sformatowana dla języka. Bez półpauz i pauz. Sens biogramu założyciela zachować dokładnie (zatwierdzony przez Rasa 13.10.2026). Nazwy marek i produktów zostają po angielsku: Virtuse, Virtuse Brief, Sophie CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
   "title": "O nas: niezależny hub Bitcoina od 2018 roku | Virtuse",
   "og_title": "O Virtuse: niezależny hub usług związanych z Bitcoinem",
   "description": "Niezależny hub porównawczy usług Bitcoina, założony w 2018 r. przez Rastislava Vasilisina. Tylko Bitcoin. Nie przechowujemy środków ani kluczy klientów.",
@@ -93,7 +93,7 @@
   "x_taxrep_p": "Oprogramowanie do raportów podatkowych z Bitcoina.",
   "x_bots_t": "Boty",
   "x_bots_p": "Automatyczny handel i DCA.",
-  "cfo_label": "Virtuse CFO",
-  "cfo_text": "Verdict jest bezpłatny; audyt opłat pojawi się w Virtuse CFO. Płatne plany po uruchomieniu: 9 €/miesiąc lub 90 €/rok.",
+  "cfo_label": "Sophie CFO",
+  "cfo_text": "Verdict jest bezpłatny; audyt opłat pojawi się w Sophie CFO. Płatne plany: 9 €/miesiąc lub 90 €/rok.",
   "cfo_link": "Powiadom mnie →"
 }

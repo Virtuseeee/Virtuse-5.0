@@ -1424,12 +1424,12 @@
   "tr": "Vérifier les règles fiscales de votre pays"
  },
  {
-  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Vous gérez une position Bitcoin plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Le CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais arrivera avec Virtuse CFO. Offres payantes à leur ouverture : {0}/mois ou {1}/an."
+  "en": "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Vous gérez une position Bitcoin plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Le CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais arrivera avec Sophie CFO. Offres payantes : {0}/mois ou {1}/an."
  },
  {
-  "en": "Get notified",
-  "tr": "Me prévenir"
+  "en": "See pricing",
+  "tr": "Voir les tarifs"
  },
  {
   "en": "Route",
@@ -1500,8 +1500,8 @@
   "tr": "Orange = valeur projetée · pointillés = total investi"
  },
  {
-  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Vous prévoyez une allocation plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Le CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais arrivera avec Virtuse CFO. Offres payantes à leur ouverture : {0}/mois ou {1}/an."
+  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Vous prévoyez une allocation plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Le CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais arrivera avec Sophie CFO. Offres payantes : {0}/mois ou {1}/an."
  },
  {
   "en": "Fee arbitrage",
@@ -1588,8 +1588,8 @@
   "tr": "Rapports fiscaux via Lukka"
  },
  {
-  "en": "Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.",
-  "tr": "Verdict est gratuit ; l'audit des frais arrivera avec Virtuse CFO. Offres payantes à leur ouverture : {0}/mois ou {1}/an."
+  "en": "Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.",
+  "tr": "Verdict est gratuit ; l'audit des frais arrivera avec Sophie CFO. Offres payantes : {0}/mois ou {1}/an."
  },
  {
   "en": "What happens to my sats? · Readiness check",

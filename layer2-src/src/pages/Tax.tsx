@@ -72,7 +72,7 @@ function trackPartnerClick(partnerId: string) {
 }
 
 const cfoHref = (lang: Lang) =>
-  `${lang === 'en' ? '/cfo.html' : `/${lang}/cfo.html`}?utm_source=tax-agent&utm_medium=cta&utm_campaign=cfo#waitForm`;
+  `${lang === 'en' ? '/sophie-cfo.html' : `/${lang}/cfo.html`}?utm_source=tax-agent&utm_medium=cta&utm_campaign=cfo#pricing`;
 
 const PRIMARY_CTA =
   'btn-primary flex items-center justify-center gap-1.5 rounded-[10px] bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition hover:opacity-85';
@@ -226,16 +226,16 @@ export default function Tax() {
       {/* ── VIRTUSE CFO ── */}
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line-strong bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="min-w-0 text-sm leading-relaxed text-ink">
-          <span className="font-semibold">Virtuse CFO</span>
+          <span className="font-semibold">Sophie CFO</span>
           <br />
           {tv(lang,
-            'Verdict is free; the fee audit comes with Virtuse CFO. Paid plans, once they open: {0}/month or {1}/year.',
-            'Verdict je zadarmo, audit poplatkov príde s Virtuse CFO. Platené plány po spustení: {0}/mesiac alebo {1}/rok.',
-            'Verdict je zdarma, audit poplatků přijde s Virtuse CFO. Placené plány po spuštění: {0}/měsíc nebo {1}/rok.',
+            'Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
+            'Verdict je zadarmo, audit poplatkov príde so Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+            'Verdict je zdarma, audit poplatků přijde se Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
             [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
         </p>
         <a href={cfoHref(lang)} data-cta="cfo" className={`${SECONDARY_CTA} shrink-0`}>
-          {t(lang, 'Get notified', 'Dajte mi vedieť', 'Dejte mi vědět')} →
+          {t(lang, 'See pricing', 'Pozrieť ceny', 'Zobrazit ceny')} →
         </a>
       </div>
 

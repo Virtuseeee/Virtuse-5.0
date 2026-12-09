@@ -132,22 +132,22 @@
  {
   "en": "Free",
   "kind": "text",
-  "context": ">Tools</button> <div class=\"nav-drop\" id=\"nd-tools\"><a href=\"verdict.html\" id=\"navVerdict\"><span class=\"nd-t\">Verdict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Virtuse CFO</span><span class=\"nd-d\">Fees,"
+  "context": ">Tools</button> <div class=\"nav-drop\" id=\"nd-tools\"><a href=\"verdict.html\" id=\"navVerdict\"><span class=\"nd-t\">Verdict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Sophie CFO</span><span class=\"nd-d\">Fees,"
  },
  {
   "en": "Rate your decision, free",
   "kind": "text",
-  "context": "av-drop\" id=\"nd-tools\"><a href=\"verdict.html\" id=\"navVerdict\"><span class=\"nd-t\">Verdict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Virtuse CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"con"
+  "context": "av-drop\" id=\"nd-tools\"><a href=\"verdict.html\" id=\"navVerdict\"><span class=\"nd-t\">Verdict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Sophie CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"con"
  },
  {
-  "en": "Virtuse CFO",
+  "en": "Sophie CFO",
   "kind": "text",
-  "context": "ict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Virtuse CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"concierge.html?utm_source=concierge&amp;utm_medium=nav\"><span class=\"nd-t\">"
+  "context": "ict <span class=\"nav-badge cfo-badge\">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Sophie CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"concierge.html?utm_source=concierge&amp;utm_medium=nav\"><span class=\"nd-t\">"
  },
  {
   "en": "Your wealth in one place, calculated on your device",
   "kind": "text",
-  "context": ">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Virtuse CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"concierge.html?utm_source=concierge&amp;utm_medium=nav\"><span class=\"nd-t\">Partner Finder</span><span class=\"nd-d\">Partners that match your "
+  "context": ">Free</span></span><span class=\"nd-d\">Rate your decision, free</span></a><a href=\"cfo.html\" id=\"navCfo\"><span class=\"nd-t\">Sophie CFO</span><span class=\"nd-d\">Your wealth in one place, calculated on your device</span></a><a href=\"concierge.html?utm_source=concierge&amp;utm_medium=nav\"><span class=\"nd-t\">Partner Finder</span><span class=\"nd-d\">Partners that match your "
  },
  {
   "en": "Partner Finder",
@@ -860,29 +860,29 @@
   "context": "ach partner, Q4 2026. 21bitcoin charges its regular fee for the first 7 days of a plan. Spreads and withdrawal fees not included. <a href=\"/bitcoin-fee-index/\">Total cost incl. spread: Fee Index</a></p> </div> </div> </section> <!-- 3b. VIRTUSE CFO (from the free-audit stage) --> <section id=\"cfo\"> <div class=\"cfo-panel\"> <di"
  },
  {
-  "en": "Virtuse CFO · Free Verdict",
+  "en": "Sophie CFO · Free Verdict",
   "kind": "text",
-  "context": "O (from the free-audit stage) --> <section id=\"cfo\"> <div class=\"cfo-panel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Virtuse CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator abov"
+  "context": "O (from the free-audit stage) --> <section id=\"cfo\"> <div class=\"cfo-panel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Sophie CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator abov"
  },
  {
   "en": "Your AI CFO for Bitcoin.",
   "kind": "text",
-  "context": "d=\"cfo\"> <div class=\"cfo-panel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Virtuse CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Virtuse CFO reads you"
+  "context": "d=\"cfo\"> <div class=\"cfo-panel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Sophie CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Sophie CFO reads you"
  },
  {
   "en": "It reads your own exports and never sees your wallet.",
   "kind": "text",
-  "context": "nel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Virtuse CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Virtuse CFO reads your own exchange export in your browser, shows what you actual"
+  "context": "nel\"> <div> <span class=\"k\" style=\"display:block;margin-bottom:16px\">Sophie CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Sophie CFO reads your own exchange export in your browser, shows what you actual"
  },
  {
-  "en": "The calculator above uses published fees. Virtuse CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.",
+  "en": "The calculator above uses published fees. Sophie CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.",
   "kind": "text",
-  "context": " CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Virtuse CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.<span class=\"only-wait\"> Join the waitlist and we'll tell you when the fee audit opens.</span></p> <div class=\"hero-ctas only-audit\" style=\"margin-top:0"
+  "context": " CFO · Free Verdict</span> <h2>Your AI CFO for Bitcoin. <span>It reads your own exports and never sees your wallet.</span></h2> <p class=\"lead\">The calculator above uses published fees. Sophie CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.<span class=\"only-wait\"> Join the waitlist and we'll tell you when the fee audit opens.</span></p> <div class=\"hero-ctas only-audit\" style=\"margin-top:0"
  },
  {
   "en": "Join the waitlist and we'll tell you when the fee audit opens.",
   "kind": "text",
-  "context": " Virtuse CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.<span class=\"only-wait\"> Join the waitlist and we'll tell you when the fee audit opens.</span></p> <div class=\"hero-ctas only-audit\" style=\"margin-top:0\"> <a class=\"btn btn-primary\" href=\"cfo.html\">Run the fee audit</a> "
+  "context": " Sophie CFO reads your own exchange export in your browser, shows what you actually paid, and answers questions from your own numbers.<span class=\"only-wait\"> Join the waitlist and we'll tell you when the fee audit opens.</span></p> <div class=\"hero-ctas only-audit\" style=\"margin-top:0\"> <a class=\"btn btn-primary\" href=\"cfo.html\">Run the fee audit</a> "
  },
  {
   "en": "Run the fee audit",

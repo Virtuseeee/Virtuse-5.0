@@ -1,5 +1,5 @@
 {
-  "_note": "About page texts. Placeholders the builder fills: {n} = partner count from data/partners.json, {date} = AS_OF date formatted for the language. No em/en dashes anywhere. Keep the founder bio meaning exactly (approved by Ras 13 Oct 2026). Brand and product names stay in English: Virtuse, Virtuse Brief, Virtuse CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
+  "_note": "About page texts. Placeholders the builder fills: {n} = partner count from data/partners.json, {date} = AS_OF date formatted for the language. No em/en dashes anywhere. Keep the founder bio meaning exactly (approved by Ras 13 Oct 2026). Brand and product names stay in English: Virtuse, Virtuse Brief, Sophie CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
   "title": "À propos : hub Bitcoin indépendant depuis 2018 | Virtuse",
   "og_title": "À propos de Virtuse : un hub indépendant de services Bitcoin",
   "description": "Virtuse est un comparateur indépendant de services Bitcoin, fondé en 2018 par Rastislav Vasilisin. 100 % Bitcoin. Nous ne détenons ni fonds ni clés.",
@@ -93,7 +93,7 @@
   "x_taxrep_p": "Logiciels de rapports fiscaux Bitcoin.",
   "x_bots_t": "Bots",
   "x_bots_p": "Trading automatisé et DCA.",
-  "cfo_label": "Virtuse CFO",
-  "cfo_text": "Verdict est gratuit ; l'audit des frais arrivera avec Virtuse CFO. Offres payantes à leur ouverture&nbsp;: 9&nbsp;€/mois ou 90&nbsp;€/an.",
+  "cfo_label": "Sophie CFO",
+  "cfo_text": "Verdict est gratuit ; l'audit des frais arrivera avec Sophie CFO. Offres payantes&nbsp;: 9&nbsp;€/mois ou 90&nbsp;€/an.",
   "cfo_link": "Me prévenir →"
 }

@@ -1,5 +1,5 @@
 {
-  "_note": "Texty stránky O nás. Zástupné symboly doplňuje builder: {n} = počet partnerů z data/partners.json, {date} = datum AS_OF naformátované pro jazyk. Žádné dlouhé ani střední pomlčky. Význam bia zakladatele zachovat přesně (schválil Ras 13. 10. 2026). Názvy značek a produktů zůstávají anglicky: Virtuse, Virtuse Brief, Virtuse CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
+  "_note": "Texty stránky O nás. Zástupné symboly doplňuje builder: {n} = počet partnerů z data/partners.json, {date} = datum AS_OF naformátované pro jazyk. Žádné dlouhé ani střední pomlčky. Význam bia zakladatele zachovat přesně (schválil Ras 13. 10. 2026). Názvy značek a produktů zůstávají anglicky: Virtuse, Virtuse Brief, Sophie CFO, Partner Finder, Stacking Strategist, Loan & Liquidity Copilot, Tax & Inheritance Agent, Ras Vasilisin's Take, HackerNoon, LinkedIn, X, Virtuse Wealth Management, a.s.",
   "title": "O nás: nezávislý bitcoinový hub od roku 2018 | Virtuse",
   "og_title": "O Virtuse: nezávislý hub pro bitcoinové služby",
   "description": "Nezávislý srovnávací hub pro bitcoinové služby, který v roce 2018 založil Rastislav Vasilisin. Jen Bitcoin. Nedržíme prostředky ani klíče klientů.",
@@ -93,7 +93,7 @@
   "x_taxrep_p": "Software pro daňové reporty z Bitcoinu.",
   "x_bots_t": "Boti",
   "x_bots_p": "Automatizované obchodování a DCA.",
-  "cfo_label": "Virtuse CFO",
-  "cfo_text": "Verdict je zdarma, audit poplatků přijde s Virtuse CFO. Placené plány po spuštění: 9 €/měsíc nebo 90 €/rok.",
+  "cfo_label": "Sophie CFO",
+  "cfo_text": "Verdict je zdarma, audit poplatků přijde se Sophie CFO. Placené plány: 9 €/měsíc nebo 90 €/rok.",
   "cfo_link": "Dejte mi vědět →"
 }
