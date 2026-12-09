@@ -968,6 +968,9 @@ main:focus { outline: none; }
 .back-site { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--muted); font-size: 13px; text-decoration: none; }
 .back-site:hover { color: var(--text); }
 button.icon { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+.side-top .close-menu { display: none; }
+@media (max-width: 860px) { .side-top .close-menu { display: inline-grid; } }
+small { font-size: max(12px, .85em); }
 button.icon.x { min-width: 44px; min-height: 44px; }
 .side nav a { min-height: 44px; }
 .side-btn { min-height: 44px; }
