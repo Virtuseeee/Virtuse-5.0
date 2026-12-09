@@ -5,7 +5,7 @@ const S = {
   sk: {
     tag: 'Ukážka',
     title: 'Váš majetok na jednom mieste. Údaje zostávajú vo vašom zariadení.',
-    lead: 'Virtuse CFO číta exporty z búrz a čísla, ktoré zadáte. Počíta v prehliadači, nič neposiela a nič nekupuje ani nepredáva.',
+    lead: 'Sophie CFO číta exporty z búrz a čísla, ktoré zadáte. Počíta v prehliadači, nič neposiela a nič nekupuje ani nepredáva.',
     demo: 'Ukážka: Anna',
     own: 'Vlastné údaje',
     demoBanner: 'Ukážkové údaje. Anna nie je skutočná osoba, jej nákupy sú za ilustračné ceny. Ceny akcií a fondov sú skutočné posledné uzatváracie ceny, cena Bitcoinu je živá, ak sa ju podarilo načítať.',
@@ -95,7 +95,7 @@ const S = {
     nothingSaved: 'V tomto prehliadači nie je nič uložené.',
     forgotten: 'Vymazané.',
     empty: 'Zatiaľ žiadne údaje. Načítajte export z búrzy alebo pridajte majetok.',
-    foot: 'Virtuse CFO ukazuje fakty o vašich vlastných údajoch. Nie je to investičné poradenstvo, nevykonáva obchody a nedrží vaše prostriedky.',
+    foot: 'Sophie CFO ukazuje fakty o vašich vlastných údajoch. Nie je to investičné poradenstvo, nevykonáva obchody a nedrží vaše prostriedky.',
     classes: {
       bitcoin: 'Bitcoin',
       cash: 'Hotovosť a úspory',
@@ -109,7 +109,7 @@ const S = {
   en: {
     tag: 'Demo',
     title: 'Everything you own in one place. Your data stays on your device.',
-    lead: 'Virtuse CFO reads exchange exports and the numbers you type in. It calculates in the browser, sends nothing, and never buys or sells.',
+    lead: 'Sophie CFO reads exchange exports and the numbers you type in. It calculates in the browser, sends nothing, and never buys or sells.',
     demo: 'Demo: Anna',
     own: 'My data',
     demoBanner: 'Sample data. Anna is not a real person and her past buys use illustrative prices. Stock and fund prices are real last closes; the Bitcoin price is live when it could be loaded.',
@@ -199,7 +199,7 @@ const S = {
     nothingSaved: 'Nothing is saved in this browser.',
     forgotten: 'Deleted.',
     empty: 'No data yet. Load an exchange export or add an asset.',
-    foot: 'Virtuse CFO shows facts about your own data. It is not investment advice, it does not trade and it does not hold your funds.',
+    foot: 'Sophie CFO shows facts about your own data. It is not investment advice, it does not trade and it does not hold your funds.',
     classes: {
       bitcoin: 'Bitcoin',
       cash: 'Cash and savings',

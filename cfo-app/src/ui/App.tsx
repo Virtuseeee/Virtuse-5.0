@@ -62,7 +62,8 @@ const pageFromHash = (): Page => {
 }
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('sk')
+  // The landing pages open the app with ?lang=en or ?lang=sk; without it the app starts in Slovak as before.
+  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'sk'))
   const a = app(lang)
   const [page, setPageState] = useState<Page>(pageFromHash)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -263,7 +264,7 @@ export function App() {
       <aside className="side">
         <div className="side-top">
           <div className="brand">
-            <span className="logo">Virtuse</span> <span className="muted">CFO</span>
+            <span className="logo">Sophie</span> <span className="muted">CFO</span>
           </div>
           <button className="icon close-menu" onClick={() => setMenuOpen(false)} aria-label={a.close}>×</button>
         </div>
@@ -308,7 +309,7 @@ export function App() {
       <main className={`main acc-${PAGE_ACC[page]}`}>
         <header className="mobile-top">
           <button className="icon" onClick={() => setMenuOpen(true)} aria-label={a.menu}>☰</button>
-          <span className="brand"><span className="logo">Virtuse</span> <span className="muted">CFO</span></span>
+          <span className="brand"><span className="logo">Sophie</span> <span className="muted">CFO</span></span>
           <span className="tag">{mode === 'demo' ? a.demoChip : a.ownChip}</span>
         </header>
         {scope !== 'all' && (
