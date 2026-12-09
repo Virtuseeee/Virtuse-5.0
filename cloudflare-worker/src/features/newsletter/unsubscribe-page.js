@@ -4,7 +4,7 @@ export const UNSUBSCRIBE_MESSAGES = {
   incomplete: 'That unsubscribe link looks incomplete or invalid.',
   invalid: 'That unsubscribe link is invalid.',
   failed: 'Something went wrong processing your request. Please try again in a moment.',
-  leftWaitlist: "You've left the Virtuse CFO · Verdict waitlist. We won't email you about it again.",
+  leftWaitlist: "You've left the Sophie CFO · Verdict waitlist. We won't email you about it again.",
   leftBrief: "You've been unsubscribed from the Virtuse Brief. Sorry to see you go.",
 };
 

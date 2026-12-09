@@ -230,8 +230,8 @@ export default function Tax() {
           <br />
           {tv(lang,
             'Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
-            'Verdict je zadarmo, audit poplatkov príde so Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
-            'Verdict je zdarma, audit poplatků přijde se Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
+            'Verdict je zadarmo, audit poplatkov je súčasťou Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+            'Verdict je zdarma, audit poplatků je součástí Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
             [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
         </p>
         <a href={cfoHref(lang)} data-cta="cfo" className={`${SECONDARY_CTA} shrink-0`}>

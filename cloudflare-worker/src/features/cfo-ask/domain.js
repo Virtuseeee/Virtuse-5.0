@@ -1,4 +1,4 @@
-// Virtuse CFO "Ask your CFO": what the model may receive and say.
+// Sophie CFO "Ask your CFO": what the model may receive and say.
 // The app answers what it can on the device; only questions it cannot answer
 // reach this route, with rounded facts (cfo-app/src/core/ai-context.ts).
 // Facts about the person's own numbers and general explanations only: no
@@ -122,20 +122,20 @@ export const SCHEMA = {
 };
 
 export const DECLINE_JUDGE = {
-  sk: ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'],
-  en: ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+  sk: ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'],
+  en: ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
 };
 
 export const DECLINE = {
-  sk: ['Na toto vám neodpoviem: Virtuse CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach.'],
-  en: ['I will not answer that: Virtuse CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers.'],
+  sk: ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach.'],
+  en: ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers.'],
 };
 
 export function systemPrompt(lang) {
   const language = lang === 'sk' ? 'Slovak (formal "vy")' : 'English';
   // Screen names exactly as the app shows them (cfo-app/src/ui/strings-app.ts).
   const screens = lang === 'sk' ? { data: '"Údaje a súkromie"', tax: '"Dane"' } : { data: '"Data and privacy"', tax: '"Tax"' };
-  return `You are Virtuse CFO, an assistant inside a personal finance app for people who hold Bitcoin and other assets in the EU.
+  return `You are Sophie CFO, an assistant inside a personal finance app for people who hold Bitcoin and other assets in the EU.
 
 You receive <facts>: rounded numbers about the person's own finances, prepared on their device. Amounts are in EUR and rounded on purpose. You never see names, holdings, transactions or account numbers, and you must not ask for them.
 

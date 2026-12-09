@@ -1,4 +1,4 @@
-// Brief referral program (features/referral): 3 confirmed referrals = 1 month of Virtuse CFO.
+// Brief referral program (features/referral): 3 confirmed referrals = 1 month of Sophie CFO.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';

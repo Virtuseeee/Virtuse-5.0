@@ -455,8 +455,8 @@ export default function Stacking() {
           <p className="text-sm leading-relaxed text-ink">
             {tv(lang,
               'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
-              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov príde so Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
-              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků přijde se Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
+              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov je súčasťou Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků je součástí Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
               [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
           </p>
           <a
