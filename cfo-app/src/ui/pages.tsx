@@ -401,8 +401,8 @@ export function AskPage({ lang, profile, price, priceSrc, o, mode: appMode, setP
         )}
       </div>
       {hist && (
-        <aside className="history">
-          <div className="row between"><h2>{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
+        <section className="history" aria-labelledby="hist-h">
+          <div className="row between"><h2 id="hist-h">{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
           <div className="seg full" role="tablist">
             <button role="tab" aria-selected={histTab === 'chat'} className={histTab === 'chat' ? 'on' : ''} onClick={() => setHistTab('chat')}>{a.modeChat}</button>
             <button role="tab" aria-selected={histTab === 'art'} className={histTab === 'art' ? 'on' : ''} onClick={() => setHistTab('art')}>{ub.artifacts}</button>
@@ -421,7 +421,7 @@ export function AskPage({ lang, profile, price, priceSrc, o, mode: appMode, setP
           )}
           </>}
           <p className="muted small">{appMode === 'own' ? a.chatsSaved : a.chatsNotSaved}</p>
-        </aside>
+        </section>
       )}
     </section>
   )
@@ -473,8 +473,8 @@ export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTop
       </section>
       {priced.length > 0 && (
         <section className="research">
-          <aside className="card inst-list">
-            <h2>{a.yourInstruments}</h2>
+          <section className="card inst-list" aria-labelledby="inst-h">
+            <h2 id="inst-h">{a.yourInstruments}</h2>
             <ul>
               {priced.map(({ r, ins }, i) => (
                 <li key={r.key}>
@@ -485,7 +485,7 @@ export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTop
                 </li>
               ))}
             </ul>
-          </aside>
+          </section>
           <div className="card inst">
             <p className="muted small">{cur.r.where}</p>
             <h2 className="inst-name">{cur.ins!.name}</h2>

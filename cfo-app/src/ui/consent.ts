@@ -52,6 +52,7 @@ export function startConsent(): void {
   w.VB_CONSENT_EXTRA = EXTRA
   if (thirdPartyOk()) loadFonts()
   document.addEventListener('vb:consent', () => { if (thirdPartyOk()) loadFonts() })
+  watchBar()
   const s = document.createElement('script')
   s.src = '/cookie-consent.js'
   s.defer = true
@@ -61,4 +62,33 @@ export function startConsent(): void {
 /** Opens the cookie settings (when the bar has loaded). */
 export function openConsent(): void {
   ;(window as unknown as { VirtuseConsent?: { open: () => void } }).VirtuseConsent?.open()
+}
+
+/** While the cookie bar is open, --cc-h on <html> holds the room it takes at the bottom of the window
+ * (its height plus its 16 px gap), so the menu and the page can scroll above it. 0px once it is gone.
+ * The bar itself (the site's shared file) is not changed. */
+function watchBar(): void {
+  const root = document.documentElement
+  let bar: Element | null = null
+  const sizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => measure()) : null
+  function measure(): void {
+    if (!bar || !bar.isConnected) { root.style.setProperty('--cc-h', '0px'); return }
+    const r = bar.getBoundingClientRect()
+    const room = Math.max(0, Math.ceil(window.innerHeight - r.top) + 12)
+    root.style.setProperty('--cc-h', `${room}px`)
+  }
+  function find(): void {
+    const next = document.querySelector('.vb-cc')
+    if (next === bar) { measure(); return }
+    if (bar && sizer) sizer.unobserve(bar)
+    bar = next
+    if (bar && sizer) sizer.observe(bar)
+    measure()
+    // The bar may slide in: measure again once it has settled.
+    if (bar) setTimeout(measure, 450)
+  }
+  root.style.setProperty('--cc-h', '0px')
+  new MutationObserver(find).observe(document.body, { childList: true })
+  window.addEventListener('resize', measure)
+  find()
 }

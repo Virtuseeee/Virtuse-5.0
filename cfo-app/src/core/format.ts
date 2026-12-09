@@ -15,6 +15,11 @@ export function eur(n: number, lang: Lang, digits = 0): string {
   }).format(n).replace(/-/g, '−')
 }
 
+/** A typed amount as entered: cents only when it has them ("12 346,50 €", "12 000 €"). */
+export function eurExact(n: number, lang: Lang): string {
+  return eur(n, lang, Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2)
+}
+
 export function btc(n: number, lang: Lang): string {
   return (
     new Intl.NumberFormat(LOCALE[lang], {

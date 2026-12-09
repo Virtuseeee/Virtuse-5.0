@@ -212,7 +212,7 @@ function ManualRow({ m, lang, price, onClick }: { m: ManualAsset; lang: Lang; pr
       <button className="row-btn" onClick={onClick} aria-label={`${u.edit}: ${m.name}`}>
         <Icon d={typeIcon('asset', manualType(m))} />
         <span><b>{m.name}</b><small className="basis">{detailLine(m, lang) || u.srcManual}</small></span>
-        <b>{F.eur(manualValueEur(m, price, BOOK), lang)}</b>
+        <b>{F.eurExact(manualValueEur(m, price, BOOK), lang)}</b>
       </button>
     </li>
   )
@@ -248,7 +248,7 @@ function AssetsTab({ lang, profile, price, o, openAdd, q, kind, clear, setOpts }
                   <td><b>{r.symbol}</b>{r.name && <small className="basis">{r.name}</small>}</td>
                   <td>{r.where}</td>
                   <td className="r">{r.symbol === 'BTC' ? F.btc(r.quantity, lang) : F.qty(r.quantity, lang)}</td>
-                  <td className="r"><b>{F.eur(r.valueEur, lang)}</b></td>
+                  <td className="r"><b>{r.key.startsWith('manual:') ? F.eurExact(r.valueEur, lang) : F.eur(r.valueEur, lang)}</b></td>
                   <td className="r">{F.pct(r.sharePct, lang)}</td>
                   <td className={`r ${dayClass(r.changePct)}`}>{r.changePct === undefined ? '–' : signed(r.changePct, lang)}</td>
                   <td><small className={`basis b-${r.basis}`}>{basisLabel(r)}</small></td>
@@ -303,7 +303,7 @@ function DebtsTab({ lang, profile, o, openAdd, q, kind, clear, setOpts }: TCtx &
                   <button className="row-btn" onClick={() => openAdd({ side: 'liability', editId: l.id })} aria-label={`${u.edit}: ${l.name}`}>
                     <Icon d={typeIcon('liability', dt)} />
                     <span><b>{l.name}</b><small className="basis">{line}</small></span>
-                    <b className="down">−{F.eur(l.balanceEur, lang)}</b>
+                    <b className="down">−{F.eurExact(l.balanceEur, lang)}</b>
                   </button>
                 </li>
               )

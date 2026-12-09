@@ -89,7 +89,7 @@ export function SubscriptionBox({ lang, note }: { lang: Lang; note: string }) {
             <button onClick={() => buy('year')} disabled={busy}>{t.year}</button>
             {!sub && <button className="ghost" onClick={() => setEntering((x) => !x)} disabled={busy} aria-expanded={entering}>{t.haveKey}</button>}
           </div>
-          <p className="muted small">{t.vat} <a href={t.termsUrl} target="_blank" rel="noopener">{t.terms}</a> · <a href={t.withdrawUrl} target="_blank" rel="noopener">{t.withdraw}</a></p>
+          <p className="muted small sub-fine">{t.vat} <a href={t.termsUrl} target="_blank" rel="noopener">{t.terms}</a> · <a href={t.withdrawUrl} target="_blank" rel="noopener">{t.withdraw}</a></p>
           {entering && !sub && (
             <form className="row" onSubmit={(e) => { e.preventDefault(); void useKey(typed) }}>
               <input type="text" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={t.keyPh} aria-label={t.keyLabel} autoComplete="off" spellCheck={false} />

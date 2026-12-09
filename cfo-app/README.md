@@ -108,3 +108,22 @@ must say so before real accounts are connected (lawyer).
 ## Rules
 
 Facts about the user's own numbers only. No buy/sell/hold or timing advice, no orders, no custody. New importers (XTB, IBKR, Trading 212) go in `src/core/importers/` with a fixture and tests.
+
+## Production deploy: what must go out together
+
+The Sophie CFO app (`cfo/`) links back to the landing page: in English the logo and
+"Back to virtuse.com" go to `/sophie-cfo.html`, in Slovak to `/sk/cfo.html`. On
+9 December 2026 `/sophie-cfo.html` was on staging only (production: 404), and the
+redirect from `/cfo.html` to `/sophie-cfo.html` is on `feat/sophie-cfo-source` and
+`gh-pages` only. So one deploy must carry, together:
+
+- `cfo/` (the app: `index.html`, `assets/`, `flags.json`; not `prices.json`, which the Action keeps),
+- `sophie-cfo.html` and the redirect in `cfo.html`,
+- `cookie-consent.js` (it reads `window.VB_CONSENT_EXTRA`, the app's one sentence about
+  Google Fonts and CoinGecko; every other page ignores it).
+
+Check before and after: `curl -sI https://virtuse.com/sophie-cfo.html` must return 200.
+
+Fallback, only if Ras decides to ship the app without the landing page: set the English
+`backUrl` in `src/ui/strings-start.ts` to `/cfo.html` (200 on production; on staging it
+redirects to `/sophie-cfo.html`) and set it back once the landing page is live. Not used.

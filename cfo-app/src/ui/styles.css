@@ -1003,3 +1003,16 @@ button.btn-metal:disabled { opacity: .55; transform: none; }
 @media (prefers-reduced-motion: reduce) { button.btn-metal::after, a.btn-metal::after { animation: none; display: none; } }
 /* One H1 size on every screen: 44 px on a desktop, as on the Services pages. */
 .page-head h1, h1.welcome, .chat-top h1, .research-hero h1, .chat-hero h1 { font-size: clamp(28px, 3.2vw, 44px); }
+
+/* ---- Follow-up of 9 December 2026 ---- */
+/* Room for the site's cookie bar while it is open (--cc-h, set by consent.ts): menu and page scroll above it. */
+:root { --cc-h: 0px; }
+html { scroll-padding-bottom: var(--cc-h); }
+.side { padding-bottom: calc(22px + var(--cc-h)); overflow-y: auto; }
+.main { padding-bottom: calc(72px + var(--cc-h)); }
+@media (max-width: 860px) { .main { padding-bottom: calc(56px + var(--cc-h)); } }
+/* Tap targets of at least 44 px, same look. */
+button, select, .sel select { min-height: 44px; }
+button.link, button.link.plain, .link-a, .sub-fine a { display: inline-flex; align-items: center; min-height: 44px; }
+button.sq { width: 44px; height: 44px; }
+.ask-bar .mode, .chip { min-height: 44px; }

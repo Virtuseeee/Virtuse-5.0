@@ -59,6 +59,23 @@ export function btcPriceNote(price: number, src: PriceSrc, lang: Lang): string {
   return s.priceCloseNote(e, btcDate(lang))
 }
 
+/** "7. decembra 2026 a 8. decembra 2026": the distinct dates, oldest first. */
+export function joinDates(dates: (string | undefined)[], lang: Lang): string {
+  const ds = [...new Set(dates.filter((d): d is string => !!d))].sort().map((d) => F.date(d, lang))
+  const and = lang === 'sk' ? ' a ' : ' and '
+  return ds.length <= 1 ? ds[0] ?? '' : `${ds.slice(0, -1).join(', ')}${and}${ds[ds.length - 1]}`
+}
+
+/** The close dates of the shares and funds a card shows, named as such (Bitcoin has its own note). */
+export function closeNote(dates: (string | undefined)[], lang: Lang): string {
+  const n = new Set(dates.filter(Boolean)).size
+  if (!n) return ''
+  const d = joinDates(dates, lang)
+  return lang === 'sk'
+    ? `Akcie a fondy: ${n > 1 ? 'posledné uzávierky' : 'posledná uzávierka'} ${d}, cenník Virtuse.`
+    : `Shares and funds: ${n > 1 ? 'last closes on' : 'last close on'} ${d}, Virtuse price file.`
+}
+
 /** Where Bitcoin's daily change comes from: the live 24 hours, or the last close with its date. */
 export function btcChangeNote(lang: Lang): string {
   const s = start(lang)
@@ -127,7 +144,7 @@ export function PriceBox({ lang, price, setPrice, book, src }: { lang: Lang; pri
       </label>
       <button className="ghost" onClick={load}>{t.loadPrice}</button>
       <span className="muted small">{ask ? start(lang).consentNeeded : err ? t.priceFail : `${priceLabel(src, lang)}. ${t.priceHint}`}</span>
-      <p className="muted small sources">{t.sources(F.date(book.fx.date, lang), F.date(book.prices.instruments[0]?.date ?? book.fx.date, lang), book.prices.instruments.length)}</p>
+      <p className="muted small sources">{t.sources(F.date(book.fx.date, lang), joinDates(book.prices.instruments.map((i) => i.date), lang) || F.date(book.fx.date, lang), book.prices.instruments.length)}</p>
     </section>
   )
 }
@@ -264,13 +281,13 @@ export function ManualBox({ lang, profile, setProfile }: { lang: Lang; profile: 
       <ul className="items">
         {profile.manualAssets.map((a) => (
           <li key={a.id}>
-            <span>{a.name}</span><em>{t.classes[a.assetClass]}</em><b>{F.eur(a.valueEur, lang)}</b>
+            <span>{a.name}</span><em>{t.classes[a.assetClass]}</em><b>{F.eurExact(a.valueEur, lang)}</b>
             <button className="link" onClick={() => setProfile((p) => ({ ...p, manualAssets: p.manualAssets.filter((x) => x.id !== a.id) }))}>{t.remove}</button>
           </li>
         ))}
         {profile.liabilities.map((l) => (
           <li key={l.id} className="debt">
-            <span>{l.name}</span><em>{t.debtKinds[l.kind]}</em><b>−{F.eur(l.balanceEur, lang)}</b>
+            <span>{l.name}</span><em>{t.debtKinds[l.kind]}</em><b>−{F.eurExact(l.balanceEur, lang)}</b>
             <button className="link" onClick={() => setProfile((p) => ({ ...p, liabilities: p.liabilities.filter((x) => x.id !== l.id) }))}>{t.remove}</button>
           </li>
         ))}

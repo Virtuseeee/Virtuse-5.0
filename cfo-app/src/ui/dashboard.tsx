@@ -10,13 +10,13 @@ import type { Lang } from '../core/format'
 import { dayMoveEur, portfolioRows } from '../core/holdings'
 import { btcHistory } from '../core/history'
 import { assetCategories, debtCategories, manualBtc } from '../core/manual'
-import { toEur } from '../core/prices'
+import { findInstrument, toEur } from '../core/prices'
 import { skTaxYears } from '../core/tax-sk'
 import { unrealized } from '../core/unrealized'
 import { FLAGS } from '../core/flags'
 import type { AddTarget } from './add-asset'
 import { Spark, newsUrl, useBtc90, usePulse } from './brief'
-import { Fact, BOOK, btcChangeNote, priceLabel, type PriceSrc } from './parts'
+import { Fact, BOOK, btcChangeNote, closeNote, priceLabel, type PriceSrc } from './parts'
 import { start } from './strings-start'
 import { HistoryCard, RadarRow, dayClass, signed, type Ctx } from './pages'
 import { strings } from './strings'
@@ -235,7 +235,7 @@ function Widget(p: WProps) {
               ))}
             </div>
           )}
-          <p className="muted small">{a.pricesAsOf(F.date(BOOK.prices.instruments[0]?.date ?? BOOK.fx.date, lang))}{priced.some((r) => r.symbol === 'BTC') ? ` ${btcChangeNote(lang)}` : ''}</p>
+          <p className="muted small">{[closeNote([...top, ...bottom].filter((r) => r.symbol !== 'BTC').map((r) => findInstrument({ symbol: r.symbol }, BOOK)?.date), lang), [...top, ...bottom].some((r) => r.symbol === 'BTC') ? btcChangeNote(lang) : ''].filter(Boolean).join(' ')}</p>
         </section>
       )
     }
@@ -423,7 +423,7 @@ function MarketCard({ lang, price, priceSrc }: { lang: Lang; price: number; pric
       <ul className="items market">{list.map((i) => (
         <li key={i.id}><span><b>{i.id === 'SXR8' ? 'S&P 500' : i.id === 'EQQQ' ? 'Nasdaq-100' : i.id}</b><small className="basis">{i.name}</small></span><em>{F.money(i.price, i.currency, lang)}</em><b className={dayClass(i.changePct)}>{i.changePct === undefined ? '–' : signed(i.changePct, lang)}</b></li>
       ))}</ul>
-      <p className="muted small">{u.marketUpdated(F.date(list[0]?.date ?? BOOK.fx.date, lang))}{pulse ? ` · Virtuse Brief Pulse ${ago(pulse.updated, lang)}` : ''}</p>
+      <p className="muted small">{closeNote(list.map((i) => i.date), lang)} {lang === 'sk' ? 'Zdroj: ECB a Yahoo Finance.' : 'Source: ECB and Yahoo Finance.'}{pulse ? ` · Virtuse Brief Pulse ${ago(pulse.updated, lang)}` : ''}</p>
     </section>
   )
 }
