@@ -193,7 +193,7 @@
     qr: function (data) {
       var Q = quarters(data), closed = Q.filter(function (x) { return !x.open; }), cur = Q[Q.length - 1];
       var best = closed.slice().sort(function (a, b) { return b.r - a.r; })[0], worst = closed.slice().sort(function (a, b) { return a.r - b.r; })[0];
-      var pos = closed.filter(function (x) { return x.r > 0; }).length, name = function (x) { return 'Q' + x.q + ' ' + x.y; };
+      var pos = closed.filter(function (x) { return x.r > 0; }).length, name = function (x) { return (I.c_qp || 'Q') + x.q + ' ' + x.y; };   // c_qp: quarter prefix where it is not Q (fr, es: T)
       var by = {}, years = []; Q.forEach(function (x) { if (!by[x.y]) { by[x.y] = {}; years.push(x.y); } by[x.y][x.q] = x; });
       var cell = function (x) {
         if (!x) return '<td class="bc-nil">–</td>';
