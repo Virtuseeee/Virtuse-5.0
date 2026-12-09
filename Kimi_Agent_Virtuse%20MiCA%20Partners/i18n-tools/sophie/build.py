@@ -90,6 +90,10 @@ def build(lang):
     h = re.sub(r'<meta name="robots" content="index[^"]*">\n?', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', h)
     h, n1 = re.subn(r'<link rel="canonical" href="[^"]*">\n', '', h); h, n2 = re.subn(r'<meta property="og:url" content="[^"]*">\n', '', h); assert n1 == 1 and n2 == 1, (lang, n1, n2)
+    url = lambda l: 'https://virtuse.com/sophie-cfo.html' if l == 'en' else 'https://virtuse.com/%s/cfo.html' % l
+    links = ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (l, url(l)) for l in ['en'] + LANGS)
+    links += '<link rel="alternate" hreflang="x-default" href="%s">\n<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (url('en'), url(lang), url(lang))
+    h, n = re.subn(r'(<meta name="robots" content="noindex, follow">\n)', lambda m: m.group(1) + links, h, 1); assert n == 1, lang
     for k, v in (('og:title', T), ('twitter:title', T), ('og:description', D), ('twitter:description', D)):
         h = re.sub('(' + k + r'" content=")[^"]*', lambda m: m.group(1) + v, h)
     h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
@@ -113,6 +117,13 @@ def build(lang):
     a = h.index('<main class="wrap" id="top">'); b = h.index('  <footer class="footer-main">')
     h = h[:a] + body + h[b:]
     m = re.search(r'<script>\n\(function \(\) \{\n  var amt = .*?</script>\n', h, re.S); assert m, lang; h = h[:m.start()] + h[m.end():]
+    h = re.sub(r'// CFO waitlist form in the CFO section.*?\n\}\)\(\);\n', '', h, flags=re.S)
+    h = re.sub(r'// CFO panel clicks \(audit stage only\)\n.*?\n\}\);\n', '', h, flags=re.S)
+    assert 'waitForm' not in h, lang
+    # the 3D cube starts on the visitor's first movement; until then the page shows the poster of the same cube
+    a1 = "  const idle = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 300));\n  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });\n"
+    assert h.count(a1) == 1, lang
+    h = h.replace(a1, "  const evs = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'];\n  const start = () => { evs.forEach((e) => window.removeEventListener(e, start)); (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 100)); };\n  evs.forEach((e) => window.addEventListener(e, start, { passive: true }));\n")
     h = h.replace(' aria-current="page"', '')
     h = h.replace('<script type="importmap">', TOGGLE + PAUSE + TABS + '<script type="importmap">', 1)
     for x, y in CUBE:

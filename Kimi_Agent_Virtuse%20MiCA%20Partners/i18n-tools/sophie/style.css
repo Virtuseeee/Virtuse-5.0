@@ -240,4 +240,10 @@
   .sf-app-frame { max-width: 360px; margin-inline: auto; border-radius: 26px; }
   .sf-app-bar span { display: none; }
 }
+/* review of 9 Dec 2026: tap targets of at least 44 px, section rhythm and card radius of the Services pages */
+.sf-app-tabs button, .sf-toggle button, .sf-pause { min-height: 46px; box-sizing: border-box; }
+.sf-pause { padding-inline: 18px; }
+main .btn { min-height: 46px; box-sizing: border-box; }
+.plans .plan { border-radius: 16px; }
+@media (min-width: 769px) { section { padding-block: 70px; } }
 </style>
