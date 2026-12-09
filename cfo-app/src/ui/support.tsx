@@ -62,7 +62,7 @@ export function RoadmapDialog({ lang, onClose }: { lang: Lang; onClose: () => vo
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className="modal card acc-yellow" role="dialog" aria-modal="true" aria-label={u.roadmapTitle}>
         <div className="modal-head"><h2>{u.roadmapTitle}</h2><button className="icon x" onClick={onClose} aria-label={u.cancel}>×</button></div>
-        <ol className="roadmap">{u.roadmapItems.map(([h, p], i) => <li key={h} className={i === 0 ? 'done' : ''}><b>{h}</b><span className="muted">{p}</span></li>)}</ol>
+        <ol className="roadmap">{u.roadmapItems.map(([h, p], i) => <li key={`${h}${i}`} className={i === 0 ? 'done' : ''}><b>{h}</b><span className="muted">{p}</span></li>)}</ol>
       </div>
     </div>
   )

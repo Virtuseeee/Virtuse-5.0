@@ -63,7 +63,7 @@ export function SubscriptionBox({ lang, note }: { lang: Lang; note: string }) {
 
   const until = sub?.until ? F.date(sub.until, lang) : ''
   return (
-    <section className="card" id="subscription">
+    <section className="card" id="subscription" tabIndex={-1}>
       <h2>{t.title}</h2>
       {note && <p className="note" role="status">{note}</p>}
       {sub ? (

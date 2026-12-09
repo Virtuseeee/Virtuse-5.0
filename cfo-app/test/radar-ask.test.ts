@@ -75,7 +75,7 @@ describe('ask', () => {
   })
   it('handles fees, moves, holdings, a broker and unknown questions', () => {
     expect(ask('Koľko som zaplatil na poplatkoch?', anna, PRICE, book, 'sk').lines[0]).toMatch(/poplatkoch/)
-    expect(ask('What moved most today?', anna, PRICE, book, 'en').lines[1]).toMatch(/^VWCE\.DE: -3/)
+    expect(ask('What moved most today?', anna, PRICE, book, 'en').lines[1]).toMatch(/^VWCE\.DE: −3/)
     expect(ask('Aké sú moje najväčšie pozície?', anna, PRICE, book, 'sk').lines.length).toBeGreaterThan(1)
     expect(ask('Čo mám na XTB?', anna, PRICE, book, 'sk').lines[0]).toMatch(/^XTB/)
     expect(ask('Aké bude počasie?', anna, PRICE, book, 'sk').kind).toBe('unknown')

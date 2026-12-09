@@ -90,25 +90,25 @@ function assetFields(type: ManualType, lang: Lang, profile: Profile): Field[] {
   const mortgages: Opt[] = [['', f.none], ...profile.liabilities.filter((l) => debtType(l) === 'mortgage_loan').map((l) => [l.id, l.name] as Opt)]
   switch (type) {
     case 'bank':
-      return [name(lang === 'sk' ? 'napr. Bežný účet Tatra banka' : 'e.g. Current account'), { key: 'institution', label: f.institution + opt(false), kind: 'text', half: true }, { key: 'accountType', label: f.accountType, kind: 'select', opts: u.opts.accountType, half: true }, value(f.balance)]
+      return [name(lang === 'sk' ? 'napríklad Bežný účet Tatra banka' : 'e.g. Current account'), { key: 'institution', label: f.institution + opt(false), kind: 'text', half: true }, { key: 'accountType', label: f.accountType, kind: 'select', opts: u.opts.accountType, half: true }, value(f.balance)]
     case 'real_estate':
-      return [name(lang === 'sk' ? 'napr. Byt v Bratislave' : 'e.g. Flat in Bratislava'), { key: 'propertyType', label: f.propertyType, kind: 'select', opts: u.opts.propertyType, half: true }, { key: 'ownershipPct', label: f.ownership, kind: 'num', hint: f.ownershipHint, def: '100', half: true }, { key: 'primary', label: f.primary, kind: 'toggle', hint: f.primaryHint }, cost, bought, { key: 'city', label: f.city + opt(false), kind: 'text' }, value(), ...(mortgages.length > 1 ? [{ key: 'mortgageId', label: f.mortgage, kind: 'select' as Kind, opts: mortgages }] : [])]
+      return [name(lang === 'sk' ? 'napríklad Byt v Bratislave' : 'e.g. Flat in Bratislava'), { key: 'propertyType', label: f.propertyType, kind: 'select', opts: u.opts.propertyType, half: true }, { key: 'ownershipPct', label: f.ownership, kind: 'num', hint: f.ownershipHint, def: '100', half: true }, { key: 'primary', label: f.primary, kind: 'toggle', hint: f.primaryHint }, cost, bought, { key: 'city', label: f.city + opt(false), kind: 'text' }, value(), ...(mortgages.length > 1 ? [{ key: 'mortgageId', label: f.mortgage, kind: 'select' as Kind, opts: mortgages }] : [])]
     case 'vehicle':
-      return [name(lang === 'sk' ? 'napr. Škoda Octavia' : 'e.g. Family car'), { key: 'vehicleType', label: f.vehicleType, kind: 'select', opts: u.opts.vehicleType, half: true }, { key: 'year', label: f.year + opt(false), kind: 'num', half: true }, cost, bought, value()]
+      return [name(lang === 'sk' ? 'napríklad Škoda Octavia' : 'e.g. Family car'), { key: 'vehicleType', label: f.vehicleType, kind: 'select', opts: u.opts.vehicleType, half: true }, { key: 'year', label: f.year + opt(false), kind: 'num', half: true }, cost, bought, value()]
     case 'bitcoin':
-      return [name(lang === 'sk' ? 'napr. Trezor, Coldcard, Kraken' : 'e.g. Trezor, Coldcard, Kraken'), { key: 'custody', label: f.custody, kind: 'select', opts: u.opts.custody }, { key: 'btc', label: f.btc, kind: 'num', req: true, ph: '0.0000' }, cost, bought]
+      return [name(lang === 'sk' ? 'napríklad Trezor, Coldcard, Kraken' : 'e.g. Trezor, Coldcard, Kraken'), { key: 'custody', label: f.custody, kind: 'select', opts: u.opts.custody }, { key: 'btc', label: f.btc, kind: 'num', req: true, ph: '0.0000' }, cost, bought]
     case 'public':
-      return [name(lang === 'sk' ? 'napr. ETF u brokera' : 'e.g. ETF at my broker'), { key: 'symbol', label: f.symbol + opt(false), kind: 'text', ph: 'VWCE, IE00BK5BQT80', half: true }, { key: 'quantity', label: f.quantity + opt(false), kind: 'num', half: true }, cost, bought, value(f.valueNow)]
+      return [name(lang === 'sk' ? 'napríklad ETF u brokera' : 'e.g. ETF at my broker'), { key: 'symbol', label: f.symbol + opt(false), kind: 'text', ph: 'VWCE, IE00BK5BQT80', half: true }, { key: 'quantity', label: f.quantity + opt(false), kind: 'num', half: true }, cost, bought, value(f.valueNow)]
     case 'private':
-      return [name(lang === 'sk' ? 'napr. Podiel v startupe' : 'e.g. Stake in a start-up'), { key: 'privType', label: f.privType, kind: 'select', opts: u.opts.privType, half: true }, { key: 'ownershipPct', label: f.ownership + opt(false), kind: 'num', hint: f.ownershipHint, half: true }, { key: 'costEur', label: f.invested + opt(false), kind: 'num', half: true }, bought, value(f.valueNow)]
+      return [name(lang === 'sk' ? 'napríklad Podiel v startupe' : 'e.g. Stake in a start-up'), { key: 'privType', label: f.privType, kind: 'select', opts: u.opts.privType, half: true }, { key: 'ownershipPct', label: f.ownership + opt(false), kind: 'num', hint: f.ownershipHint, half: true }, { key: 'costEur', label: f.invested + opt(false), kind: 'num', half: true }, bought, value(f.valueNow)]
     case 'metals':
-      return [name(lang === 'sk' ? 'napr. Zlaté mince' : 'e.g. Gold coins'), { key: 'metal', label: f.metal, kind: 'select', opts: u.opts.metal, half: true }, { key: 'form', label: f.form, kind: 'select', opts: u.opts.form, half: true }, { key: 'weight', label: f.weight + opt(false), kind: 'num', half: true }, { ...cost, half: true }, value()]
+      return [name(lang === 'sk' ? 'napríklad Zlaté mince' : 'e.g. Gold coins'), { key: 'metal', label: f.metal, kind: 'select', opts: u.opts.metal, half: true }, { key: 'form', label: f.form, kind: 'select', opts: u.opts.form, half: true }, { key: 'weight', label: f.weight + opt(false), kind: 'num', half: true }, { ...cost, half: true }, value()]
     case 'collectibles':
-      return [name(lang === 'sk' ? 'napr. Hodinky' : 'e.g. Watch'), { key: 'collType', label: f.collType, kind: 'select', opts: u.opts.collType }, cost, bought, value()]
+      return [name(lang === 'sk' ? 'napríklad Hodinky' : 'e.g. Watch'), { key: 'collType', label: f.collType, kind: 'select', opts: u.opts.collType }, cost, bought, value()]
     case 'business':
-      return [name(lang === 'sk' ? 'napr. Moja s.r.o.' : 'e.g. My company Ltd'), { key: 'ownershipPct', label: f.ownership, kind: 'num', req: true, def: '100', hint: f.ownershipHint }, value(f.companyValue)]
+      return [name(lang === 'sk' ? 'napríklad Moja s.r.o.' : 'e.g. My company Ltd'), { key: 'ownershipPct', label: f.ownership, kind: 'num', req: true, def: '100', hint: f.ownershipHint }, value(f.companyValue)]
     case 'other':
-      return [name(lang === 'sk' ? 'napr. 3. pilier' : 'e.g. Pension fund'), { key: 'otherType', label: f.otherType, kind: 'select', opts: u.opts.otherType }, value(f.valueNow), { key: 'note', label: f.note + opt(false), kind: 'text' }]
+      return [name(lang === 'sk' ? 'napríklad 3. pilier' : 'e.g. Pension fund'), { key: 'otherType', label: f.otherType, kind: 'select', opts: u.opts.otherType }, value(f.valueNow), { key: 'note', label: f.note + opt(false), kind: 'text' }]
   }
 }
 
@@ -121,11 +121,11 @@ function debtFields(type: DebtType, lang: Lang, profile: Profile): Field[] {
   const props: Opt[] = [['', f.none], ...profile.manualAssets.filter((a) => manualType(a) === 'real_estate').map((a) => [a.id, a.name] as Opt)]
   switch (type) {
     case 'credit_card':
-      return [name(lang === 'sk' ? 'napr. Kreditná karta VÚB' : 'e.g. Visa card'), { key: 'issuer', label: f.issuer + o, kind: 'text', half: true }, { key: 'limit', label: f.limit + o, kind: 'num', half: true }, balance, { key: 'ratePct', label: f.rate + o, kind: 'num' }]
+      return [name(lang === 'sk' ? 'napríklad Kreditná karta VÚB' : 'e.g. Visa card'), { key: 'issuer', label: f.issuer + o, kind: 'text', half: true }, { key: 'limit', label: f.limit + o, kind: 'num', half: true }, balance, { key: 'ratePct', label: f.rate + o, kind: 'num' }]
     case 'mortgage_loan':
-      return [name(lang === 'sk' ? 'napr. Hypotéka na byt' : 'e.g. Mortgage'), { key: 'loanKind', label: f.loanKind, kind: 'select', opts: u.opts.loanKind }, balance, { key: 'ratePct', label: f.rate + o, kind: 'num', half: true }, { key: 'monthlyEur', label: f.monthly + o, kind: 'num', half: true }, { key: 'endDate', label: f.endDate + o, kind: 'date', half: true }, ...(props.length > 1 ? [{ key: 'propertyId', label: f.property, kind: 'select' as Kind, opts: props, half: true }] : [])]
+      return [name(lang === 'sk' ? 'napríklad Hypotéka na byt' : 'e.g. Mortgage'), { key: 'loanKind', label: f.loanKind, kind: 'select', opts: u.opts.loanKind }, balance, { key: 'ratePct', label: f.rate + o, kind: 'num', half: true }, { key: 'monthlyEur', label: f.monthly + o, kind: 'num', half: true }, { key: 'endDate', label: f.endDate + o, kind: 'date', half: true }, ...(props.length > 1 ? [{ key: 'propertyId', label: f.property, kind: 'select' as Kind, opts: props, half: true }] : [])]
     case 'other':
-      return [name(lang === 'sk' ? 'napr. Doplatok dane' : 'e.g. Tax to pay'), { key: 'otherDebt', label: f.otherDebt, kind: 'select', opts: u.opts.otherDebt }, balance, { key: 'due', label: f.due + o, kind: 'date' }]
+      return [name(lang === 'sk' ? 'napríklad Doplatok dane' : 'e.g. Tax to pay'), { key: 'otherDebt', label: f.otherDebt, kind: 'select', opts: u.opts.otherDebt }, balance, { key: 'due', label: f.due + o, kind: 'date' }]
   }
 }
 
@@ -176,7 +176,7 @@ function buildDebt(type: DebtType, v: Record<string, string>, fields: Field[], i
 
 /* ------------------------------------------------------------- dialog */
 
-export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo, scope }: { lang: Lang; profile: Profile; setProfile: (fn: (p: Profile) => Profile) => void; target: AddTarget; onClose: (note?: string) => void; go: (p: Page) => void; demo: boolean; scope: Scope }) {
+export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo, scope }: { lang: Lang; profile: Profile; setProfile: (fn: (p: Profile) => Profile) => void; target: AddTarget; onClose: (note?: string) => void; go: (p: Page, section?: string) => void; demo: boolean; scope: Scope }) {
   const u = ux(lang)
   const editAsset = target.editId ? profile.manualAssets.find((a) => a.id === target.editId) : undefined
   const editDebt = target.editId ? profile.liabilities.find((l) => l.id === target.editId) : undefined
@@ -263,10 +263,10 @@ export function AddDialog({ lang, profile, setProfile, target, onClose, go, demo
             <ul className="safe">
               {u.acct.safe.map((x, i) => <li key={x}><Icon d={SAFE[i]} />{x}</li>)}
             </ul>
-            <button type="button" className="link" onClick={() => { onClose(); go('data') }}>{u.acct.more}</button>
+            <button type="button" className="link" onClick={() => { onClose(); go('data', 'leaves') }}>{u.acct.more}</button>
             <div className="src-grid">
               {u.acct.sources.map(([k, h, p]) => (
-                <button key={k} type="button" className="src-card" onClick={() => { onClose(); go('data') }}>
+                <button key={k} type="button" className="src-card" onClick={() => { onClose(); go('data', k === 'bank' ? 'bank-connect' : 'import') }}>
                   <span className={`src-logo s-${k}`} aria-hidden="true">{k === 'bank' ? <Icon d={I.bank} /> : k === 'csv' ? <Icon d="M12 16V4M7 9l5-5 5 5M4 20h16" /> : h.replace(/[^A-Z0-9]/g, '').slice(0, 2) || h.slice(0, 2)}</span>
                   <b>{h}</b>
                   <small>{p}</small>

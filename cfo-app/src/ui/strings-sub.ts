@@ -7,7 +7,7 @@ const SK = {
   bankTest: 'Pripojenie banky je zatiaľ v skúšobnom režime s testovacími bankami. Skutočné banky pribudnú po aktivácii u poskytovateľa Enable Banking.',
   month: '9 € mesačne',
   year: '90 € ročne',
-  vat: 'Ceny sú vrátane DPH. Platba kartou cez Stripe. Predplatné sa obnovuje automaticky, kým ho nezrušíte.',
+  vat: 'Ceny sú vrátane dane z pridanej hodnoty. Platba kartou cez Stripe. Predplatné sa obnovuje automaticky, kým ho nezrušíte.',
   terms: 'Obchodné podmienky',
   withdraw: 'Odstúpenie od zmluvy do 14 dní',
   termsUrl: 'https://virtuse.com/sk/terms-and-conditions.html#cfo-subscription',

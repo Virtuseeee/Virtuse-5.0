@@ -52,7 +52,7 @@ const SK = {
     editTitle: 'Upraviť cieľ',
     lead: 'Nastavte si finančný cieľ a sledujte, ako sa k nemu blížite.',
     name: 'Cieľ',
-    namePh: 'napr. Rezerva, Čistý majetok',
+    namePh: 'napríklad Rezerva, Čistý majetok',
     note: 'Popis',
     notePh: 'Podrobnosti o cieli',
     type: 'Čo sledovať',
@@ -132,7 +132,7 @@ const SK = {
     how1: 'Analýza je hlbší rozbor jednej témy: scenár, porovnanie alebo otázka o daniach a poplatkoch, s uvedenými zdrojmi.',
     howQ: 'Čo sa stane, ak…?',
     how2: 'Napíšte tému alebo vyberte návrh. Aplikácia si zatiaľ témy len zapisuje do zoznamu Správy; hotové správy s citovanými zdrojmi pribudnú neskôr. Analýzy ukazujú fakty a výpočty, nehovoria, čo kúpiť, predať alebo držať.',
-    more: ['Čo sa stane s mojím čistým majetkom, ak akcie klesnú o 20 %?', 'Porovnaj moje výdavky tento rok a minulý rok.'],
+    more: ['Čo sa stane s mojím čistým majetkom, ak akcie klesnú o 20 %?', 'Porovnajte moje výdavky tento rok a minulý rok.'],
   },
   pf: {
     mine: 'Moje portfólio',
@@ -150,10 +150,10 @@ const SK = {
     personTypes: { self: 'Ja', partner: 'Manžel/ka alebo partner/ka', child: 'Dieťa', parent: 'Rodič', other: 'Iná osoba' } as Record<string, string>,
     entityTypes: { sro: 's.r.o.', trade: 'Živnosť (SZČO)', as: 'a.s.', trust: 'Nadácia alebo zverenecký fond', other: 'Iná entita' } as Record<string, string>,
     name: 'Názov',
-    namePhPerson: 'napr. Jana Nováková',
-    namePhEntity: 'napr. Moja firma s.r.o.',
+    namePhPerson: 'napríklad Jana Nováková',
+    namePhEntity: 'napríklad Moja firma s.r.o.',
     notes: 'Poznámka',
-    notesPh: 'napr. Účty, ktoré mala Jana pred svadbou',
+    notesPh: 'napríklad Účty, ktoré mala Jana pred svadbou',
     createBtn: 'Vytvoriť portfólio',
     remove: 'Odstrániť portfólio',
     removeNote: (n: number) => (n ? `Položky v ňom (${n}) sa presunú do hlavného portfólia.` : 'Portfólio je prázdne.'),
@@ -461,7 +461,7 @@ const SK = {
   runwayBurn: 'Mesačné výdavky',
   runwayCash: 'Hotovosť',
   runwayNone: 'Pripojte banku alebo nahrajte výpis; výdavky sa počítajú z posledných mesiacov.',
-  runwayNote: (n: number) => `Priemer výdavkov za posledné ${n} mes. (bez investícií a vlastných prevodov).`,
+  runwayNote: (n: number) => `Priemer výdavkov za posledné ${n} ${n === 1 ? 'mesiac' : n <= 4 ? 'mesiace' : 'mesiacov'} (bez investícií a vlastných prevodov).`,
   outgoing: 'Výdavky',
   incoming: 'Príjmy',
   spendNone: 'Zatiaľ bez údajov o výdavkoch.',
@@ -490,7 +490,7 @@ const SK = {
   // Analyses / Brief panel
   briefTitle: 'Virtuse Brief.',
   briefSpan: 'Len o Bitcoine, každý pondelok.',
-  briefLatest: (d: string, m: number) => `Najnovší Brief · ${d} · ${m} min`,
+  briefLatest: (d: string, m: number) => `Najnovší Brief · ${d} · ${m} ${m === 1 ? 'minúta' : m <= 4 ? 'minúty' : 'minút'}`,
   briefRead: 'Čítať vydanie →',
   briefGet: 'Odoberajte Brief.',
   briefFree: 'Zadarmo.',
@@ -524,10 +524,10 @@ const SK = {
   feedbackSubject: 'Sophie CFO: spätná väzba',
   roadmapTitle: 'Plán vývoja Sophie CFO',
   roadmapItems: [
-    ['Hotové', 'Prehľad majetku, importy z búrz a brokerov, ručné zadanie, Radar, ciele, dane SK, šifrovaný trezor'],
+    ['Hotové', 'Prehľad majetku, importy z búrz a brokerov, ručné zadanie, Radar, ciele, slovenské dane, šifrovaný trezor'],
+    ['Pilot (staging)', 'Predplatné Pro: 9 € mesačne alebo 90 € za rok'],
     ['Pilot (staging)', 'Pripojenie banky cez PSD2 (testovacie banky), odpovede Sophie zo zaokrúhlených súčtov'],
     ['Ďalej', 'Analýzy s citovanými zdrojmi, ďalší brokeri, skutočné bankové účty po právnej kontrole'],
-    ['Neskôr', 'Platené plány: €9 mesačne alebo €90 ročne'],
   ] as Opt[],
 }
 
@@ -1045,9 +1045,9 @@ const EN: typeof SK = {
   roadmapTitle: 'Sophie CFO roadmap',
   roadmapItems: [
     ['Done', 'Wealth overview, exchange and broker imports, manual entry, Radar, goals, Slovak tax, encrypted vault'],
+    ['Pilot (staging)', 'Pro subscription: €9 a month or €90 a year'],
     ['Pilot (staging)', 'Bank connection via PSD2 (test banks), Sophie’s answers from rounded totals'],
     ['Next', 'Analyses with cited sources, more brokers, real bank accounts after the legal review'],
-    ['Later', 'Paid plans: €9 a month or €90 a year'],
   ],
 }
 

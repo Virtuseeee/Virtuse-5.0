@@ -104,7 +104,7 @@ const SK = {
     ['Virtuse Brief: týždenný prehľad', 'https://virtuse.com/sk/news.html'],
   ] as [string, string][],
   newTopic: 'Nová téma na analýzu',
-  newTopicPh: 'Napr. ako sa zdaňujú dividendy z írskych ETF na Slovensku',
+  newTopicPh: 'Napríklad: ako sa zdaňujú dividendy z írskych ETF na Slovensku',
   newTopicNote: 'Analýza s citovanými zdrojmi (2–5 minút) pribudne neskôr. Témy, ktoré sem zapíšete, si zatiaľ ukladáme len v tomto okne.',
   addTopic: 'Zapísať tému',
   queued: 'Čaká',
@@ -140,7 +140,7 @@ const SK = {
   // Data
   modeChat: 'Chat',
   modeRadar: 'Radar',
-  radarPh: 'Napr. daj vedieť, keď sa BTC pohne o viac ako 5 %',
+  radarPh: 'Napríklad: Dajte vedieť, keď sa BTC pohne o viac ako 5 %',
   ruleAdded: (t: string) => `Pravidlo pridané do Radaru: „${t}“. Radar ho kontroluje pri každom otvorení aplikácie.`,
   ruleNotUnderstood: 'Tomuto pravidlu nerozumiem. Skúste: pohyb o X %, podiel nad X %, čistý majetok pod X €, hotovosť pod X €, poplatky nad X % alebo výdavok nad X €.',
   disclaimer: 'Sophie CFO ukazuje fakty o vašich údajoch. Nie je to investičné, daňové ani právne poradenstvo.',
@@ -166,19 +166,19 @@ const SK = {
   ruleQuiet: 'zatiaľ nie',
   autoFeed: 'Automatické postrehy',
   ruleTemplates: [
-    ['Denný pohyb', 'Daj vedieť, keď sa ktorákoľvek pozícia pohne o viac ako 2 % za deň'],
-    ['Bitcoin', 'Daj vedieť, keď sa BTC pohne o viac ako 5 % za deň'],
-    ['Rozloženie', 'Daj vedieť, keď BTC tvorí viac ako 30 % majetku'],
-    ['Majetok', 'Daj vedieť, keď čistý majetok klesne pod 150 000 €'],
-    ['Hotovosť', 'Daj vedieť, keď hotovosť klesne pod 10 000 €'],
-    ['Poplatky', 'Daj vedieť, keď poplatky za Bitcoin prekročia 1 %'],
-    ['Výdavky', 'Daj vedieť pri výdavku nad 500 €'],
+    ['Denný pohyb', 'Dajte vedieť, keď sa ktorákoľvek pozícia pohne o viac ako 2 % za deň'],
+    ['Bitcoin', 'Dajte vedieť, keď sa BTC pohne o viac ako 5 % za deň'],
+    ['Rozloženie', 'Dajte vedieť, keď BTC tvorí viac ako 30 % majetku'],
+    ['Majetok', 'Dajte vedieť, keď čistý majetok klesne pod 150 000 €'],
+    ['Hotovosť', 'Dajte vedieť, keď hotovosť klesne pod 10 000 €'],
+    ['Poplatky', 'Dajte vedieť, keď poplatky za Bitcoin prekročia 1 %'],
+    ['Výdavky', 'Dajte vedieť pri výdavku nad 500 €'],
   ] as [string, string][],
   remove: 'Odstrániť',
   tabsPortfolio: ['Prehľad', 'Účty', 'Majetok', 'Záväzky'],
   addAssetType: 'Pridať majetok',
   assetTypes: [
-    ['Burzy a brokeri', 'Kraken, XTB, IBKR, Trading 212 (export CSV)'],
+    ['Burzy a brokeri', 'Kraken, XTB, Interactive Brokers, Trading 212 (export CSV)'],
     ['Nehnuteľnosti', 'Byt, dom, pozemok'],
     ['Hotovosť a úspory', 'Bežný a sporiaci účet, termínovaný vklad'],
     ['Dôchodok', '2. a 3. pilier'],
@@ -208,7 +208,7 @@ const SK = {
   taxYear: 'Rok',
   taxNoSales: 'V načítaných údajoch nie je žiadny predaj Bitcoinu. Presun do vlastnej peňaženky nie je predaj.',
   taxProceeds: 'Príjem z predajov',
-  taxCost: 'Náklady (FIFO)',
+  taxCost: 'Náklady (metóda najstarších nákupov)',
   taxNet: 'Zisk / strata',
   taxBase: 'Základ dane (§ 8)',
   taxBaseSub: 'strata za rok sa počíta ako 0',
@@ -225,7 +225,7 @@ const SK = {
   taxUncovered: (b: string) => `${b} predaného BTC nemá v načítaných nákupoch pôvod. Počítame ho s nákladom 0 €. Načítajte staršie exporty.`,
   taxAssumptions: 'Predpoklady na overenie s daňovým poradcom',
   taxAssumptionList: [
-    'Náklady podľa metódy FIFO: predávajú sa najstaršie nakúpené mince.',
+    'Náklady podľa metódy najstarších nákupov: predávajú sa najstaršie nakúpené mince.',
     'Poplatok pri nákupe je súčasť nákladu, poplatok pri predaji znižuje príjem.',
     'Zahŕňa len predaje Bitcoinu za EUR z načítaných búrz. Výmena kryptoaktíva za iné kryptoaktívum je tiež predaj, ale tieto údaje ju neobsahujú.',
     'Akcie a ETF: pravidlá pre cenné papiere zatiaľ nemáme overené, preto ich prehľad nezahŕňa.',
@@ -522,7 +522,7 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'cash_share':
       return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'own_wallet':
-      return { title: sk ? `Bitcoin ste ${v.n}× vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
+      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':
       return { title: sk ? `Predplatné za ${v.month}: ${eur(v.eur, 2)}.` : `Subscriptions in ${v.month}: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet platieb, ktoré aplikácia zaradila ako predplatné, z bankového výpisu.' : 'Payments the app sorted as subscriptions, from your bank statement.' }
     case 'spent_more':

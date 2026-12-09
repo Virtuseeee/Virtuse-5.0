@@ -25,7 +25,11 @@ import { ManageDialog, PortfolioDialog, PortfolioSelect, pfName } from './portfo
 import { AddDialog, type AddTarget } from './add-asset'
 import { RoadmapDialog, SupportDialog } from './support'
 import { ux } from './strings-ux'
-import { BOOK, startPrice, type Mode, type PriceSrc } from './parts'
+import { BOOK, setBook, setLiveAt, startPrice, type Mode, type PriceSrc } from './parts'
+import { withBtcChange } from '../core/prices'
+import { loadSealed, open as openSealed } from '../core/vault'
+import { start } from './strings-start'
+import { StartCard } from './start'
 import { app, type Page } from './strings-app'
 
 const ALL_PAGES: Page[] = ['dashboard', 'ask', 'research', 'radar', 'portfolio', 'vault', 'transactions', 'goals', 'tax', 'data']
@@ -56,18 +60,59 @@ function readPrefs(): typeof DEFAULT_RADAR {
   }
 }
 
-const pageFromHash = (): Page => {
-  const h = location.hash.replace('#', '') as Page
-  return pages().includes(h) ? h : 'dashboard'
+/** '#data/bank-connect': the part before the slash is the page, the part after it a section on that page. */
+const fromHash = (): { page: Page; section: string } => {
+  const [p, sec = ''] = location.hash.replace('#', '').split('/')
+  return pages().includes(p as Page) ? { page: p as Page, section: sec.replace(/[^a-z-]/g, '') } : { page: 'dashboard', section: '' }
+}
+const pageFromHash = (): Page => fromHash().page
+
+// Language: ?lang= in the address (sk or en; any other code means English), then the saved choice, then Slovak.
+const LANG_KEY = 'vcfo-lang'
+function startLang(): Lang {
+  const q = new URLSearchParams(location.search).get('lang')
+  if (q) return q.toLowerCase() === 'sk' ? 'sk' : 'en'
+  try {
+    const v = localStorage.getItem(LANG_KEY)
+    if (v === 'sk' || v === 'en') return v
+  } catch { /* storage blocked */ }
+  return 'sk'
+}
+
+// First step: the visitor picks the demo or own data once; the choice is kept on this device.
+const START_KEY = 'vcfo-start'
+function readStart(): Mode | null {
+  try {
+    const v = localStorage.getItem(START_KEY)
+    return v === 'demo' || v === 'own' ? v : null
+  } catch {
+    return null
+  }
+}
+/** Sections a demo visitor cannot use: going there switches to own data. */
+const OWN_SECTIONS = ['bank-connect', 'import']
+
+/** The Virtuse mark from the site, linking back to the Sophie CFO page in the chosen language. */
+function Brand({ lang, id }: { lang: Lang; id: string }) {
+  const s = start(lang)
+  return (
+    <a className="brand" href={s.backUrl} aria-label={s.back}>
+      <svg className="vmark" viewBox="0 0 760 483" aria-hidden="true"><defs><linearGradient id={`vA${id}`} x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stopColor="#A5E0FB" /><stop offset="1" stopColor="#5FAEDE" /></linearGradient><linearGradient id={`vB${id}`} x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#4D94EC" /><stop offset="1" stopColor="#2B62C0" /></linearGradient></defs><path fill={`url(#vA${id})`} d="M30 0h220l250 483H280Z" /><path fill={`url(#vB${id})`} d="M510 0h245L645 205H400Z" /></svg>
+      <span className="logo">Sophie</span> <span className="muted">CFO</span>
+    </a>
+  )
 }
 
 export function App() {
-  // The landing pages open the app with ?lang=en or ?lang=sk; without it the app starts in Slovak as before.
-  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'sk'))
+  const [lang, setLang] = useState<Lang>(startLang)
   const a = app(lang)
   const [page, setPageState] = useState<Page>(pageFromHash)
+  const [section, setSection] = useState(() => fromHash().section)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mode, setMode] = useState<Mode>('demo')
+  const [started, setStarted] = useState<Mode | null>(readStart)
+  const [mode, setMode] = useState<Mode>(() => readStart() ?? 'demo')
+  // A saved, encrypted profile on this device is offered once per visit (the passphrase is never stored).
+  const [sealedOffer, setSealedOffer] = useState(() => loadSealed() !== null)
   const [own, setOwn] = useState<Profile>(() => emptyProfile())
   const [price, setPriceState] = useState(startPrice)
   // Where the Bitcoin price every page uses comes from: the last close in the price file, the live price, or typed by hand.
@@ -77,17 +122,25 @@ export function App() {
   useEffect(() => {
     let live = true
     const KEY = 'vcfo-btceur'
-    const use = (n: number) => { if (live) { setPriceState(Math.round(n)); setPriceSrc('live'); setPricePending(false) } }
+    // One source for Bitcoin: the live price and its 24-hour change come from the same CoinGecko call,
+    // and the change replaces the last close in the price book, so every card shows the same value.
+    const use = (n: number, t: number, chg?: number) => {
+      if (!live) return
+      setLiveAt(t)
+      if (typeof chg === 'number' && Number.isFinite(chg)) setBook(withBtcChange(BOOK, chg))
+      setPriceState(Math.round(n)); setPriceSrc('live'); setPricePending(false)
+    }
     try {
-      const sv = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as { t: number; p: number } | null
-      if (sv && Date.now() - sv.t < 300_000 && sv.p > 0) { use(sv.p); return }
+      const sv = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as { t: number; p: number; c?: number } | null
+      if (sv && Date.now() - sv.t < 300_000 && sv.p > 0) { use(sv.p, sv.t, sv.c); return }
     } catch { /* storage blocked */ }
-    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur', { signal: AbortSignal.timeout(8000) })
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true', { signal: AbortSignal.timeout(8000) })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j: { bitcoin?: { eur?: number } } | null) => {
+      .then((j: { bitcoin?: { eur?: number; eur_24h_change?: number } } | null) => {
         if (!j?.bitcoin?.eur) return
-        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), p: j.bitcoin.eur })) } catch { /* ignore */ }
-        use(j.bitcoin.eur)
+        const t = Date.now()
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t, p: j.bitcoin.eur, c: j.bitcoin.eur_24h_change })) } catch { /* ignore */ }
+        use(j.bitcoin.eur, t, j.bitcoin.eur_24h_change)
       })
       .catch(() => { /* the last close from the price file stays */ })
       .finally(() => { if (live) setPricePending(false) })
@@ -130,19 +183,33 @@ export function App() {
   const watchCount = radar.filter((r) => r.level === 'watch').length
 
   useEffect(() => {
-    const on = () => setPageState(pageFromHash())
+    const on = () => { const h = fromHash(); setPageState(h.page); setSection(h.section) }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
   useEffect(() => {
     document.documentElement.lang = lang
+    try { localStorage.setItem(LANG_KEY, lang) } catch { /* storage blocked */ }
   }, [lang])
+  // A section in the address (#data/bank-connect): scroll to it and move the focus there once it is on the page.
+  useEffect(() => {
+    if (!section) return
+    if (mode === 'demo' && OWN_SECTIONS.includes(section)) return
+    const id = requestAnimationFrame(() => {
+      const el = document.getElementById(section)
+      if (!el) return
+      el.scrollIntoView({ block: 'start' })
+      el.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(id)
+  }, [page, section, mode])
   // Back from Stripe Checkout: ?sub=<session id> or ?sub=cancel
   useEffect(() => {
     const ret = readSubReturn(location.search)
     if (!ret) return
-    history.replaceState(null, '', location.pathname + '#data')
+    history.replaceState(null, '', location.pathname + '#data/subscription')
     setPageState('data')
+    setSection('subscription')
     if (ret === 'cancel') return setSubNote((t) => t.cancelled)
     const base = subEndpoint(location.hostname)
     if (!base) return
@@ -157,9 +224,10 @@ export function App() {
   useEffect(() => {
     const ret = readReturn(location.search)
     if (!ret) return
-    history.replaceState(null, '', location.pathname + '#data')
+    history.replaceState(null, '', location.pathname + '#data/bank-connect')
     setMode('own')
     setPageState('data')
+    setSection('bank-connect')
     const base = bankEndpoint(location.hostname)
     const pending = ret.state ? takePending(ret.state) : null
     if (ret.error) return setBankNote((t) => (ret.error === 'access_denied' ? t.bankCancelled : t.bankFail))
@@ -212,11 +280,13 @@ export function App() {
     return () => document.removeEventListener('pointermove', move)
   }, [])
 
-  const go = (p: Page) => {
-    location.hash = p
+  const go = (p: Page, sec = '') => {
+    location.hash = sec ? `${p}/${sec}` : p
     setPageState(p)
+    setSection(sec)
     setMenuOpen(false)
-    window.scrollTo(0, 0)
+    if (sec && OWN_SECTIONS.includes(sec) && mode === 'demo') { switchMode('own'); setToast(start(lang).switchedOwn) }
+    if (!sec) window.scrollTo(0, 0)
   }
   const setPrefs = (p: typeof DEFAULT_RADAR) => {
     setPrefsState(p)
@@ -226,8 +296,23 @@ export function App() {
       /* storage blocked */
     }
   }
-  const switchMode = (m: Mode) => {
+  function switchMode(m: Mode) {
     setMode(m)
+    setStarted(m)
+    try { localStorage.setItem(START_KEY, m) } catch { /* storage blocked */ }
+  }
+  const openSaved = async (pass: string): Promise<boolean> => {
+    const sv = loadSealed()
+    if (!sv) { setSealedOffer(false); return false }
+    try {
+      const p = await openSealed(sv, pass)
+      setOwn(() => (linkedRef.current.length ? { ...p, banks: mergeBanks(p.banks, linkedRef.current) } : p))
+      setSealedOffer(false)
+      switchMode('own')
+      return true
+    } catch {
+      return false
+    }
   }
 
   const ctx = { lang, profile, price, priceSrc, pricePending, o, radar, go, mode, setProfile }
@@ -261,13 +346,13 @@ export function App() {
 
   return (
     <div className={`shell ${menuOpen ? 'menu-open' : ''}`}>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>{start(lang).skip}</a>
       <aside className="side">
         <div className="side-top">
-          <div className="brand">
-            <span className="logo">Sophie</span> <span className="muted">CFO</span>
-          </div>
+          <Brand lang={lang} id="s" />
           <button className="icon close-menu" onClick={() => setMenuOpen(false)} aria-label={a.close}>×</button>
         </div>
+        <a className="back-site" href={start(lang).backUrl}>← {start(lang).back}</a>
         <div className="side-pf">
           <PortfolioSelect lang={lang} profile={full} value={scope} onChange={setScope} onNew={() => { setMenuOpen(false); setPfDialog({}) }} all />
         </div>
@@ -306,12 +391,21 @@ export function App() {
         </div>
       </aside>
       <div className="scrim" onClick={() => setMenuOpen(false)} />
-      <main className={`main acc-${PAGE_ACC[page]}`}>
+      <main id="main" tabIndex={-1} className={`main acc-${PAGE_ACC[page]}`}>
         <header className="mobile-top">
-          <button className="icon" onClick={() => setMenuOpen(true)} aria-label={a.menu}>☰</button>
-          <span className="brand"><span className="logo">Sophie</span> <span className="muted">CFO</span></span>
+          <button className="icon menu-btn" onClick={() => setMenuOpen(true)} aria-label={a.menu}>☰</button>
+          <Brand lang={lang} id="m" />
           <span className="tag">{mode === 'demo' ? a.demoChip : a.ownChip}</span>
         </header>
+        <StartCard
+          lang={lang}
+          started={started}
+          mode={mode}
+          sealed={sealedOffer && mode === 'own' && own.manualAssets.length + own.liabilities.length + own.brokers.length + own.txs.length + (own.banks ?? []).length === 0}
+          onPick={(m) => { switchMode(m); if (m === 'own') setToast(start(lang).switchedOwn) }}
+          onOpenSaved={openSaved}
+          onDismissSaved={() => setSealedOffer(false)}
+        />
         {scope !== 'all' && (
           <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
         )}

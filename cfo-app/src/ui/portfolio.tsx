@@ -96,7 +96,7 @@ function useOpts(setOpts: (o: Opt[]) => void, opts: Opt[]) {
 }
 
 function Empty({ title, lead, cta, onClick }: { title: string; lead: string; cta: string; onClick: () => void }) {
-  return <section className="card empty-state"><h2>{title}</h2><p className="muted">{lead}</p><button onClick={onClick}>+ {cta}</button></section>
+  return <section className="card empty-state"><h2>{title}</h2><p className="muted">{lead}</p><button className="btn-metal" onClick={onClick}>+ {cta}</button></section>
 }
 
 function NoMatch({ lang, clear }: { lang: Lang; clear: () => void }) {
@@ -191,7 +191,7 @@ function AccountsTab({ lang, profile, price, openAdd, go, full, setProfile, q, k
           {manual.map((m) => <ManualRow key={m.id} m={m} lang={lang} price={price} onClick={() => openAdd({ side: 'asset', editId: m.id })} />)}
         </AccGroup>
       )}
-      <p className="muted small"><button className="link" onClick={() => go('data')}>{ux(lang).bankImport[0]} →</button></p>
+      <p className="muted small"><button className="link" onClick={() => go('data', 'import')}>{ux(lang).bankImport[0]} →</button></p>
     </>
   )
 }
@@ -235,7 +235,7 @@ function AssetsTab({ lang, profile, price, o, openAdd, q, kind, clear, setOpts }
   const shown = rows.length + btcTyped.length + ASSET_CATEGORIES.reduce((n, c) => n + byCat(c).length, 0)
   return (
     <>
-      <div className="row between"><span className="muted small">{a.allAssets}: <b>{F.eur(o.assetsEur, lang)}</b></span><button onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button></div>
+      <div className="row between"><span className="muted small">{a.allAssets}: <b>{F.eur(o.assetsEur, lang)}</b></span><button className="btn-metal" onClick={() => openAdd({ side: 'asset' })}>+ {u.addAsset}</button></div>
       {shown === 0 && <NoMatch lang={lang} clear={clear} />}
       {(rows.length > 0 || btcTyped.length > 0) && (
         <section className="card table-card acc-green">

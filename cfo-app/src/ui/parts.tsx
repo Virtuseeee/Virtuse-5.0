@@ -15,6 +15,8 @@ import { SAMPLES } from '../data/samples'
 import { strings } from './strings'
 import { app } from './strings-app'
 import { subText } from './strings-sub'
+import { start } from './strings-start'
+import { mustPay } from '../core/subscription'
 import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, toBankAccount, type BankInfo } from '../core/bank-link'
 
 export type Mode = 'demo' | 'own'
@@ -35,6 +37,33 @@ export function setBook(b: PriceBook): void {
   BOOK = b
 }
 export type PriceSrc = 'live' | 'close' | 'manual'
+
+/** When the live Bitcoin price was read (ms), for the source lines. */
+export let LIVE_AT: number | null = null
+export function setLiveAt(t: number): void {
+  LIVE_AT = t
+}
+const hhmm = (t: number, lang: Lang) => new Intl.DateTimeFormat(lang === 'sk' ? 'sk-SK' : 'en-IE', { hour: '2-digit', minute: '2-digit' }).format(new Date(t))
+const btcDate = (lang: Lang) => {
+  const d = BOOK.prices.instruments.find((i) => i.id === 'BTC')?.date
+  return d ? F.date(d, lang) : ''
+}
+
+/** "Cena Bitcoinu 45 469 €: živá cena CoinGecko o 14:05": the price every number on the page uses. */
+export function btcPriceNote(price: number, src: PriceSrc, lang: Lang): string {
+  const s = start(lang)
+  const e = F.eur(price, lang)
+  if (src === 'live' && LIVE_AT) return s.priceLiveNote(e, hhmm(LIVE_AT, lang))
+  if (src === 'manual') return s.priceManualNote(e)
+  return s.priceCloseNote(e, btcDate(lang))
+}
+
+/** Where Bitcoin's daily change comes from: the live 24 hours, or the last close with its date. */
+export function btcChangeNote(lang: Lang): string {
+  const s = start(lang)
+  const b = BOOK.prices.instruments.find((i) => i.id === 'BTC')
+  return b?.liveChange && LIVE_AT ? s.chgLive(hhmm(LIVE_AT, lang)) : s.chgClose(btcDate(lang))
+}
 
 /** One line saying which Bitcoin price the app is using. */
 export function priceLabel(src: PriceSrc, lang: Lang): string {
@@ -132,12 +161,12 @@ export function ImportBox({ lang, onTxs, onBroker, onBank, onNote }: ImportHandl
   const samples: [string, string[]][] = [
     ['Kraken', [annaKrakenCsv()]],
     ['XTB', [SAMPLES.xtbPositions, SAMPLES.xtbCash]],
-    ['IBKR', [SAMPLES.ibkr]],
+    [lang === 'sk' ? 'Interactive Brokers' : 'IBKR', [SAMPLES.ibkr]],
     ['Trading 212', [SAMPLES.t212]],
     [t.bankSample, [SAMPLES.bank]],
   ]
   return (
-    <section className="card">
+    <section className="card" id="import" tabIndex={-1}>
       <h2>{t.import}</h2>
       <p className="muted">{t.importLead}</p>
       <ul className="howto">
@@ -219,6 +248,8 @@ export function ManualBox({ lang, profile, setProfile }: { lang: Lang; profile: 
   const [dName, setDName] = useState('')
   const [dKind, setDKind] = useState<Liability['kind']>('mortgage')
   const [dAmt, setDAmt] = useState('')
+  const [err, setErr] = useState('')
+  const s = start(lang)
 
   return (
     <section className="card">
@@ -238,34 +269,38 @@ export function ManualBox({ lang, profile, setProfile }: { lang: Lang; profile: 
           </li>
         ))}
       </ul>
-      <form className="row" onSubmit={(e) => {
+      <form className="row mform" noValidate onSubmit={(e) => {
         e.preventDefault()
-        const v = Number(amt)
-        if (!name.trim() || !(v > 0)) return
-        setProfile((p) => ({ ...p, manualAssets: [...p.manualAssets, { id: newId(), name: name.trim(), assetClass: cls, valueEur: v }] }))
+        const v = F.parseAmount(amt)
+        if (!name.trim() || !(v !== undefined && v > 0)) return setErr('a')
+        setErr('')
+        setProfile((p) => ({ ...p, manualAssets: [...p.manualAssets, { id: newId(), name: name.trim(), assetClass: cls, valueEur: Math.round(v * 100) / 100 }] }))
         setName(''); setAmt('')
       }}>
-        <input placeholder={t.name} value={name} onChange={(e) => setName(e.target.value)} aria-label={t.name} />
-        <select value={cls} onChange={(e) => setCls(e.target.value as ManualAsset['assetClass'])} aria-label={t.kind}>
+        <label className="fld"><span>{s.name}</span><input id="ma-name" value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label className="fld"><span>{s.kind}</span><select value={cls} onChange={(e) => setCls(e.target.value as ManualAsset['assetClass'])}>
           {MANUAL_CLASSES.map((c) => <option key={c} value={c}>{t.classes[c]}</option>)}
-        </select>
-        <input type="number" min={0} placeholder={t.amount} value={amt} onChange={(e) => setAmt(e.target.value)} aria-label={t.amount} />
+        </select></label>
+        <label className="fld"><span>{s.amountEur}</span><input type="text" inputMode="decimal" autoComplete="off" value={amt} onChange={(e) => setAmt(e.target.value)} aria-invalid={err === 'a'} /></label>
         <button type="submit">{t.add}</button>
       </form>
-      <form className="row" onSubmit={(e) => {
+      {err === 'a' && <p className="note small" role="alert">{s.amountBad}</p>}
+      <form className="row mform" noValidate onSubmit={(e) => {
         e.preventDefault()
-        const v = Number(dAmt)
-        if (!dName.trim() || !(v > 0)) return
-        setProfile((p) => ({ ...p, liabilities: [...p.liabilities, { id: newId(), name: dName.trim(), kind: dKind, balanceEur: v }] }))
+        const v = F.parseAmount(dAmt)
+        if (!dName.trim() || !(v !== undefined && v > 0)) return setErr('d')
+        setErr('')
+        setProfile((p) => ({ ...p, liabilities: [...p.liabilities, { id: newId(), name: dName.trim(), kind: dKind, balanceEur: Math.round(v * 100) / 100 }] }))
         setDName(''); setDAmt('')
       }}>
-        <input placeholder={t.name} value={dName} onChange={(e) => setDName(e.target.value)} aria-label={t.name} />
-        <select value={dKind} onChange={(e) => setDKind(e.target.value as Liability['kind'])} aria-label={t.kind}>
+        <label className="fld"><span>{s.name}</span><input value={dName} onChange={(e) => setDName(e.target.value)} /></label>
+        <label className="fld"><span>{s.kind}</span><select value={dKind} onChange={(e) => setDKind(e.target.value as Liability['kind'])}>
           {(Object.keys(t.debtKinds) as Liability['kind'][]).map((k) => <option key={k} value={k}>{t.debtKinds[k]}</option>)}
-        </select>
-        <input type="number" min={0} placeholder={t.amount} value={dAmt} onChange={(e) => setDAmt(e.target.value)} aria-label={t.amount} />
+        </select></label>
+        <label className="fld"><span>{s.amountEur}</span><input type="text" inputMode="decimal" autoComplete="off" value={dAmt} onChange={(e) => setDAmt(e.target.value)} aria-invalid={err === 'd'} /></label>
         <button type="submit" className="ghost">{t.addDebt}</button>
       </form>
+      {err === 'd' && <p className="note small" role="alert">{s.amountBad}</p>}
       <label className="row inline">
         <span className="muted">{t.extraBtc}</span>
         <input type="number" min={0} step={0.001} value={profile.extraBtc || ''} placeholder="0" onChange={(e) => setProfile((p) => ({ ...p, extraBtc: Math.max(0, Number(e.target.value) || 0) }))} />
@@ -303,8 +338,15 @@ export function VaultBox({ lang, profile, onOpen, onSaved }: { lang: Lang; profi
 
 const BANK_COUNTRIES = ['SK', 'CZ', 'AT', 'DE', 'FI']
 
-export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: Lang; accounts: BankAccount[]; onUpdate: (acc: BankAccount) => void; onRemove: (sessionId: string) => void }) {
+export function BankConnectBox({ lang, accounts, onUpdate, onRemove, go }: { lang: Lang; accounts: BankAccount[]; onUpdate: (acc: BankAccount) => void; onRemove: (sessionId: string) => void; go: (p: 'data', section?: string) => void }) {
   const a = app(lang)
+  // A paid call: without an active subscription on this device nothing is sent.
+  const [needPay, setNeedPay] = useState(false)
+  const unpaid = () => {
+    if (!mustPay(location.hostname)) return false
+    setMsg(''); setNeedPay(true)
+    return true
+  }
   const base = bankEndpoint(location.hostname)
   const [country, setCountry] = useState('SK')
   const [banks, setBanks] = useState<BankInfo[] | null>(null)
@@ -316,7 +358,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
   const fail = (r: { reason: string }) => setMsg(r.reason === 'off' ? a.bankOff : r.reason === 'limit' ? a.bankLimit : r.reason === 'pay' ? subText(lang).bankPay : r.reason === 'expired' ? a.bankExpired : a.bankFail)
 
   async function load() {
-    if (!base) return
+    if (!base || unpaid()) return
     setBusy(true); setMsg(''); setBanks(null)
     const r = await listBanks(base, country)
     setBusy(false)
@@ -324,7 +366,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
     else fail(r)
   }
   async function connect(bank: BankInfo) {
-    if (!base) return
+    if (!base || unpaid()) return
     const type = bank.psu_types.includes(psu) ? psu : bank.psu_types[0] ?? 'personal'
     const state = newState()
     setBusy(true); setMsg(a.bankLeaving)
@@ -334,7 +376,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
     location.assign(r.value.url)
   }
   async function refresh(acc: BankAccount) {
-    if (!base || !acc.link) return
+    if (!base || !acc.link || unpaid()) return
     setBusy(true); setMsg('')
     const r = await accountData(base, acc.link.sessionId, acc.link.accountUid, undefined)
     setBusy(false)
@@ -352,7 +394,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
 
   const shown = (banks ?? []).filter((b) => b.name.toLowerCase().includes(find.trim().toLowerCase()))
   return (
-    <section className="card">
+    <section className="card" id="bank-connect" tabIndex={-1}>
       <h2>{a.bankTitle}</h2>
       <p className="muted">{a.bankLead}</p>
       {base && FLAGS.bankTest && <p className="muted small">{a.bankSandbox}</p>}
@@ -405,6 +447,7 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove }: { lang: L
           </ul>
         </>
       )}
+      {needPay && <p className="note pay-note" role="status">{start(lang).payBank} <button className="link" onClick={() => go('data', 'subscription')}>{start(lang).payCta}</button></p>}
       {msg && <p className="note" role="status">{msg}</p>}
     </section>
   )

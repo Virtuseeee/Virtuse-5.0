@@ -40,11 +40,6 @@ export function useIssues(lang: Lang): Issue[] | null {
 const utm = 'utm_source=cfo&utm_medium=app'
 export const issueUrl = (i: Issue, lang: Lang) => `${SITE}/article.html?slug=${encodeURIComponent(i.slug)}${lang === 'sk' ? '&lang=sk' : ''}&${utm}`
 export const newsUrl = (lang: Lang, hash = '') => `${SITE}/${lang === 'sk' ? 'sk/' : ''}news.html?${utm}${hash}`
-const cover = (i: Issue) => {
-  const src = i.image || i.og_image
-  if (!src) return null
-  return src.startsWith('/') ? src : /^https:\/\/(virtuse\.com|blog\.virtuse\.com)\//.test(src) ? src : null
-}
 
 /** BTC/EUR daily closes for 90 days from CoinGecko, one request per 10 minutes. */
 export function useBtc90(): number[] | null {
@@ -124,32 +119,17 @@ export function Spark({ values, color = 'var(--c)', h = 56, fill = true }: { val
   )
 }
 
+/** The hub's Brief panel: BTC/EUR 90 days and the sign-up. No single issue is shown: the link goes to all issues. */
 export function BriefPanel({ lang, price }: { lang: Lang; price?: number }) {
   const u = ux(lang)
-  const issues = useIssues(lang)
   const days = useBtc90()
   // The last point is the price the rest of the app uses, so the page shows one Bitcoin price.
   const btc = days && price ? [...days.slice(0, -1), price] : days
-  const iss = issues?.[0]
-  const img = iss ? cover(iss) : null
   const chg = btc ? (btc[btc.length - 1] / btc[0] - 1) * 100 : 0
   return (
     <section className="brief-sec acc-orange">
       <h2 className="dek">{u.briefTitle} <span>{u.briefSpan}</span></h2>
-      <div className="brief2">
-        {iss ? (
-          <a className="issue2" href={issueUrl(iss, lang)} target="_blank" rel="noopener">
-            {img && <img src={img} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}
-            <div className="issue2-body">
-              <span className="k">{u.briefLatest(F.date(iss.date, lang), iss.read_min ?? 3)}</span>
-              <h3>{iss.title}</h3>
-              {iss.excerpt && <p>{iss.excerpt}</p>}
-              <span className="more">{u.briefRead}</span>
-            </div>
-          </a>
-        ) : (
-          <div className="issue2 issue2-empty"><div className="issue2-body"><p className="muted">{issues === null ? '…' : u.newsNone}</p><a className="more" href={newsUrl(lang)} target="_blank" rel="noopener">{u.newsAll}</a></div></div>
-        )}
+      <div className="brief2 one">
         <div className="signup2">
           {btc && (
             <div className="btc-spark2">
@@ -159,8 +139,11 @@ export function BriefPanel({ lang, price }: { lang: Lang; price?: number }) {
           )}
           <h3>{u.briefGet} <span>{u.briefFree}</span></h3>
           <p>{u.briefLead}</p>
-          <a className="btn-pill" href={newsUrl(lang, '#get-the-brief')} target="_blank" rel="noopener">{u.briefCta}</a>
-          <p className="fine">{u.briefFine} <a href={newsUrl(lang)} target="_blank" rel="noopener">{u.briefAll}</a></p>
+          <div className="row">
+            <a className="btn-pill" href={newsUrl(lang, '#get-the-brief')} target="_blank" rel="noopener">{u.briefCta}</a>
+            <a className="link-a" href={newsUrl(lang)} target="_blank" rel="noopener">{u.newsAll}</a>
+          </div>
+          <p className="fine">{u.briefFine}</p>
         </div>
       </div>
     </section>
