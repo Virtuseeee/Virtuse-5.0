@@ -1,11 +1,14 @@
 /* Bitcoin Data chart pages built from the daily price (EN + SK):
    ma (50/200-day averages), rsi (daily RSI 14), dsa (days since the all-time high), bear (drawdowns compared),
    qr (quarterly returns), sharpe (rolling Sharpe ratio), m2 (price and the US M2 money stock),
-   corr (rolling correlation with the S&P 500 and the Nasdaq 100).
+   corr (rolling correlation with the S&P 500 and the Nasdaq 100), mvrv (MVRV Z-score),
+   etf (volume-weighted average price of US spot ETF trading).
    Data: data/realized-price.json {asOf, start, price[]}, one USD close per day from `start` (CoinMetrics PriceUSD;
    realized-build/build.mjs). GitHub raw first, then the local copy.
    m2 and corr also load data/btc-m2-equities.json {m2: {first, asOf, vals[]}, eq: {days[], spx[], ndx[]}}
    (btc-charts-build/build.mjs; cfg raw2/local2), kept on the data object as `x` and joined by date.
+   mvrv loads data/btc-mvrv.json {start, mcap[]} (daily market cap, millions of USD) the same way,
+   etf loads data/btc-etf.json {days[], funds: [{t, name, usd[]}]} (daily dollar volume per fund, millions of USD).
    One file for both sides, like dca-calc.js: i18n-tools/btc-charts/build_charts.py runs parts() in Node to pre-fill the
    tiles and tables, the browser runs it again on the live file and draws the chart.
    Strings: #bc-i18n ("c_*" keys), config: #bc-cfg {chart, lang, locale, pctSpace, raw, local, asOf}. */
@@ -257,6 +260,56 @@
         def: { time: true, zero: true, last: n, lines: [{ label: I.c_s_ndx, color: COL.purple, vals: b, fmt: f2 }, { label: I.c_s_spx, color: COL.teal, vals: a, fmt: f2 }],
           extra: function (i) { return [[I.c_s_price, money(P[i])]]; } }
       };
+    },
+    mvrv: function (data) {
+      var P = data.price, R = data.realized, M = data.x.mcap, o = dayIdx(data, data.x.start), n = Math.min(P.length, M.length + o) - 1, SKIP = 365;
+      // Z = (market cap - realized cap) / standard deviation of every daily market cap up to that day;
+      // realized cap = market cap * realized price / price. The first SKIP days have too short a history for a stable deviation.
+      var Z = new Array(n + 1), s = 0, s2 = 0, c = 0, i;
+      for (i = 0; i <= n; i++) {
+        var m = M[i - o]; Z[i] = null; if (!(m > 0)) continue;
+        s += m; s2 += m * m; c++;
+        var sd = Math.sqrt(Math.max(0, s2 / c - (s / c) * (s / c)));
+        if (c > SKIP && sd > 0 && P[i] > 0 && R[i] > 0) Z[i] = (m - m * R[i] / P[i]) / sd;
+      }
+      var by = {}, years = [];
+      for (i = 0; i <= n; i++) { if (Z[i] == null) continue; var y = dayIso(data, i).slice(0, 4), b = by[y]; if (!b) { b = by[y] = { lo: i, hi: i }; years.push(y); } if (Z[i] < Z[b.lo]) b.lo = i; if (Z[i] > Z[b.hi]) b.hi = i; b.end = i; }
+      var lastY = dayIso(data, n).slice(0, 4), open = dayIso(data, n).slice(5) !== '12-31';
+      var rows = years.slice().reverse().map(function (y) {
+        var b = by[y], now = y === lastY && open;
+        return '<tr' + (now ? ' class="bc-now"' : '') + '><td>' + y + (now ? '*' : '') + '</td><td>' + f2(Z[b.lo]) + '</td><td>' + f2(Z[b.hi]) + '</td><td>' + f2(Z[b.end]) + '</td></tr>';
+      }).join('');
+      var mc = M[n - o];
+      return {
+        asOf: dayIso(data, n),
+        tiles: [[f2(Z[n]), esc(I.c_std)], [f2(P[n] / R[n]), esc(I.c_ratio_sub)], [nf(mc / 1e6, 2), esc(I.c_tril)], [nf(mc * R[n] / P[n] / 1e6, 2), esc(I.c_tril)]],
+        rows: rows,
+        def: { time: true, zero: true, last: n, lines: [{ label: I.c_s_z, color: COL.indigo, vals: Z, fmt: f2 }],
+          extra: function (i) { return [[I.c_s_price, money(P[i])], [I.c_s_ratio, f2(P[i] / R[i])]]; } }
+      };
+    },
+    etf: function (data) {
+      var P = data.price, X = data.x, F = X.funds, V = new Array(P.length), D = 0, B = 0, first = null, last = null, i;
+      var per = F.map(function (f) { return { t: f.t, name: f.name, d: 0, b: 0 }; });
+      for (i = 0; i < V.length; i++) V[i] = null;
+      // average price = dollars traded / bitcoin equivalent traded (each day's dollar volume divided by that day's close)
+      X.days.forEach(function (day, k) {
+        var j = dayIdx(data, day); if (j < 0 || j >= P.length || !(P[j] > 0)) return;
+        if (last !== null) for (i = last + 1; i < j; i++) V[i] = V[last];   // weekends and holidays keep the last value
+        F.forEach(function (f, m) { var u = f.usd[k]; if (!(u > 0)) return; per[m].d += u; per[m].b += u / P[j]; D += u; B += u / P[j]; });
+        if (B > 0) { V[j] = D / B; if (first === null) first = j; last = j; }
+      });
+      var v = V[last], gap = P[last] / v - 1;
+      var rows = per.filter(function (f) { return f.b > 0; }).sort(function (a, b) { return b.d - a.d; }).map(function (f) {
+        var a = f.d / f.b, g = P[last] / a - 1;
+        return '<tr><td>' + esc(f.t) + '</td><td>' + esc(f.name) + '</td><td>' + money(a) + '</td><td>' + pct(f.d / D) + '</td><td>' + tone(g, spct(g)) + '</td></tr>';
+      }).join('');
+      return {
+        asOf: dayIso(data, last),
+        tiles: [[money(v), esc(I.c_since.replace('{d}', dateStr(dayIso(data, first))))], [tone(gap, spct(gap)), esc(I.c_since.replace('{d}', dateStr(dayIso(data, first))))], [money(P[last]), 'USD'], [nf(D / 1000, 1), esc(I.c_bil)]],
+        rows: rows,
+        def: { time: true, first: first, last: last, lines: [{ label: I.c_s_vwap, color: COL.teal, vals: V, fmt: money }, { label: I.c_s_price, color: COL.price, vals: P, fmt: money }] }
+      };
     }
   };
   function parts(data, cfg, strings) { CFG = cfg; I = strings; LOC = cfg.locale; return VIEW[cfg.chart](data); }
@@ -290,8 +343,8 @@
 
   function draw() {
     var def = view.def, svg = q('#bcChart'), tip = q('#bcTip'); if (!def || !svg) return;
-    var N = def.last != null ? def.last + 1 : Math.max.apply(null, def.lines.map(function (l) { return l.vals.length; })), from = 0;
-    if (def.time && range) { var f = new Date(dayIso(data, N - 1) + 'T00:00:00Z'); f.setUTCFullYear(f.getUTCFullYear() - range); from = Math.max(0, Math.round((f - Date.parse(data.start + 'T00:00:00Z')) / DAY)); }
+    var N = def.last != null ? def.last + 1 : Math.max.apply(null, def.lines.map(function (l) { return l.vals.length; })), base = def.first || 0, from = base;
+    if (def.time && range) { var f = new Date(dayIso(data, N - 1) + 'T00:00:00Z'); f.setUTCFullYear(f.getUTCFullYear() - range); from = Math.max(base, Math.round((f - Date.parse(data.start + 'T00:00:00Z')) / DAY)); }
     var W = svg.clientWidth || 600, H = svg.clientHeight || 320, Pd = { l: 58, r: 14, t: 12, b: def.xLabel ? 44 : 28 };
     var span = Math.max(1, N - 1 - from), step = Math.max(1, Math.floor(span / Math.min(1400, (W - Pd.l - Pd.r) * 2))), idx = [];
     for (var i = from; i < N; i += step) idx.push(i);
@@ -392,6 +445,6 @@
   }
   getJSON([CFG.raw, CFG.local], 0, function (d) { return d && d.price && d.price.length >= 2000 && d.start; }, function (d) {
     if (!CFG.raw2) { data = d; render(); return; }
-    getJSON([CFG.raw2, CFG.local2], 0, function (x) { return x && x.m2 && x.m2.vals && x.eq && x.eq.days && x.eq.days.length > 1000; }, function (x) { d.x = x; data = d; render(); });
+    getJSON([CFG.raw2, CFG.local2], 0, function (x) { return x && ((x.m2 && x.m2.vals && x.eq && x.eq.days && x.eq.days.length > 1000) || (x.mcap && x.mcap.length > 2000 && x.start) || (x.funds && x.days && x.days.length > 200)); }, function (x) { d.x = x; data = d; render(); });
   });
 })();

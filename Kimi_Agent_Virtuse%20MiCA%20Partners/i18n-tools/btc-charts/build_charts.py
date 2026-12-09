@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build the Bitcoin Data chart pages that are calculated from the daily price (design v2), EN and SK:
-ma-50-200d, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation.
+ma-50-200d, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation, mvrv-z-score, us-etf-average-price.
 
 usage: python3 build_charts.py [en sk]      (texts: <lang>.json next to this file)
 
 Data: data/realized-price.json (price[] = one USD close per day, CoinMetrics PriceUSD; realized-build/build.mjs).
 us-m2 and equities-correlation also read data/btc-m2-equities.json (US M2 from FRED, S&P 500 and Nasdaq 100 from
-Yahoo Finance; btc-charts-build/build.mjs).
+Yahoo Finance; btc-charts-build/build.mjs), mvrv-z-score reads data/btc-mvrv.json (daily market cap, same builder),
+us-etf-average-price reads data/btc-etf.json (daily dollar volume of the US spot ETFs, same builder).
 All calculations live in /btc-charts.js. This builder runs that same file in Node to pre-render the tiles and
 tables, so crawlers and no-JS readers see real numbers; in the browser the script re-renders them from the live
 JSON (raw.githubusercontent first, the local copy as fallback) and draws the chart.
@@ -23,12 +24,15 @@ sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = ['en', 'sk']
-JS_V = '2'
+JS_V = '3'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
-RAW2 = RAW.replace('realized-price.json', 'btc-m2-equities.json')
-# charts that also load data/btc-m2-equities.json -> what the Dataset measures besides the Bitcoin price
-EXTRA = {'m2': ['US M2 money stock (USD, seasonally adjusted)'], 'corr': ['S&P 500 index', 'Nasdaq 100 index']}
+# charts that load a second data file -> (file in data/, what the Dataset measures besides the Bitcoin price)
+EXTRA = {'m2': ('btc-m2-equities.json', ['US M2 money stock (USD, seasonally adjusted)']),
+         'corr': ('btc-m2-equities.json', ['S&P 500 index', 'Nasdaq 100 index']),
+         'mvrv': ('btc-mvrv.json', ['Bitcoin market capitalisation (USD)', 'Bitcoin realized capitalisation (USD)']),
+         'etf': ('btc-etf.json', ['Daily dollar trading volume of US spot Bitcoin ETFs (USD)'])}
+raw2 = lambda ch: RAW.replace('realized-price.json', EXTRA[ch][0])
 # chart id -> (page, accent of its hub category, hub card key, has an SVG chart, has range buttons)
 CHARTS = {
     'ma':     ('ma-50-200d.html',        'orange', 'c_ma50',   True,  True),
@@ -39,6 +43,8 @@ CHARTS = {
     'sharpe': ('sharpe-ratio.html',      'teal',   'c_sharpe', True,  True),
     'm2':     ('us-m2.html',             'teal',   'c_m2',     True,  True),
     'corr':   ('equities-correlation.html', 'teal', 'c_corr',  True,  True),
+    'mvrv':   ('mvrv-z-score.html',      'indigo', 'c_mvrv',   True,  True),
+    'etf':    ('us-etf-average-price.html', 'indigo', 'c_etf', True,  False),
 }
 SHARED = ['crumb_home', 'crumb_data', 'noscript', 'c_asof', 'c_unavailable', 'c_ongoing', 'c_r_1y', 'c_r_4y', 'c_r_all', 'c_s_price',
           'faq_h2_a', 'faq_h2_b', 'method_h2_a', 'method_h2_b', 'rel_h2_a', 'disclaimer', 'q5', 'a5', 'rel_data_t', 'rel_data_p', 'method_link_data']
@@ -76,7 +82,7 @@ CSS = '''<style>
 .bc-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bc-table th,.bc-table td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line)}
 .bc-table th:first-child,.bc-table td:first-child{text-align:left}
-.bc-t-ma th:nth-child(2),.bc-t-ma td:nth-child(2),.bc-t-dsa th:nth-child(2),.bc-t-dsa td:nth-child(2){text-align:left}
+.bc-t-ma th:nth-child(2),.bc-t-ma td:nth-child(2),.bc-t-dsa th:nth-child(2),.bc-t-dsa td:nth-child(2),.bc-t-etf th:nth-child(2),.bc-t-etf td:nth-child(2){text-align:left}
 .bc-table thead th{font:600 12px var(--sans);color:var(--muted);position:sticky;top:0;background:var(--card);z-index:1}
 .bc-table tbody tr:last-child td,.bc-table tbody tr:last-child th{border-bottom:0}
 .bc-table tr.bc-now td{color:var(--text);font-weight:600}
@@ -99,8 +105,7 @@ CSS = '''<style>
 NODE = '''
 const m = require(process.argv[1]), fs = require('fs');
 const inp = JSON.parse(fs.readFileSync(0, 'utf8')), data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), out = {};
-data.x = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
-for (const k of Object.keys(inp)) { const p = m.parts(data, inp[k].cfg, inp[k].strings); out[k] = { tiles: p.tiles, rows: p.rows, asOf: p.asOf || data.asOf }; }
+for (const k of Object.keys(inp)) { data.x = inp[k].x ? JSON.parse(fs.readFileSync(inp[k].x, 'utf8')) : null; const p = m.parts(data, inp[k].cfg, inp[k].strings); out[k] = { tiles: p.tiles, rows: p.rows, asOf: p.asOf || data.asOf }; }
 process.stdout.write(JSON.stringify(out));
 '''
 
@@ -125,7 +130,7 @@ def cfg_for(ch, L):
     c = {'chart': ch, 'lang': L, 'locale': B.LOCALE.get(L, 'en-US'), 'pctSpace': L in C.PCT_SPACE,
          'raw': RAW, 'local': '/data/realized-price.json', 'asOf': DATA['asOf']}
     if ch in EXTRA:
-        c.update({'raw2': RAW2, 'local2': '/data/btc-m2-equities.json'})
+        c.update({'raw2': raw2(ch), 'local2': '/data/' + EXTRA[ch][0]})
     return c
 
 
@@ -135,9 +140,8 @@ def strings_for(t):
 
 def prerender(L, T):
     """Tiles and table rows from btc-charts.js itself (one Node run per language)."""
-    inp = {ch: {'cfg': cfg_for(ch, L), 'strings': strings_for(T[ch])} for ch in CHARTS}
-    r = subprocess.run(['node', '-e', NODE, os.path.join(SITE, 'btc-charts.js'), os.path.join(SITE, 'data', 'realized-price.json'),
-                        os.path.join(SITE, 'data', 'btc-m2-equities.json')], input=json.dumps(inp), capture_output=True, text=True)
+    inp = {ch: {'cfg': cfg_for(ch, L), 'strings': strings_for(T[ch]), 'x': os.path.join(SITE, 'data', EXTRA[ch][0]) if ch in EXTRA else None} for ch in CHARTS}
+    r = subprocess.run(['node', '-e', NODE, os.path.join(SITE, 'btc-charts.js'), os.path.join(SITE, 'data', 'realized-price.json')], input=json.dumps(inp), capture_output=True, text=True)
     if r.returncode:
         sys.exit('node: ' + r.stderr)
     return json.loads(r.stdout)
@@ -154,9 +158,9 @@ def build(L, ch, t, pre):
         F.crumbs_ld([(t['crumb_home'], loc), (t['crumb_data'], loc + 'bitcoin-data.html'), (t['crumb_page'], page)]),
         {'@type': 'Dataset', 'name': t['ds_name'], 'description': t['ds_desc'], 'url': ORIGIN + page,
          'dateModified': DATA['asOf'], 'temporalCoverage': DATA['start'] + '/..',
-         'variableMeasured': ['Bitcoin price (USD)'] + EXTRA.get(ch, []),
+         'variableMeasured': ['Bitcoin price (USD)'] + (EXTRA[ch][1] if ch in EXTRA else []),
          'creator': {'@id': ORIGIN + '/#org'}, 'isAccessibleForFree': True, 'inLanguage': L,
-         'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': u} for u in [RAW] + ([RAW2] if ch in EXTRA else [])]},
+         'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': u} for u in [RAW] + ([raw2(ch)] if ch in EXTRA else [])]},
         F.faq_ld([(F.plain(q), F.plain(a)) for q, a in faq])]}
     out = F.head(L, t['title'], t['description'], page, alts, ld, og_alt=t['og_alt'], title_max=60)
     out = out.replace("connect-src 'self'", "connect-src 'self' https://raw.githubusercontent.com", 1)

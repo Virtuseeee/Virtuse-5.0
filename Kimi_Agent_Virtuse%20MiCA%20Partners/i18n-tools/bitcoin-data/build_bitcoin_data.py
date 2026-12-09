@@ -83,7 +83,7 @@ def build(L):
     if L in BC:
         mkt += [('ma-50-200d.html', 'c_ma50'), ('quarterly-returns.html', 'c_qr')]
         sent += [('rsi.html', 'c_rsi'), ('days-since-ath.html', 'c_dsa')]
-        cyc += [('bear-markets.html', 'c_bear')]
+        cyc += [('bear-markets.html', 'c_bear'), ('mvrv-z-score.html', 'c_mvrv'), ('us-etf-average-price.html', 'c_etf')]
     risk = [('asset-returns.html', 'c_assets'), ('bitcoin-vs-gold.html', 'c_gold')] + ([(FVB[L], 'c_fvb')] if L in FVB else [])
     if L in BC:
         risk += [('sharpe-ratio.html', 'c_sharpe'), ('us-m2.html', 'c_m2'), ('equities-correlation.html', 'c_corr')]
