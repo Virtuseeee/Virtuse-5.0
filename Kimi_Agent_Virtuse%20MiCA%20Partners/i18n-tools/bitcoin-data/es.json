@@ -156,5 +156,7 @@
  "i_h2_b": "Empresas cotizadas que tienen Bitcoin.",
  "i_tr": "Empresas con tesorería en Bitcoin",
  "t_h2_a": "Calculadoras.",
- "t_h2_b": "Haga las cuentas con sus propias cifras."
+ "t_h2_b": "Haga las cuentas con sus propias cifras.",
+ "c_rp": "Precio realizado",
+ "c_rp_p": "El coste medio del mercado junto al precio."
 }

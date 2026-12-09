@@ -156,5 +156,7 @@
  "i_h2_b": "Bitcoint tartó tőzsdei cégek.",
  "i_tr": "Treasury-cégek",
  "t_h2_a": "Kalkulátorok.",
- "t_h2_b": "Számoljon a saját számaival."
+ "t_h2_b": "Számoljon a saját számaival.",
+ "c_rp": "Realizált ár",
+ "c_rp_p": "A piac átlagos bekerülési ára az ár mellett."
 }

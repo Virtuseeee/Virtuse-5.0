@@ -156,5 +156,7 @@
  "i_h2_b": "Sociétés cotées qui détiennent du Bitcoin.",
  "i_tr": "Sociétés de trésorerie",
  "t_h2_a": "Calculateurs.",
- "t_h2_b": "Faites le calcul avec vos propres chiffres."
+ "t_h2_b": "Faites le calcul avec vos propres chiffres.",
+ "c_rp": "Prix réalisé",
+ "c_rp_p": "Le prix de revient moyen du marché à côté du prix."
 }

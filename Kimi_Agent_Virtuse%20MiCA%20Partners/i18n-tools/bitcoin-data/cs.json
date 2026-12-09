@@ -156,5 +156,7 @@
  "i_h2_b": "Veřejné firmy, které drží Bitcoin.",
  "i_tr": "Firemní treasury",
  "t_h2_a": "Kalkulačky.",
- "t_h2_b": "Spočítejte si vlastní čísla."
+ "t_h2_b": "Spočítejte si vlastní čísla.",
+ "c_rp": "Realizovaná cena",
+ "c_rp_p": "Průměrná nákupní cena trhu vedle ceny."
 }

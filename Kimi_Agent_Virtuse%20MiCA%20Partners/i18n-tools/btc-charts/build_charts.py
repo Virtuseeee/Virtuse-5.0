@@ -12,7 +12,7 @@ All calculations live in /btc-charts.js. This builder runs that same file in Nod
 tables, so crawlers and no-JS readers see real numbers; in the browser the script re-renders them from the live
 JSON (raw.githubusercontent first, the local copy as fallback) and draws the chart.
 Shared strings (breadcrumbs, range buttons, FAQ and methodology headings, disclaimer) come from
-i18n-tools/realized-price/<lang>.json (en, sk) or from the "shared" block of this builder's <lang>.json (other languages), the Brief card and the related-card texts from i18n-tools/bitcoin-data/<lang>.json.
+the "shared" block of this builder's <lang>.json (cs, de, pl, hu, fr, es, uk, ru) or i18n-tools/realized-price/<lang>.json (en, sk), the Brief card and the related-card texts from i18n-tools/bitcoin-data/<lang>.json.
 Also maintains the pages' <url> blocks in sitemap.xml (markers BC:START/END).
 The hub lists the pages for the languages in build_bitcoin_data.py (BC).
 """
@@ -113,9 +113,8 @@ def texts(L):
     """Per chart: shared strings + this builder's common strings + the chart's own."""
     hub = json.load(open(os.path.join(TOOLS, 'bitcoin-data', L + '.json')))
     own = json.load(open(os.path.join(HERE, L + '.json')))
-    # the shared strings live in the realized-price texts where that page exists (en, sk), otherwise in "shared" here
-    rpf = os.path.join(TOOLS, 'realized-price', L + '.json')
-    rp = json.load(open(rpf)) if os.path.exists(rpf) else own['shared']
+    # shared strings: the "shared" block here (cs, de, pl, hu, fr, es, uk, ru), else the realized-price texts (en, sk)
+    rp = own['shared'] if 'shared' in own else json.load(open(os.path.join(TOOLS, 'realized-price', L + '.json')))
     base = {k: v for k, v in hub.items() if k.startswith('b_') or k == 'email'}
     base.update({k: rp[k] for k in SHARED})
     base.update(own['common'])

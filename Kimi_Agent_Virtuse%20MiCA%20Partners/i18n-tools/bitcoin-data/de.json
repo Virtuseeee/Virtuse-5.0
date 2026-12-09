@@ -156,5 +156,7 @@
  "i_h2_b": "Börsennotierte Unternehmen, die Bitcoin halten.",
  "i_tr": "Treasury-Unternehmen",
  "t_h2_a": "Rechner.",
- "t_h2_b": "Rechnen Sie mit Ihren eigenen Zahlen."
+ "t_h2_b": "Rechnen Sie mit Ihren eigenen Zahlen.",
+ "c_rp": "Realized Price",
+ "c_rp_p": "Der durchschnittliche Einstandspreis des Marktes neben dem Preis."
 }

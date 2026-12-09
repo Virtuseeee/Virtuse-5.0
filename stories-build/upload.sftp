@@ -138,6 +138,7 @@
 -mkdir public_html/stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system
 -mkdir public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard
 -mkdir public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin
+-mkdir public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm
 -mkdir public_html/stories/sec-delays-decisions-on-spot-bitcoin-etfs
 -mkdir public_html/stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci
 -mkdir public_html/stories/simple-investing-strategy-for-the-global-recession
@@ -405,6 +406,7 @@
 -mkdir public_html/sk/stories/rusko-vyuziva-krypto-na-obchadzanie-sankcii
 -mkdir public_html/sk/stories/russell-brand-trest-za-otvorene-usta
 -mkdir public_html/sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou
+-mkdir public_html/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic
 -mkdir public_html/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia
 -mkdir public_html/sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam
 -mkdir public_html/sk/stories/sedem-dovodov-preco-bankovnictvo-konci
@@ -651,6 +653,7 @@ put sk/stories/ruska-ekonomika-z-invazie-aj-profituje/index.html public_html/sk/
 put sk/stories/rusko-vyuziva-krypto-na-obchadzanie-sankcii/index.html public_html/sk/stories/rusko-vyuziva-krypto-na-obchadzanie-sankcii/index.html
 put sk/stories/russell-brand-trest-za-otvorene-usta/index.html public_html/sk/stories/russell-brand-trest-za-otvorene-usta/index.html
 put sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou/index.html public_html/sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou/index.html
+put sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/index.html public_html/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/index.html
 put sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/index.html public_html/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/index.html
 put sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam/index.html public_html/sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam/index.html
 put sk/stories/sedem-dovodov-preco-bankovnictvo-konci/index.html public_html/sk/stories/sedem-dovodov-preco-bankovnictvo-konci/index.html
@@ -838,6 +841,7 @@ put stories/preco-sa-mmf-boji-kryptoizacie/index.html public_html/stories/preco-
 put stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system/index.html public_html/stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system/index.html
 put stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html
 put stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html
+put stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html
 put stories/sec-delays-decisions-on-spot-bitcoin-etfs/index.html public_html/stories/sec-delays-decisions-on-spot-bitcoin-etfs/index.html
 put stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci/index.html public_html/stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci/index.html
 put stories/simple-investing-strategy-for-the-global-recession/index.html public_html/stories/simple-investing-strategy-for-the-global-recession/index.html

@@ -156,5 +156,7 @@
  "i_h2_b": "Spółki publiczne posiadające Bitcoina.",
  "i_tr": "Spółki z Bitcoinem w skarbcu",
  "t_h2_a": "Kalkulatory.",
- "t_h2_b": "Obliczenia na własnych liczbach."
+ "t_h2_b": "Obliczenia na własnych liczbach.",
+ "c_rp": "Cena zrealizowana",
+ "c_rp_p": "Średnia cena zakupu rynku obok ceny."
 }

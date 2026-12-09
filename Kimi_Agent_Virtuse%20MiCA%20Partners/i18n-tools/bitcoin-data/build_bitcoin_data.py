@@ -25,7 +25,7 @@ START, END = '<!-- BD-HUB:START -->', '<!-- BD-HUB:END -->'
 MAIN = '<main class="wrap bd-v3 bd-hub" id="top">'
 # Funds vs Bitcoin and Realized price exist only in EN and SK
 FVB = {'en': 'funds-vs-bitcoin.html', 'sk': 'fondy-vs-bitcoin.html'}
-RP = ('en', 'sk')
+RP = ('en', 'sk', 'cs', 'de', 'pl', 'hu', 'fr', 'es', 'uk', 'ru')   # realized-price.html exists in all languages (PR #271)
 BC = ('en', 'sk', 'cs', 'de', 'pl', 'hu', 'fr', 'es', 'uk', 'ru')      # pages built by i18n-tools/btc-charts/build_charts.py
 # historical DCA calculator (seo-build page, own folder per language)
 DCA = {'en': '/bitcoin-dca-calculator/', 'de': '/de/bitcoin-dca-rechner/', 'sk': '/sk/bitcoin-dca-kalkulacka/', 'cs': '/cs/bitcoin-dca-kalkulacka/', 'pl': '/pl/bitcoin-kalkulator-dca/',
