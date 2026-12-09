@@ -1455,7 +1455,7 @@
      from the day before is labelled with its date and a note that today's topic is on its way. The
      post before it is linked underneath. */
   var TOPIC = null, TOPIC_POSTS = null, lastMag = null;
-  var HERO_PIN = { en: 'five-charts-say-this-looks-like-every-bitcoin-bottom', sk: 'pat-grafov-toto-vyzera-ako-kazde-dno' };
+  var HERO_PIN = null; /* no pin: the newest story leads (unpinned 9 Dec 2026) */
   var TOPIC_SLUG = LANG === 'sk' ? 'tema-dna' : 'topic-of-the-day';
   function dayKey(ms) { return new Date(ms).toLocaleDateString('en-CA', { timeZone: DESK_TZ }); }
   function gmtMs(p) { return Date.parse(String((p && (p.date_gmt || p.date)) || '') + (p && p.date_gmt && !/Z$/.test(p.date_gmt) ? 'Z' : '')); }
