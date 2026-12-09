@@ -158,5 +158,13 @@
  "t_h2_a": "Calculateurs.",
  "t_h2_b": "Faites le calcul avec vos propres chiffres.",
  "c_rp": "Prix réalisé",
- "c_rp_p": "Le prix de revient moyen du marché à côté du prix."
+ "c_rp_p": "Le prix de revient moyen du marché à côté du prix.",
+ "p_min": "Plus bas sur {n} jours",
+ "p_max": "Plus haut sur {n} jours",
+ "p_aria": "Prix du Bitcoin sur les {n} derniers jours, du {a} au {b} : plus bas {min}, plus haut {max}, dernier {last}.",
+ "p_chart_err": "Le graphique du prix n'a pas pu être chargé.",
+ "src_one": "Source",
+ "asof": "au {d}",
+ "net_err": "Les données du réseau Bitcoin (mempool.space) n'ont pas pu être chargées. Les données du réseau et de l'offre manquent pour le moment.",
+ "back": "Retour aux Données Bitcoin"
 }

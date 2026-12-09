@@ -160,5 +160,32 @@
  "i_h2_b": "Public companies that hold Bitcoin.",
  "i_tr": "Treasury companies",
  "t_h2_a": "Calculators.",
- "t_h2_b": "Run your own numbers."
+ "t_h2_b": "Run your own numbers.",
+ "p_min": "Lowest in {n} days",
+ "p_max": "Highest in {n} days",
+ "p_aria": "Bitcoin price over the last {n} days, from {a} to {b}: lowest {min}, highest {max}, latest {last}.",
+ "p_chart_err": "The price chart could not be loaded.",
+ "src_one": "Source",
+ "asof": "as of {d}",
+ "net_err": "Data from the Bitcoin network (mempool.space) could not be loaded. Network and supply figures are missing for now.",
+ "back": "Back to Bitcoin Data",
+ "tr_title": "Bitcoin treasury companies",
+ "tr_loading": "Loading the list of public companies holding Bitcoin…",
+ "tr_search": "Search",
+ "tr_ph": "Company, ticker or country",
+ "tr_cols": [
+  "#",
+  "Company",
+  "Ticker",
+  "Country",
+  "BTC",
+  "Value",
+  "% of supply"
+ ],
+ "tr_more_all": "Show all {n} companies",
+ "tr_more_top": "Show top {n}",
+ "tr_none": "No company matches.",
+ "tr_meta": "{n} public companies hold {btc} BTC, as of {d}. {src}. Holdings as the companies report them.",
+ "tr_err": "Treasury data is unavailable right now.",
+ "tr_note": "Value at the current Bitcoin price. Updated daily. A list of holdings, not a recommendation."
 }

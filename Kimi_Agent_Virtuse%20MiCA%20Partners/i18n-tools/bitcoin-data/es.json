@@ -158,5 +158,13 @@
  "t_h2_a": "Calculadoras.",
  "t_h2_b": "Haga las cuentas con sus propias cifras.",
  "c_rp": "Precio realizado",
- "c_rp_p": "El coste medio del mercado junto al precio."
+ "c_rp_p": "El coste medio del mercado junto al precio.",
+ "p_min": "Mínimo en {n} días",
+ "p_max": "Máximo en {n} días",
+ "p_aria": "Precio de Bitcoin en los últimos {n} días, del {a} al {b}: mínimo {min}, máximo {max}, último {last}.",
+ "p_chart_err": "No se pudo cargar el gráfico del precio.",
+ "src_one": "Fuente",
+ "asof": "a {d}",
+ "net_err": "No se pudieron cargar los datos de la red Bitcoin (mempool.space). Por ahora faltan los datos de la red y de la oferta.",
+ "back": "Volver a Datos de Bitcoin"
 }

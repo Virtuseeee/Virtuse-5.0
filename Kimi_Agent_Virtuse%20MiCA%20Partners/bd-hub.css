@@ -3,7 +3,7 @@
    Cards, labels, accents (.bd-m, .bd-card, .bd-chart, .bd-acc-*) still come from site-v2.css. */
 .bd-hub.wrap { max-width: 1440px; }
 .bd-hub > :not(.bh-shell) { max-width: 1200px; margin-inline: auto; }
-.bh-shell { --bh-top: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.bh-shell { --bh-top: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 0 28px; align-items: start; }
 
 /* left menu */
 .bh-side { position: sticky; top: var(--bh-top); max-height: calc(100vh - var(--bh-top)); overflow-y: auto; padding: 24px 16px 32px 0; border-right: 1px solid var(--line); scrollbar-width: thin; }
@@ -29,11 +29,12 @@
 .bh-main { padding-top: 28px; min-width: 0; }
 .bh-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .bh-head .eyebrow i { background: var(--orange); box-shadow: 0 0 0 4px rgba(247,147,26,.15); }
-.bh-head h1 { margin-top: 12px; font-size: clamp(28px, 2.6vw, 38px); font-weight: 560; line-height: 1.12; letter-spacing: -.02em; }
+.bh-head h1 { margin-top: 12px; font-size: 44px; font-weight: 560; line-height: 1.12; letter-spacing: -.02em; }
 .bh-head h1 .h1-grey { color: var(--muted); }
 .bh-head .sp-lead { margin-top: 10px; }
 .bh-head .bd-src { margin: 0; }
-.bd-hub .bd-panel { width: 100%; margin: 24px 0 0; padding: 12px; }
+.bd-hub .bd-panel { width: 100%; margin: 24px 0 0; padding: 12px; border-radius: 16px; }
+.bd-hub .bd-chartcard { border-radius: 16px; }
 .bd-hub .bd-panel .bd-keys { grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 10px; }
 .bh-keys2 { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .bh-keys2 .bd-m { padding: 14px 18px; }
@@ -49,7 +50,7 @@
 /* category sections: dashboard density instead of the landing-page rhythm */
 .bd-hub .bh-main section { padding-block: 0; margin-top: 56px; }
 .bd-hub .bh-main .sec-head { margin-bottom: 18px; }
-.bd-hub .bh-main .sec-head h2 { font-size: 26px; line-height: 1.15; }
+.bd-hub .bh-main .sec-head h2 { font-size: 42px; line-height: 1.12; }
 .bd-hub .bh-main [id] { scroll-margin-top: calc(var(--bh-top) + 20px); }
 .bd-hub .bh-main .bd-charts { margin-top: 12px; }
 .bd-hub .bh-main .sec-head + .bd-charts { margin-top: 0; }
@@ -73,6 +74,67 @@
   .bd-hub .bd-panel .bd-keys, .bh-keys2 { grid-template-columns: 1fr 1fr; }
   .bd-hub .bd-panel .bd-price, .bd-hub .bd-panel .bd-keys > [data-k="mcap"] { grid-column: 1 / -1; }
   .bd-hub .bh-main section { margin-top: 44px; }
-  .bd-hub .bh-main .sec-head h2 { font-size: 22px; }
+  .bd-hub .bh-main .sec-head h2 { font-size: 30px; }
+  .bh-head h1 { font-size: 28px; }
+  /* tap targets of at least 44 px */
+  .bh-chips a, .bh-chips button { min-height: 44px; display: inline-flex; align-items: center; }
+  .bd-hub .bd-range .seg-btn { min-height: 44px; min-width: 64px; }
+  .bd-hub .bd-cur button { min-height: 44px; min-width: 52px; font-size: 13px; }
+  .bd-hub .bd-src a, .bd-hub .bd-asof a { display: inline-flex; align-items: center; min-height: 44px; }
+  .bd-hub .bd-retry { min-height: 44px; padding-inline: 16px; }
 }
+@media (max-width: 600px) { .bd-hub .bh-main .bd-charts { grid-template-columns: 1fr; } }
 @media (max-width: 767px) { .bh-chips { margin-inline: -16px; padding-inline: 16px; } .bh-side { padding-inline: 16px; } }
+
+/* price chart: plot with tooltip, dates on the axis, lowest / highest with labels (btc-data.js) */
+.bd-plot { position: relative; height: 170px; touch-action: pan-y; }
+.bd-plot .bd-spark { height: 170px; }
+.bd-plot[data-state="load"] .bd-spark { opacity: .25; }
+.bd-cross, .bd-dot2, .bd-tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.bd-plot.is-tip .bd-cross, .bd-plot.is-tip .bd-dot2, .bd-plot.is-tip .bd-tip { opacity: 1; }
+.bd-cross { top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.22); }
+.bd-dot2 { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--c, var(--orange)); box-shadow: 0 0 0 3px rgba(0,0,0,.55); }
+.bd-cross { margin-left: -.5px; }
+.bd-tip { top: -6px; transform: translate(-50%, -100%); display: grid; gap: 2px; padding: 7px 10px; border-radius: 8px; background: #1b1d21; border: 1px solid var(--line-strong); font: 500 12px var(--sans); color: var(--muted); white-space: nowrap; }
+.bd-tip b { font: 600 14px var(--mono); color: var(--text); }
+.bd-plot-err { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+.bd-plot-err[hidden] { display: none; }
+.bd-plot-err p { margin: 0; }
+.bd-plot-err .bd-retry { margin: 0; }
+.bd-hub .bd-axis { min-height: 18px; margin-top: 6px; }
+.bd-range-stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; min-height: 20px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.bd-range-stats b { font: 600 13px var(--mono); color: var(--text); }
+.bd-chartcard .bd-src { margin-top: 10px; }
+.bd-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* source and date of a data file, under its block */
+.bd-asof { margin: 10px 0 0; min-height: 18px; font-size: 13px; color: #9aa3ad; }
+.bh-ytd .bd-asof { margin: 2px 0 0; }
+/* mempool.space down: one notice for the page */
+.bd-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(210,153,34,.45); background: rgba(210,153,34,.08); color: var(--text); font-size: 14px; }
+.bd-notice[hidden] { display: none; }
+.bd-notice p { margin: 0; }
+.bd-notice .bd-retry { margin: 0; }
+
+/* Brief: a text link to the Brief page instead of the latest-issue card */
+.bd-hub .brief-link { display: flex; align-items: center; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); font-size: 17px; font-weight: 600; text-decoration: none; }
+.bd-hub .brief-link:hover { border-color: var(--line-strong); }
+
+/* Bitcoin treasury companies (#treasuries, btc-treasuries.js), all languages with the table */
+.tr-wrap{margin-top:40px;scroll-margin-top:90px}
+.tr-title{font-size:22px;font-weight:600;margin:0 0 6px}
+.tr-meta{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tr-search-label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.tr-search{flex:0 1 320px;min-width:0;background:var(--card);border:1px solid var(--line-strong);color:var(--text);padding:8px 10px;border-radius:8px;font:inherit;font-size:14px}
+.tr-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tr-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.tr-table th,.tr-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tr-table thead th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--card)}
+.tr-table tbody th{font-weight:600;color:var(--text);white-space:normal}
+.tr-table tbody tr:last-child th,.tr-table tbody tr:last-child td{border-bottom:0}
+.tr-num{text-align:right!important;font-family:var(--mono)}
+.tr-rank,.tr-sym,.tr-ctry{color:var(--muted);font-family:var(--mono);font-size:13px}
+.tr-more{margin-top:12px;background:none;border:1px solid var(--line-strong);color:var(--text);padding:9px 14px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.tr-more:hover{border-color:var(--orange);color:var(--orange)}
+.tr-more[hidden]{display:none}
+@media (max-width: 900px) { .tr-search, .tr-more { min-height: 44px; } .tr-search { flex: 1 1 auto; } }
+.bd-hub .bd-retry { min-height: 36px; }

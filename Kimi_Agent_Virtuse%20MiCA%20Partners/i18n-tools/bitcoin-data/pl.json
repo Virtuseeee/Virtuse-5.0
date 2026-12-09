@@ -158,5 +158,13 @@
  "t_h2_a": "Kalkulatory.",
  "t_h2_b": "Obliczenia na własnych liczbach.",
  "c_rp": "Cena zrealizowana",
- "c_rp_p": "Średnia cena zakupu rynku obok ceny."
+ "c_rp_p": "Średnia cena zakupu rynku obok ceny.",
+ "p_min": "Najniższa w ciągu {n} dni",
+ "p_max": "Najwyższa w ciągu {n} dni",
+ "p_aria": "Cena Bitcoina w ostatnich {n} dniach, od {a} do {b}: najniższa {min}, najwyższa {max}, ostatnia {last}.",
+ "p_chart_err": "Nie udało się wczytać wykresu ceny.",
+ "src_one": "Źródło",
+ "asof": "stan na {d}",
+ "net_err": "Nie udało się wczytać danych z sieci Bitcoin (mempool.space). Na razie brakuje danych o sieci i podaży.",
+ "back": "Wróć do: Dane Bitcoina"
 }

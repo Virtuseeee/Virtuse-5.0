@@ -22,7 +22,8 @@
   }
   if (input) input.addEventListener('input', filter);
 
-  function open(on) { root.classList.toggle('bh-open', on); if (btn) btn.setAttribute('aria-expanded', String(on)); if (on && input) input.focus(); }
+  // focus stays on the button: focusing the search box would pop up the phone keyboard before anyone asked for it
+  function open(on) { root.classList.toggle('bh-open', on); if (btn) btn.setAttribute('aria-expanded', String(on)); }
   if (btn) btn.addEventListener('click', function () { open(!root.classList.contains('bh-open')); });
   side.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('bh-open')) { open(false); if (btn) btn.focus(); } });

@@ -154,9 +154,50 @@
  "r_h2_b": "Bitcoin vedle jiných aktiv.",
  "i_h2_a": "Instituce.",
  "i_h2_b": "Veřejné firmy, které drží Bitcoin.",
- "i_tr": "Firemní treasury",
+ "i_tr": "Firmy s Bitcoinem v pokladně",
  "t_h2_a": "Kalkulačky.",
  "t_h2_b": "Spočítejte si vlastní čísla.",
  "c_rp": "Realizovaná cena",
- "c_rp_p": "Průměrná nákupní cena trhu vedle ceny."
+ "c_rp_p": "Průměrná nákupní cena trhu vedle ceny.",
+ "p_min": "Nejnižší za {n} dní",
+ "p_max": "Nejvyšší za {n} dní",
+ "p_aria": "Cena Bitcoinu za posledních {n} dní, od {a} do {b}: nejnižší {min}, nejvyšší {max}, poslední {last}.",
+ "p_chart_err": "Graf ceny se nepodařilo načíst.",
+ "src_one": "Zdroj",
+ "asof": "k {d}",
+ "net_err": "Data ze sítě Bitcoin (mempool.space) se nepodařilo načíst. Údaje o síti a o nabídce zatím chybí.",
+ "back": "Zpět na Bitcoin data",
+ "tr_title": "Firmy s Bitcoinem v pokladně",
+ "tr_loading": "Načítá se seznam veřejných firem, které drží Bitcoin…",
+ "tr_search": "Hledat",
+ "tr_ph": "Firma, burzovní symbol nebo země",
+ "tr_cols": [
+  "#",
+  "Firma",
+  "Burzovní symbol",
+  "Země",
+  "BTC",
+  "Hodnota v USD",
+  "Podíl na nabídce"
+ ],
+ "tr_more_all": "Zobrazit všechny firmy ({n})",
+ "tr_more_top": "Zobrazit prvních {n}",
+ "tr_none": "Hledání neodpovídá žádná firma.",
+ "tr_meta": "Veřejné firmy ({n}) drží celkem {btc} BTC, k {d}. {src}. Stav podle údajů, které firmy zveřejňují.",
+ "tr_err": "Údaje o firmách teď nejsou dostupné.",
+ "tr_note": "Hodnota při aktuální ceně Bitcoinu. Aktualizováno denně. Jde o seznam držby, ne o doporučení.",
+ "tr_big": {
+  "bn": [
+   "miliardy",
+   "miliarda",
+   "miliardy",
+   "miliard"
+  ],
+  "mn": [
+   "milionu",
+   "milion",
+   "miliony",
+   "milionů"
+  ]
+ }
 }

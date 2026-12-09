@@ -158,5 +158,46 @@
  "t_h2_a": "Rechner.",
  "t_h2_b": "Rechnen Sie mit Ihren eigenen Zahlen.",
  "c_rp": "Realized Price",
- "c_rp_p": "Der durchschnittliche Einstandspreis des Marktes neben dem Preis."
+ "c_rp_p": "Der durchschnittliche Einstandspreis des Marktes neben dem Preis.",
+ "p_min": "Tiefststand in {n} Tagen",
+ "p_max": "Höchststand in {n} Tagen",
+ "p_aria": "Bitcoin-Preis der letzten {n} Tage, vom {a} bis {b}: Tief {min}, Hoch {max}, zuletzt {last}.",
+ "p_chart_err": "Der Preischart konnte nicht geladen werden.",
+ "src_one": "Quelle",
+ "asof": "Stand {d}",
+ "net_err": "Daten aus dem Bitcoin-Netzwerk (mempool.space) konnten nicht geladen werden. Netzwerk- und Angebotsdaten fehlen vorerst.",
+ "back": "Zurück zu Bitcoin-Daten",
+ "tr_title": "Unternehmen mit Bitcoin in der Bilanz",
+ "tr_loading": "Die Liste börsennotierter Unternehmen mit Bitcoin wird geladen…",
+ "tr_search": "Suchen",
+ "tr_ph": "Unternehmen, Ticker oder Land",
+ "tr_cols": [
+  "#",
+  "Unternehmen",
+  "Ticker",
+  "Land",
+  "BTC",
+  "Wert in USD",
+  "Anteil am Angebot"
+ ],
+ "tr_more_all": "Alle {n} Unternehmen anzeigen",
+ "tr_more_top": "Nur die ersten {n} anzeigen",
+ "tr_none": "Kein Unternehmen passt zur Suche.",
+ "tr_meta": "{n} börsennotierte Unternehmen halten zusammen {btc} BTC, Stand {d}. {src}. Bestände so, wie die Unternehmen sie melden.",
+ "tr_err": "Die Unternehmensdaten sind gerade nicht verfügbar.",
+ "tr_note": "Wert zum aktuellen Bitcoin-Preis. Täglich aktualisiert. Eine Liste von Beständen, keine Empfehlung.",
+ "tr_big": {
+  "bn": [
+   "Milliarden",
+   "Milliarde",
+   "Milliarden",
+   "Milliarden"
+  ],
+  "mn": [
+   "Millionen",
+   "Million",
+   "Millionen",
+   "Millionen"
+  ]
+ }
 }

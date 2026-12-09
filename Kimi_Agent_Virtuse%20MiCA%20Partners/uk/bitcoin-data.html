@@ -69,7 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site-v2.min.css?v=24">
-<link rel="stylesheet" href="../bd-hub.css?v=1">
+<link rel="stylesheet" href="../bd-hub.css?v=2">
 <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
 <script>window.VB_I18N = {"openMenu": "Відкрити меню", "closeMenu": "Закрити меню", "latestBrief": "Останній Brief · ", "min": " хв", "coverImage": "Обкладинка: ", "badEmail": "Введіть дійсну адресу електронної пошти.", "sending": "Надсилання...", "subscribed": "Готово! Brief вийде в понеділок.", "error": "Щось пішло не так. Спробуйте ще раз.", "netError": "Помилка мережі. Спробуйте ще раз.", "briefLangNote": " (англійською)"};</script>
 </head>
@@ -128,25 +128,33 @@
     </div>
     <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Завантаження…</span> · Джерела <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
   </div>
+  <div class="bd-notice" id="bdNotice" role="status" hidden><p>Не вдалося завантажити дані мережі Біткоїн (mempool.space). Даних мережі та пропозиції поки немає.</p><button type="button" class="bd-retry">Повторити</button></div>
   <div class="bd-panel"><div class="bd-keys" data-g="price net">
       <div class="bd-m bd-key bd-price bd-acc-orange" data-k="price"><span class="bd-l">Ціна
         <span class="bd-cur" role="group" aria-label="USD / EUR"><button type="button" data-cur="USD">USD</button><button type="button" data-cur="EUR">EUR</button></span></span>
-        <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s"><em class="bd-chg" data-k="chg"></em> 24 год</span></div>
+        <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" style="visibility:hidden"><em class="bd-chg" data-k="chg"></em> 24 год</span></div>
       <div class="bd-m bd-key bd-acc-orange" data-k="mcap"><span class="bd-l">Ринкова капіталізація</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Ціна × пропозиція в обігу</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Хешрейт</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">Середнє за 3 дні</span></div>
       <div class="bd-m bd-key bd-acc-yellow"><span class="bd-l">Наступний халвінг</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
     </div>
     <div class="bh-keys2" data-g="price net"><div class="bd-m " data-k="height"><span class="bd-l">Висота блоку</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="fee"><span class="bd-l">Наступний блок, sat/vB</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="sats"><span class="bd-l">Сатоші за €1</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="supply"><span class="bd-l">Пропозиція в обігу</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div></div>
   <div class="bh-row">
       <div class="bd-card bd-chartcard bd-acc-orange" id="bdPrice">
-        <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Ціна за останні 90 днів</span><span class="seg bd-range" role="group"><button type="button" class="seg-btn" data-days="30">30 д</button><button type="button" class="seg-btn on" data-days="90">90 д</button></span></div>
-        <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
-        <div class="bd-axis"><span id="bdMin"></span><span id="bdMax"></span></div>
+        <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Ціна за останні 90 днів</span><span class="seg bd-range" role="group" aria-label="Ціна за останні 30 / 90 днів"><button type="button" class="seg-btn" data-days="30" aria-pressed="false">30 д</button><button type="button" class="seg-btn on" data-days="90" aria-pressed="true">90 д</button></span></div>
+        <div class="bd-plot" id="bdPlot" data-state="load" aria-busy="true">
+          <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
+          <i class="bd-cross" aria-hidden="true"></i><i class="bd-dot2" aria-hidden="true"></i><div class="bd-tip" aria-hidden="true"></div>
+          <div class="bd-plot-err" hidden><p>Не вдалося завантажити графік ціни.</p><button type="button" class="bd-retry">Повторити</button></div>
+        </div>
+        <div class="bd-axis"><span id="bdStart"></span><span id="bdEnd"></span></div>
+        <p class="bd-range-stats"><span id="bdLow"></span><span id="bdHigh"></span></p>
+        <p class="bd-sr" id="bdChartSum" aria-live="polite"></p>
+        <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Джерела <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Повторити</button></p>
       </div>
       <div class="bd-card bh-ytd bd-acc-purple" id="macro" data-g="macro"><span class="bd-l">Біткоїн та інші активи</span><span class="bd-s">З початку року, у USD.</span>
         <dl><div><dt>Біткоїн</dt><dd data-k="ytd-BTC"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Золото</dt><dd data-k="ytd-GLD"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Великі компанії США (S&amp;P 500)</dt><dd data-k="ytd-SPY"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Облігації США</dt><dd data-k="ytd-BND"><span class="sk" aria-hidden="true"></span></dd></div></dl>
+        <p class="bd-asof" data-asof="macro"></p>
         <a class="bh-more" href="asset-returns.html">Прибутковість усіх класів активів <span aria-hidden="true">→</span></a></div>
     </div>
-    <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Джерела <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Повторити</button></p>
     <p class="bd-note">Загальна прибутковість з початку року (ETF-замінники: GLD, SPY, BND). Минулі результати не є надійним показником майбутніх результатів.</p>
 
   <section id="market" class="bd-acc-orange">
@@ -169,6 +177,7 @@
     <div class="bd-macro bd-gold bd-acc-yellow" id="gold" data-g="gold">
       <div class="bd-m" data-k="g-ytd"><span class="bd-l">З початку року</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Біткоїн · золото</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 рік</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Біткоїн · золото</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC у золоті</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
     </div>
+    <p class="bd-asof" data-asof="gold"></p>
     <p class="bd-note">Загальна прибутковість у USD (золото через ETF GLD); співвідношення використовує ціну ф'ючерсів на золото. Оновлюється щодня.</p>
     <div class="bd-charts"><a class="bd-chart" href="asset-returns.html"><em>Дані</em><b>Прибутковість активів</b><span>Біткоїн проти 22 класів активів, рік за роком.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="bitcoin-vs-gold.html"><em>Дані</em><b>Біткоїн vs золото</b><span>Золото, срібло, нафта і мідь рік за роком, плюс співвідношення BTC/золото.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="sharpe-ratio.html"><em>Дані</em><b>Коефіцієнт Шарпа</b><span>Прибутковість на одиницю волатильності, ковзне вікно.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="us-m2.html"><em>Дані</em><b>Грошова маса M2 у США</b><span>Ціна Біткоїна поруч із грошовою масою M2 у США.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="equities-correlation.html"><em>Дані</em><b>Кореляція з акціями</b><span>Ковзна 90-денна кореляція з S&amp;P 500 і Nasdaq 100.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
@@ -211,15 +220,7 @@
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Лише Біткоїн, щопонеділка.</span></h2></div></div>
     <div class="brief brief-slim">
-      <a class="issue" id="briefIssue" data-root="../" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
-        <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Кур'єр Virtuse Brief на скутері доставляє випуск від 5 жовтня 2026" loading="lazy">
-        <div class="issue-body">
-          <span class="k" id="briefMeta">Останній Brief</span>
-          <h3 id="briefTitle">Bitcoin Beat the War. November Still Gets a Vote. (англійською)</h3>
-          <p id="briefExcerpt"></p>
-          <span class="more">Читати випуск →</span>
-        </div>
-      </a>
+      <a class="brief-link" href="../news.html">Virtuse Brief, щотижневий дайджест від Virtuse <span aria-hidden="true">→</span></a>
       <div class="signup">
         <h3>Отримайте Brief. <span>Безкоштовно.</span></h3>
         <p>Ринок, регулювання, майнінг. Жодних токенів. Жодного PR. Один лист щопонеділка.</p>
@@ -260,10 +261,10 @@
     </div>
   </footer>
 </main>
-<script type="application/json" id="bdI18n">{"updated": "Оновлено", "fees_equal": "Комісії: {n} sat/vB для всіх пріоритетів", "stale": "Із затримкою", "unavailable": "Дані недоступні", "retry": "Повторити", "n_block_ago": "видобуто {t} тому", "n_unknown": "Невідомий пул", "s_halving_sub": "блоків залишилось · орієнтовно {d}", "p_chart": "Ціна за останні {n} днів", "p_sats": "Сатоші за $1", "p_sats_eur": "Сатоші за €1", "u_s": "с", "u_min": "хв", "u_h": "год", "u_days": "днів", "u_years": "років", "locale": "uk-UA", "pct": "%", "cur": "EUR", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "../data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "../data/bitcoin-vs-commodities.json", "g_oz": "унц."}</script>
+<script type="application/json" id="bdI18n">{"updated": "Оновлено", "fees_equal": "Комісії: {n} sat/vB для всіх пріоритетів", "stale": "Із затримкою", "unavailable": "Дані недоступні", "retry": "Повторити", "n_block_ago": "видобуто {t} тому", "n_unknown": "Невідомий пул", "s_halving_sub": "блоків залишилось · орієнтовно {d}", "p_chart": "Ціна за останні {n} днів", "p_sats": "Сатоші за $1", "p_sats_eur": "Сатоші за €1", "u_s": "с", "u_min": "хв", "u_h": "год", "u_days": "днів", "u_years": "років", "p_min": "Мінімум за {n} днів", "p_max": "Максимум за {n} днів", "p_aria": "Ціна Біткоїна за останні {n} днів, з {a} до {b}: мінімум {min}, максимум {max}, остання {last}.", "sources": "Джерела", "src_one": "Джерело", "asof": "станом на {d}", "locale": "uk-UA", "pct": "%", "cur": "EUR", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "../data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "../data/bitcoin-vs-commodities.json", "g_oz": "унц."}</script>
 <script src="../data-freshness.js?v=1" defer></script>
-<script src="../btc-data.js?v=6" defer></script>
-<script src="../bd-hub.js?v=1" defer></script>
+<script src="../btc-data.js?v=7" defer></script>
+<script src="../bd-hub.js?v=2" defer></script>
 <script src="../site-v2.js?v=20" defer></script>
 <script src="../concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

@@ -69,7 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site-v2.min.css?v=24">
-<link rel="stylesheet" href="bd-hub.css?v=1">
+<link rel="stylesheet" href="bd-hub.css?v=2">
 <style>
 /* Bitcoin treasury companies (#treasuries, btc-treasuries.js) */
 .tr-wrap{margin-top:40px;scroll-margin-top:90px}
@@ -146,25 +146,33 @@
     </div>
     <p class="bd-src bd-src-top" data-g="price net"><i class="bd-dot"></i><span class="bd-time">Loading…</span> · Sources <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></p>
   </div>
+  <div class="bd-notice" id="bdNotice" role="status" hidden><p>Data from the Bitcoin network (mempool.space) could not be loaded. Network and supply figures are missing for now.</p><button type="button" class="bd-retry">Retry</button></div>
   <div class="bd-panel"><div class="bd-keys" data-g="price net">
       <div class="bd-m bd-key bd-price bd-acc-orange" data-k="price"><span class="bd-l">Price
         <span class="bd-cur" role="group" aria-label="USD / EUR"><button type="button" data-cur="USD">USD</button><button type="button" data-cur="EUR">EUR</button></span></span>
-        <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s"><em class="bd-chg" data-k="chg"></em> 24 h</span></div>
+        <b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" style="visibility:hidden"><em class="bd-chg" data-k="chg"></em> 24 h</span></div>
       <div class="bd-m bd-key bd-acc-orange" data-k="mcap"><span class="bd-l">Market cap</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="mcap">Price × circulating supply</span></div><div class="bd-m bd-key bd-acc-blue" data-k="hash"><span class="bd-l">Hashrate</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-s="hash">3-day average</span></div>
       <div class="bd-m bd-key bd-acc-yellow"><span class="bd-l">Next halving</span><b class="bd-v" data-k="halving"><span class="sk" aria-hidden="true"></span></b><span class="bd-s" data-k="halvsub"></span></div>
     </div>
     <div class="bh-keys2" data-g="price net"><div class="bd-m " data-k="height"><span class="bd-l">Block height</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="fee"><span class="bd-l">Next block, sat/vB</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="sats"><span class="bd-l">Sats per $1</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div><div class="bd-m " data-k="supply"><span class="bd-l">Circulating supply</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b></div></div></div>
   <div class="bh-row">
       <div class="bd-card bd-chartcard bd-acc-orange" id="bdPrice">
-        <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Price, last 90 days</span><span class="seg bd-range" role="group"><button type="button" class="seg-btn" data-days="30">30 d</button><button type="button" class="seg-btn on" data-days="90">90 d</button></span></div>
-        <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
-        <div class="bd-axis"><span id="bdMin"></span><span id="bdMax"></span></div>
+        <div class="bd-chead"><span class="bd-l" id="bdChartLbl">Price, last 90 days</span><span class="seg bd-range" role="group" aria-label="Price, last 30 / 90 days"><button type="button" class="seg-btn" data-days="30" aria-pressed="false">30 d</button><button type="button" class="seg-btn on" data-days="90" aria-pressed="true">90 d</button></span></div>
+        <div class="bd-plot" id="bdPlot" data-state="load" aria-busy="true">
+          <svg class="bd-spark" id="bdSpark" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="bdArea" fill="url(#bdFill)"/><path id="bdLine" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><defs><linearGradient id="bdFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".28"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs></svg>
+          <i class="bd-cross" aria-hidden="true"></i><i class="bd-dot2" aria-hidden="true"></i><div class="bd-tip" aria-hidden="true"></div>
+          <div class="bd-plot-err" hidden><p>The price chart could not be loaded.</p><button type="button" class="bd-retry">Retry</button></div>
+        </div>
+        <div class="bd-axis"><span id="bdStart"></span><span id="bdEnd"></span></div>
+        <p class="bd-range-stats"><span id="bdLow"></span><span id="bdHigh"></span></p>
+        <p class="bd-sr" id="bdChartSum" aria-live="polite"></p>
+        <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Sources <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Retry</button></p>
       </div>
       <div class="bd-card bh-ytd bd-acc-purple" id="macro" data-g="macro"><span class="bd-l">Bitcoin vs other assets</span><span class="bd-s">Year to date, in USD.</span>
         <dl><div><dt>Bitcoin</dt><dd data-k="ytd-BTC"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>Gold</dt><dd data-k="ytd-GLD"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>US large caps (S&amp;P 500)</dt><dd data-k="ytd-SPY"><span class="sk" aria-hidden="true"></span></dd></div><div><dt>US bonds</dt><dd data-k="ytd-BND"><span class="sk" aria-hidden="true"></span></dd></div></dl>
+        <p class="bd-asof" data-asof="macro"></p>
         <a class="bh-more" href="asset-returns.html">See all asset class returns <span aria-hidden="true">→</span></a></div>
     </div>
-    <p class="bd-src" data-g="price"><i class="bd-dot"></i><span class="bd-time"></span> · Sources <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> <button type="button" class="bd-retry" hidden>Retry</button></p>
     <p class="bd-note">Total return year to date (ETF proxies: GLD, SPY, BND). Past performance is not a reliable indicator of future results.</p>
 
   <section id="market" class="bd-acc-orange">
@@ -187,13 +195,14 @@
     <div class="bd-macro bd-gold bd-acc-yellow" id="gold" data-g="gold">
       <div class="bd-m" data-k="g-ytd"><span class="bd-l">Year to date</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · gold</span></div><div class="bd-m" data-k="g-1y"><span class="bd-l">1 year</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">Bitcoin · gold</span></div><div class="bd-m" data-k="g-ratio"><span class="bd-l">1 BTC in gold</span><b class="bd-v"><span class="sk" aria-hidden="true"></span></b><span class="bd-s">GC=F</span></div>
     </div>
+    <p class="bd-asof" data-asof="gold"></p>
     <p class="bd-note">Total return in USD (gold via the GLD ETF); the ratio uses the gold futures price. Updated daily.</p>
     <div class="bd-charts"><a class="bd-chart" href="asset-returns.html"><em>Data</em><b>Asset class returns</b><span>Bitcoin vs 22 asset classes, year by year.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="bitcoin-vs-gold.html"><em>Data</em><b>Bitcoin vs gold</b><span>Gold, silver, oil and copper year by year, plus the BTC/gold ratio.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="funds-vs-bitcoin.html"><em>Data</em><b>Funds vs Bitcoin</b><span>Pension funds, mutual funds and ETFs next to Bitcoin in euros.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="sharpe-ratio.html"><em>Data</em><b>Sharpe ratio</b><span>Return per unit of volatility, rolling.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="us-m2.html"><em>Data</em><b>US M2 money supply</b><span>Bitcoin's price next to the US M2 money stock.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a class="bd-chart" href="equities-correlation.html"><em>Data</em><b>Correlation with stocks</b><span>Rolling 90-day correlation with the S&amp;P 500 and Nasdaq 100.</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
 
   <section id="institutions" class="bd-acc-purple">
     <div class="sec-head one"><div class="sec-copy"><h2>Institutions. <span>Public companies that hold Bitcoin.</span></h2></div></div>
-    <div class="tr-wrap" id="treasuries">
+    <div class="tr-wrap" id="treasuries" data-i18n="{&quot;tr_meta&quot;: &quot;{n} public companies hold {btc} BTC, as of {d}. {src}. Holdings as the companies report them.&quot;, &quot;tr_more_all&quot;: &quot;Show all {n} companies&quot;, &quot;tr_more_top&quot;: &quot;Show top {n}&quot;, &quot;tr_none&quot;: &quot;No company matches.&quot;, &quot;tr_err&quot;: &quot;Treasury data is unavailable right now.&quot;, &quot;locale&quot;: &quot;en-US&quot;, &quot;pct&quot;: &quot;%&quot;, &quot;local&quot;: &quot;data/btc-treasuries.json&quot;, &quot;big&quot;: null, &quot;src_one&quot;: &quot;Source&quot;, &quot;sources&quot;: &quot;Sources&quot;}">
       <h3 class="tr-title">Bitcoin treasury companies</h3>
       <p class="tr-meta">Loading the list of public companies holding Bitcoin…</p>
       <label class="tr-search-label">Search <input class="tr-search" type="search" placeholder="Company, ticker or country" autocomplete="off"></label>
@@ -246,15 +255,7 @@
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Bitcoin and macro, every Monday.</span></h2></div></div>
     <div class="brief brief-slim">
-      <a class="issue" id="briefIssue" data-root="" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
-        <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Virtuse Brief courier on a scooter delivering the 5 Oct 2026 issue" loading="lazy">
-        <div class="issue-body">
-          <span class="k" id="briefMeta">Latest Brief</span>
-          <h3 id="briefTitle">Bitcoin Beat the War. November Still Gets a Vote.</h3>
-          <p id="briefExcerpt"></p>
-          <span class="more">Read the issue →</span>
-        </div>
-      </a>
+      <a class="brief-link" href="news.html">Virtuse Brief, the weekly desk from Virtuse <span aria-hidden="true">→</span></a>
       <div class="signup">
         <h3>Get the Brief. <span>Free.</span></h3>
         <p>Market, policy, mining. No tokens. No PR. One email, every Monday.</p>
@@ -269,13 +270,6 @@
       </div>
     </div>
   
-    <!-- brief-d-cta:start -->
-    <aside class="brief-d-cta" aria-label="Virtuse Brief" style="margin:8px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)">
-      <p style="margin:0 0 6px;font-weight:700">Get the Brief</p>
-      <p style="margin:0 0 14px;color:var(--muted)">Bitcoin-only, every Monday. No tokens. No PR.</p>
-      <a class="btn btn-ghost" href="news.html?utm_source=bitcoin-data&amp;utm_medium=cta&amp;utm_campaign=brief_d">Get the Brief</a>
-    </aside>
-    <!-- brief-d-cta:end -->
   </section>
   <p class="bd-disclaimer">Data for information only and may be delayed. Not investment advice.</p>
 
@@ -303,11 +297,11 @@
     </div>
   </footer>
 </main>
-<script type="application/json" id="bdI18n">{"updated": "Updated", "fees_equal": "Fees: {n} sat/vB across all priorities", "stale": "Delayed", "unavailable": "Data unavailable", "retry": "Retry", "n_block_ago": "mined {t} ago", "n_unknown": "Unknown pool", "s_halving_sub": "blocks left · est. {d}", "p_chart": "Price, last {n} days", "p_sats": "Sats per $1", "p_sats_eur": "Sats per €1", "u_s": "s", "u_min": "min", "u_h": "h", "u_days": "days", "u_years": "years", "locale": "en-US", "pct": "%", "cur": "USD", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "data/bitcoin-vs-commodities.json", "g_oz": "oz"}</script>
+<script type="application/json" id="bdI18n">{"updated": "Updated", "fees_equal": "Fees: {n} sat/vB across all priorities", "stale": "Delayed", "unavailable": "Data unavailable", "retry": "Retry", "n_block_ago": "mined {t} ago", "n_unknown": "Unknown pool", "s_halving_sub": "blocks left · est. {d}", "p_chart": "Price, last {n} days", "p_sats": "Sats per $1", "p_sats_eur": "Sats per €1", "u_s": "s", "u_min": "min", "u_h": "h", "u_days": "days", "u_years": "years", "p_min": "Lowest in {n} days", "p_max": "Highest in {n} days", "p_aria": "Bitcoin price over the last {n} days, from {a} to {b}: lowest {min}, highest {max}, latest {last}.", "sources": "Sources", "src_one": "Source", "asof": "as of {d}", "locale": "en-US", "pct": "%", "cur": "USD", "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/asset-returns.json", "local": "data/asset-returns.json", "goldRaw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/bitcoin-vs-commodities.json", "goldLocal": "data/bitcoin-vs-commodities.json", "g_oz": "oz"}</script>
 <script src="data-freshness.js?v=1" defer></script>
-<script src="btc-data.js?v=6" defer></script>
-<script src="bd-hub.js?v=1" defer></script>
-<script src="btc-treasuries.js?v=2" defer></script>
+<script src="btc-data.js?v=7" defer></script>
+<script src="bd-hub.js?v=2" defer></script>
+<script src="btc-treasuries.js?v=3" defer></script>
 <script src="site-v2.js?v=20" defer></script>
 <script src="concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
