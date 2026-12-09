@@ -119,7 +119,7 @@ def build(lang):
         assert h.count(x) == 1, (lang, x); h = h.replace(x, y)
     # nav: Sophie item first in Tools; the nav button opens the app
     a = '<div class="nav-drop" id="nd-tools">'; assert h.count(a) == 1
-    h = re.sub(r'<a href="[^"]*cfo\.html" id="navCfo">.*?</a>', '', h, flags=re.S)
+    h = re.sub(r'<a href="[^"]*" id="nav(?:Cfo|Sophie)"[^>]*>.*?</a>', '', h, flags=re.S)
     h = h.replace(a, a + '<a href="%s" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (own, meta['badge_new'], meta['nav_desc']))
     h, n = re.subn(r'<a class="nav-cta" href="concierge\.html[^"]*">.*?</a>', lambda m: '<a class="nav-cta" href="%scfo/?lang=%s&amp;utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">%s<span class="sf-nav-long"> CFO</span></a>' % (pre, app_lang, meta['nav_open']), h, flags=re.S); assert n == 1, (lang, n)
     # footer Tools: Sophie CFO after Verdict (replaces an older CFO link if the homepage has one)
