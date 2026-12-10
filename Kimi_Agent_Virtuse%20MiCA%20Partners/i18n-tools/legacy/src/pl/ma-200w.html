@@ -245,7 +245,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -254,7 +254,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-wrap { position: relative; }
 
@@ -886,7 +886,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 .sec-label{background:none;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--text-muted)}
 .legend-item{background:none;border:0;border-radius:0;padding:4px 18px 4px 0;font-weight:500}
 .legend-swatch{width:8px;height:8px;border-radius:50%}
-.chart-panel h3 .ico{display:none}
+.chart-panel h2 .ico{display:none}
 @media (min-width:1248px){.status-section,.chart-section,.legend-section,.subnav-wrap{padding-left:0;padding-right:0}}
 </style>
 <script type="application/ld+json" id="virtuse-ld">
@@ -1063,7 +1063,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Cena a 200-tygodniowa średnia krocząca (skala logarytmiczna)</h3>
+    <h2><span class="ico">&#9670;</span> Cena a 200-tygodniowa średnia krocząca (skala logarytmiczna)</h2>
     <div class="chart-wrap">
       <canvas id="chart" height="460"></canvas>
       <div class="tooltip" id="tooltip"></div>

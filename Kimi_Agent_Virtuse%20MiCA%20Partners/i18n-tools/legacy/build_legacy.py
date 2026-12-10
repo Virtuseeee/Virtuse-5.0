@@ -117,7 +117,8 @@ NEUTRAL = """.legacy .sec-label{color:var(--text-muted);background:rgba(255,255,
 .legacy summary:hover{color:var(--text)}
 .legacy summary::after{color:var(--text-muted)}
 .legacy .faq-answer a,.legacy .credit-text-name a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.legacy .chart-panel h3 .ico{color:var(--text-muted)}
+.legacy .chart-panel h2 .ico{color:var(--text-muted)}
+.legacy .chart-panel h2{margin-top:0;line-height:1.55;letter-spacing:normal;color:var(--text);text-transform:none}  /* chart title: h2 so the outline goes h1 > h2 (was h3) */
 .legacy .credit-badge{background:rgba(255,255,255,.05);color:var(--text)}
 .legacy .credit-link:hover{border-color:rgba(255,255,255,.3);color:var(--text)}
 .lg-sub{text-align:center;max-width:860px;margin:4px auto 8px;line-height:1.9}

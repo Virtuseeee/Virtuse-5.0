@@ -350,9 +350,9 @@
   "context": "romote/\"><span class=\"nd-t\">Promote</span><span class=\"nd-d\">Get your project featured</span></a></div> </div> <a class=\"nav-top\" href=\"about.html\">About</a> </nav> <div class=\"lang-menu\" id=\"langMenu\"> <button type=\"button\" class=\"lang-menu-btn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-labe"
  },
  {
-  "en": "Page language: English",
+  "en": "Page language: English (EN)",
   "kind": "attr:aria-label",
-  "context": "> </nav> <div class=\"lang-menu\" id=\"langMenu\"> <button type=\"button\" class=\"lang-menu-btn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Page language: English\"><span aria-hidden=\"true\">&#127468;&#127463;</span><span class=\"lang-code\">EN</span></button> <div class=\"lang-menu-panel\" role=\"menu\"><a href=\"index.htm"
+  "context": "> </nav> <div class=\"lang-menu\" id=\"langMenu\"> <button type=\"button\" class=\"lang-menu-btn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"Page language: English (EN)\"><span aria-hidden=\"true\">&#127468;&#127463;</span><span class=\"lang-code\">EN</span></button> <div class=\"lang-menu-panel\" role=\"menu\"><a href=\"index.htm"
  },
  {
   "en": "EN",

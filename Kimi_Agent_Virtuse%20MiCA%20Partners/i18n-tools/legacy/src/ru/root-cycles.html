@@ -255,7 +255,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -264,7 +264,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -316,7 +316,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1053,9 +1053,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     <a href="bitcoin-data.html">&#9670; Дашборд</a>
     <a href="retirement-calculator.html">&#9670; Пенсионный калькулятор</a>
     <a href="btc-dominance.html">&#9670; Доминирование BTC</a>
-    <a href="ma-200w.html">&#9670; 200 WMA</a>
+    <a href="ma-200w.html">&#9670; 200-недельная скользящая средняя</a>
     <a href="rainbow-chart.html">&#9670; Радужный график</a>
     <a href="root-cycles.html" class="active">&#9670; Корневые циклы</a>
+    <a href="trading-volume.html">&#9670; Объём торгов</a>
+    <a href="fear-greed.html">&#9670; Страх и жадность</a>
     <a href="asset-returns.html">&#9670; Доходность активов</a>
     <a href="btc-monthly-returns.html">&#9670; Месячная доходность</a>
     <a href="bitcoin-vs-gold.html">&#9670; Биткоин vs золото</a>
@@ -1084,7 +1086,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Цена на корневой шкале</h3>
+    <h2><span class="ico">&#9670;</span> Цена на корневой шкале</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Bitcoin Root-Scale Cycles chart by Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1099,15 +1101,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Как читать этот график</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>h-Scale (ось x)</h4>
+      <h3>h-Scale (ось x)</h3>
       <p>Линейный отсчёт эпох халвинга от генезис-блока Биткоина: каждое целое число (H1, H2, H3&hellip;) обозначает блок халвинга, поэтому каждый цикл занимает примерно один и тот же горизонтальный отрезок независимо от календарного года.</p>
     </div>
     <div class="guide-card">
-      <h4>Цена ^ (1/5,4) (ось y)</h4>
+      <h3>Цена ^ (1/5,4) (ось y)</h3>
       <p>Цена сжата корневым преобразованием, а не прямой логарифмической шкалой: так модель вписывает ранние, взрывные циклы и более поздние, спокойные, в одну согласованную кривую.</p>
     </div>
     <div class="guide-card">
-      <h4>Полосы PL / W</h4>
+      <h3>Полосы PL / W</h3>
       <p>PL0: центральная степенная кривая модели; полосы PL и W выше и ниже неё обозначают исторические диапазоны пере- и недооценённости, в которых торговался каждый цикл.</p>
     </div>
   </div>

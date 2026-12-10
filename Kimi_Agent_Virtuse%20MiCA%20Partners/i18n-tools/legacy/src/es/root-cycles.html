@@ -252,7 +252,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -261,7 +261,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -313,7 +313,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1225,7 +1225,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Precio en la escala raíz</h3>
+    <h2><span class="ico">&#9670;</span> Precio en la escala raíz</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Bitcoin Root-Scale Cycles chart by Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1240,15 +1240,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Cómo leer este gráfico</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>Escala h (eje x)</h4>
+      <h3>Escala h (eje x)</h3>
       <p>Un recuento lineal de las épocas de halving desde el génesis de Bitcoin: cada número entero (H1, H2, H3&hellip;) marca un bloque de halving, de modo que cada ciclo ocupa aproximadamente el mismo tramo horizontal sin importar el año natural.</p>
     </div>
     <div class="guide-card">
-      <h4>Precio ^ (1/5,4) (eje y)</h4>
+      <h3>Precio ^ (1/5,4) (eje y)</h3>
       <p>El precio se comprime mediante una transformación de raíz en lugar de una escala logarítmica simple: es la forma en que el modelo ajusta los ciclos tempranos y explosivos y los más recientes y calmados sobre una sola curva coherente.</p>
     </div>
     <div class="guide-card">
-      <h4>Bandas PL / W</h4>
+      <h3>Bandas PL / W</h3>
       <p>PL0 es el ajuste central de ley de potencia del modelo; las bandas PL y W por encima y por debajo marcan los rangos históricos de sobrevaloración e infravaloración dentro de los que ha cotizado cada ciclo.</p>
     </div>
   </div>

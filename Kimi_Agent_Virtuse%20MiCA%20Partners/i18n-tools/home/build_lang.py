@@ -192,7 +192,8 @@ def build(L):
     h = one(h, "(chg >= 0 ? '+' : '') + chg.toFixed(1) + '%'",
             "(chg >= 0 ? '+' : '') + chg.toFixed(1).replace('.', ',') + '%s'" % ('\\u00a0%' if L in PCT_SPACE else '%'))
     h = one(h, "var when = dt.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();",
-            "var when = dt.toLocaleDateString('%s', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });" % loc)
+            "var when = dt.toLocaleDateString('%s', { day: 'numeric', month: '%s', year: 'numeric', timeZone: 'UTC' });"
+            % (loc, 'long' if L in ('sk', 'cs') else 'short'))  # sk/cs: month as a word, never "6. 2. 2026"
     h = one(h, '<div class="amount">€<span id="amtOut">500</span>', '<div class="amount"><span id="amtOut">500</span>&nbsp;€')
     for key in ["Open menu", "Close menu", "Cover image: ", "Please enter a valid email address.", "You're in. Brief goes out Monday.",
                 "Something went wrong. Please try again.", "Network error. Please try again.",

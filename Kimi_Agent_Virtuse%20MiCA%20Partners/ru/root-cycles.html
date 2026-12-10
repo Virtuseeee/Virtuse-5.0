@@ -354,13 +354,13 @@
   border-radius: 16px;
   padding: 28px;
   position: relative;}
-.legacy .chart-panel h3{font-size: 15px;
+.legacy .chart-panel h2{font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 8px;}
-.legacy .chart-panel h3 .ico{color: var(--btc-orange);}
+.legacy .chart-panel h2 .ico{color: var(--btc-orange);}
 .legacy .chart-frame-wrap{border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -389,7 +389,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px 22px;}
-.legacy .guide-card h4{font-size: 14px;
+.legacy .guide-card h3{font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
   color: var(--text);}
@@ -779,7 +779,7 @@
 .legacy summary:hover{color:var(--text)}
 .legacy summary::after{color:var(--text-muted)}
 .legacy .faq-answer a,.legacy .credit-text-name a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.legacy .chart-panel h3 .ico{color:var(--text-muted)}
+.legacy .chart-panel h2 .ico{color:var(--text-muted)}
 .legacy .credit-badge{background:rgba(255,255,255,.05);color:var(--text)}
 .legacy .credit-link:hover{border-color:rgba(255,255,255,.3);color:var(--text)}
 .lg-sub{text-align:center;max-width:860px;margin:4px auto 8px;line-height:1.9}
@@ -787,6 +787,7 @@
 .lg-sub a{white-space:nowrap}
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
+.legacy .chart-panel h2{margin-top:0;line-height:1.55;letter-spacing:normal;color:var(--text);text-transform:none}
 </style>
 </head>
 <body>
@@ -816,7 +817,7 @@
       <a class="nav-top" href="about.html">О нас</a>
     </nav>
     <div class="lang-menu" id="langMenu">
-      <button type="button" class="lang-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Язык страницы: русский"><span aria-hidden="true">&#127479;&#127482;</span><span class="lang-code">RU</span></button>
+      <button type="button" class="lang-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Язык страницы: русский (RU)"><span aria-hidden="true">&#127479;&#127482;</span><span class="lang-code">RU</span></button>
       <div class="lang-menu-panel" role="menu"><a href="../root-cycles.html" class="lang-opt" lang="en" hreflang="en" role="menuitem">English</a><a href="../sk/root-cycles.html" class="lang-opt" lang="sk" hreflang="sk" role="menuitem">Slovenčina</a><a href="../cs/root-cycles.html" class="lang-opt" lang="cs" hreflang="cs" role="menuitem">Čeština</a><a href="../de/root-cycles.html" class="lang-opt" lang="de" hreflang="de" role="menuitem">Deutsch</a><a href="../pl/root-cycles.html" class="lang-opt" lang="pl" hreflang="pl" role="menuitem">Polski</a><a href="../hu/root-cycles.html" class="lang-opt" lang="hu" hreflang="hu" role="menuitem">Magyar</a><a href="../fr/root-cycles.html" class="lang-opt" lang="fr" hreflang="fr" role="menuitem">Français</a><a href="../es/root-cycles.html" class="lang-opt" lang="es" hreflang="es" role="menuitem">Español</a><a href="../uk/root-cycles.html" class="lang-opt" lang="uk" hreflang="uk" role="menuitem">Українська</a><a href="root-cycles.html" class="lang-opt active" lang="ru" hreflang="ru" role="menuitem">Русский</a></div>
     </div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><line class="m1" x1="3" y1="7" x2="17" y2="7"/><line class="m2" x1="3" y1="13" x2="17" y2="13"/></svg></button>
@@ -828,7 +829,7 @@
 <!-- BD-BACK:START --><p class="bd-back" style="margin:8px 0 0;font-size:14px;line-height:1.4"><a href="bitcoin-data.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none">← Назад к разделу «Данные о Биткоине»</a></p><!-- BD-BACK:END -->
   <div class="buy-hero2 lg-hero"><div class="eyebrow"><i></i>Данные о Биткоине</div><h1>Корневые <span>циклы</span></h1>
   <p class="sp-lead">Вся ценовая история Биткоина, сжатая в одну кривую: каждый цикл халвинга наложен на корневую шкалу степенной модели, так что 2013, 2017, 2021 годы и сегодняшний день читаются на одной оси. График и модель созданы <a href="https://x.com/LeomathHeart" target="_blank" rel="noopener noreferrer" style="color:var(--btc-orange);text-decoration:none;">@LeomathHeart</a> из <a href="https://bitcoinwave.net" target="_blank" rel="noopener noreferrer" style="color:var(--btc-orange);text-decoration:none;">Bitcoin Wave</a>, публикуются здесь с указанием авторства.</p></div>
-  <nav class="bd-links lg-sub" aria-label="Страницы данных о Биткоине"><a href="bitcoin-data.html">Дашборд</a> · <a href="retirement-calculator.html">Пенсионный калькулятор</a> · <a href="btc-dominance.html">Доминирование BTC</a> · <a href="ma-200w.html">200 WMA</a> · <a href="rainbow-chart.html">Радужный график</a> · <a href="root-cycles.html" aria-current="page">Корневые циклы</a> · <a href="asset-returns.html">Доходность активов</a> · <a href="btc-monthly-returns.html">Месячная доходность</a> · <a href="bitcoin-vs-gold.html">Биткоин vs золото</a></nav>
+  <nav class="bd-links lg-sub" aria-label="Страницы данных о Биткоине"><a href="bitcoin-data.html">Дашборд</a> · <a href="retirement-calculator.html">Пенсионный калькулятор</a> · <a href="btc-dominance.html">Доминирование BTC</a> · <a href="ma-200w.html">200-недельная скользящая средняя</a> · <a href="rainbow-chart.html">Радужный график</a> · <a href="root-cycles.html" aria-current="page">Корневые циклы</a> · <a href="trading-volume.html">Объём торгов</a> · <a href="fear-greed.html">Страх и жадность</a> · <a href="asset-returns.html">Доходность активов</a> · <a href="btc-monthly-returns.html">Месячная доходность</a> · <a href="bitcoin-vs-gold.html">Биткоин vs золото</a></nav>
   <div class="legacy">
 <section class="credit-section">
   <div class="credit-card">
@@ -850,7 +851,7 @@
 
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Цена на корневой шкале</h3>
+    <h2><span class="ico">&#9670;</span> Цена на корневой шкале</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Bitcoin Root-Scale Cycles chart by Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -864,15 +865,15 @@
   <div class="sec-label">Как читать этот график</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>h-Scale (ось x)</h4>
+      <h3>h-Scale (ось x)</h3>
       <p>Линейный отсчёт эпох халвинга от генезис-блока Биткоина: каждое целое число (H1, H2, H3&hellip;) обозначает блок халвинга, поэтому каждый цикл занимает примерно один и тот же горизонтальный отрезок независимо от календарного года.</p>
     </div>
     <div class="guide-card">
-      <h4>Цена ^ (1/5,4) (ось y)</h4>
+      <h3>Цена ^ (1/5,4) (ось y)</h3>
       <p>Цена сжата корневым преобразованием, а не прямой логарифмической шкалой: так модель вписывает ранние, взрывные циклы и более поздние, спокойные, в одну согласованную кривую.</p>
     </div>
     <div class="guide-card">
-      <h4>Полосы PL / W</h4>
+      <h3>Полосы PL / W</h3>
       <p>PL0: центральная степенная кривая модели; полосы PL и W выше и ниже неё обозначают исторические диапазоны пере- и недооценённости, в которых торговался каждый цикл.</p>
     </div>
   </div>
