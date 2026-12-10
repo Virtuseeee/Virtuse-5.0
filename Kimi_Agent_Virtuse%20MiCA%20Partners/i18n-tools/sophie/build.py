@@ -82,10 +82,9 @@ def ld(lang, meta, body, url):
     qa = re.findall(r'<details[^>]*><summary>(.*?)</summary>(.*?)</details>', faq.group(0), re.S); assert len(qa) >= 5, (lang, len(qa))
     home = 'https://virtuse.com/' if lang == 'en' else 'https://virtuse.com/%s/' % lang
     day = os.environ.get('SOPHIE_DATE') or _dt.date.today().isoformat()
+    # Google's software-app check accepts only price and priceCurrency on an Offer (Rich Results Test, 10 Dec 2026)
     def offer(name, price, unit=None):
-        o = {'@type': 'Offer', 'name': name, 'price': price, 'priceCurrency': 'EUR'}
-        if unit: o['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': price, 'priceCurrency': 'EUR', 'unitCode': unit, 'valueAddedTaxIncluded': True}
-        return o
+        return {'@type': 'Offer', 'name': name, 'price': price, 'priceCurrency': 'EUR'}
     g = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': 'https://virtuse.com/#org', 'name': 'Virtuse', 'legalName': 'Virtuse Wealth Management, a.s.', 'url': 'https://virtuse.com/', 'logo': 'https://virtuse.com/email-virtuse-v-mark.png',
          'address': {'@type': 'PostalAddress', 'streetAddress': 'Borinka 65', 'postalCode': '900 32', 'addressLocality': 'Borinka', 'addressCountry': 'SK'}, 'vatID': 'SK2022293042', 'taxID': '36709042'},
