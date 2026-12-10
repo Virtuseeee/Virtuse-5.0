@@ -950,6 +950,156 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 /* H6: shelf cards as tall as their content */
 .shelf6 a { min-height: 0; }
 </style>
+<script type="application/ld+json" id="sophie-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://virtuse.com/#org",
+      "name": "Virtuse",
+      "legalName": "Virtuse Wealth Management, a.s.",
+      "url": "https://virtuse.com/",
+      "logo": "https://virtuse.com/email-virtuse-v-mark.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Borinka 65",
+        "postalCode": "900 32",
+        "addressLocality": "Borinka",
+        "addressCountry": "SK"
+      },
+      "vatID": "SK2022293042",
+      "taxID": "36709042"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Virtuse",
+          "item": "https://virtuse.com/pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sophie CFO",
+          "item": "https://virtuse.com/pl/cfo.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Sophie CFO",
+      "url": "https://virtuse.com/pl/cfo.html",
+      "description": "Sophie CFO łączy Bitcoin, akcje, nieruchomości, gotówkę i długi w jeden obraz, liczony na Państwa urządzeniu. Za darmo, bez konta. AI od 9 € miesięcznie.",
+      "inLanguage": "pl",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, monthly",
+          "price": "9",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9",
+            "priceCurrency": "EUR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": true
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, yearly",
+          "price": "90",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "90",
+            "priceCurrency": "EUR",
+            "unitCode": "ANN",
+            "valueAddedTaxIncluded": true
+          }
+        }
+      ],
+      "publisher": {
+        "@id": "https://virtuse.com/#org"
+      },
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy to jest doradztwo inwestycyjne lub podatkowe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Sophie CFO pokazuje fakty i obliczenia z Państwa własnych liczb. Nie mówi, co kupić, sprzedać ani trzymać, i nie odpowiada na pytania o wybór momentu. Kwota podatku to orientacyjny szacunek dla słowackiego rezydenta podatkowego i tylko dla Bitcoina; należy ją sprawdzić z doradcą podatkowym."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy potrzebne jest konto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. W aplikacji nie ma kont. Po płatności otrzymują Państwo e-mailem klucz subskrypcji, który wkleja się do aplikacji; dzięki niemu aplikacja wie, że subskrypcja jest opłacona."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie są moje dane i co, jeśli zgubię hasło?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na Państwa urządzeniu. Profil można zapisać zaszyfrowany hasłem, które znają tylko Państwo. Jeśli zgubią Państwo hasło, nie odzyskamy danych, ponieważ nigdy do nas nie trafia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Z jakich giełd i od jakich brokerów można importować dane?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kraken, Interactive Brokers, Trading 212, XTB i wyciągi bankowe w formacie CSV. Pozostałe składniki, na przykład nieruchomość albo pożyczkę, można wpisać ręcznie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co jest wysyłane do AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Państwa pytanie i zaokrąglone sumy, na przykład majątek netto i udział każdej klasy aktywów. Żadnych transakcji, nazwisk, dat, adresów ani dokładnych kwot. Odpowiedzi AI są oznaczone i mogą zawierać błędy. Szczegóły znajdują się w Polityce prywatności."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak działa połączenie z bankiem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Przez Enable Banking, zarejestrowanego dostawcę usługi dostępu do informacji o rachunku, tylko do odczytu. Dostęp zatwierdzają Państwo w swoim banku. Na razie połączenie działa w trybie testowym, z bankami testowymi; prawdziwe banki zostaną dodane, gdy dostawca je aktywuje. Wyciąg bankowy z pliku CSV można zaimportować w każdej chwili."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak anulować subskrypcję?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W aplikacji, w sekcji Subscription, Manage. Otwiera się strona Stripe, na której można anulować subskrypcję, zmienić kartę albo pobrać faktury. Dostęp trwa do końca opłaconego okresu. W ciągu 14 dni od zakupu można też odstąpić od umowy za pomocą formularza odstąpienia."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* WHAT SHE REPLACES: the hub's shelf (.shelf6), 8 cards in 4 columns */
 .sf-shelf a { min-height: 260px; }

@@ -950,6 +950,156 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 /* H6: shelf cards as tall as their content */
 .shelf6 a { min-height: 0; }
 </style>
+<script type="application/ld+json" id="sophie-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://virtuse.com/#org",
+      "name": "Virtuse",
+      "legalName": "Virtuse Wealth Management, a.s.",
+      "url": "https://virtuse.com/",
+      "logo": "https://virtuse.com/email-virtuse-v-mark.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Borinka 65",
+        "postalCode": "900 32",
+        "addressLocality": "Borinka",
+        "addressCountry": "SK"
+      },
+      "vatID": "SK2022293042",
+      "taxID": "36709042"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Virtuse",
+          "item": "https://virtuse.com/cs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sophie CFO",
+          "item": "https://virtuse.com/cs/cfo.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Sophie CFO",
+      "url": "https://virtuse.com/cs/cfo.html",
+      "description": "Sophie CFO spojí Bitcoin, akcie, nemovitosti, hotovost a dluhy v jeden obraz, počítaný ve vašem zařízení. Zdarma, bez účtu. Odpovědi AI od 9 € měsíčně.",
+      "inLanguage": "cs",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, monthly",
+          "price": "9",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9",
+            "priceCurrency": "EUR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": true
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, yearly",
+          "price": "90",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "90",
+            "priceCurrency": "EUR",
+            "unitCode": "ANN",
+            "valueAddedTaxIncluded": true
+          }
+        }
+      ],
+      "publisher": {
+        "@id": "https://virtuse.com/#org"
+      },
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Je to investiční nebo daňové poradenství?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Sophie CFO ukazuje fakta a výpočty z vašich vlastních čísel. Neříká, co koupit, prodat nebo držet, a otázky na načasování odmítá. Údaj o dani je hrubý odhad pro slovenského daňového rezidenta a jen pro Bitcoin; ověřte si jej u daňového poradce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Potřebuji účet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Aplikace nemá žádné účty. Po zaplacení dostanete e-mailem klíč předplatného a vložíte jej do aplikace; podle něj aplikace pozná, že je předplatné zaplacené."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kde jsou moje data a co když ztratím heslovou frázi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ve vašem zařízení. Profil si můžete uložit zašifrovaný heslovou frází, kterou znáte jen vy. Pokud ji ztratíte, data obnovit nedokážeme, protože ji nikdy nemáme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Které burzy a brokery mohu importovat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kraken, Interactive Brokers, Trading 212, XTB a bankovní výpisy v CSV. Ostatní majetek a závazky, například nemovitost nebo půjčku, lze zapsat ručně."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co se posílá AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vaše otázka a zaokrouhlené součty, například čisté jmění a podíl každé třídy aktiv. Žádné transakce, jména, data, adresy ani přesné částky. Odpovědi AI jsou označené a mohou obsahovat chyby. Podrobnosti najdete v Zásadách ochrany osobních údajů."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak funguje propojení s bankou?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Přes Enable Banking, registrovaného poskytovatele služby informování o účtu, jen pro čtení. Přístup schvalujete ve své bance. Zatím propojení běží v testovacím režimu s testovacími bankami; skutečné banky přibudou, jakmile je poskytovatel aktivuje. Bankovní výpis můžete kdykoli importovat ze souboru CSV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak předplatné zruším?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "V aplikaci v části Subscription, Manage. Otevře se stránka Stripe, kde předplatné zrušíte, změníte kartu nebo si stáhnete faktury. Přístup zůstává do konce zaplaceného období. Do 14 dnů od nákupu můžete také odstoupit od smlouvy pomocí formuláře pro odstoupení od smlouvy."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* WHAT SHE REPLACES: the hub's shelf (.shelf6), 8 cards in 4 columns */
 .sf-shelf a { min-height: 260px; }
