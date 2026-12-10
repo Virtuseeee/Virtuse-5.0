@@ -27,6 +27,8 @@
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html">
 <link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
 <link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -1034,7 +1036,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== HERO ===== -->
 <section class="hero">
   <h1>Index strachu a chamtivosti <span class="highlight">Bitcoinu dnes</span></h1>
-  <p class="hero-desc">Denný index od 0 do 100 zostavený z volatility, momenta, aktivity na sociálnych sieťach, dominancie a vyhľadávacích trendov. Extrémny strach väčšinou znamená prepredaný trh, extrémna chamtivosť zas, že korekcia je na spadnutie. Index sám osebe nie je obchodný signál.</p>
+  <p class="hero-desc">Denný index od 0 do 100 zostavený z volatility, momenta, aktivity na sociálnych sieťach, dominancie a vyhľadávacích trendov. Nízke hodnoty opisujú opatrnú náladu na trhu, vysoké hodnoty optimistickú. Index sám osebe nie je obchodný signál.</p>
 </section>
 
 <!-- ===== SUB MENU ===== -->
@@ -1321,7 +1323,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var z = zoneFor(best.v);
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { day: 'numeric', month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric' }) +
       ' · <b>' + best.v.toFixed(0) + '</b><br>' +
       '<span style="color:' + z.color + '">&#9632;</span> ' + z.label;
     tooltip.style.display = 'block';
@@ -1335,11 +1337,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   // Legend: the five zones
   var legend = document.getElementById('legend');
   [
-    { label: '0–25 — Extrémny strach: trh môže byť prepredaný', color: '#f85149' },
-    { label: '25–45 — Strach: sentimentu dominuje opatrnosť', color: '#f7931a' },
-    { label: '45–55 — Neutrálne: žiadny výrazný sentiment ani jedným smerom', color: '#ffe600' },
-    { label: '55–75 — Chamtivosť: narastá optimizmus', color: '#7ee787' },
-    { label: '75–100 — Extrémna chamtivosť: trh môže smerovať ku korekcii', color: '#3fb950' }
+    { label: '0 až 25: extrémny strach, na trhu prevládajú obavy', color: '#f85149' },
+    { label: '25 až 45: strach, prevláda opatrnosť', color: '#f7931a' },
+    { label: '45 až 55: neutrálne, bez výraznej nálady jedným ani druhým smerom', color: '#ffe600' },
+    { label: '55 až 75: chamtivosť, prevláda optimizmus', color: '#7ee787' },
+    { label: '75 až 100: extrémna chamtivosť, na trhu prevláda silný optimizmus', color: '#3fb950' }
   ].forEach(function (b) {
     var item = document.createElement('span');
     item.className = 'legend-item';

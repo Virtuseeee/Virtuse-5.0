@@ -20,13 +20,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
-<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
 <link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html">
 <link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html">
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html">
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -994,7 +996,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== HERO ===== -->
 <section class="hero">
   <h1>Strach <span class="highlight">i chciwość</span></h1>
-  <p class="hero-desc">Codzienny indeks od 0 do 100 oparty na zmienności, momentum, aktywności w mediach społecznościowych, dominacji i trendach wyszukiwania. Skrajny strach często oznacza wyprzedanie rynku; skrajna chciwość często zapowiada korektę. Sam w sobie nie jest sygnałem transakcyjnym.</p>
+  <p class="hero-desc">Codzienny indeks od 0 do 100 oparty na zmienności, momentum, aktywności w mediach społecznościowych, dominacji i trendach wyszukiwania. Niskie wartości opisują ostrożne nastroje na rynku, wysokie optymistyczne. Sam w sobie nie jest sygnałem transakcyjnym.</p>
 </section>
 
 <!-- ===== SUB MENU ===== -->
@@ -1285,11 +1287,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   // Legend: the five zones
   var legend = document.getElementById('legend');
   [
-    { label: '0–25: skrajny strach, rynek może być wyprzedany', color: '#f85149' },
+    { label: '0–25: skrajny strach, na rynku przeważają obawy', color: '#f85149' },
     { label: '25–45: strach, w nastrojach dominuje ostrożność', color: '#f7931a' },
     { label: '45–55: neutralnie, brak wyraźnych nastrojów', color: '#ffe600' },
     { label: '55–75: chciwość, rośnie optymizm', color: '#7ee787' },
-    { label: '75–100: skrajna chciwość, możliwa korekta', color: '#3fb950' }
+    { label: '75–100: skrajna chciwość, na rynku przeważa silny optymizm', color: '#3fb950' }
   ].forEach(function (b) {
     var item = document.createElement('span');
     item.className = 'legend-item';

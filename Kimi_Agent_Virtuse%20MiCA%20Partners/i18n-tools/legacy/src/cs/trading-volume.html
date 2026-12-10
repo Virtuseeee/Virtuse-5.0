@@ -25,7 +25,10 @@
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html">
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/cs/trading-volume.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -1166,11 +1169,9 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   var series = [];
   var view = null;
 
+  var NF = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 2 });
   function fmtUsd(v) {
-    if (v >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T';
-    if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
-    if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
-    return '$' + v.toFixed(0);
+    return NF.format(v);
   }
 
   function draw() {
@@ -1261,7 +1262,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     });
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) +
       '<br><b>' + fmtUsd(best.v) + '</b>';
     tooltip.style.display = 'block';
     var tx = view.x(best.ts) + 14;
@@ -1285,13 +1286,13 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 
       document.getElementById('statusPrice').textContent = fmtUsd(current);
       var chip = document.getElementById('bandChip');
-      chip.textContent = (pctChange >= 0 ? '+' : '') + pctChange.toFixed(1) + ' % oproti minulému roku';
+      chip.textContent = (pctChange >= 0 ? '+' : '') + pctChange.toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0% oproti minulému roku';
       chip.style.background = pctChange >= 0 ? '#3fb950' : '#f85149';
 
       var legend = document.getElementById('legend');
       [
-        { label: 'Nejvyšší jednodenní objem: ' + fmtUsd(ath.v) + ' (' + new Date(ath.ts).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'short', year: 'numeric' }) + ')', color: '#f7931a' },
-        { label: 'Nejnižší jednodenní objem: ' + fmtUsd(low.v) + ' (' + new Date(low.ts).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'short', year: 'numeric' }) + ')', color: '#5FAEDE' },
+        { label: 'Nejvyšší jednodenní objem: ' + fmtUsd(ath.v) + ' (' + new Date(ath.ts).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) + ')', color: '#f7931a' },
+        { label: 'Nejnižší jednodenní objem: ' + fmtUsd(low.v) + ' (' + new Date(low.ts).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) + ')', color: '#5FAEDE' },
         { label: 'Posledních 24 hodin: ' + fmtUsd(current), color: '#3fb950' }
       ].forEach(function (b) {
         var item = document.createElement('span');

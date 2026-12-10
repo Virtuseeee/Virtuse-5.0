@@ -25,7 +25,10 @@
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html">
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -1320,7 +1323,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var z = zoneFor(best.v);
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }) +
       ' · <b>' + best.v.toFixed(0) + '</b><br>' +
       '<span style="color:' + z.color + '">&#9632;</span> ' + z.label;
     tooltip.style.display = 'block';

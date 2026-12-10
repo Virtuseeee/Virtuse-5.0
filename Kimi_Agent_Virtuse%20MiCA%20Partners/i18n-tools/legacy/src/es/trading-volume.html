@@ -20,13 +20,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html">
-<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html">
-<link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html">
 <link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html">
 <link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html">
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html">
+<link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -1332,11 +1334,9 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   var series = [];
   var view = null;
 
+  var NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 2 });
   function fmtUsd(v) {
-    if (v >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T';
-    if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
-    if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
-    return '$' + v.toFixed(0);
+    return NF.format(v);
   }
 
   function draw() {
@@ -1451,7 +1451,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 
       document.getElementById('statusPrice').textContent = fmtUsd(current);
       var chip = document.getElementById('bandChip');
-      chip.textContent = (pctChange >= 0 ? '+' : '') + pctChange.toFixed(1) + '% frente a hace un año';
+      chip.textContent = (pctChange >= 0 ? '+' : '') + pctChange.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0% frente a hace un año';
       chip.style.background = pctChange >= 0 ? '#3fb950' : '#f85149';
 
       var legend = document.getElementById('legend');

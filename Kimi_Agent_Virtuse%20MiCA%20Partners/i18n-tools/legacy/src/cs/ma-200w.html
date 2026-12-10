@@ -1356,7 +1356,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var mult = best.price / best.wma;
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }) +
       '<br>Price: <b>' + fmtUsd(best.price) + '</b><br>' +
       '200 WMA: <b>' + fmtUsd(best.wma) + '</b><br>' +
       '<span style="color:' + zoneFor(mult).color + '">&#9632;</span> ' + mult.toFixed(2) + '× the floor';

@@ -1317,7 +1317,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var r = regime(best.v);
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'long', year: 'numeric' }) +
       ' · <b>' + best.v.toFixed(1) + '%</b><br>' +
       '<span style="color:' + r.color + '">&#9632;</span> ' + r.label;
     tooltip.style.display = 'block';

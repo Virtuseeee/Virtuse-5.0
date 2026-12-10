@@ -1358,7 +1358,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var bi = bandIndexFor(best.ts, best.price);
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'long', year: 'numeric' }) +
       ' · <b>' + fmtUsd(best.price) + '</b><br>' +
       '<span style="color:' + BANDS[bi].color + '">&#9632;</span> ' + BANDS[bi].label;
     tooltip.style.display = 'block';
