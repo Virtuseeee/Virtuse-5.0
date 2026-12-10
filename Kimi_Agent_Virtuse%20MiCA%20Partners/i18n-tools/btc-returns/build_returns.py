@@ -127,7 +127,7 @@ HUB_RELATED_SK = [
     ('/sk/asset-returns.html', 'Výnosy tried aktív', 'Bitcoin oproti akciám, dlhopisom a zlatu, rok po roku.'),
     ('/sk/rainbow-chart.html', 'Dúhový graf Bitcoinu', 'Dlhodobý logaritmický graf ceny Bitcoinu vo farebných pásmach.'),
     ('/sk/bitcoin-slovnik/', 'Bitcoin slovník', 'Pojmy zrozumiteľne, pravidlá EÚ, dane a makro, so zdrojmi.'),
-    ('/sk/bitcoin-vs-gold.html', 'Bitcoin vs. zlato', 'Výnosy oproti zlatu, striebru a rope od roku 2016.'),
+    ('/sk/bitcoin-vs-gold.html', 'Bitcoin oproti zlatu', 'Výnosy oproti zlatu, striebru a rope od roku 2016.'),
 ]
 HUB_SRC_SK = os.path.join(TOOLS, 'legacy', 'src', 'sk', HUB)
 MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

@@ -80,6 +80,8 @@
  "c_rainbow_p": "Hosszú távú ársávok logaritmikus skálán.",
  "c_wma": "200 hetes mozgóátlag",
  "c_wma_p": "Az ár a 200 hetes átlagához képest.",
+ "c_ma50w": "50 hetes mozgóátlag",
+ "c_ma50w_p": "Az ár az 50 hetes átlaghoz képest és minden heti kereszteződés.",
  "c_root": "Gyökérskálás ciklusok",
  "c_root_p": "Felezési ciklusok gyökérskálás grafikonon.",
  "c_ma50": "50 és 200 napos átlag",
@@ -156,5 +158,16 @@
  "i_h2_b": "Bitcoint tartó tőzsdei cégek.",
  "i_tr": "Treasury-cégek",
  "t_h2_a": "Kalkulátorok.",
- "t_h2_b": "Számoljon a saját számaival."
+ "t_h2_b": "Számoljon a saját számaival.",
+ "c_rp": "Realizált ár",
+ "c_rp_p": "A piac átlagos bekerülési ára az ár mellett.",
+ "p_min": "Legalacsonyabb ({n} nap)",
+ "p_max": "Legmagasabb ({n} nap)",
+ "p_aria": "A Bitcoin ára az elmúlt {n} napban, {a} és {b} között: legalacsonyabb {min}, legmagasabb {max}, legutóbbi {last}.",
+ "p_chart_err": "Az árfolyamgrafikont nem sikerült betölteni.",
+ "src_one": "Forrás",
+ "asof": "állapot: {d}",
+ "g_ytd_asof": "Az év eleje óta mért értékek dátuma: {d}",
+ "net_err": "A Bitcoin-hálózat adatait (mempool.space) nem sikerült betölteni. A hálózati és a kínálati adatok egyelőre hiányoznak.",
+ "back": "Vissza: Bitcoin-adatok"
 }

@@ -1,5 +1,5 @@
 /* Bitcoin Data chart pages built from the daily price (EN + SK):
-   ma (50/200-day averages), rsi (daily RSI 14), dsa (days since the all-time high), bear (drawdowns compared),
+   ma (50/200-day averages), ma50w (50-week average), rsi (daily RSI 14), dsa (days since the all-time high), bear (drawdowns compared),
    qr (quarterly returns), sharpe (rolling Sharpe ratio), m2 (price and the US M2 money stock),
    corr (rolling correlation with the S&P 500 and the Nasdaq 100), mvrv (MVRV Z-score),
    etf (volume-weighted average price of US spot ETF trading).
@@ -67,6 +67,26 @@
     var out = new Array(P.length), s = 0;
     for (var i = 0; i < P.length; i++) { s += P[i]; if (i >= n) s -= P[i - n]; out[i] = i >= n - 1 ? s / n : null; }
     return out;
+  }
+  // 50-week average for every day: the mean of that day's close and the closes 7, 14, ... 343 days earlier (50 weekly closes)
+  function wma(P, weeks) {
+    var out = new Array(P.length), span = (weeks - 1) * 7;
+    for (var i = 0; i < P.length; i++) {
+      out[i] = null; if (i < span) continue;
+      var s = 0; for (var k = 0; k < weeks; k++) s += P[i - 7 * k]; out[i] = s / weeks;
+    }
+    return out;
+  }
+  // weekly closes (Sundays, UTC) on which the close moved to the other side of the 50-week average
+  function weekCrosses(data, P, W) {
+    var out = [], prev = null, above = 0, weeks = 0;
+    for (var i = 0; i < P.length; i++) {
+      if (W[i] == null || new Date(Date.parse(data.start + 'T00:00:00Z') + i * DAY).getUTCDay() !== 0) continue;
+      var up = P[i] > W[i]; weeks++; if (up) above++;
+      if (prev !== null && up !== prev) out.push({ i: i, up: up });
+      prev = up;
+    }
+    return { x: out, share: weeks ? above / weeks : 0 };
   }
   // Wilder's RSI: the first average is a plain mean of n changes, then each day is smoothed with weight 1/n
   function rsi(P, n) {
@@ -146,6 +166,20 @@
         rows: X.slice().reverse().map(function (x) { return '<tr><td>' + dateStr(dayIso(data, x.i)) + '</td><td>' + esc(x.up ? I.c_golden : I.c_death) + '</td><td>' + money(P[x.i]) + '</td></tr>'; }).join(''),
         def: { log: true, time: true, lines: [{ label: I.c_s_200, color: COL.purple, vals: b, fmt: money }, { label: I.c_s_50, color: COL.blue, vals: a, fmt: money }, { label: I.c_s_price, color: COL.price, vals: P, fmt: money }],
           marks: X.map(function (x) { return { i: x.i, y: a[x.i], color: x.up ? COL.green : COL.red }; }) }
+      };
+    },
+    ma50w: function (data) {
+      var P = data.price, n = P.length - 1, W = wma(P, 50), C = weekCrosses(data, P, W), X = C.x, last = X[X.length - 1];
+      var side = P[n] > W[n], since = last && last.up === side ? dateStr(dayIso(data, last.i)) : '';
+      return {
+        tiles: [[money(P[n]), 'USD'], [money(W[n]), I.c_price_vs.replace('{p}', spct(P[n] / W[n] - 1))],
+          [esc(side ? I.c_above : I.c_below), since ? I.c_since_d.replace('{d}', since) : ''], [pct(C.share, 0), esc(I.c_share_sub)]],
+        rows: X.slice().reverse().map(function (x) {
+          return '<tr><td>' + dateStr(dayIso(data, x.i)) + '</td><td>' + esc(x.up ? I.c_up : I.c_down) + '</td><td>' + money(P[x.i]) + '</td><td>' + money(W[x.i]) + '</td></tr>';
+        }).join(''),
+        def: { log: true, time: true, lines: [{ label: I.c_s_50w, color: COL.indigo, vals: W, fmt: money }, { label: I.c_s_price, color: COL.price, vals: P, fmt: money }],
+          marks: X.map(function (x) { return { i: x.i, y: W[x.i], color: x.up ? COL.green : COL.red }; }),
+          extra: function (i) { return W[i] ? [[I.c_s_gap, spct(P[i] / W[i] - 1)]] : []; } }
       };
     },
     rsi: function (data) {

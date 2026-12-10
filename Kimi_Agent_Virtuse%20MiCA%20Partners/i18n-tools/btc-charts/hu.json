@@ -79,6 +79,62 @@
   ],
   "method_p1": "Egyszerű mozgóátlagok: az utolsó 50, illetve az utolsó 200 napi záróár számtani közepe. Kereszteződés az első olyan nap, amelyen a kettő különbsége előjelet vált."
  },
+ "ma50w": {
+  "title": "Bitcoin 50 hetes mozgóátlag: grafikon | Virtuse",
+  "description": "A Bitcoin ára az 50 hetes mozgóátlaghoz képest 2011 óta: minden heti záróár, amely keresztezte, és hol áll ma az ár.",
+  "og_alt": "Virtuse: a Bitcoin ára az 50 hetes mozgóátlaggal, logaritmikus skála.",
+  "ds_name": "A Bitcoin ára 50 hetes mozgóátlaggal",
+  "ds_desc": "A Bitcoin napi ára USD-ben, egyszerű 50 hetes mozgóátlaggal és az azt keresztező heti záróárakkal, 2011 óta.",
+  "crumb_page": "50 hetes mozgóátlag",
+  "eyebrow": "Bitcoin-adatok · Ciklusok és értékeltség",
+  "h1": "A Bitcoin 50 hetes mozgóátlaga",
+  "h1_grey": "Az ár az elmúlt év átlagához képest.",
+  "lead": "Az 50 hetes mozgóátlag az utolsó 50 heti záróár átlaga, vagyis nagyjából egy évé. Az oldal az ár mellett mutatja, és felsorol minden hetet, amikor az ár a másik oldalon zárt.",
+  "t": [
+   "Bitcoin árfolyam",
+   "50 hetes átlag",
+   "Az ár helyzete",
+   "Hetek az átlag felett"
+  ],
+  "c_price_vs": "az ár {p} az átlaghoz képest",
+  "c_above": "Az átlag felett",
+  "c_below": "Az átlag alatt",
+  "c_since_d": "a {d} heti zárás óta",
+  "c_share_sub": "a heti zárásokból 2011 óta",
+  "c_up": "Zárás felette",
+  "c_down": "Zárás alatta",
+  "c_s_50w": "50 hetes átlag",
+  "c_s_gap": "Ár az átlaghoz képest",
+  "chart_h2_a": "Ár és 50 hetes átlag.",
+  "chart_h2_b": "USD, logaritmikus skála.",
+  "chart_note": "Napi záróárak. Az egyes napok átlaga az adott nap záróárát és az előtte 7 napos lépésekben lévő 49 záróárat használja. A zöld pont az átlag feletti heti zárást jelöli egy alatta lévő után, a piros pont az ellenkezőjét.",
+  "c_chart_aria": "Grafikon: a Bitcoin ára az 50 hetes mozgóátlaggal USD-ben, logaritmikus skála",
+  "table_h2_a": "Minden kereszteződés.",
+  "table_h2_b": "Heti zárások 2011 óta.",
+  "table_lead": "Csak a vasárnapi záróárak számítanak (UTC), így egy héten belüli esés az átlag alá csak akkor jelenik meg itt, ha a hét is ott zárt.",
+  "table_note": "A kereszteződés azt írja le, amit az ár már megtett. Azt nem mondja meg, mit tesz ezután.",
+  "cols": [
+   "Heti zárás",
+   "Kereszteződés",
+   "Ár",
+   "50 hetes átlag"
+  ],
+  "faq": [
+   [
+    "Mi az 50 hetes mozgóátlag?",
+    "Az utolsó 50 heti záróár számtani átlaga. Nagyjából egy évet fed le, ezért lassan mozog, és kisimítja az egyes heteket."
+   ],
+   [
+    "Miben különbözik a 200 hetes átlagtól?",
+    "A 200 hetes átlag nagyjából négy évet fed le, és sokkal lassabban mozog. Az 50 hetes átlag hamarabb reagál az irányváltásra, és az ár sokkal gyakrabban keresztezi."
+   ],
+   [
+    "Előrejelzi a kereszteződés az árat?",
+    "Nem megbízhatóan. Az átlag múltbeli záróárakból áll, ezért a kereszteződés mindig az azt kiváltó mozgás után jön. A táblázat felsorol minden korábbi kereszteződést, így Ön is ellenőrizheti."
+   ]
+  ],
+  "method_p1": "Heti záróárak egyszerű mozgóátlaga: minden napra az adott nap záróárának és a 7, 14, ... 343 nappal korábbi áraknak az átlaga (50 érték). Kereszteződés az a vasárnapi zárás (UTC), amely az átlag másik oldalán van, mint az előző vasárnapi zárás. Az átlag feletti hetek aránya az adatok első teljes 50 hete utáni vasárnapi zárásokat számolja."
+ },
  "rsi": {
   "title": "Bitcoin napi RSI grafikon (14 napos) | Virtuse",
   "description": "A Bitcoin 14 napos relatív erősségi indexe 2010 óta: a mai érték, milyen gyakran volt 70 felett vagy 30 alatt, és hogyan számítják.",

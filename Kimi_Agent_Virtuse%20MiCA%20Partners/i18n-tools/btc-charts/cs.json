@@ -79,6 +79,62 @@
   ],
   "method_p1": "Jednoduché klouzavé průměry: aritmetický průměr posledních 50 a posledních 200 denních závěrečných cen. Křížení je první den, kdy rozdíl mezi nimi změní znaménko."
  },
+ "ma50w": {
+  "title": "50týdenní klouzavý průměr Bitcoinu: graf | Virtuse",
+  "description": "Cena Bitcoinu vůči 50týdennímu klouzavému průměru od roku 2011: každé týdenní uzavření, které ho překřížilo, a kde je cena dnes.",
+  "og_alt": "Virtuse: cena Bitcoinu s 50týdenním klouzavým průměrem, logaritmické měřítko.",
+  "ds_name": "Cena Bitcoinu s 50týdenním klouzavým průměrem",
+  "ds_desc": "Denní cena Bitcoinu v USD s jednoduchým 50týdenním klouzavým průměrem a týdenními uzavřeními, která ho překřížila, od roku 2011.",
+  "crumb_page": "50týdenní klouzavý průměr",
+  "eyebrow": "Bitcoin data · Cykly a ocenění",
+  "h1": "50týdenní klouzavý průměr Bitcoinu",
+  "h1_grey": "Cena vůči svému průměru za poslední rok.",
+  "lead": "50týdenní klouzavý průměr je průměr posledních 50 týdenních závěrečných cen, tedy zhruba jednoho roku. Stránka ho ukazuje vedle ceny a uvádí každý týden, kdy se cena uzavřela na druhé straně.",
+  "t": [
+   "Cena Bitcoinu",
+   "50týdenní průměr",
+   "Kde je cena",
+   "Týdny nad průměrem"
+  ],
+  "c_price_vs": "cena {p} vůči průměru",
+  "c_above": "Nad průměrem",
+  "c_below": "Pod průměrem",
+  "c_since_d": "od týdenního uzavření {d}",
+  "c_share_sub": "týdenních uzavření od roku 2011",
+  "c_up": "Uzavření nad průměrem",
+  "c_down": "Uzavření pod průměrem",
+  "c_s_50w": "50týdenní průměr",
+  "c_s_gap": "Cena vůči průměru",
+  "chart_h2_a": "Cena a 50týdenní průměr.",
+  "chart_h2_b": "USD, logaritmické měřítko.",
+  "chart_note": "Denní závěrečné ceny. Průměr pro každý den používá závěrečnou cenu toho dne a 49 závěrečných cen v 7denních krocích před ním. Zelený bod označuje týdenní uzavření nad průměrem po uzavření pod ním, červený bod opak.",
+  "c_chart_aria": "Graf: cena Bitcoinu s 50týdenním klouzavým průměrem v USD, logaritmické měřítko",
+  "table_h2_a": "Každé křížení.",
+  "table_h2_b": "Týdenní uzavření od roku 2011.",
+  "table_lead": "Počítají se jen nedělní závěrečné ceny (světový čas UTC), takže pokles pod průměr během týdne se tu objeví, jen pokud se tam týden i uzavřel.",
+  "table_note": "Křížení popisuje, co cena už udělala. Neříká, co udělá dál.",
+  "cols": [
+   "Týdenní uzavření",
+   "Křížení",
+   "Cena",
+   "50týdenní průměr"
+  ],
+  "faq": [
+   [
+    "Co je 50týdenní klouzavý průměr?",
+    "Aritmetický průměr posledních 50 týdenních závěrečných cen. Pokrývá zhruba rok, proto se hýbe pomalu a jednotlivé týdny vyhlazuje."
+   ],
+   [
+    "Čím se liší od 200týdenního průměru?",
+    "200týdenní průměr pokrývá zhruba čtyři roky a hýbe se mnohem pomaleji. 50týdenní průměr zareaguje na změnu směru dříve a cena ho kříží mnohem častěji."
+   ],
+   [
+    "Předpovídá křížení cenu?",
+    "Ne spolehlivě. Průměr je sestaven z minulých závěrečných cen, proto křížení vždy přichází až po pohybu, který ho způsobil. Tabulka uvádí každé minulé křížení, abyste si to mohli ověřit sami."
+   ]
+  ],
+  "method_p1": "Jednoduchý klouzavý průměr týdenních závěrečných cen: pro každý den průměr závěrečné ceny toho dne a cen 7, 14, ... 343 dní před ním (50 hodnot). Křížení je nedělní závěrečná cena (světový čas UTC) na jiné straně průměru než předchozí nedělní. Podíl týdnů nad průměrem počítá nedělní závěrečné ceny od prvních úplných 50 týdnů dat."
+ },
  "rsi": {
   "title": "Denní RSI Bitcoinu (14 dní): graf | Virtuse",
   "description": "14denní index relativní síly Bitcoinu od roku 2010: dnešní hodnota, jak často byl nad 70 nebo pod 30 a jak se počítá.",
@@ -127,7 +183,7 @@
   "og_alt": "Virtuse: dny od historického maxima Bitcoinu, denně od roku 2010.",
   "ds_name": "Dny od historického maxima Bitcoinu",
   "ds_desc": "Pro každý den od roku 2010 počet dní od nejvyšší denní závěrečné ceny Bitcoinu v USD do toho dne.",
-  "crumb_page": "Dny od maxima",
+  "crumb_page": "Dny od historického maxima",
   "eyebrow": "Bitcoin data · Nálada a momentum",
   "h1": "Dny od historického maxima Bitcoinu",
   "h1_grey": "Jak dlouho je cena pod svým rekordem.",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the Bitcoin Data chart pages that are calculated from the daily price (design v2), EN and SK:
-ma-50-200d, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation, mvrv-z-score, us-etf-average-price.
+ma-50-200d, ma-50w, rsi, days-since-ath, bear-markets, quarterly-returns, sharpe-ratio, us-m2, equities-correlation, mvrv-z-score, us-etf-average-price.
 
 usage: python3 build_charts.py [en sk ...]      (texts: <lang>.json next to this file)
 
@@ -12,7 +12,7 @@ All calculations live in /btc-charts.js. This builder runs that same file in Nod
 tables, so crawlers and no-JS readers see real numbers; in the browser the script re-renders them from the live
 JSON (raw.githubusercontent first, the local copy as fallback) and draws the chart.
 Shared strings (breadcrumbs, range buttons, FAQ and methodology headings, disclaimer) come from
-i18n-tools/realized-price/<lang>.json (en, sk) or from the "shared" block of this builder's <lang>.json (other languages), the Brief card and the related-card texts from i18n-tools/bitcoin-data/<lang>.json.
+the "shared" block of this builder's <lang>.json (cs, de, pl, hu, fr, es, uk, ru) or i18n-tools/realized-price/<lang>.json (en, sk), the Brief card and the related-card texts from i18n-tools/bitcoin-data/<lang>.json.
 Also maintains the pages' <url> blocks in sitemap.xml (markers BC:START/END).
 The hub lists the pages for the languages in build_bitcoin_data.py (BC).
 """
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = F.LANGS   # en, de, sk, cs, pl, hu, uk, ru, fr, es (hreflang order)
-JS_V = '4'
+JS_V = '5'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
 # charts that load a second data file -> (file in data/, what the Dataset measures besides the Bitcoin price)
@@ -36,6 +36,7 @@ raw2 = lambda ch: RAW.replace('realized-price.json', EXTRA[ch][0])
 CHARTS = {
     'ma':     ('ma-50-200d.html',        'orange', 'c_ma50',   True,  True),
     'qr':     ('quarterly-returns.html', 'orange', 'c_qr',     False, False),
+    'ma50w':  ('ma-50w.html',            'indigo', 'c_ma50w',  True,  True),
     'rsi':    ('rsi.html',               'pink',   'c_rsi',    True,  True),
     'dsa':    ('days-since-ath.html',    'pink',   'c_dsa',    True,  True),
     'bear':   ('bear-markets.html',      'indigo', 'c_bear',   True,  False),
@@ -109,13 +110,25 @@ process.stdout.write(JSON.stringify(out));
 '''
 
 
+
+_LD = {}
+def long_date(iso, L):
+    """The data date as btc-charts.js writes it (toLocaleDateString, month as a word), so the HTML before the
+    script runs reads the same: "8. decembra 2026", not "8. 12. 2026" (Slovak text rules)."""
+    key = (iso, L)
+    if key not in _LD:
+        loc = B.LOCALE.get(L, 'en-US')
+        _LD[key] = subprocess.run(['node', '-e', "process.stdout.write(new Date(process.argv[1] + 'T00:00:00Z').toLocaleDateString(process.argv[2], "
+                                   "{day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}))", iso, loc],
+                                  check=True, capture_output=True, text=True).stdout
+    return _LD[key]
+
 def texts(L):
     """Per chart: shared strings + this builder's common strings + the chart's own."""
     hub = json.load(open(os.path.join(TOOLS, 'bitcoin-data', L + '.json')))
     own = json.load(open(os.path.join(HERE, L + '.json')))
-    # the shared strings live in the realized-price texts where that page exists (en, sk), otherwise in "shared" here
-    rpf = os.path.join(TOOLS, 'realized-price', L + '.json')
-    rp = json.load(open(rpf)) if os.path.exists(rpf) else own['shared']
+    # shared strings: the "shared" block here (cs, de, pl, hu, fr, es, uk, ru), else the realized-price texts (en, sk)
+    rp = own['shared'] if 'shared' in own else json.load(open(os.path.join(TOOLS, 'realized-price', L + '.json')))
     base = {k: v for k, v in hub.items() if k.startswith('b_') or k == 'email'}
     base.update({k: rp[k] for k in SHARED})
     base.update(own['common'])
@@ -182,7 +195,7 @@ def build(L, ch, t, pre):
         i + 1, t['t'][i], v, s) for i, (v, s) in enumerate(pre['tiles']))
     thead = '<thead><tr>%s</tr></thead>' % ''.join('<th scope="col">%s</th>' % c for c in t.get('cols', []))
     table = '<div class="bc-wrap%s"><table class="bc-table bc-t-%s">%s<tbody id="bcRows">%s</tbody></table></div>' % (
-        ' scroll' if ch == 'ma' else '', ch, thead, pre['rows']) if pre['rows'] else ''
+        ' scroll' if ch in ('ma', 'ma50w') else '', ch, thead, pre['rows']) if pre['rows'] else ''
 
     head2 = lambda a, b: '<div class="sec-head one"><div class="sec-copy"><h2>%s <span>%s</span></h2></div></div>' % (a, b)
     if has_chart:
@@ -255,7 +268,7 @@ def build(L, ch, t, pre):
 <script type="application/json" id="bc-i18n">{i18n}</script>
 <script type="application/json" id="bc-cfg">{cfg}</script>
 '''.format(nav=nav, accent=accent, eyebrow=t['eyebrow'], h1=t['h1'], h1g=t['h1_grey'], lead=t['lead'], tiles=tiles,
-           asof=t['c_asof'].replace('{d}', F.date_str(pre['asOf'], L)), src_short=t.get('src_short', 'CoinMetrics'), noscript=t['noscript'],
+           asof=t['c_asof'].replace('{d}', long_date(pre['asOf'], L)), src_short=t.get('src_short', 'CoinMetrics'), noscript=t['noscript'],
            chead=head2(t['chart_h2_a'], t['chart_h2_b']), chart=chart, cnote=t['chart_note'], tsec=tsec,
            qhead=head2(t['faq_h2_a'], t['faq_h2_b']), faq=faq_html,
            mhead=head2(t['method_h2_a'], t['method_h2_b']), m1=t['method_p1'], msrc=t['method_src'],

@@ -3195,11 +3195,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3209,11 +3212,65 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/cs/trading-volume.html</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/uk/trading-volume.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/ru/trading-volume.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3223,11 +3280,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3237,11 +3297,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3251,11 +3314,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3265,11 +3331,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3279,11 +3348,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/trading-volume.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/trading-volume.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/trading-volume.html"/>
   </url>
   <url>
@@ -3633,11 +3705,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3647,11 +3722,65 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/cs/fear-greed.html</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/uk/fear-greed.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/ru/fear-greed.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3661,11 +3790,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3675,11 +3807,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3689,11 +3824,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3703,11 +3841,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
   <url>
@@ -3717,11 +3858,14 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
   </url>
 <url>
@@ -4067,7 +4211,7 @@
 <!-- FVB:START -->
   <url>
     <loc>https://virtuse.com/funds-vs-bitcoin.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/funds-vs-bitcoin.html"/>
@@ -4076,7 +4220,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/fondy-vs-bitcoin.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/funds-vs-bitcoin.html"/>
@@ -4473,7 +4617,32 @@
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/de/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
   </url>
   <url>
@@ -4482,7 +4651,134 @@
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/cs/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/pl/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/hu/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/uk/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/ru/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/fr/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/es/realized-price.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html"/>
   </url>
 <!-- RP:END -->
@@ -4826,6 +5122,176 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/quarterly-returns.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/quarterly-returns.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/quarterly-returns.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/de/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/cs/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/pl/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/hu/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/uk/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/ru/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/fr/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
+  </url>
+  <url>
+    <loc>https://virtuse.com/es/ma-50w.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://virtuse.com/de/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://virtuse.com/es/ma-50w.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/ma-50w.html"/>
   </url>
   <url>
     <loc>https://virtuse.com/rsi.html</loc>
@@ -12646,7 +13112,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/10/</loc>
-    <lastmod>2020-06-15</lastmod>
+    <lastmod>2020-07-16</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/ru/stories/</loc>
@@ -13418,6 +13884,10 @@
     <lastmod>2022-02-21</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/</loc>
     <lastmod>2026-05-26</lastmod>
   </url>
@@ -14175,6 +14645,10 @@
   <url>
     <loc>https://virtuse.com/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/</loc>
     <lastmod>2022-02-17</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/sec-delays-decisions-on-spot-bitcoin-etfs/</loc>

@@ -1019,18 +1019,18 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== SUB MENU ===== -->
 <div class="subnav-wrap">
   <nav class="subnav" aria-label="Stránky Bitcoin dát">
-    <a href="bitcoin-data.html">&#9670; Dashboard</a>
+    <a href="bitcoin-data.html">&#9670; Bitcoin dáta</a>
     <a href="retirement-calculator.html">&#9670; Dôchodková kalkulačka</a>
-    <a href="btc-dominance.html">&#9670; Dominancia BTC</a>
-    <a href="ma-200w.html" class="active">&#9670; 200 WMA</a>
+    <a href="btc-dominance.html">&#9670; Trhový podiel Bitcoinu</a>
+    <a href="ma-200w.html" class="active">&#9670; 200-týždňový kĺzavý priemer</a>
     <a href="rainbow-chart.html">&#9670; Dúhový graf</a>
     <a href="root-cycles.html">&#9670; Odmocninové cykly</a>
     <a href="trading-volume.html">&#9670; Objem obchodovania</a>
     <a href="fear-greed.html">&#9670; Strach a chamtivosť</a>
   
-    <a href="asset-returns.html">&#9670; Výnosy aktív</a>
+    <a href="asset-returns.html">&#9670; Výnosy tried aktív</a>
     <a href="btc-monthly-returns.html">&#9670; Mesačné výnosy</a>
-    <a href="bitcoin-vs-gold.html">&#9670; Bitcoin vs. zlato</a>
+    <a href="bitcoin-vs-gold.html">&#9670; Bitcoin oproti zlatu</a>
   </nav>
 </div>
 
@@ -1075,7 +1075,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- V2:AFTER-LEGACY -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Súvisiace <span>nástroje a dáta</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/sk/btc-monthly-returns.html"><b>Mesačné výnosy Bitcoinu</b><span>Každý mesiac od roku 2010 v jednej tabuľke, v dolároch aj eurách.</span></a><a class="gcard" href="/sk/retirement-calculator.html"><b>Dôchodková kalkulačka Bitcoinu</b><span>Koľko Bitcoinu by mohol potrebovať plán na dôchodok.</span></a><a class="gcard" href="/sk/asset-returns.html"><b>Výnosy aktív</b><span>Bitcoin oproti akciám, dlhopisom a zlatu, rok po roku.</span></a><a class="gcard" href="/sk/fondy-vs-bitcoin.html"><b>Fondy druhého piliera vs Bitcoin</b><span>Všetky fondy druhého piliera vedľa Bitcoinu, v eurách.</span></a><a class="gcard" href="/sk/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Čo by priniesli pravidelné týždenné alebo mesačné nákupy.</span></a><a class="gcard" href="/sk/bitcoin-vs-gold.html"><b>Bitcoin vs. zlato</b><span>Výnosy oproti zlatu, striebru a rope od roku 2016.</span></a></div>
+    <div class="gcards"><a class="gcard" href="/sk/btc-monthly-returns.html"><b>Mesačné výnosy Bitcoinu</b><span>Každý mesiac od roku 2010 v jednej tabuľke, v dolároch aj eurách.</span></a><a class="gcard" href="/sk/retirement-calculator.html"><b>Dôchodková kalkulačka Bitcoinu</b><span>Koľko Bitcoinu by mohol potrebovať plán na dôchodok.</span></a><a class="gcard" href="/sk/asset-returns.html"><b>Výnosy tried aktív</b><span>Bitcoin oproti akciám, dlhopisom a zlatu, rok po roku.</span></a><a class="gcard" href="/sk/fondy-vs-bitcoin.html"><b>Fondy druhého piliera vs Bitcoin</b><span>Všetky fondy druhého piliera vedľa Bitcoinu, v eurách.</span></a><a class="gcard" href="/sk/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Čo by priniesli pravidelné týždenné alebo mesačné nákupy.</span></a><a class="gcard" href="/sk/bitcoin-vs-gold.html"><b>Bitcoin vs. zlato</b><span>Výnosy oproti zlatu, striebru a rope od roku 2016.</span></a></div>
   </section>
 <!-- /V2:AFTER-LEGACY -->
 
@@ -1363,7 +1363,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var mult = best.price / best.wma;
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('sk-SK', { month: 'long', year: 'numeric' }) +
       '<br>Price: <b>' + fmtUsd(best.price) + '</b><br>' +
       '200 WMA: <b>' + fmtUsd(best.wma) + '</b><br>' +
       '<span style="color:' + zoneFor(mult).color + '">&#9632;</span> ' + mult.toFixed(2) + '× the floor';

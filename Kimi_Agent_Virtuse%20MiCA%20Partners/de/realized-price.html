@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://blog.virtuse.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://raw.githubusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://cloudflareinsights.com https://api.coingecko.com https://virtuse-newsletter.virtuse-ai.workers.dev https://virtuse-newsletter-staging.virtuse-ai.workers.dev; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<!-- vb-consent -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);(function(){try{var c=JSON.parse(localStorage.getItem('vb-consent'));if(c&&c.v===1&&Date.now()-c.t<31536000000){var g=function(x){return x?'granted':'denied'};gtag('consent','update',{analytics_storage:g(c.a),ad_storage:g(c.m),ad_user_data:g(c.m),ad_personalization:g(c.m)});}}catch(e){}})();</script>
+<script src="/cookie-consent.js" defer></script>
+<script src="/partner-click.js" defer></script>
+<script src="/partner-capture.js" defer></script>
+<script>if(location.hostname!=='staging.virtuse.com'){(function(w,d,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function load(){if(done)return;done=1;var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}function idle(){(w.requestIdleCallback||function(f){setTimeout(f,200)})(load,{timeout:2000});}if(d.readyState==='complete')idle();else w.addEventListener('load',idle,{once:true});['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true});});})(window,document,'dataLayer','GTM-KXX4Q6WH');}</script>
+<title>Bitcoin Realized Price Chart: Preis vs. Einstand | Virtuse</title>
+<meta name="description" content="Der Bitcoin-Preis neben dem Realized Price, dem Durchschnittspreis, zu dem jede Münze zuletzt bewegt wurde. Täglich seit 2010, mit MVRV.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://virtuse.com/de/realized-price.html">
+<link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html">
+<link rel="alternate" hreflang="de" href="https://virtuse.com/de/realized-price.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/realized-price.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/realized-price.html">
+<link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/realized-price.html">
+<link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/realized-price.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/realized-price.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/realized-price.html">
+<link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/realized-price.html">
+<link rel="alternate" hreflang="es" href="https://virtuse.com/es/realized-price.html">
+<link rel="alternate" hreflang="x-default" href="https://virtuse.com/realized-price.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Virtuse">
+<meta property="og:title" content="Bitcoin Realized Price Chart: Preis vs. Einstand | Virtuse">
+<meta property="og:description" content="Der Bitcoin-Preis neben dem Realized Price, dem Durchschnittspreis, zu dem jede Münze zuletzt bewegt wurde. Täglich seit 2010, mit MVRV.">
+<meta property="og:url" content="https://virtuse.com/de/realized-price.html">
+<meta property="og:image" content="https://virtuse.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Virtuse: Bitcoin-Preis und Realized Price seit 2010, logarithmische Skala.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Realized Price Chart: Preis vs. Einstand | Virtuse">
+<meta name="twitter:description" content="Der Bitcoin-Preis neben dem Realized Price, dem Durchschnittspreis, zu dem jede Münze zuletzt bewegt wurde. Täglich seit 2010, mit MVRV.">
+<meta name="twitter:image" content="https://virtuse.com/og-cover.jpg">
+<meta name="twitter:image:alt" content="Virtuse: Bitcoin-Preis und Realized Price seit 2010, logarithmische Skala.">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://virtuse.com/#org",
+      "name": "Virtuse",
+      "legalName": "Virtuse Wealth Management, a.s.",
+      "url": "https://virtuse.com/",
+      "logo": "https://virtuse.com/email-virtuse-v-mark.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Borinka 65",
+        "postalCode": "900 32",
+        "addressLocality": "Borinka",
+        "addressCountry": "SK"
+      },
+      "vatID": "SK2022293042",
+      "taxID": "36709042"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://virtuse.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitcoin-Daten",
+          "item": "https://virtuse.com/de/bitcoin-data.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Realized Price",
+          "item": "https://virtuse.com/de/realized-price.html"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bitcoin-Preis und Realized Price, täglich seit 2010",
+      "description": "Täglicher Bitcoin-Preis in USD und Realized Price (Realized Cap geteilt durch das Angebot) seit Juli 2010, aus den Community-Daten von CoinMetrics. Täglich aktualisiert.",
+      "url": "https://virtuse.com/de/realized-price.html",
+      "dateModified": "2026-12-07",
+      "temporalCoverage": "2010-07-18/..",
+      "variableMeasured": [
+        "Bitcoin price (USD)",
+        "Bitcoin realized price (USD)",
+        "MVRV ratio"
+      ],
+      "creator": {
+        "@id": "https://virtuse.com/#org"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "de",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist der Realized Price von Bitcoin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es ist die Realized Cap geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie wird er auf dieser Seite berechnet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aus den Community-Daten von CoinMetrics: dem Tagespreis (PriceUSD) und dem MVRV-Verhältnis (CapMVRVCur, Marktkapitalisierung geteilt durch Realized Cap). Realized Price = Preis ÷ MVRV. Andere Anbieter verwenden leicht abweichende Preisquellen und Angebotsregeln, daher können ihre Werte um einige Prozent abweichen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeutet es, wenn der Preis unter dem Realized Price liegt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist spät in tiefen Marktrückgängen vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist das MVRV-Verhältnis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Market Value to Realized Value: die Marktkapitalisierung geteilt durch die Realized Cap, also dasselbe wie Preis geteilt durch Realized Price. Ein Wert von 1 bedeutet, dass der Preis dem Realized Price entspricht; 2 bedeutet, dass der Preis doppelt so hoch ist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist das eine Anlageberatung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Die Seite zeigt öffentliche On-Chain- und Marktdaten nur zur Information. Vergangene Werte garantieren keine künftigen Ergebnisse, und Virtuse empfiehlt nicht, wann gekauft oder verkauft werden soll."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<meta name="vb-cfo-stage" content="wait">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-v2.min.css?v=24">
+<script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+<script>window.VB_I18N = {"openMenu": "Menü öffnen", "closeMenu": "Menü schließen", "latestBrief": "Neuester Brief · ", "min": " Min.", "coverImage": "Titelbild: ", "badEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.", "sending": "Wird gesendet...", "subscribed": "Sie sind dabei. Der Brief kommt am Montag.", "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", "netError": "Netzwerkfehler. Bitte versuchen Sie es erneut.", "briefLangNote": " (auf Englisch)"};</script>
+<style>
+.page-rp .buy-hero2 h1 .h1-grey{display:block}
+.rp-asof{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+.rp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;text-align:left}
+.rp-tiles .bd-v{font-size:28px}
+.rp-tiles .bd-s{font-size:12px;color:var(--muted)}
+.rp-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.rp-ctrl .seg{margin:0}
+.rp-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text)}
+.rp-key span{display:inline-flex;align-items:center;gap:7px}
+.rp-key i{width:14px;height:3px;border-radius:2px;background:var(--c)}
+.rp-key i.zone{height:10px;width:12px;border-radius:2px;background:rgba(57,135,229,.18)}
+.rp-chartbox{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 10px 8px}
+.rp-chart{display:block;width:100%;height:380px}
+.rp-chart .grid{stroke:rgba(255,255,255,.07);stroke-width:1}
+.rp-chart .ax{fill:var(--muted);font:500 11px var(--mono)}
+.rp-chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rp-chart .zone{fill:rgba(57,135,229,.14)}
+.rp-chart .xh{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 3}
+.rp-chart .dot{stroke:#141414;stroke-width:2}
+.rp-tip{position:absolute;pointer-events:none;background:#1c1c1c;border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;color:var(--text);min-width:170px;z-index:3;display:none}
+.rp-tip b{display:block;font:600 11px var(--mono);color:var(--muted);margin-bottom:4px}
+.rp-tip div{display:flex;justify-content:space-between;gap:14px}
+.rp-tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.rp-note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.6;max-width:860px}
+.rp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);max-width:720px}
+.rp-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-table th,.rp-table td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line)}
+.rp-table th:first-child,.rp-table td:first-child,.rp-table th:nth-child(2),.rp-table td:nth-child(2){text-align:left}
+.rp-table thead th{font:600 12px var(--sans);color:var(--muted)}
+.rp-table tbody tr:last-child td{border-bottom:0}
+.rp-table tr.rp-now td{color:var(--text);font-weight:600}
+.rp-method p{color:var(--muted);font-size:15px;line-height:1.65;max-width:860px;margin:0 0 12px}
+.pos{color:#b8f0c8}.neg{color:#ffc4c4}
+@media (max-width:900px){.rp-tiles{grid-template-columns:1fr 1fr}.rp-chart{height:300px}}
+@media (max-width:600px){.rp-tiles .bd-v{font-size:22px}.rp-chart{height:250px}.rp-table{font-size:13px}.rp-table th,.rp-table td{padding:8px 9px}}
+</style>
+</head>
+<body class="page-buy page-data page-rp no-split">
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/de/index.html" aria-label="Virtuse Startseite">
+      <svg viewBox="0 0 760 483" style="height:24px;width:auto" aria-hidden="true"><defs><linearGradient id="vA" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#A5E0FB"/><stop offset="1" stop-color="#5FAEDE"/></linearGradient><linearGradient id="vB" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4D94EC"/><stop offset="1" stop-color="#2B62C0"/></linearGradient></defs><path fill="url(#vA)" d="M30 0h220l250 483H280Z"/><path fill="url(#vB)" d="M510 0h245L645 205H400Z"/></svg>
+      <span>Virtuse</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Hauptmenü">
+      <div class="nav-group" id="ng-services">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nd-services">Dienstleistungen</button>
+        <div class="nav-drop" id="nd-services"><a href="/de/buy-bitcoin.html">Bitcoin kaufen</a><a href="/de/secure.html">Verwahrung</a><a href="/de/lending.html">Kredite</a><a href="/de/mining.html">Mining</a><a href="/de/treasury.html">Treasury</a><a href="/de/tax.html">Steuern</a><a href="/de/bots.html">Bots</a></div>
+      </div>
+      <div class="nav-group current" id="ng-learn">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nd-learn">Wissen</button>
+        <div class="nav-drop" id="nd-learn"><a href="/news.html?utm_source=brief&amp;utm_medium=nav"><span class="nd-t">Virtuse Brief</span><span class="nd-d">Bitcoin-News jede Woche, montags</span></a><a href="/stories/"><span class="nd-t">Blog</span><span class="nd-d">Lange Artikel und Analysen</span></a><a href="/de/bitcoin-data.html" aria-current="page"><span class="nd-t">Bitcoin-Daten</span><span class="nd-d">Live-Kurs, Netzwerk und Charts</span></a><a href="/de/bitcoin-steuern/"><span class="nd-t">Steuerratgeber nach Land</span><span class="nd-d">Steuerregeln in 13 EU-Ländern</span></a><a href="/de/faq.html"><span class="nd-t">FAQ</span><span class="nd-d">Antworten zu Virtuse und Partnern</span></a></div>
+      </div>
+      <div class="nav-group" id="ng-tools">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nd-tools">Tools</button>
+        <div class="nav-drop" id="nd-tools"><a href="/verdict.html" id="navVerdict"><span class="nd-t">Verdict <span class="nav-badge cfo-badge">Kostenlos</span></span><span class="nd-d">Ihre Entscheidung kostenlos bewerten</span></a><a href="/de/cfo.html" id="navCfo"><span class="nd-t">Virtuse CFO</span><span class="nd-d">Ihr Vermögen an einem Ort, auf Ihrem Gerät berechnet</span></a><a href="/de/concierge.html?utm_source=concierge&amp;utm_medium=nav"><span class="nd-t">Partner Finder</span><span class="nd-d">Partner passend zu Ihren Antworten</span></a><a href="/de/bitcoin-gebuehrenindex/"><span class="nd-t">Gebührenindex</span><span class="nd-d">Gesamtkosten beim Kauf im Vergleich</span></a><a href="/de/stacking.html"><span class="nd-t">Stacking Strategist</span><span class="nd-d">Sparplan planen, Gebühren vergleichen</span></a><a href="/de/loan.html"><span class="nd-t">Loan &amp; Liquidity Copilot</span><span class="nd-d">Verkaufen oder mit Bitcoin beleihen</span></a><a href="/de/tax-agent.html"><span class="nd-t">Tax &amp; Inheritance Agent</span><span class="nd-d">Länderregeln und Erbschafts-Check</span></a><a href="/bitcoin-tax-calculator.html"><span class="nd-t">Steuerrechner</span><span class="nd-d">Steuer beim Bitcoin-Verkauf, 13 Länder · auf Englisch</span></a><a href="/de/retirement-calculator.html"><span class="nd-t">Rentenrechner</span><span class="nd-d">Wie viel Bitcoin für die Rente</span></a></div>
+      </div>
+      <div class="nav-group" id="ng-eco">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nd-eco">Ökosystem</button>
+        <div class="nav-drop" id="nd-eco"><a href="/de/ecosystem/"><span class="nd-t">Übersicht</span><span class="nd-d">Alle Ressourcen nur zu Bitcoin</span></a><a href="/de/ecosystem/what-is-bitcoin/"><span class="nd-t">Was ist Bitcoin?</span><span class="nd-d">Eine einfache Einführung</span></a><a href="/de/ecosystem/books/"><span class="nd-t">Bücher</span><span class="nd-d">Eine kuratierte Leseliste</span></a><a href="/de/ecosystem/podcasts/"><span class="nd-t">Podcasts</span><span class="nd-d">Sendungen nur zu Bitcoin</span></a><a href="/de/ecosystem/videos/"><span class="nd-t">Videos</span><span class="nd-d">Kanäle und Dokumentationen</span></a><a href="/de/ecosystem/conferences/"><span class="nd-t">Konferenzen</span><span class="nd-d">Bitcoin-Events in Europa</span></a><a href="/de/ecosystem/privacy/"><span class="nd-t">Privatsphäre bei Bitcoin</span><span class="nd-d">Legale Tools für Privatsphäre</span></a><a href="/de/ecosystem/spend-bitcoin/"><span class="nd-t">Mit Bitcoin bezahlen</span><span class="nd-d">Geschäfte, Karten, Gutscheine</span></a><a href="/de/ecosystem/store-tools/"><span class="nd-t">Händler-Tools</span><span class="nd-d">Bitcoin im Geschäft annehmen</span></a><a href="/de/ecosystem/dev-tools/"><span class="nd-t">Entwicklertools</span><span class="nd-d">Bibliotheken und SDKs</span></a><a href="/de/ecosystem/jobs/"><span class="nd-t">Bitcoin-Jobs</span><span class="nd-d">Jobs, Förderungen, Fellowships</span></a><a href="/de/ecosystem/peers/"><span class="nd-t">Bitcoin-Projekte</span><span class="nd-d">Befreundete reine Bitcoin-Projekte</span></a><a href="/de/ecosystem/promote/"><span class="nd-t">Aufnahme</span><span class="nd-d">Ihr Projekt aufnehmen lassen</span></a></div>
+      </div>
+      <a class="nav-top" href="/de/about.html">Über uns</a>
+    </nav>
+    <div class="lang-menu" id="langMenu">
+      <button type="button" class="lang-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Sprache der Seite: Deutsch"><span aria-hidden="true">&#127465;&#127466;</span><span class="lang-code">DE</span></button>
+      <div class="lang-menu-panel" role="menu"><a href="/realized-price.html" class="lang-opt" lang="en" hreflang="en" role="menuitem">English</a><a href="/sk/realized-price.html" class="lang-opt" lang="sk" hreflang="sk" role="menuitem">Slovenčina</a><a href="/cs/realized-price.html" class="lang-opt" lang="cs" hreflang="cs" role="menuitem">Čeština</a><a href="/de/realized-price.html" class="lang-opt active" lang="de" hreflang="de" role="menuitem">Deutsch</a><a href="/pl/realized-price.html" class="lang-opt" lang="pl" hreflang="pl" role="menuitem">Polski</a><a href="/hu/realized-price.html" class="lang-opt" lang="hu" hreflang="hu" role="menuitem">Magyar</a><a href="/fr/realized-price.html" class="lang-opt" lang="fr" hreflang="fr" role="menuitem">Français</a><a href="/es/realized-price.html" class="lang-opt" lang="es" hreflang="es" role="menuitem">Español</a><a href="/uk/realized-price.html" class="lang-opt" lang="uk" hreflang="uk" role="menuitem">Українська</a><a href="/ru/realized-price.html" class="lang-opt" lang="ru" hreflang="ru" role="menuitem">Русский</a></div>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menü öffnen"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><line class="m1" x1="3" y1="7" x2="17" y2="7"/><line class="m2" x1="3" y1="13" x2="17" y2="13"/></svg></button>
+    <a class="nav-cta" href="/de/concierge.html?utm_source=concierge&amp;utm_medium=nav">Partner finden</a>
+  </div>
+</header>
+
+<main class="wrap bd-v3 bd-acc-orange" id="top">
+<!-- BD-BACK:START --><p class="bd-back" style="margin:8px 0 0;font-size:14px;line-height:1.4"><a href="bitcoin-data.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none">← Zurück zu Bitcoin-Daten</a></p><!-- BD-BACK:END -->
+
+  <!-- 1. HERO + latest values -->
+  <div class="buy-hero2 pf-hero">
+    <div class="eyebrow"><i></i>Bitcoin-Daten · On-Chain</div>
+    <h1>Bitcoin Realized Price <span class="h1-grey">Der durchschnittliche Einstandspreis des Marktes, seit 2010.</span></h1>
+    <p class="sp-lead">Der Realized Price bewertet jeden Bitcoin zu dem Preis, den er bei seiner letzten Bewegung auf der Blockchain hatte, und teilt die Summe durch das Angebot. Das ist ein grober durchschnittlicher Kaufpreis aller umlaufenden Münzen. Das Diagramm stellt ihn dem Marktpreis gegenüber.</p>
+    <div class="rp-tiles"><div class="bd-m" data-k="price"><span class="bd-l">Bitcoin-Preis</span><b class="bd-v">47.682 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="realized"><span class="bd-l">Realized Price</span><b class="bd-v">51.652 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="mvrv"><span class="bd-l">MVRV-Verhältnis</span><b class="bd-v">0,92</b><span class="bd-s">Preis ÷ Realized Price</span></div><div class="bd-m" data-k="gap"><span class="bd-l">Preis vs. Realized Price</span><b class="bd-v"><span class="neg">−7,7 %</span></b><span class="bd-s">darunter</span></div></div>
+    <p class="rp-asof"><span id="rpAsOf">Daten vom 07.12.2026</span> · CoinMetrics</p>
+  </div>
+  <noscript><p class="pf-noscript">Die Zahlen unten zeigen den letzten Build. Das Diagramm benötigt JavaScript.</p></noscript>
+
+  <!-- 2. CHART -->
+  <section id="chart">
+    <div class="sec-head one"><div class="sec-copy"><h2>Preis und Realized Price. <span>USD, logarithmische Skala.</span></h2></div></div>
+    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 Jahr</button><button type="button" class="seg-btn" data-r="4">4 Jahre</button><button type="button" class="seg-btn on" data-r="0">Alles</button></span>
+      <div class="rp-key"><span><i style="--c:#f7931a"></i>Preis</span><span><i style="--c:#3987e5"></i>Realized Price</span><span><i class="zone"></i>Unter dem Realized Price</span></div></div>
+    <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala"></svg><div class="rp-tip" id="rpTip"></div></div>
+    <p class="rp-note">Tageswerte. Die schattierten Bereiche markieren die Zeiträume, in denen der Preis unter dem Realized Price schloss. Auf einer logarithmischen Skala bedeuten gleiche Abstände gleiche prozentuale Bewegungen.</p>
+  </section>
+
+  <!-- 3. PERIODS BELOW THE REALIZED PRICE -->
+  <section id="below">
+    <div class="sec-head one"><div class="sec-copy"><h2>Unter dem Realized Price. <span>Alle längeren Phasen seit 2010.</span></h2></div></div>
+    <p class="sp-lead" style="margin:-20px 0 22px" id="rpBelowLead">Der Preis schloss an 13 % aller Tage seit Juli 2010 unter dem Realized Price. Die Tabelle listet die Phasen, die mindestens 14 Tage dauerten; Unterbrechungen von bis zu 30 Tagen werden zu einer Phase zusammengefasst.</p>
+    <div class="rp-wrap"><table class="rp-table"><thead><tr><th>Von</th><th>Bis</th><th>Tage</th><th>Tiefstes MVRV</th></tr></thead><tbody id="rpRows"><tr class="rp-now"><td>04.12.2026</td><td>laufend</td><td>4</td><td>0,83</td></tr><tr><td>13.06.2022</td><td>12.01.2023</td><td>214</td><td>0,75</td></tr><tr><td>19.11.2018</td><td>01.04.2019</td><td>134</td><td>0,69</td></tr><tr><td>17.12.2014</td><td>22.10.2015</td><td>310</td><td>0,56</td></tr><tr><td>04.10.2014</td><td>04.11.2014</td><td>32</td><td>0,93</td></tr><tr><td>14.02.2012</td><td>08.04.2012</td><td>55</td><td>0,85</td></tr><tr><td>09.09.2011</td><td>03.01.2012</td><td>117</td><td>0,39</td></tr></tbody></table></div>
+    <p class="rp-note">Vergangene Phasen sagen nichts darüber aus, wie lange eine künftige dauern würde oder ob es überhaupt eine geben wird.</p>
+  </section>
+
+  <!-- 4. FAQ -->
+  <section id="faq" class="qa">
+    <div class="sec-head one"><div class="sec-copy"><h2>Fragen <span>und Antworten</span></h2></div></div>
+    <details open><summary>Was ist der Realized Price von Bitcoin?</summary><p>Es ist die Realized Cap geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben.</p></details>
+    <details><summary>Wie wird er auf dieser Seite berechnet?</summary><p>Aus den Community-Daten von CoinMetrics: dem Tagespreis (PriceUSD) und dem MVRV-Verhältnis (CapMVRVCur, Marktkapitalisierung geteilt durch Realized Cap). Realized Price = Preis ÷ MVRV. Andere Anbieter verwenden leicht abweichende Preisquellen und Angebotsregeln, daher können ihre Werte um einige Prozent abweichen.</p></details>
+    <details><summary>Was bedeutet es, wenn der Preis unter dem Realized Price liegt?</summary><p>Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist spät in tiefen Marktrückgängen vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen.</p></details>
+    <details><summary>Was ist das MVRV-Verhältnis?</summary><p>Market Value to Realized Value: die Marktkapitalisierung geteilt durch die Realized Cap, also dasselbe wie Preis geteilt durch Realized Price. Ein Wert von 1 bedeutet, dass der Preis dem Realized Price entspricht; 2 bedeutet, dass der Preis doppelt so hoch ist.</p></details>
+    <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Die Seite zeigt öffentliche On-Chain- und Marktdaten nur zur Information. Vergangene Werte garantieren keine künftigen Ergebnisse, und Virtuse empfiehlt nicht, wann gekauft oder verkauft werden soll.</p></details>
+  </section>
+
+  <!-- 5. METHODOLOGY -->
+  <section id="methodology" class="rp-method">
+    <div class="sec-head one"><div class="sec-copy"><h2>Methodik <span>und Quellen.</span></h2></div></div>
+    <p>Quelle: Community-Daten von CoinMetrics, täglich seit dem 18. Juli 2010: PriceUSD (CoinMetrics-Referenzkurs) und CapMVRVCur. Der Realized Price wird als PriceUSD ÷ CapMVRVCur berechnet, was Realized Cap ÷ aktuellem Angebot entspricht.</p>
+    <p>Der Datensatz wird jeden Tag von einem öffentlichen Skript neu erstellt und als JSON veröffentlicht. Die Seite liest die neueste Datei und greift sonst auf die Kopie auf diesem Server zurück. CoinMetrics veröffentlicht die Werte eines Tages nach dessen Abschluss, der letzte Punkt ist daher meist gestern.</p>
+    <p>Eine Phase unter dem Realized Price zählt die Tage, deren Schlusskurs unter dem Realized Price desselben Tages lag. Phasen unter 14 Tagen werden weggelassen, Unterbrechungen von bis zu 30 Tagen zusammengefasst.</p>
+    <p class="bd-links"><a href="/de/ma-200w.html">200-Wochen-Durchschnitt →</a> · <a href="/de/bitcoin-data.html">Live-Bitcoin-Daten →</a></p>
+  </section>
+
+  <!-- 6. BRIEF -->
+  <section id="brief">
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Nur Bitcoin, jeden Montag.</span></h2></div></div>
+    <div class="brief brief-slim">
+      <a class="issue" id="briefIssue" data-root="/" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
+        <img id="briefImg" src="/news/og/brief-20261123.jpg" alt="Kurier des Virtuse Brief auf einem Roller bringt die Ausgabe vom 5. Okt. 2026" loading="lazy">
+        <div class="issue-body">
+          <span class="k" id="briefMeta">Neuester Brief</span>
+          <h3 id="briefTitle">Bitcoin Beat the War. November Still Gets a Vote. (auf Englisch)</h3>
+          <p id="briefExcerpt"></p>
+          <span class="more">Ausgabe lesen →</span>
+        </div>
+      </a>
+      <div class="signup">
+        <div class="btc-spark" id="btcSpark" hidden>
+          <div class="btc-top"><span>BTC / EUR · 90 Tage</span><b id="btcLast"></b><em id="btcChg"></em></div>
+          <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Holen Sie sich den Brief. <span>Kostenlos.</span></h3>
+        <p>Markt, Politik, Mining. Keine Token. Keine PR. Eine E-Mail, jeden Montag.</p>
+        <form class="brief-form" id="briefForm" data-brief-form data-source="rp_brief" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-ghost" type="submit">Brief erhalten</button>
+        </form>
+        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
+        <div class="fine">Jederzeit abbestellbar. Keine Anlageberatung. <a href="/news.html?utm_source=brief&amp;utm_medium=rp_brief" style="color:var(--muted)">Alle Ausgaben und der Blog →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RELATED -->
+  <section id="related">
+    <div class="sec-head one"><div class="sec-copy"><h2>Verwandte <span>Seiten</span></h2></div></div>
+    <div class="gcards"><a class="gcard" href="/de/ma-200w.html"><b>200-Wochen-Durchschnitt</b><span>Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.</span></a><a class="gcard" href="/de/rainbow-chart.html"><b>Rainbow Chart</b><span>Langfristige Preisbänder auf logarithmischer Skala.</span></a><a class="gcard" href="/de/bitcoin-data.html"><b>Bitcoin-Daten</b><span>Preis, Gebühren und Netzwerkdaten, live.</span></a><a class="gcard" href="/de/btc-monthly-returns.html"><b>Monatsrenditen</b><span>Die Bitcoin-Rendite für jeden Monat seit 2010.</span></a><a class="gcard" href="/de/bitcoin-dca-rechner/"><b>DCA-Rechner</b><span>Was ein monatlicher Sparplan seit 2014 ergeben hätte.</span></a><a class="gcard" href="/de/buy-bitcoin.html"><b>Bitcoin kaufen</b><span>Geprüfte Partner, ab 0 % Gebühren.</span></a></div>
+    <p class="tx-fine fi-disc">Daten nur zur Information, sie können verzögert sein. Keine Anlageberatung. Die Wertentwicklung in der Vergangenheit ist kein verlässlicher Indikator für künftige Ergebnisse. Virtuse ist ein reiner Bitcoin-Hub, keine Börse, und verwahrt nie Ihre Schlüssel oder Gelder.</p>
+  </section>
+
+  <footer class="footer-main">
+    <div class="footer-inner">
+      <div class="footer-logo"><div style="display:flex;align-items:flex-end;gap:2px;"><svg viewBox="0 0 760 483" style="height:34px;width:auto;display:block;flex-shrink:0" aria-hidden="true"><defs><linearGradient id="vlgFA" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#A5E0FB"/><stop offset="1" stop-color="#5FAEDE"/></linearGradient><linearGradient id="vlgFB" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4D94EC"/><stop offset="1" stop-color="#2B62C0"/></linearGradient></defs><path fill="url(#vlgFA)" d="M30 0h220l250 483H280Z"/><path fill="url(#vlgFB)" d="M510 0h245L645 205H400Z"/></svg><span style="font-weight:800;font-size:27px;letter-spacing:0.01em;color:var(--text);line-height:1;position:relative;top:4px;">Virtuse</span></div></div>
+      <div class="footer-columns"><div class="footer-col"><h3>Dienstleistungen</h3><a href="/de/buy-bitcoin.html">Bitcoin kaufen</a><a href="/de/secure.html">Verwahrung</a><a href="/de/mining.html">Mining</a><a href="/de/lending.html">Kredite</a><a href="/de/treasury.html">Treasury</a><a href="/de/tax.html">Steuern</a><a href="/de/bots.html">Bots</a></div><div class="footer-col"><h3>Unternehmen</h3><a href="/de/about.html">Über uns</a><a href="/de/faq.html">FAQ</a></div><div class="footer-col"><h3>Tools</h3><a href="/verdict.html">Verdict <span class="soon cfo-foot-badge">Kostenlos</span></a><a href="/de/cfo.html">Virtuse CFO</a><a href="/de/concierge.html">Partner Finder</a><a href="/de/stacking.html">Stacking Strategist</a><a href="/de/loan.html">Loan &amp; Liquidity Copilot</a><a href="/de/tax-agent.html">Tax &amp; Inheritance Agent</a><a href="/bitcoin-tax-calculator.html">Steuerrechner</a><a href="/de/retirement-calculator.html">Rentenrechner</a></div><div class="footer-col"><h3>Ratgeber</h3><a href="/news.html">Virtuse Brief</a><a href="/stories/">Blog</a><a href="/de/bitcoin-data.html">Bitcoin-Daten</a><a href="/de/bitcoin-steuern/">Bitcoin-Steuern</a><a href="/de/bitcoin-gebuehrenindex/">Gebührenindex</a><a href="/de/bitcoin-dca-rechner/">DCA-Rechner</a><a href="/de/bitcoin-verkaufen-oder-beleihen/">Verkaufen oder beleihen</a><a href="/de/bitcoin-erbrecht/">Erbschaft</a></div><div class="footer-col"><h3>Ökosystem</h3><a href="/de/ecosystem/">Bitcoin-Ökosystem</a><a href="/de/ecosystem/what-is-bitcoin/">Was ist Bitcoin?</a><a href="/de/ecosystem/books/">Bücher</a><a href="/de/ecosystem/podcasts/">Podcasts</a><a href="/de/ecosystem/videos/">Videos</a><a href="/de/ecosystem/conferences/">Konferenzen</a><a href="/de/ecosystem/privacy/">Privatsphäre bei Bitcoin</a><a href="/de/ecosystem/spend-bitcoin/">Mit Bitcoin bezahlen</a><a href="/de/ecosystem/store-tools/">Händler-Tools</a><a href="/de/ecosystem/dev-tools/">Entwicklertools</a><a href="/de/ecosystem/jobs/">Bitcoin-Jobs</a><a href="/de/ecosystem/peers/">Bitcoin-Projekte</a><a href="/de/ecosystem/promote/">Aufnahme</a></div><div class="footer-col"><h3>Rechtliches</h3><a href="/de/terms-and-conditions.html">AGB</a><a href="/de/privacy-policy.html">Datenschutzerklärung</a><a href="/de/aml-compliance.html">AML und Compliance</a></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2018–2026 Virtuse Wealth Management, a.s. Alle Rechte vorbehalten.</p>
+<p class="footer-operator"><a href="/de/operator.html">Betreiber</a>: Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Slowakei · Firmennummer (IČO) 36 709 042 · USt-IdNr. SK2022293042 · eingetragen im Handelsregister des Stadtgerichts Bratislava III, Abteilung Sa, Einlage Nr. 4452/B · info@virtuse.com</p>
+      <p class="footer-bottom-brief">Virtuse Brief &mdash; der wöchentliche Überblick von Virtuse. <a href="/news.html">Lesen &rarr;</a></p>
+      <nav class="footer-langs" aria-label="Sprachen"><a href="/realized-price.html" hreflang="en">English</a><a href="/sk/realized-price.html" hreflang="sk">Slovenčina</a><a href="/cs/realized-price.html" hreflang="cs">Čeština</a><a href="/de/realized-price.html" hreflang="de" aria-current="page">Deutsch</a><a href="/pl/realized-price.html" hreflang="pl">Polski</a><a href="/hu/realized-price.html" hreflang="hu">Magyar</a><a href="/fr/realized-price.html" hreflang="fr">Français</a><a href="/es/realized-price.html" hreflang="es">Español</a><a href="/uk/realized-price.html" hreflang="uk">Українська</a><a href="/ru/realized-price.html" hreflang="ru">Русский</a></nav>
+      <p class="legal">Virtuse ist ein unabhängiger Vergleichs-Hub. Virtuse verwahrt keine Kundengelder oder Schlüssel, führt keine Aufträge aus und erteilt keine Anlageberatung. Die Dienste werden von den gelisteten Partnern erbracht. Die Gebühren entsprechen den Angaben der jeweiligen Partner und können sich ändern.</p>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">
+      <span class="footer-wordmark-icon-wrap"><svg class="footer-wordmark-icon" viewBox="0 0 760 483" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vlgWA" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#A5E0FB"/><stop offset="1" stop-color="#5FAEDE"/></linearGradient><linearGradient id="vlgWB" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4D94EC"/><stop offset="1" stop-color="#2B62C0"/></linearGradient></defs><path fill="url(#vlgWA)" d="M30 0h220l250 483H280Z"/><path fill="url(#vlgWB)" d="M510 0h245L645 205H400Z"/></svg></span>
+      <span class="footer-wordmark-text"><span class="wl">V</span><span class="wl">i</span><span class="wl">r</span><span class="wl">t</span><span class="wl">u</span><span class="wl">s</span><span class="wl">e</span></span>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="rp-i18n">{"c_asof": "Daten vom {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den letzten Build.", "c_t_price": "Bitcoin-Preis", "c_t_realized": "Realized Price", "c_t_mvrv": "MVRV-Verhältnis", "c_t_mvrv_sub": "Preis ÷ Realized Price", "c_t_gap": "Preis vs. Realized Price", "c_above": "darüber", "c_below": "darunter", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alles", "c_s_price": "Preis", "c_s_realized": "Realized Price", "c_s_mvrv": "MVRV", "c_chart_aria": "Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala", "c_col_from": "Von", "c_col_to": "Bis", "c_col_days": "Tage", "c_col_low": "Tiefstes MVRV", "c_ongoing": "laufend", "below_lead": "Der Preis schloss an {p} aller Tage seit Juli 2010 unter dem Realized Price. Die Tabelle listet die Phasen, die mindestens 14 Tage dauerten; Unterbrechungen von bis zu 30 Tagen werden zu einer Phase zusammengefasst."}</script>
+<script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "de", "locale": "de-DE", "pctSpace": true, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
+<script src="/data-freshness.js?v=1" defer></script>
+<script src="/realized-price.js?v=1" defer></script>
+<script src="/site-v2.js?v=20" defer></script>
+<script src="/concierge-launcher.js" defer></script>
+<!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
+</body>
+</html>

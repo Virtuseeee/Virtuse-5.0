@@ -80,6 +80,8 @@
  "c_rainbow_p": "Bandes de prix de long terme sur une échelle logarithmique.",
  "c_wma": "MM 200 semaines",
  "c_wma_p": "Le prix par rapport à sa moyenne sur 200 semaines.",
+ "c_ma50w": "MM 50 semaines",
+ "c_ma50w_p": "Le prix face à sa moyenne sur 50 semaines et chaque croisement hebdomadaire.",
  "c_root": "Cycles en échelle racine",
  "c_root_p": "Les cycles de halving sur un graphique en échelle racine.",
  "c_ma50": "Moyennes 50 et 200 jours",
@@ -156,5 +158,16 @@
  "i_h2_b": "Sociétés cotées qui détiennent du Bitcoin.",
  "i_tr": "Sociétés de trésorerie",
  "t_h2_a": "Calculateurs.",
- "t_h2_b": "Faites le calcul avec vos propres chiffres."
+ "t_h2_b": "Faites le calcul avec vos propres chiffres.",
+ "c_rp": "Prix réalisé",
+ "c_rp_p": "Le prix de revient moyen du marché à côté du prix.",
+ "p_min": "Plus bas sur {n} jours",
+ "p_max": "Plus haut sur {n} jours",
+ "p_aria": "Prix du Bitcoin sur les {n} derniers jours, du {a} au {b} : plus bas {min}, plus haut {max}, dernier {last}.",
+ "p_chart_err": "Le graphique du prix n'a pas pu être chargé.",
+ "src_one": "Source",
+ "asof": "au {d}",
+ "g_ytd_asof": "Valeurs depuis le début de l'année au {d}",
+ "net_err": "Les données du réseau Bitcoin (mempool.space) n'ont pas pu être chargées. Les données du réseau et de l'offre manquent pour le moment.",
+ "back": "Retour aux Données Bitcoin"
 }

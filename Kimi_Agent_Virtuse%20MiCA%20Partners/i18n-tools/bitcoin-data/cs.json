@@ -1,17 +1,17 @@
 {
  "eyebrow": "Živě · síť a trh Bitcoinu",
- "h1": "Bitcoin živě.",
- "h1_grey": "Cena, síť a nabídka na jednom místě.",
+ "h1": "Bitcoin data.",
+ "h1_grey": "Cena, síť a nabídka živě na jednom místě.",
  "lead": "Veřejná data ze sítě a trhu Bitcoinu, obnovovaná každou minutu. Bez registrace.",
  "k_price": "Cena",
- "k_24h": "24 h",
+ "k_24h": "24 hodin",
  "k_height": "Výška bloku",
  "k_height_sub": "Poslední blok",
  "k_fee": "Rychlý poplatek",
  "k_fee_sub": "Další blok, sat/vB",
  "k_hash": "Hashrate",
  "k_hash_sub": "3denní průměr",
- "updated": "Aktualizováno",
+ "updated": "Aktualizováno v",
  "sources": "Zdroje",
  "stale": "Zpožděno",
  "unavailable": "Data nejsou dostupná",
@@ -24,8 +24,8 @@
  "p_sats": "Satoshi za 1 $",
  "p_sats_eur": "Satoshi za 1 €",
  "p_chart": "Cena za posledních {n} dní",
- "p_30": "30 d",
- "p_90": "90 d",
+ "p_30": "30 dní",
+ "p_90": "90 dní",
  "p_links": "Další tržní grafy:",
  "n_h2_a": "Síť a těžba.",
  "n_h2_b": "Bezpečnost, poplatky a poslední blok.",
@@ -43,8 +43,8 @@
  "n_unknown": "Neznámý pool",
  "n_fees": "Poplatky právě teď",
  "n_fee_fast": "Další blok",
- "n_fee_30": "~30 minut",
- "n_fee_60": "~1 hodina",
+ "n_fee_30": "Přibližně 30 minut",
+ "n_fee_60": "Přibližně 1 hodina",
  "n_fee_min": "Minimální poplatek pro přenos",
  "fees_equal": "Poplatky: {n} sat/vB u všech priorit",
  "n_links": "Související:",
@@ -70,7 +70,7 @@
  "c_h2_b": "Podívejte se hlouběji.",
  "c_monthly": "Měsíční výnosy",
  "c_monthly_p": "Výnos Bitcoinu za každý měsíc od roku 2010.",
- "c_assets": "Výnosy aktiv",
+ "c_assets": "Výnosy tříd aktiv",
  "c_assets_p": "Bitcoin v porovnání s 22 třídami aktiv, rok po roce.",
  "c_volume": "Objem obchodování",
  "c_volume_p": "Denní spotový objem na hlavních burzách.",
@@ -80,6 +80,8 @@
  "c_rainbow_p": "Dlouhodobá cenová pásma v logaritmickém měřítku.",
  "c_wma": "200týdenní klouzavý průměr",
  "c_wma_p": "Cena v porovnání s jejím 200týdenním průměrem.",
+ "c_ma50w": "50týdenní klouzavý průměr",
+ "c_ma50w_p": "Cena vůči 50týdennímu průměru a každé týdenní křížení.",
  "c_root": "Odmocninové cykly",
  "c_root_p": "Halvingové cykly v grafu s odmocninovým měřítkem.",
  "c_ma50": "50denní a 200denní průměr",
@@ -88,7 +90,7 @@
  "c_qr_p": "Výnos Bitcoinu za každé čtvrtletí od roku 2010.",
  "c_rsi": "Denní RSI",
  "c_rsi_p": "14denní index relativní síly od roku 2010.",
- "c_dsa": "Dny od maxima",
+ "c_dsa": "Dny od historického maxima",
  "c_dsa_p": "Jak dlouho je cena pod svým rekordem.",
  "c_bear": "Medvědí trhy",
  "c_bear_p": "Každý pokles o 50 % a více vedle sebe.",
@@ -113,9 +115,18 @@
  "c_stack": "Stacking Strategist",
  "c_stack_p": "Naplánujte si nákup Bitcoinu a podívejte se, kolik stojí.",
  "disclaimer": "Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství.",
- "u_s": "s",
- "u_min": "min",
- "u_h": "h",
+ "u_s": [
+  "sekundou",
+  "sekundami"
+ ],
+ "u_min": [
+  "minutou",
+  "minutami"
+ ],
+ "u_h": [
+  "hodinou",
+  "hodinami"
+ ],
  "u_days": "dní",
  "u_years": "let",
  "b_h2_a": "Virtuse Brief.",
@@ -136,7 +147,7 @@
  "g_1y": "1 rok",
  "g_ratio": "1 BTC ve zlatě",
  "g_sub": "Bitcoin · zlato",
- "g_oz": "oz",
+ "g_oz": "unce",
  "g_note": "Celkový výnos v USD (zlato přes ETF GLD); poměr používá cenu zlata na futures. Aktualizováno denně.",
  "g_cta": "Bitcoin vs. zlato, stříbro a komodity",
  "c_gold": "Bitcoin vs. zlato",
@@ -154,7 +165,69 @@
  "r_h2_b": "Bitcoin vedle jiných aktiv.",
  "i_h2_a": "Instituce.",
  "i_h2_b": "Veřejné firmy, které drží Bitcoin.",
- "i_tr": "Firemní treasury",
+ "i_tr": "Firmy s Bitcoinem v pokladně",
  "t_h2_a": "Kalkulačky.",
- "t_h2_b": "Spočítejte si vlastní čísla."
+ "t_h2_b": "Spočítejte si vlastní čísla.",
+ "c_rp": "Realizovaná cena",
+ "c_rp_p": "Průměrná nákupní cena trhu vedle ceny.",
+ "p_min": "Nejnižší za {n} dní",
+ "p_max": "Nejvyšší za {n} dní",
+ "p_aria": "Cena Bitcoinu za posledních {n} dní, od {a} do {b}: nejnižší {min}, nejvyšší {max}, poslední {last}.",
+ "p_chart_err": "Graf ceny se nepodařilo načíst.",
+ "src_one": "Zdroj",
+ "asof": "k {d}",
+ "g_ytd_asof": "Hodnoty od začátku roku k {d}",
+ "net_err": "Data ze sítě Bitcoin (mempool.space) se nepodařilo načíst. Údaje o síti a o nabídce zatím chybí.",
+ "back": "Zpět na Bitcoin data",
+ "tr_title": "Firmy s Bitcoinem v pokladně",
+ "tr_loading": "Načítá se seznam veřejných firem, které drží Bitcoin…",
+ "tr_search": "Hledat",
+ "tr_ph": "Firma, burzovní symbol nebo země",
+ "tr_cols": [
+  "#",
+  "Firma",
+  "Burzovní symbol",
+  "Země",
+  "BTC",
+  "Hodnota v USD",
+  "Podíl na nabídce"
+ ],
+ "tr_more_all": "Zobrazit všechny firmy ({n})",
+ "tr_more_top": "Zobrazit prvních {n}",
+ "tr_none": "Hledání neodpovídá žádná firma.",
+ "tr_meta": "Veřejné firmy ({n}) drží celkem {btc} BTC, k {d}. {src}. Stav podle údajů, které firmy zveřejňují.",
+ "tr_err": "Údaje o firmách teď nejsou dostupné.",
+ "tr_note": "Hodnota při aktuální ceně Bitcoinu. Aktualizováno denně. Jde o seznam držby, ne o doporučení.",
+ "tr_big": {
+  "bn": [
+   "miliardy",
+   "miliarda",
+   "miliardy",
+   "miliard"
+  ],
+  "mn": [
+   "milionu",
+   "milion",
+   "miliony",
+   "milionů"
+  ]
+ },
+ "tz": [
+  "středoevropského času",
+  "středoevropského letního času"
+ ],
+ "big": {
+  "bn": [
+   "miliardy",
+   "miliarda",
+   "miliardy",
+   "miliard"
+  ],
+  "tn": [
+   "bilionu",
+   "bilion",
+   "biliony",
+   "bilionů"
+  ]
+ }
 }

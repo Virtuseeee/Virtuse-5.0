@@ -80,6 +80,8 @@
  "c_rainbow_p": "Bandas de precio de largo plazo en escala logarítmica.",
  "c_wma": "MM 200 sem.",
  "c_wma_p": "El precio frente a su media de 200 semanas.",
+ "c_ma50w": "MM 50 sem.",
+ "c_ma50w_p": "El precio frente a su media de 50 semanas y cada cruce semanal.",
  "c_root": "Ciclos en escala raíz",
  "c_root_p": "Los ciclos de halving en un gráfico de escala raíz.",
  "c_ma50": "Media de 50 y 200 días",
@@ -156,5 +158,16 @@
  "i_h2_b": "Empresas cotizadas que tienen Bitcoin.",
  "i_tr": "Empresas con tesorería en Bitcoin",
  "t_h2_a": "Calculadoras.",
- "t_h2_b": "Haga las cuentas con sus propias cifras."
+ "t_h2_b": "Haga las cuentas con sus propias cifras.",
+ "c_rp": "Precio realizado",
+ "c_rp_p": "El coste medio del mercado junto al precio.",
+ "p_min": "Mínimo en {n} días",
+ "p_max": "Máximo en {n} días",
+ "p_aria": "Precio de Bitcoin en los últimos {n} días, del {a} al {b}: mínimo {min}, máximo {max}, último {last}.",
+ "p_chart_err": "No se pudo cargar el gráfico del precio.",
+ "src_one": "Fuente",
+ "asof": "a {d}",
+ "g_ytd_asof": "Valores en lo que va de año a {d}",
+ "net_err": "No se pudieron cargar los datos de la red Bitcoin (mempool.space). Por ahora faltan los datos de la red y de la oferta.",
+ "back": "Volver a Datos de Bitcoin"
 }
