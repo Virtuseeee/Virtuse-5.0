@@ -9,12 +9,12 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const T = {
   en: {
     linkSubject: 'Your Virtuse Brief invite link',
-    rewardSubject: 'You earned a free month of Virtuse CFO',
+    rewardSubject: 'You earned a free month of Sophie CFO',
     hello: 'Here is your personal link to share the Virtuse Brief:',
-    rule: `Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Virtuse CFO free.`,
+    rule: `Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Sophie CFO free.`,
     status: (p) => `So far: ${p.confirmed} confirmed, ${p.pending} waiting for the ${REFERRAL_HOLD_DAYS} days, ${p.rewards} free month${p.rewards === 1 ? '' : 's'} earned. ${p.toNext} more to the next month.`,
     rewardLead: (n) => `${n} people you invited are now reading the Virtuse Brief. Thank you.`,
-    codeLine: 'Your code for one month of Virtuse CFO free:',
+    codeLine: 'Your code for one month of Sophie CFO free:',
     codeHow: 'Enter it at checkout when you choose the monthly plan. It works once.',
     later: 'We are preparing your code and will email it within a few days. Your free month stays reserved for you.',
     terms: 'The free month cannot be exchanged for money. Details: virtuse.com/terms-and-conditions.html#brief-referral',
@@ -24,12 +24,12 @@ const T = {
   },
   sk: {
     linkSubject: 'Váš odkaz na pozvanie do Virtuse Brief',
-    rewardSubject: 'Získali ste mesiac Virtuse CFO zadarmo',
+    rewardSubject: 'Získali ste mesiac Sophie CFO zadarmo',
     hello: 'Toto je váš osobný odkaz, ktorým môžete Virtuse Brief odporučiť ďalej:',
-    rule: `Každí ${REFERRALS_PER_REWARD} ľudia, ktorí sa cez neho prihlásia a ostanú prihlásení ${REFERRAL_HOLD_DAYS} dní, vám prinesú jeden mesiac Virtuse CFO zadarmo.`,
+    rule: `Každí ${REFERRALS_PER_REWARD} ľudia, ktorí sa cez neho prihlásia a ostanú prihlásení ${REFERRAL_HOLD_DAYS} dní, vám prinesú jeden mesiac Sophie CFO zadarmo.`,
     status: (p) => `Zatiaľ: potvrdené ${p.confirmed}, čaká na ${REFERRAL_HOLD_DAYS} dní ${p.pending}, získané mesiace zadarmo ${p.rewards}. Do ďalšieho mesiaca chýba ${p.toNext}.`,
     rewardLead: (n) => `Virtuse Brief už číta ${n} ľudí, ktorých ste pozvali. Ďakujeme.`,
-    codeLine: 'Váš kód na jeden mesiac Virtuse CFO zadarmo:',
+    codeLine: 'Váš kód na jeden mesiac Sophie CFO zadarmo:',
     codeHow: 'Zadajte ho pri platbe, keď si vyberiete mesačný plán. Platí raz.',
     later: 'Kód pre vás pripravujeme a pošleme ho e-mailom do niekoľkých dní. Váš mesiac zadarmo ostáva rezervovaný.',
     terms: 'Mesiac zadarmo nie je možné vymeniť za peniaze. Podrobnosti: virtuse.com/sk/terms-and-conditions.html#brief-referral',
@@ -68,7 +68,7 @@ export function renderLinkEmail({ lang, url, progress, unsubscribeUrl }) {
   };
 }
 
-// code: the Stripe promotion code, or null while Virtuse CFO paid plans are not open.
+// code: the Stripe promotion code, or null while Sophie CFO paid plans are not open.
 export function renderRewardEmail({ lang, confirmed, code, url, unsubscribeUrl }) {
   const t = T[lang] || T.en;
   const codePart = code
@@ -83,10 +83,10 @@ export function renderRewardEmail({ lang, confirmed, code, url, unsubscribeUrl }
 // The block inside the welcome email ({{referral_block}} in email/welcome-template*.html).
 export function welcomeReferralBlock(lang, url) {
   const t = {
-    en: { h: 'Know someone who should read this?', p: `Share your personal link. Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Virtuse CFO free.` },
-    sk: { h: 'Poznáte niekoho, kto by to mal čítať?', p: `Pošlite mu svoj osobný odkaz. Každí ${REFERRALS_PER_REWARD} ľudia, ktorí sa cez neho prihlásia a ostanú prihlásení ${REFERRAL_HOLD_DAYS} dní, vám prinesú jeden mesiac Virtuse CFO zadarmo.` },
+    en: { h: 'Know someone who should read this?', p: `Share your personal link. Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Sophie CFO free.` },
+    sk: { h: 'Poznáte niekoho, kto by to mal čítať?', p: `Pošlite mu svoj osobný odkaz. Každí ${REFERRALS_PER_REWARD} ľudia, ktorí sa cez neho prihlásia a ostanú prihlásení ${REFERRAL_HOLD_DAYS} dní, vám prinesú jeden mesiac Sophie CFO zadarmo.` },
   }[lang] || null;
-  const s = t || { h: 'Know someone who should read this?', p: `Share your personal link. Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Virtuse CFO free.` };
+  const s = t || { h: 'Know someone who should read this?', p: `Share your personal link. Every ${REFERRALS_PER_REWARD} people who sign up through it and stay subscribed for ${REFERRAL_HOLD_DAYS} days earn you one month of Sophie CFO free.` };
   return `<p style="margin:8px 0 8px;font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;font-size:17px;line-height:1.6;font-weight:700;color:#16120c;">${s.h}</p>`
     + `<p style="margin:0 0 8px;font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;font-size:17px;line-height:1.6;color:#5c5c5c;">${s.p}</p>`
     + `<p style="margin:0 0 16px;font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;"><a href="${esc(url)}" style="color:#c2640a;font-weight:600;word-break:break-all;">${esc(url)}</a></p>`;

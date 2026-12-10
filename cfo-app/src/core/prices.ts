@@ -17,6 +17,8 @@ export interface PricedInstrument {
   currency: string
   date: string
   stale?: boolean
+  /** True when changePct is the live 24-hour change (Bitcoin only), not the last close. */
+  liveChange?: boolean
 }
 
 export interface PriceBook {
@@ -45,6 +47,11 @@ export function findInstrument(h: Pick<Holding, 'symbol' | 'isin'>, book: PriceB
   }
   const sym = norm(h.symbol)
   return list.find((i) => i.aliases.some((a) => norm(a) === sym)) ?? null
+}
+
+/** The same book with Bitcoin's day move replaced by the live 24-hour change, so every card shows one value. */
+export function withBtcChange(book: PriceBook, changePct: number): PriceBook {
+  return { ...book, prices: { ...book.prices, instruments: book.prices.instruments.map((i) => (i.id === 'BTC' ? { ...i, changePct: Math.round(changePct * 100) / 100, liveChange: true } : i)) } }
 }
 
 export function btcPriceEur(book: PriceBook | null): number | null {

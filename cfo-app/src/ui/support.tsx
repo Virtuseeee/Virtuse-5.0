@@ -23,7 +23,7 @@ export function SupportDialog({ lang, onClose }: { lang: Lang; onClose: () => vo
   const [text, setText] = useState('')
   useEscape(onClose)
   const subject = tab === 'support' ? u.supportSubject : u.feedbackSubject
-  const body = `${text.trim()}\n\n—\nVirtuse CFO · ${location.host}${location.pathname} · ${navigator.userAgent.slice(0, 120)}`
+  const body = `${text.trim()}\n\n—\nSophie CFO · ${location.host}${location.pathname} · ${navigator.userAgent.slice(0, 120)}`
   const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   return (
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
@@ -62,7 +62,7 @@ export function RoadmapDialog({ lang, onClose }: { lang: Lang; onClose: () => vo
     <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className="modal card acc-yellow" role="dialog" aria-modal="true" aria-label={u.roadmapTitle}>
         <div className="modal-head"><h2>{u.roadmapTitle}</h2><button className="icon x" onClick={onClose} aria-label={u.cancel}>×</button></div>
-        <ol className="roadmap">{u.roadmapItems.map(([h, p], i) => <li key={h} className={i === 0 ? 'done' : ''}><b>{h}</b><span className="muted">{p}</span></li>)}</ol>
+        <ol className="roadmap">{u.roadmapItems.map(([h, p], i) => <li key={`${h}${i}`} className={i === 0 ? 'done' : ''}><b>{h}</b><span className="muted">{p}</span></li>)}</ol>
       </div>
     </div>
   )

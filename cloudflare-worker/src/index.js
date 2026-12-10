@@ -6,9 +6,9 @@
 // POST /subscribe        Brief sign-up              features/newsletter/
 // GET  /unsubscribe      signed link from emails    features/newsletter/
 // POST /send             one email the visitor asked for (plan / result / checklist)  features/send/
-// POST /waitlist         Virtuse CFO waitlist       features/waitlist/
+// POST /waitlist         Sophie CFO waitlist       features/waitlist/
 // POST /ecosystem-apply  "Get your project featured"   features/ecosystem/
-// POST /verdict          Virtuse CFO · Verdict      features/verdict/
+// POST /verdict          Sophie CFO · Verdict      features/verdict/
 // POST /verdict/checkout, /verdict/report, /verdict/stripe-webhook   paid report (Stripe)   features/verdict-pay/
 // GET|PUT /pulse.json, POST /pulse/rollback   Brief Pulse   features/pulse/
 // GET  /wp/...           read-only WordPress proxy  features/wp-proxy/

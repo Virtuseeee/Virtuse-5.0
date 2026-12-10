@@ -56,7 +56,7 @@ export function TaxPage(p: Ctx & { openAdd: (t: AddTarget) => void }) {
             {u.rows.length === 0 ? (
               <div className="empty-w"><h3>{t.noCost}</h3><p className="muted small">{t.noCostLead}</p><button className="ghost" onClick={() => openAdd({ side: 'asset' })}>{ux(lang).addAsset}</button></div>
             ) : (
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.byAsset}>
                 <table className="boxed">
                   <thead><tr><th>{t.colAsset}</th><th className="r">{t.colValue}</th><th className="r">{t.colCost}</th><th className="r">{t.colGain}</th><th className="r">{t.colTax}</th></tr></thead>
                   <tbody>

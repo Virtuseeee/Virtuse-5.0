@@ -13,12 +13,13 @@ import { DEFAULT_RADAR, type RadarItem } from '../core/radar'
 import { checkRules, parseRule, type Rule } from '../core/rules'
 import { btcHistory, cutRange, type Range } from '../core/history'
 import { LineChart } from './Chart'
-import { buildSummary } from '../core/upload'
 import { buildAiContext } from '../core/ai-context'
 import { aiEndpoint, askAi } from '../core/ai-client'
 import { subText } from './strings-sub'
+import { start } from './strings-start'
+import { mustPay } from '../core/subscription'
 import { SubscriptionBox } from './subscription'
-import { BankConnectBox, BOOK, Fact, ImportBox, ManualBox, PriceBox, VaultBox, importTexts, priceLabel, type ImportHandlers, type Mode, type PriceSrc } from './parts'
+import { BankConnectBox, BOOK, btcPriceNote, Fact, ImportBox, ManualBox, PriceBox, VaultBox, importTexts, priceLabel, type ImportHandlers, type Mode, type PriceSrc } from './parts'
 import { mergeBanks } from '../core/bank-link'
 import { assetCategories, manualBtc } from '../core/manual'
 import { radarIdeas } from '../core/radar-ideas'
@@ -39,7 +40,7 @@ export interface Ctx {
   pricePending?: boolean
   o: Overview
   radar: RadarItem[]
-  go: (p: Page) => void
+  go: (p: Page, section?: string) => void
   mode: Mode
   setProfile: (fn: (p: Profile) => Profile) => void
 }
@@ -84,7 +85,7 @@ export function CashFlowCard({ lang, banks, go }: { lang: Lang; banks: BankAccou
   const max = Math.max(...cats.map(([, v]) => v ?? 0), 1)
   return (
     <div className="card span2 acc-teal">
-      <div className="card-head"><h2>{a.cashflowTitle}</h2><span className="k">{f.month}</span></div>
+      <div className="card-head"><h2>{a.cashflowTitle}</h2><span className="k">{F.month(f.month, lang)}</span></div>
       <div className="cf-tiles">
         <div><span className="k">{a.cashIncome}</span><b className="up">{F.eur(f.incomeEur, lang)}</b></div>
         <div><span className="k">{a.cashSpending}</span><b>{F.eur(f.spendingEur, lang)}</b></div>
@@ -119,7 +120,7 @@ export function HistoryCard({ lang, profile, mode }: { lang: Lang; profile: Prof
       {shown.length >= 2 && (
         <LineChart
           lang={lang}
-          x={shown.map((p) => p.month)}
+          x={shown.map((p) => F.month(p.month, lang))}
           series={[
             { label: a.chartValue, color: '#f7931a', values: shown.map((p) => p.valueEur) },
             { label: a.chartInvested, color: '#8b949e', values: shown.map((p) => p.investedEur), dashed: true },
@@ -197,7 +198,7 @@ export type { Chat, ChatMsg } from '../core/chat'
 import { artifacts, type ChatFile } from '../core/chat'
 import type { DocMeta, DocVault } from '../core/docs'
 
-export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go, pending, pendingMode, clearPending, vault, openAdd, importers }: Ctx & { pending: string; pendingMode: ComposerMode; clearPending: () => void; vault: DocVault | null; openAdd: () => void; importers: ImportHandlers }) {
+export function AskPage({ lang, profile, price, priceSrc, o, mode: appMode, setProfile, go, pending, pendingMode, clearPending, vault, openAdd, importers }: Ctx & { pending: string; pendingMode: ComposerMode; clearPending: () => void; vault: DocVault | null; openAdd: () => void; importers: ImportHandlers }) {
   const chats = profile.chats ?? []
   const setChats = (fn: (c: Chat[]) => Chat[]) => setProfile((p) => ({ ...p, chats: fn(p.chats ?? []) }))
   const a = app(lang)
@@ -242,7 +243,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
       setProfile((p) => ({ ...p, rules: [...(p.rules ?? []), rule] }))
       return { kind: 'answer', lines: [a.ruleAdded(rule.text)], sources: [] }
     }
-    return ask(question, profile, price, BOOK, lang)
+    return ask(question, profile, price, BOOK, lang, btcPriceNote(price, priceSrc, lang))
   }
 
   const endpoint = aiEndpoint(location.hostname)
@@ -252,7 +253,10 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
     const question = text.trim()
     if (!question || waiting) return
     const local = reply(question, m)
-    const useAi = m === 'chat' && local.kind === 'unknown' && !!endpoint
+    // AI answers are paid: without an active subscription on this device nothing is sent, one note instead.
+    const needPay = m === 'chat' && local.kind === 'unknown' && !!endpoint && mustPay(location.hostname)
+    const useAi = m === 'chat' && local.kind === 'unknown' && !!endpoint && !needPay
+    if (needPay) { local.kind = 'pay'; local.lines = [start(lang).payAi]; local.sources = [] }
     const files = picked.map((x) => x.file)
     const csv = picked.filter((x) => x.text !== undefined)
     // CSV attachments are read like on the import page; other files stay a reference.
@@ -378,13 +382,14 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
                     {m.answer?.kind === 'advice' && <span className="tag warn">{a.adviceTag}</span>}
                     {m.answer?.ai && <span className="tag ai" title={a.aiLabelLong}>{a.aiLabel}</span>}
                     {m.answer?.lines.map((l, j) => <p key={j}>{l}</p>)}
+                    {m.answer?.kind === 'pay' && <button className="link" onClick={() => go('data', 'subscription')}>{start(lang).payCta} →</button>}
                     {!!m.answer?.sources.length && (
                       <div className="sources">
                         <span>{a.sources}:</span>
                         {m.answer.sources.map((s) => <em key={s}>{m.answer?.ai ? a.aiSources[s] ?? s : s}</em>)}
                       </div>
                     )}
-                    <button className="link keep" aria-pressed={!!m.saved} onClick={() => setChats((cs) => cs.map((c) => (c.id === active.id ? { ...c, msgs: c.msgs.map((x, k) => (k === i ? { ...x, saved: !x.saved } : x)) } : c)))}>{m.saved ? ub.kept : ub.keep}</button>
+                    {m.answer?.kind !== 'pay' && <button className="link keep" aria-pressed={!!m.saved} onClick={() => setChats((cs) => cs.map((c) => (c.id === active.id ? { ...c, msgs: c.msgs.map((x, k) => (k === i ? { ...x, saved: !x.saved } : x)) } : c)))}>{m.saved ? ub.kept : ub.keep}</button>}
                   </div>
                 ),
               )}
@@ -396,8 +401,8 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
         )}
       </div>
       {hist && (
-        <aside className="history">
-          <div className="row between"><h2>{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
+        <section className="history" aria-labelledby="hist-h">
+          <div className="row between"><h2 id="hist-h">{a.history}</h2><button className="icon x" onClick={() => setHist(false)} aria-label={ub.hideHistory}>×</button></div>
           <div className="seg full" role="tablist">
             <button role="tab" aria-selected={histTab === 'chat'} className={histTab === 'chat' ? 'on' : ''} onClick={() => setHistTab('chat')}>{a.modeChat}</button>
             <button role="tab" aria-selected={histTab === 'art'} className={histTab === 'art' ? 'on' : ''} onClick={() => setHistTab('art')}>{ub.artifacts}</button>
@@ -416,7 +421,7 @@ export function AskPage({ lang, profile, price, o, mode: appMode, setProfile, go
           )}
           </>}
           <p className="muted small">{appMode === 'own' ? a.chatsSaved : a.chatsNotSaved}</p>
-        </aside>
+        </section>
       )}
     </section>
   )
@@ -468,8 +473,8 @@ export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTop
       </section>
       {priced.length > 0 && (
         <section className="research">
-          <aside className="card inst-list">
-            <h2>{a.yourInstruments}</h2>
+          <section className="card inst-list" aria-labelledby="inst-h">
+            <h2 id="inst-h">{a.yourInstruments}</h2>
             <ul>
               {priced.map(({ r, ins }, i) => (
                 <li key={r.key}>
@@ -480,7 +485,7 @@ export function ResearchPage({ lang, profile, price, priceSrc, o, topics, setTop
                 </li>
               ))}
             </ul>
-          </aside>
+          </section>
           <div className="card inst">
             <p className="muted small">{cur.r.where}</p>
             <h2 className="inst-name">{cur.ins!.name}</h2>
@@ -571,7 +576,7 @@ export function RadarPage({ lang, profile, price, o, radar, prefs, setPrefs, set
           <div key={h} className={`card how3-card ${i === step ? 'on' : ''}`} onMouseEnter={() => setStep(i)}>
             <div className="how3-art"><Cube variant={cubes[i]} /></div>
             <div className="how3-text">
-              <h3>{h}</h3>
+              <h2 className="h3">{h}</h2>
               <p className="muted small">{p}</p>
             </div>
           </div>
@@ -686,7 +691,7 @@ const SUGG_ICONS = [
 /** Empty state in two equal panels, as in CFO Silvia's Transactions: connect on the left, import on the right. */
 /* ------------------------------------------------------------- Data & privacy */
 
-export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, subNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
+export function DataPage({ lang, profile, price, priceSrc, mode, go, setPrice, own, setOwn, onBroker, onBank, onVaultSaved, bankNote, subNote, pendingBanks, onBankUpdate, onBankRemove }: Ctx & {
   onBank: (a: BankAccount) => void
   bankNote: string
   subNote: string
@@ -702,7 +707,6 @@ export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, ow
   const a = app(lang)
   const t = strings(lang)
   const [note, setNote] = useState('')
-  const summary = useMemo(() => buildSummary(profile, price, BOOK), [profile, price])
   const aiFacts = useMemo(() => buildAiContext(profile, price, BOOK, new Date().toISOString().slice(0, 10)), [profile, price])
   return (
     <>
@@ -716,20 +720,17 @@ export function DataPage({ lang, profile, price, priceSrc, o, mode, setPrice, ow
           <ImportBox lang={lang} onTxs={(txs) => setOwn((p) => ({ ...p, txs }))} onBroker={onBroker} onBank={onBank} onNote={setNote} />
           {note && <p className="note" role="status">{note}</p>}
           {bankNote && <p className="note" role="status">{bankNote}</p>}
-          <BankConnectBox lang={lang} accounts={own.banks ?? []} onUpdate={onBankUpdate} onRemove={onBankRemove} />
+          <BankConnectBox lang={lang} go={go} accounts={own.banks ?? []} onUpdate={onBankUpdate} onRemove={onBankRemove} />
           <ManualBox lang={lang} profile={own} setProfile={setOwn} />
           <VaultBox lang={lang} profile={own} onOpen={(p) => setOwn(() => (pendingBanks.length ? { ...p, banks: mergeBanks(p.banks, pendingBanks) } : p))} onSaved={onVaultSaved} />
         </>
       )}
-      <section className="card">
+      <section className="card" id="leaves">
         <h2>{t.leaves}</h2>
-        <p className="muted">{t.leavesLead}</p>
-        <pre className="payload">{JSON.stringify(summary, null, 2)}</pre>
-        <p className="muted small">{ux(lang).feesExact(F.eur(o.bitcoin.feesEur, lang, 2), F.eur(o.brokers.feesEur, lang, 2))}</p>
-        <p className="muted small">{t.stays}</p>
         <h3>{a.aiLeavesTitle}</h3>
         <p className="muted">{a.aiLeavesLead}</p>
         <pre className="payload">{JSON.stringify(aiFacts, null, 2)}</pre>
+        <p className="muted small">{t.stays}</p>
       </section>
       <footer className="foot">{t.foot}</footer>
     </>

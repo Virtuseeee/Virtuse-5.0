@@ -137,17 +137,17 @@
     },
     sk: {
       introEyebrow: 'Bezplatná konzultácia',
-      introHeadline: 'Zisti, čo je pre teba relevantné, skôr než si zarezervuješ hovor.',
-      introBody: 'Pár krátkych otázok nám pomôže pripraviť konzultáciu presne na tvoju situáciu — trvá to necelé 2 minúty.',
+      introHeadline: 'Zistite, čo je pre vás relevantné, skôr než si zarezervujete hovor.',
+      introBody: 'Pár krátkych otázok nám pomôže pripraviť konzultáciu presne na vašu situáciu — trvá to necelé 2 minúty.',
       startLabel: 'Začať',
       finePrint: 'Toto nie je investičné poradenstvo. Virtuse nedrží ani nesprostredkúva klientske aktíva.',
       continueLabel: 'Pokračovať',
       skipLabel: 'Preskočiť',
       backLabel: '← Späť',
       resultHeadline: 'Máme dosť na to, aby sme hovor pripravili.',
-      disclaimer: 'Virtuse Wealth Management, a.s. neposkytuje investičné poradenstvo ani nedrží klientske aktíva. Sprostredkúvame partnerské (provízne) vzťahy. Rozhodnutie o alokácii je vždy na tebe.',
-      riskNote: 'Vybral(a) si témy (nákup/predaj Bitcoinu, úschova, treasury, automatizované boty), pri ktorých je dôležité vopred vedieť: Virtuse tieto služby priamo nevykonáva ani nezabezpečuje — sprostredkúva prístup k partnerským platformám, ktoré ich poskytujú. Na hovore ti transparentne vysvetlíme, kto a ako to reálne robí.',
-      bookLabel: 'Rezervovať 15-min konzultáciu',
+      disclaimer: 'Virtuse Wealth Management, a.s. neposkytuje investičné poradenstvo ani nedrží klientske aktíva. Sprostredkúvame partnerské (provízne) vzťahy. Rozhodnutie o alokácii je vždy na vás.',
+      riskNote: 'Vybrali ste si témy (nákup/predaj Bitcoinu, úschova, treasury, automatizované boty), pri ktorých je dôležité vopred vedieť: Virtuse tieto služby priamo nevykonáva ani nezabezpečuje — sprostredkúva prístup k partnerským platformám, ktoré ich poskytujú. Na hovore vám transparentne vysvetlíme, kto a ako to reálne robí.',
+      bookLabel: 'Rezervovať 15-minútovú konzultáciu',
       restartLabel: 'Vyplniť znova',
       closeLabel: 'Zavrieť',
       dialogLabel: 'Virtuse Konzultácia',
@@ -155,17 +155,17 @@
       questions: [
         {
           label: 'Cieľ',
-          headline: 'Čo je tvojím hlavným dôvodom záujmu o krypto-aktíva?',
+          headline: 'Čo je vaším hlavným dôvodom záujmu o krypto-aktíva?',
           options: [
             'Len sa chcem informovať / rozumieť tomu',
             'Chcem diverzifikovať mimo tradičných aktív',
             'Hľadám dlhodobý rast kapitálu',
-            'Zaujíma ma pasívny príjem (staking a pod.)'
+            'Zaujíma ma pasívny príjem (staking a podobne)'
           ]
         },
         {
           label: 'Skúsenosť',
-          headline: 'Aká je tvoja súčasná skúsenosť s krypto-aktívami?',
+          headline: 'Aká je vaša súčasná skúsenosť s krypto-aktívami?',
           options: [
             'Žiadna, som úplný začiatočník',
             'Základná — vlastním niečo, ale nerozumiem detailom',
@@ -175,7 +175,7 @@
         },
         {
           label: 'Kapitál',
-          headline: 'Aký je približný rozsah kapitálu, ktorý zvažuješ alokovať?',
+          headline: 'Aký je približný rozsah kapitálu, ktorý zvažujete alokovať?',
           options: [
             'Do 5 000 €',
             '5 000 – 50 000 €',
@@ -185,7 +185,7 @@
         },
         {
           label: 'Horizont',
-          headline: 'Na aký časový horizont uvažuješ?',
+          headline: 'Na aký časový horizont uvažujete?',
           options: [
             'Menej ako 1 rok',
             '1 – 3 roky',
@@ -195,7 +195,7 @@
         },
         {
           label: 'Zapojenie',
-          headline: 'Ako by si chcel byť zapojený do rozhodovania?',
+          headline: 'Ako chcete byť zapojení do rozhodovania?',
           options: [
             'Chcem si to riadiť úplne sám, len potrebujem informácie',
             'Chcem podporu a vysvetlenie možností, rozhodnutia robím sám',
@@ -205,8 +205,8 @@
         {
           label: 'Záujmy',
           type: 'multi',
-          headline: 'Aké témy by si chcel na hovore prediskutovať?',
-          sublabel: 'Môžeš vybrať viac možností — alebo pokračuj bez výberu.',
+          headline: 'Aké témy chcete na hovore prediskutovať?',
+          sublabel: 'Môžete vybrať viac možností alebo pokračovať bez výberu.',
           options: [
             'Nákup / predaj Bitcoinu',
             'Ťažba',
@@ -235,7 +235,7 @@
         handsoff: { tag: 'Pozorne pripravená konzultácia', note: 'Prediskutujeme, ako presne funguje náš affiliate model — bez správy aktív z našej strany.' },
         intro: { tag: 'Úvodná / vzdelávacia konzultácia', note: 'Zameriame sa na základy — žiadny tlak na rozhodnutie.' },
         experienced: { tag: 'Konzultácia pre skúsenejších', note: 'Prejdeme si kategórie možností do väčšej hĺbky.' },
-        tailored: { tag: 'Konzultácia na mieru', note: 'Pripravíme si kontext na základe tvojich odpovedí.' }
+        tailored: { tag: 'Konzultácia na mieru', note: 'Pripravíme si kontext na základe vašich odpovedí.' }
       }
     },
     cs: {

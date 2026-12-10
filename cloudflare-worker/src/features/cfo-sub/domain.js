@@ -1,4 +1,4 @@
-// Virtuse CFO subscription (Stripe Checkout in subscription mode): the rules.
+// Sophie CFO subscription (Stripe Checkout in subscription mode): the rules.
 // Pure; handler.js does the Stripe, KV and email calls.
 //
 // What is paid: the AI answers (/cfo/ask) and the bank connection (/cfo/bank).
@@ -19,7 +19,7 @@ import { equalStrings, hmacSha256Hex } from '../../shared/crypto.js';
 export const SUB_PREFIX = '/cfo/sub/';
 export const PRODUCT = 'cfo_subscription';
 // The wording of the subscription section of the terms at the time of a purchase.
-export const SUB_TERMS_VERSION = '2026-12-02'; // same date as TERMS_VERSION (legal-archive)
+export const SUB_TERMS_VERSION = '2026-12-09'; // same date as TERMS_VERSION (legal-archive)
 export const PLANS = ['month', 'year'];
 export const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 const KEY_RE = /^vcfo-([A-Za-z0-9]{8,64})-([a-f0-9]{24})$/;
@@ -120,32 +120,32 @@ export const SUB_TEXT = {
   checkoutFail: { sk: 'Platbu sa nepodarilo otvoriť. Skúste to o chvíľu.', en: 'Could not open the payment. Please try again in a moment.' },
   unpaid: { sk: 'Platba nie je potvrdená. Ak vám boli strhnuté peniaze, napíšte na info@virtuse.com.', en: 'The payment is not confirmed. If you were charged, write to info@virtuse.com.' },
   badKey: { sk: 'Tento kľúč predplatného nepoznáme. Skontrolujte, či ste ho skopírovali celý.', en: 'We do not know this subscription key. Check that you copied all of it.' },
-  need: { sk: 'Táto časť je súčasťou predplatného Virtuse CFO.', en: 'This part comes with the Virtuse CFO subscription.' },
+  need: { sk: 'Táto časť je súčasťou predplatného Sophie CFO.', en: 'This part comes with the Sophie CFO subscription.' },
   tooMany: { sk: 'Príliš veľa pokusov. Skúste to znova o hodinu.', en: 'Too many attempts. Please try again in an hour.' },
   fail: { sk: 'Niečo sa pokazilo. Skúste to o chvíľu.', en: 'Something went wrong. Please try again in a moment.' },
 };
 
 const MAIL = {
   en: {
-    subject: 'Your Virtuse CFO subscription key',
-    hi: 'Thank you for subscribing to Virtuse CFO.',
+    subject: 'Your Sophie CFO subscription key',
+    hi: 'Thank you for subscribing to Sophie CFO.',
     lead: 'This is your subscription key. The app has no accounts, so the key is how it knows the subscription is paid. Keep this email: you will need the key on another device or after clearing the browser.',
     how: 'In the app open Subscription, choose "I have a key" and paste it.',
     plan: { month: 'Monthly plan, renewed every month until you cancel.', year: 'Yearly plan, renewed every year until you cancel.' },
     cancel: 'Cancel any time in the app under Subscription, Manage. Access stays until the end of the paid period. The invoice comes from Stripe in a separate email.',
     withdraw: 'You can withdraw from the contract within 14 days:', withdrawLink: 'withdrawal form',
-    note: 'Virtuse CFO shows facts and calculations from your own numbers. It is not investment, tax or legal advice. Anyone who has this key can use your subscription, so do not share it.',
+    note: 'Sophie CFO shows facts and calculations from your own numbers. It is not investment, tax or legal advice. Anyone who has this key can use your subscription, so do not share it.',
     terms: 'Terms and conditions', privacy: 'Privacy policy',
   },
   sk: {
-    subject: 'Váš kľúč predplatného Virtuse CFO',
-    hi: 'Ďakujeme, že ste si predplatili Virtuse CFO.',
+    subject: 'Váš kľúč predplatného Sophie CFO',
+    hi: 'Ďakujeme, že ste si predplatili Sophie CFO.',
     lead: 'Toto je váš kľúč predplatného. Aplikácia nemá účty, preto podľa kľúča spozná, že je predplatné zaplatené. Tento e-mail si uschovajte: kľúč budete potrebovať na inom zariadení alebo po vymazaní prehliadača.',
     how: 'V aplikácii otvorte Predplatné, zvoľte „Mám kľúč“ a vložte ho.',
     plan: { month: 'Mesačný plán, obnovuje sa každý mesiac, kým ho nezrušíte.', year: 'Ročný plán, obnovuje sa každý rok, kým ho nezrušíte.' },
     cancel: 'Zrušiť ho môžete kedykoľvek v aplikácii v časti Predplatné, Spravovať. Prístup zostane do konca zaplateného obdobia. Faktúra príde zo Stripe v samostatnom e-maile.',
     withdraw: 'Od zmluvy môžete odstúpiť do 14 dní:', withdrawLink: 'formulár na odstúpenie',
-    note: 'Virtuse CFO ukazuje fakty a výpočty z vašich vlastných čísel. Nejde o investičné, daňové ani právne poradenstvo. Kto má tento kľúč, môže používať vaše predplatné, preto ho nikomu neposielajte.',
+    note: 'Sophie CFO ukazuje fakty a výpočty z vašich vlastných čísel. Nejde o investičné, daňové ani právne poradenstvo. Kto má tento kľúč, môže používať vaše predplatné, preto ho nikomu neposielajte.',
     terms: 'Obchodné podmienky', privacy: 'Ochrana osobných údajov',
   },
 };

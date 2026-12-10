@@ -79,7 +79,7 @@ export async function sendInvite({ email, lang, origin, services }) {
   }
 }
 
-// A single-use Stripe promotion code for one free month, when Virtuse CFO paid plans exist:
+// A single-use Stripe promotion code for one free month, when Sophie CFO paid plans exist:
 // CFO_REFERRAL_COUPON_ID names a Stripe coupon (€9 off, duration "once", the monthly price: 100 % off would make a
 // yearly plan free). Setting it also shows the promotion-code field at CFO checkout.
 // Without it the reward is recorded and the code goes out on a later run.

@@ -54,9 +54,9 @@ test('new sign-up joins the CFO audience, not the Brief, and gets one confirmati
   assert.ok(!calls.some((c) => c.url.includes('seg-brief')));
   assert.equal(calls[1].url, 'https://api.resend.com/emails');
   assert.equal(calls[1].body.from, 'Virtuse <plan@virtuse.com>');
-  assert.equal(calls[1].body.subject, "You're on the Virtuse CFO · Verdict waitlist");
+  assert.equal(calls[1].body.subject, "You're on the Sophie CFO · Verdict waitlist");
   assert.match(calls[1].body.html, /list=cfo/);
-  assert.match(calls[1].body.html, /when the fee audit and Virtuse CFO open/);
+  assert.match(calls[1].body.html, /when the fee audit and Sophie CFO open/);
   assert.doesNotMatch(calls[1].body.html, /1 November|January/);
 }));
 
@@ -64,8 +64,8 @@ test('pricing card sign-up (cfo_plan) gets the paid-plans wording, no launch dat
   const res = await worker.fetch(req({ email: 'a@b.co', hp: '', source: 'cfo_plan' }), env());
   assert.equal(res.status, 200);
   assert.equal(calls[0].url, 'https://api.resend.com/audiences/aud-cfo/contacts');
-  assert.equal(calls[1].body.subject, "You're on the Virtuse CFO list");
-  assert.match(calls[1].body.html, /when the paid Virtuse CFO plans open:/);
+  assert.equal(calls[1].body.subject, "You're on the Sophie CFO list");
+  assert.match(calls[1].body.html, /when the paid Sophie CFO plans open:/);
   assert.doesNotMatch(calls[1].body.html, /1 November|January/);
   assert.match(calls[1].body.html, /list=cfo/);
 }));
@@ -73,7 +73,7 @@ test('pricing card sign-up (cfo_plan) gets the paid-plans wording, no launch dat
 test('confirmation email mentions Verdict and the fee audit', () => {
   const h = renderWaitlistEmail('https://x/leave');
   assert.match(h, /Verdict<\/b> scores how complete your Bitcoin decision is/);
-  assert.match(h, /one email when the fee audit and Virtuse CFO open/);
+  assert.match(h, /one email when the fee audit and Sophie CFO open/);
   assert.doesNotMatch(h, /1 November|January/);
   assert.match(h, /fee audit<\/b> reads your exchange export/);
   assert.doesNotMatch(h, /recommend/i);
@@ -129,7 +129,7 @@ test('leave link with &list=cfo only touches the CFO audience', withFetch(async 
   calls.length = 0;
   const res = await worker.fetch(new Request('https://w.example' + link.pathname + link.search), e);
   assert.equal(res.status, 200);
-  assert.match(await res.text(), /left the Virtuse CFO · Verdict waitlist/);
+  assert.match(await res.text(), /left the Sophie CFO · Verdict waitlist/);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, 'https://api.resend.com/audiences/aud-cfo/contacts/a%40b.co');
   assert.equal(calls[0].method, 'PATCH');
@@ -155,15 +155,15 @@ test('confirmation email names no partner and makes no advice claim', () => {
 test('confirmation email follows the form language (sk), unknown languages get English', withFetch(async (calls) => {
   let res = await worker.fetch(req({ email: 'a@b.co', hp: '', source: 'cfo_page', lang: 'sk' }), env());
   assert.equal(res.status, 200);
-  assert.equal(calls[1].body.subject, 'Ste na čakacej listine Virtuse CFO · Verdict');
+  assert.equal(calls[1].body.subject, 'Ste na čakacej listine Sophie CFO · Verdict');
   assert.match(calls[1].body.html, /<html lang="sk">/);
-  assert.match(calls[1].body.html, /keď sa otvorí audit poplatkov a Virtuse CFO/);
+  assert.match(calls[1].body.html, /keď sa otvorí audit poplatkov a Sophie CFO/);
   assert.doesNotMatch(calls[1].body.html, /novembra|januára/);
   assert.match(calls[1].body.html, /Prevádzkovateľ: Virtuse Wealth Management/);
   assert.match(calls[1].body.html, /list=cfo/);
   res = await worker.fetch(req({ email: 'c@d.co', hp: '', source: 'cfo_plan', lang: 'xx' }, { ip: '5.6.7.8' }), env());
   assert.equal(res.status, 200);
-  assert.equal(calls[3].body.subject, "You're on the Virtuse CFO list");
+  assert.equal(calls[3].body.subject, "You're on the Sophie CFO list");
 }));
 
 test('every waitlist language has all texts and its operator line', async () => {

@@ -20,7 +20,7 @@ PAGES = {
         'old_title': 'Withdrawal from the contract',
         'title': 'Read the Virtuse Brief with a friend',
         'old_desc': 'Withdraw from your Verdict full report purchase within 14 days, here online, without giving a reason. Information and model form.',
-        'desc': 'Virtuse Brief: one Bitcoin-only email every Monday. Sign up through a friend, or get your own invite link: 3 friends who stay subscribed earn you a month of Virtuse CFO free.',
+        'desc': 'Virtuse Brief: one Bitcoin-only email every Monday. Sign up through a friend, or get your own invite link: 3 friends who stay subscribed earn you a month of Sophie CFO free.',
         'main': '''<main class="wrap" id="top">
   <div class="buy-hero2 lg-hero"><h1>Read the Brief <span>with a friend</span></h1>
   <p class="sp-lead">Virtuse Brief is one email every Monday. Bitcoin only, no tokens, no PR.</p></div>
@@ -40,7 +40,7 @@ PAGES = {
   <div class="wd-card bi-card2" id="link">
     <div class="k">Already reading the Brief?</div>
     <h2>Get your own invite link</h2>
-    <p>Every 3 people who sign up through your link and stay subscribed for 7 days earn you one month of Virtuse CFO free. We email the link and your count to the address you are subscribed with.</p>
+    <p>Every 3 people who sign up through your link and stay subscribed for 7 days earn you one month of Sophie CFO free. We email the link and your count to the address you are subscribed with.</p>
     <form class="wd-form" id="biLink" novalidate>
       <label>The email you get the Brief at<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -58,7 +58,7 @@ PAGES = {
   </details>
   <details open>
     <summary>The reward</summary>
-    <div class="faq-answer"><p style="margin:0">Every 3 confirmed referrals earn one month of Virtuse CFO free (the monthly plan, normally €9). We email you a single-use code to enter at checkout. If the code cannot be created at once, your free month stays reserved and the code follows by email. The free month cannot be exchanged for money. <a href="terms-and-conditions.html#brief-referral">Terms</a>.</p></div>
+    <div class="faq-answer"><p style="margin:0">Every 3 confirmed referrals earn one month of Sophie CFO free (the monthly plan, normally €9). We email you a single-use code to enter at checkout. If the code cannot be created at once, your free month stays reserved and the code follows by email. The free month cannot be exchanged for money. <a href="terms-and-conditions.html#brief-referral">Terms</a>.</p></div>
   </details>
   <details open>
     <summary>Your data</summary>
@@ -74,7 +74,7 @@ PAGES = {
         'old_title': 'Odstúpenie od zmluvy',
         'title': 'Čítajte Virtuse Brief s priateľom',
         'old_desc': 'Odstúpte od kúpy celého reportu Verdict do 14 dní, priamo tu online a bez uvedenia dôvodu. Poučenie a vzorový formulár.',
-        'desc': 'Virtuse Brief: jeden e-mail len o Bitcoine každý pondelok. Prihláste sa cez priateľa alebo si vyžiadajte vlastný odkaz: 3 priatelia, ktorí ostanú prihlásení, = mesiac Virtuse CFO zadarmo.',
+        'desc': 'Virtuse Brief: jeden e-mail len o Bitcoine každý pondelok. Prihláste sa cez priateľa alebo si vyžiadajte vlastný odkaz: 3 priatelia, ktorí ostanú prihlásení, = mesiac Sophie CFO zadarmo.',
         'main': '''<main class="wrap" id="top">
   <div class="buy-hero2 lg-hero"><h1>Čítajte Brief <span>s priateľom</span></h1>
   <p class="sp-lead">Virtuse Brief je jeden e-mail každý pondelok. Len Bitcoin, žiadne tokeny, žiadne PR.</p></div>
@@ -94,7 +94,7 @@ PAGES = {
   <div class="wd-card bi-card2" id="link">
     <div class="k">Brief už čítate?</div>
     <h2>Vyžiadajte si vlastný odkaz</h2>
-    <p>Každí 3 ľudia, ktorí sa prihlásia cez váš odkaz a ostanú prihlásení 7 dní, vám prinesú jeden mesiac Virtuse CFO zadarmo. Odkaz a váš počet pošleme na adresu, na ktorú Brief dostávate.</p>
+    <p>Každí 3 ľudia, ktorí sa prihlásia cez váš odkaz a ostanú prihlásení 7 dní, vám prinesú jeden mesiac Sophie CFO zadarmo. Odkaz a váš počet pošleme na adresu, na ktorú Brief dostávate.</p>
     <form class="wd-form" id="biLink" novalidate>
       <label>E-mail, na ktorý dostávate Brief<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -112,7 +112,7 @@ PAGES = {
   </details>
   <details open>
     <summary>Odmena</summary>
-    <div class="faq-answer"><p style="margin:0">Každé 3 potvrdené odporúčania = jeden mesiac Virtuse CFO zadarmo (mesačný plán, inak 9 €). Pošleme vám jednorazový kód, ktorý zadáte pri platbe. Ak kód nie je možné vytvoriť hneď, mesiac zadarmo ostáva rezervovaný a kód príde e-mailom neskôr. Mesiac zadarmo nie je možné vymeniť za peniaze. <a href="terms-and-conditions.html#brief-referral">Podmienky</a>.</p></div>
+    <div class="faq-answer"><p style="margin:0">Každé 3 potvrdené odporúčania = jeden mesiac Sophie CFO zadarmo (mesačný plán, inak 9 €). Pošleme vám jednorazový kód, ktorý zadáte pri platbe. Ak kód nie je možné vytvoriť hneď, mesiac zadarmo ostáva rezervovaný a kód príde e-mailom neskôr. Mesiac zadarmo nie je možné vymeniť za peniaze. <a href="terms-and-conditions.html#brief-referral">Podmienky</a>.</p></div>
   </details>
   <details open>
     <summary>Vaše údaje</summary>

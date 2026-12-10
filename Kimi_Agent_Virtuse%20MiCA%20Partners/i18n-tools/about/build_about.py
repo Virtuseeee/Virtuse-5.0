@@ -5,7 +5,7 @@ usage: python3 build_about.py [en sk ...]     (texts: <lang>.json next to this f
 
 Everything is static HTML rendered here: shared nav/footer, centred hero, stats, timeline,
 founder (id="founder"), how we work, our name (virtu), how we look at partners, Brief card,
-Explore the hub (tools, Brief, services, Virtuse CFO card).
+Explore the hub (tools, Brief, services, Sophie CFO card).
 The partner count comes from data/partners.json ("partners" only, not "tracked" or
 "memberships") and is shown with AS_OF. JSON-LD: BreadcrumbList + Person only (no
 Organization, Ras's decision 13 Oct 2026). A language without a JSON file is skipped and
@@ -169,7 +169,7 @@ def build(L):
     services = ''.join(gc(page_url(p), k, a) for p, k, a in [('buy-bitcoin.html', 'x_buy', 'green'), ('secure.html', 'x_sec', 'teal'), ('lending.html', 'x_loans', 'purple'),
                                                               ('mining.html', 'x_mining', 'yellow'), ('treasury.html', 'x_treasury', 'indigo'), ('tax.html', 'x_taxrep', 'blue'),
                                                               ('bots.html', 'x_bots', 'pink')])
-    cfo_href = page_url('cfo.html') + '?utm_source=about&utm_medium=cta&utm_campaign=cfo#waitForm'
+    cfo_href = page_url('cfo.html') + '?utm_source=about&utm_medium=cta&utm_campaign=cfo#pricing'
     cfo = '<div class="ab-cfo acc-orange glow"><p><b>%s</b><br>%s</p><a href="%s" data-cta="cfo">%s</a></div>' % (t['cfo_label'], t['cfo_text'], cfo_href, t['cfo_link'])
     # Creators page link (Virtuse Creators phase 1): EN and SK only, the pages that exist
     if t.get('x_creators') and L in ('en', 'sk'):

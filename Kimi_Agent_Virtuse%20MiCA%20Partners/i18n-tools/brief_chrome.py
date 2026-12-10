@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brief chrome strings (theme toggle, skip link, Virtuse CFO nav item) from the
+"""Brief chrome strings (theme toggle, skip link, Sophie CFO nav item) from the
 strict-JSON CHROME-I18N block in brief-chrome.js, and an idempotent patch for the
 nine built blog pages (checklist 2.3). build_brief_blog.py uses table() for new
 builds; run this file to patch the existing pages:
