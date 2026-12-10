@@ -950,6 +950,156 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 /* H6: shelf cards as tall as their content */
 .shelf6 a { min-height: 0; }
 </style>
+<script type="application/ld+json" id="sophie-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://virtuse.com/#org",
+      "name": "Virtuse",
+      "legalName": "Virtuse Wealth Management, a.s.",
+      "url": "https://virtuse.com/",
+      "logo": "https://virtuse.com/email-virtuse-v-mark.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Borinka 65",
+        "postalCode": "900 32",
+        "addressLocality": "Borinka",
+        "addressCountry": "SK"
+      },
+      "vatID": "SK2022293042",
+      "taxID": "36709042"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Virtuse",
+          "item": "https://virtuse.com/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sophie CFO",
+          "item": "https://virtuse.com/ru/cfo.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Sophie CFO",
+      "url": "https://virtuse.com/ru/cfo.html",
+      "description": "Sophie CFO сводит Биткоин, акции, недвижимость, деньги и долги в одну картину. Расчёт на вашем устройстве. Бесплатно, без аккаунта. Ответы ИИ от 9 €/мес.",
+      "inLanguage": "ru",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, monthly",
+          "price": "9",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9",
+            "priceCurrency": "EUR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": true
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro, yearly",
+          "price": "90",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "90",
+            "priceCurrency": "EUR",
+            "unitCode": "ANN",
+            "valueAddedTaxIncluded": true
+          }
+        }
+      ],
+      "publisher": {
+        "@id": "https://virtuse.com/#org"
+      },
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Это инвестиционная или налоговая консультация?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Sophie CFO показывает факты и расчёты на основе ваших собственных цифр. Она не говорит, что покупать, продавать или держать, и отклоняет вопросы о выборе момента. Сумма налога представляет собой приблизительную оценку для налогового резидента Словакии и только по Биткоину; уточните её у налогового консультанта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли мне аккаунт?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. В приложении нет аккаунтов. После оплаты вы получаете по электронной почте ключ подписки и вставляете его в приложение; так оно узнаёт, что подписка оплачена."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где мои данные и что будет, если я потеряю парольную фразу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На вашем устройстве. Вы можете сохранить профиль в зашифрованном виде с парольной фразой, которую знаете только вы. Если вы потеряете парольную фразу, мы не сможем восстановить данные, потому что у нас их нет и никогда не было."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "С каких бирж и от каких брокеров можно импортировать данные?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kraken, Interactive Brokers, Trading 212, XTB и банковские выписки в CSV. Остальное, например недвижимость или кредит, можно вписать вручную."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что отправляется ИИ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ваш вопрос и округлённые итоги, например чистый капитал и доля каждого класса активов. Никаких операций, имён, дат, адресов или точных сумм. Ответы ИИ помечены и могут содержать ошибки. Подробности в Политике конфиденциальности."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как работает подключение к банку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Через Enable Banking, зарегистрированного поставщика услуг по предоставлению информации о счетах, в режиме только для чтения. Доступ вы подтверждаете в своём банке. Пока подключение работает в тестовом режиме с тестовыми банками; настоящие банки появятся, когда поставщик их активирует. Банковскую выписку из файла CSV можно импортировать в любое время."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как отменить подписку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В приложении, в разделе Subscription, кнопка Manage. Откроется страница Stripe, где вы можете отменить подписку, сменить карту или скачать счета. Доступ сохраняется до конца оплаченного периода. В течение 14 дней после покупки вы также можете отказаться от договора с помощью формы отказа."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* WHAT SHE REPLACES: the hub's shelf (.shelf6), 8 cards in 4 columns */
 .sf-shelf a { min-height: 260px; }
