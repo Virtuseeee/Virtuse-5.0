@@ -85,7 +85,7 @@ const EN: typeof SK = {
   limit: 'Too many attempts. Please try again in an hour.',
   fail: 'Something went wrong. Please try again in a moment.',
   aiPay: 'AI answers come with the subscription. You will find it on the Data and privacy page.',
-  bankPay: 'Connecting a bank comes with the subscription. You will find it higher on this page.',
+  bankPay: 'Connecting a bank comes with the subscription. You will find it further up this page.',
 }
 
 export type SubText = typeof SK

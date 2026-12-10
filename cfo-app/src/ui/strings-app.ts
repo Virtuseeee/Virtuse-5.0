@@ -31,7 +31,7 @@ const SK = {
   radarAll: 'Celý Radar →',
   radarEmpty: 'Nič nové. Radar sleduje pohyby, poplatky, záväzky a chýbajúce údaje.',
   emptyTitle: 'Zatiaľ tu nič nie je',
-  emptyLead: 'Načítajte export z búrzy alebo brokera, prípadne pridajte majetok ručne.',
+  emptyLead: 'Načítajte export z burzy alebo brokera, prípadne pridajte majetok ručne.',
   emptyCta: 'Pridať údaje',
   demoReadOnly: 'V ukážke sa údaje nedajú meniť. Prepnite na „Vlastné údaje“.',
   // Ask
@@ -43,13 +43,13 @@ const SK = {
   sources: 'Zdroje',
   aiThinking: 'Sophie pracuje so súhrnnými číslami…',
   aiLabel: 'Odpoveď AI',
-  aiLabelLong: 'Text napísal AI model zo zaokrúhlených súčtov. Overte si ho v číslach na stránkach Prehľad a Portfólio.',
+  aiLabelLong: 'Text napísal AI model zo zaokrúhlených súčtov. Overte si ho podľa čísel na stránkach Prehľad a Portfólio.',
   aiOff: 'Odpovede umelej inteligencie sú teraz vypnuté.',
   aiLimit: 'Sophie dnes dosiahla limit otázok. Skúste to zajtra.',
   aiError: 'Sophie teraz neodpovedá. Skúste to o chvíľu.',
   aiLeavesTitle: 'Keď sa spýtate Sophie',
   bankTitle: 'Pripojiť banku',
-  bankLead: 'Účet sa načíta priamo z banky cez Enable Banking (PSD2, len na čítanie). Virtuse server iba podpisuje požiadavky a nič neukladá. Zostatok a transakcie sa uložia len vo vašom zariadení, zašifrované s profilom.',
+  bankLead: 'Účet sa načíta priamo z banky cez Enable Banking (PSD2, len na čítanie). Server Virtuse iba podpisuje požiadavky a nič neukladá. Zostatok a transakcie sa uložia len vo vašom zariadení, zašifrované spolu s profilom.',
   bankSandbox: 'Skúšobný režim: zatiaľ len testovacie banky (sandbox), nie skutočné účty.',
   bankOnlyStaging: 'Pripojenie banky je teraz vypnuté. Výpis môžete načítať zo súboru CSV.',
   bankCountry: 'Krajina banky',
@@ -62,13 +62,13 @@ const SK = {
   bankGo: (name: string) => `Pripojiť ${name}`,
   bankLeaving: 'Presmerúvam do banky…',
   bankReturning: 'Načítavam účty z banky…',
-  bankDone: (n: number, skipped: number) => `Pripojené účty: ${n}.` + (skipped ? ` Účty v inej mene ako EUR (${skipped}) aplikácia zatiaľ nečíta.` : '') + ' Uložte profil do trezoru, inak sa po zatvorení stránky stratia.',
+  bankDone: (n: number, skipped: number) => `Pripojené účty: ${n}.` + (skipped ? ` Účty v inej mene ako EUR (${skipped}) aplikácia zatiaľ nečíta.` : '') + ' Uložte údaje zašifrovane, inak sa po zatvorení stránky stratia.',
   bankCancelled: 'Pripojenie banky ste zrušili, nič sa nenačítalo.',
   bankFail: 'Banku sa nepodarilo pripojiť. Skúste to znova.',
   bankStale: 'Pripojenie vypršalo alebo nepatrí k tejto stránke. Skúste to znova.',
   bankOff: 'Pripojenie banky je teraz vypnuté.',
   bankLimit: 'Dnes ste dosiahli limit požiadaviek na banku. Skúste to zajtra.',
-  bankExpired: 'Súhlas pre banku vypršal. Pripojte banku znova.',
+  bankExpired: 'Súhlas na prístup k banke vypršal. Pripojte banku znova.',
   bankLinked: 'Pripojené účty',
   bankValid: (d: string) => `Súhlas platí do ${d}`,
   bankRefreshed: (d: string) => `Obnovené ${d}`,
@@ -76,7 +76,7 @@ const SK = {
   bankDisconnect: 'Odpojiť',
   bankRefreshDone: 'Účet je obnovený.',
   bankDisconnected: 'Banka je odpojená a jej účty sú odstránené z profilu.',
-  aiLeavesLead: 'Iba pri otázke, na ktorú nevie odpovedať zariadenie, odíde na server Virtuse otázka a tieto zaokrúhlené súčty. Žiadne názvy pozícií, jednotlivé transakcie, ich dátumy ani presné sumy.',
+  aiLeavesLead: 'Na server Virtuse odíde otázka a tieto zaokrúhlené súčty, iba ak aplikácia nevie odpovedať priamo v zariadení. Nikdy neodchádzajú názvy pozícií, jednotlivé transakcie, ich dátumy ani presné sumy.',
   aiSources: { net_worth: 'Čistý majetok', allocation: 'Rozdelenie majetku', bitcoin: 'Bitcoin', brokers: 'Brokeri', day_move: 'Dnešné pohyby', cash_flow: 'Príjmy a výdavky', tax: 'Daň', goals: 'Ciele', debts: 'Záväzky', general: 'Všeobecné vysvetlenie' } as Record<string, string>,
   adviceTag: 'Mimo rozsahu',
   askNote: 'Sophie CFO ukazuje fakty o vašich číslach. Nehovorí, čo kúpiť, predať alebo držať.',
@@ -129,8 +129,8 @@ const SK = {
   colBasis: 'Cena',
   basisBtc: 'cena BTC',
   // Transactions
-  txLead: 'Pohyby Bitcoinu z exportu Kraken. Brokerské pohyby sú zhrnuté v Portfóliu.',
-  txNone: 'Žiadne transakcie. Načítajte export Kraken v sekcii Údaje a súkromie.',
+  txLead: 'Pohyby Bitcoinu z exportu Kraken. Pohyby u brokerov sú zhrnuté na stránke Portfólio.',
+  txNone: 'Žiadne transakcie. Načítajte export Kraken na stránke Údaje a súkromie.',
   colDate: 'Dátum',
   colType: 'Typ',
   colEur: 'EUR',
@@ -147,7 +147,7 @@ const SK = {
   history: 'História',
   search: 'Hľadať',
   noHistory: 'Zatiaľ žiadne rozhovory.',
-  researchHero: 'Čo mám zanalyzovať?',
+  researchHero: 'Čo mám analyzovať?',
   researchSub: 'Analýzy s citovanými zdrojmi pribudnú neskôr. Témy sa zatiaľ zapíšu do zoznamu.',
   suggested: 'Návrhy',
   reports: 'Správy',
@@ -181,8 +181,8 @@ const SK = {
     ['Burzy a brokeri', 'Kraken, XTB, Interactive Brokers, Trading 212 (export CSV)'],
     ['Nehnuteľnosti', 'Byt, dom, pozemok'],
     ['Hotovosť a úspory', 'Bežný a sporiaci účet, termínovaný vklad'],
-    ['Dôchodok', '2. a 3. pilier'],
-    ['Bitcoin mimo búrzy', 'Množstvo vo vlastnej peňaženke'],
+    ['Dôchodok', 'Druhý a tretí pilier'],
+    ['Bitcoin mimo burzy', 'Množstvo vo vlastnej peňaženke'],
     ['Iné', 'Auto, zlato, podiel vo firme'],
   ] as [string, string][],
   noManual: 'Žiadny ručne zadaný majetok.',
@@ -195,15 +195,15 @@ const SK = {
   goalDone: 'Splnené',
   goalOf: 'z',
   setupTitle: (p: number) => `Nastavenie je na ${p} %`,
-  setupLead: 'Tieto kroky ukážu aplikáciu naplno.',
-  setupSteps: ['Načítať export z búrzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa Sophie', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
+  setupLead: 'S týmito krokmi využijete aplikáciu naplno.',
+  setupSteps: ['Načítať export z burzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa Sophie', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
   chartTitle: 'Vývoj Bitcoinu',
   chartValue: 'Hodnota',
   chartInvested: 'Vložené',
   chartNetWorth: 'Čistý majetok',
   ranges: { '3m': '3 mesiace', '1y': '1 rok', '3y': '3 roky', all: 'Všetko' } as Record<string, string>,
   chartNote: 'Hodnota na konci každého mesiaca z vašich transakcií a mesačných cien BTC/EUR v cenníku Virtuse.',
-  snapNote: (n: number) => (n < 2 ? 'Čistý majetok sa zaznamenáva od dnes, raz denne pri otvorení aplikácie. Graf sa ukáže po druhom dni.' : `Čistý majetok: ${n} denných záznamov uložených s vašimi údajmi.`),
+  snapNote: (n: number) => (n < 2 ? 'Čistý majetok sa zaznamenáva od dnes, raz denne pri otvorení aplikácie. Graf sa ukáže po druhom dni.' : `Čistý majetok: denné záznamy uložené s vašimi údajmi (${n}).`),
   taxLead: 'Odhad zo súborov, ktoré ste načítali, podľa pravidiel Finančnej správy pre kryptoaktíva. Nie je to daňové priznanie ani daňové poradenstvo.',
   taxYear: 'Rok',
   taxNoSales: 'V načítaných údajoch nie je žiadny predaj Bitcoinu. Presun do vlastnej peňaženky nie je predaj.',
@@ -215,7 +215,7 @@ const SK = {
   taxIncome: 'Daň z príjmov (odhad)',
   taxHealth: (r: string) => `Zdravotné odvody ${r}`,
   taxTotal: 'Spolu (odhad)',
-  taxBandsNote: 'Pásma 19 / 25 / 30 / 35 % pre rok 2026 sú počítané len z týchto predajov. Ak máte iné ostatné príjmy podľa § 8, pásma sa počítajú zo súčtu.',
+  taxBandsNote: 'Pásma 19 / 25 / 30 / 35 % pre rok 2026 sú počítané len z týchto predajov. Ak máte aj ďalšie ostatné príjmy podľa § 8, pásma sa počítajú zo súčtu.',
   taxNoBands: 'Sadzby dane pre tento rok v aplikácii nemáme overené, ukazujeme len základ.',
   taxDue: (d: string) => `Daňové priznanie typu B do ${d}. Zdravotné odvody vyúčtuje poisťovňa v ročnom zúčtovaní.`,
   taxSales: 'Predaje',
@@ -241,7 +241,7 @@ const SK = {
   cashNone: 'Načítajte bankový výpis a uvidíte príjmy a výdavky po mesiacoch.',
   cats: { income: 'Príjem', groceries: 'Potraviny', housing: 'Bývanie a energie', transport: 'Doprava', eating_out: 'Jedlo vonku', subscriptions: 'Predplatné', shopping: 'Nákupy', health: 'Zdravie', investing: 'Investovanie', transfers: 'Prevody', cash: 'Hotovosť', other: 'Ostatné' } as Record<string, string>,
   txTabs: ['Bitcoin', 'Banka'],
-  bankNone: 'Žiadny bankový výpis. Načítajte ho v sekcii Údaje a súkromie.',
+  bankNone: 'Žiadny bankový výpis. Načítajte ho na stránke Údaje a súkromie.',
   colDesc: 'Popis',
   colCat: 'Kategória',
   colAmount: 'Suma',
@@ -253,7 +253,7 @@ type S = typeof SK
 
 const EN: S = {
   nav: { dashboard: 'Overview', ask: 'Ask Sophie', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', vault: 'Vault', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
-  hello: (name: string) => (name ? `Good day, ${name}` : 'Your overview'),
+  hello: (name: string) => (name ? `Hello, ${name}` : 'Your overview'),
   titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', vault: '', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
   helloSub: 'Here is what you own today.',
   demoChip: 'Demo: Anna',
@@ -313,7 +313,7 @@ const EN: S = {
   bankFail: 'The bank could not be connected. Try again.',
   bankStale: 'The connection expired or does not belong to this page. Try again.',
   bankOff: 'Connecting a bank is switched off right now.',
-  bankLimit: 'You reached today\'s limit of bank requests. Try again tomorrow.',
+  bankLimit: 'You have reached today’s limit of bank requests. Try again tomorrow.',
   bankExpired: 'The bank consent has expired. Connect the bank again.',
   bankLinked: 'Connected accounts',
   bankValid: (d: string) => `Consent valid until ${d}`,
@@ -322,10 +322,10 @@ const EN: S = {
   bankDisconnect: 'Disconnect',
   bankRefreshDone: 'The account is refreshed.',
   bankDisconnected: 'The bank is disconnected and its accounts are removed from the profile.',
-  aiLeavesLead: 'Only for a question the device cannot answer, the question and these rounded totals go to the Virtuse server. No holding names, single transactions, their dates or exact amounts.',
+  aiLeavesLead: 'Only when the device cannot answer a question do the question and these rounded totals go to the Virtuse server. No holding names, individual transactions, their dates or exact amounts are sent.',
   aiSources: { net_worth: 'Net worth', allocation: 'Allocation', bitcoin: 'Bitcoin', brokers: 'Brokers', day_move: 'Today’s moves', cash_flow: 'Income and spending', tax: 'Tax', goals: 'Goals', debts: 'Liabilities', general: 'General explanation' } as Record<string, string>,
   adviceTag: 'Out of scope',
-  askNote: 'Sophie CFO shows facts about your numbers. It does not say what to buy, sell or hold.',
+  askNote: 'Sophie CFO shows facts about your numbers. She does not say what to buy, sell or hold.',
   chatsNotSaved: 'Chats are not saved. They disappear when you close the window.',
   researchLead: 'The instruments you hold, with data from the Virtuse price file, and Virtuse guides.',
   yourInstruments: 'Your instruments',
@@ -384,7 +384,7 @@ const EN: S = {
   radarPh: 'E.g. tell me when BTC moves more than 5%',
   ruleAdded: (t: string) => `Rule added to Radar: “${t}”. Radar checks it every time you open the app.`,
   ruleNotUnderstood: 'I do not understand this rule. Try: a move of X%, a share above X%, net worth below X €, cash below X €, fees above X% or an expense above X €.',
-  disclaimer: 'Sophie CFO shows facts about your data. It is not investment, tax or legal advice.',
+  disclaimer: 'Sophie CFO shows facts about your data. This is not investment, tax or legal advice.',
   history: 'History',
   search: 'Search',
   noHistory: 'No chats yet.',
@@ -456,7 +456,7 @@ const EN: S = {
   taxIncome: 'Income tax (estimate)',
   taxHealth: (r: string) => `Health contributions ${r}`,
   taxTotal: 'Total (estimate)',
-  taxBandsNote: 'The 2026 bands of 19 / 25 / 30 / 35 % are applied to these sales alone. Other § 8 income is added before the bands apply.',
+  taxBandsNote: 'The 2026 bands of 19/25/30/35% are applied to these sales alone. Other § 8 income is added before the bands apply.',
   taxNoBands: 'The app has no checked tax rates for this year, so it shows the base only.',
   taxDue: (d: string) => `Type B tax return due ${d}. Health contributions are settled by the insurer in the annual settlement.`,
   taxSales: 'Sales',
@@ -522,21 +522,21 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'cash_share':
       return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'own_wallet':
-      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
+      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z burzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Bitcoin vo vlastnej úschove počítame ako váš, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':
       return { title: sk ? `Predplatné za ${v.month}: ${eur(v.eur, 2)}.` : `Subscriptions in ${v.month}: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet platieb, ktoré aplikácia zaradila ako predplatné, z bankového výpisu.' : 'Payments the app sorted as subscriptions, from your bank statement.' }
     case 'spent_more':
-      return { title: sk ? `V ${v.month} boli výdavky o ${eur(v.eur)} vyššie ako príjmy.` : `In ${v.month} spending was ${eur(v.eur)} above income.`, why: sk ? 'Investovanie a prevody medzi vlastnými účtami sa do výdavkov nepočítajú.' : 'Investing and transfers between your own accounts are not counted as spending.' }
+      return { title: sk ? `Za ${v.month} boli výdavky o ${eur(v.eur)} vyššie ako príjmy.` : `In ${v.month} spending was ${eur(v.eur)} above income.`, why: sk ? 'Investovanie a prevody medzi vlastnými účtami sa do výdavkov nepočítajú.' : 'Investing and transfers between your own accounts are not counted as spending.' }
     case 'tax_due':
-      return { title: sk ? `Za rok ${v.year} je zisk z predajov Bitcoinu ${eur(v.eur)}.` : `Your gain from Bitcoin sales in ${v.year} is ${eur(v.eur)}.`, why: sk ? `Daňové priznanie typu B do ${F.date(String(v.date), lang)}. Odhad je na obrazovke Dane.` : `Type B return due ${F.date(String(v.date), lang)}. The estimate is on the Tax screen.` }
+      return { title: sk ? `Za rok ${v.year} je zisk z predajov Bitcoinu ${eur(v.eur)}.` : `Your gain from Bitcoin sales in ${v.year} is ${eur(v.eur)}.`, why: sk ? `Daňové priznanie typu B do ${F.date(String(v.date), lang)}. Odhad je na stránke Dane.` : `Type B return due ${F.date(String(v.date), lang)}. The estimate is on the Tax screen.` }
     case 'prices_stale':
       return { title: sk ? `Cenník je z ${F.date(String(v.date), lang)}.` : `The price file is from ${F.date(String(v.date), lang)}.`, why: sk ? 'Hodnoty pozícií môžu byť staršie ako tri dni.' : 'Holding values may be more than three days old.' }
     case 'missing_positions':
-      return { title: sk ? `${v.broker}: chýba súbor s otvorenými pozíciami.` : `${v.broker}: the open positions file is missing.`, why: sk ? 'Bez neho nepoznáme hodnotu investícií.' : 'Without it the investments have no value.' }
+      return { title: sk ? `${v.broker}: chýba súbor s otvorenými pozíciami.` : `${v.broker}: the open positions file is missing.`, why: sk ? 'Bez neho nepoznáme hodnotu investícií.' : 'Without it, the value of the investments is unknown.' }
     case 'missing_cash':
-      return { title: sk ? `${v.broker}: chýba súbor s peňažnými operáciami.` : `${v.broker}: the cash operations file is missing.`, why: sk ? 'Bez neho chýba hotovosť, vklady a poplatky.' : 'Without it cash, deposits and fees are missing.' }
+      return { title: sk ? `${v.broker}: chýba súbor s peňažnými operáciami.` : `${v.broker}: the cash operations file is missing.`, why: sk ? 'Bez neho chýbajú hotovosť, vklady a poplatky.' : 'Without it cash, deposits and fees are missing.' }
     case 'unpriced':
-      return { title: sk ? `${v.broker}: ${v.n} ${Number(v.n) === 1 ? 'pozícia nemá' : 'pozície nemajú'} cenu v cenníku.` : `${v.broker}: ${v.n} holding(s) have no price in the price file.`, why: sk ? 'Sú započítané v nákupnej cene.' : 'They count at purchase price.' }
+      return { title: sk ? `${v.broker}: ${v.n} ${Number(v.n) === 1 ? 'pozícia nemá' : Number(v.n) < 5 ? 'pozície nemajú' : 'pozícií nemá'} cenu v cenníku.` : `${v.broker}: ${v.n} ${Number(v.n) === 1 ? 'holding has' : 'holdings have'} no price in the price file.`, why: sk ? 'Započítava sa nákupná cena.' : 'They count at purchase price.' }
     default:
       return { title: item.code, why: '' }
   }

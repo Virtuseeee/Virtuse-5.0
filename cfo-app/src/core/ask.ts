@@ -58,7 +58,7 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
   if (!has(q, ADVICE) && has(q, EVALUATE)) {
     return {
       kind: 'advice',
-      lines: sk ? ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+      lines: sk ? ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Sophie CFO does not judge whether a share, a debt or the way your assets are split is adequate. This is not investment advice.', 'I can show you the numbers you base your decisions on.'],
       sources: [],
     }
   }
@@ -67,7 +67,7 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
       kind: 'advice',
       lines: sk
         ? ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
-        : ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
+        : ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. This is not investment advice.', 'I can show you facts about your own numbers: how your assets are split, fees, holdings or today’s moves.'],
       sources: [],
     }
   }
@@ -97,14 +97,14 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
     const lines = [
       sk ? `Rok ${y.year}: predaje ${eur(y.proceedsEur)}, náklady podľa metódy najstarších nákupov ${eur(y.costEur)}, zisk ${eur(y.netEur)}.` : `${y.year}: sales ${eur(y.proceedsEur)}, FIFO cost ${eur(y.costEur)}, gain ${eur(y.netEur)}.`,
     ]
-    if (y.incomeTaxEur !== null) lines.push(sk ? `Odhad dane z príjmov ${eur(y.incomeTaxEur, 2)} a zdravotných odvodov ${eur(y.healthEur ?? 0, 2)}, ak nemáte iné ostatné príjmy podľa § 8.` : `Estimated income tax ${eur(y.incomeTaxEur, 2)} and health contributions ${eur(y.healthEur ?? 0, 2)}, if you have no other § 8 income.`)
-    lines.push(sk ? `Daňové priznanie typu B do ${F.date(y.dueDate, lang)}. Je to odhad, nie daňové poradenstvo; podrobnosti na obrazovke Dane.` : `Type B return due ${F.date(y.dueDate, lang)}. An estimate, not tax advice; details on the Tax screen.`)
+    if (y.incomeTaxEur !== null) lines.push(sk ? `Odhad dane z príjmov ${eur(y.incomeTaxEur, 2)} a zdravotných odvodov ${eur(y.healthEur ?? 0, 2)}, ak nemáte ďalšie ostatné príjmy podľa § 8.` : `Estimated income tax ${eur(y.incomeTaxEur, 2)} and health contributions ${eur(y.healthEur ?? 0, 2)}, if you have no other § 8 income.`)
+    lines.push(sk ? `Daňové priznanie typu B do ${F.date(y.dueDate, lang)}. Je to odhad, nie daňové poradenstvo; podrobnosti na stránke Dane.` : `Type B return due ${F.date(y.dueDate, lang)}. An estimate, not tax advice; details on the Tax screen.`)
     return out(lines, [src.kraken, sk ? 'Finančná správa: pravidlá pre kryptoaktíva a sadzby 2026' : 'Slovak tax office: crypto-asset rules and 2026 rates'])
   }
 
   if (has(q, /minul|minula|vydav|vydaj|prijm|cash flow|spend|spent|income|predplat|subscription/)) {
     const flows = cashFlow(profile.banks ?? [])
-    if (!flows.length) return out([sk ? 'Nemám načítaný bankový výpis. Pridajte ho v sekcii Údaje a súkromie.' : 'No bank statement loaded. Add one under Data and privacy.'], [])
+    if (!flows.length) return out([sk ? 'Nemám načítaný bankový výpis. Pridajte ho na stránke Údaje a súkromie.' : 'No bank statement loaded. Add one under Data and privacy.'], [])
     const thisMonth = new Date().toISOString().slice(0, 7)
     const wantsLast = /minul\w* mesiac|predchadzajuc|last month|previous month/.test(q)
     const f = (wantsLast ? flows.filter((x) => x.month < thisMonth).pop() : undefined) ?? flows[flows.length - 1]
@@ -122,7 +122,7 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
 
   if (has(q, /poplat|fee|naklad|cost/)) {
     const lines = [
-      sk ? `Bitcoin: zaplatili ste ${eur(o.bitcoin.feesEur, 2)} na poplatkoch, to je ${pct(o.bitcoin.feePct, 2)} z ${eur(o.bitcoin.boughtEur)} nákupov.` : `Bitcoin: you paid ${eur(o.bitcoin.feesEur, 2)} in fees, ${pct(o.bitcoin.feePct, 2)} of ${eur(o.bitcoin.boughtEur)} in buys.`,
+      sk ? `Bitcoin: na poplatkoch ste zaplatili ${eur(o.bitcoin.feesEur, 2)}, to je ${pct(o.bitcoin.feePct, 2)} z nákupov za ${eur(o.bitcoin.boughtEur)}.` : `Bitcoin: you paid ${eur(o.bitcoin.feesEur, 2)} in fees, ${pct(o.bitcoin.feePct, 2)} of ${eur(o.bitcoin.boughtEur)} in buys.`,
     ]
     if (o.brokers.feesEur > 0) lines.push(sk ? `Brokeri: ${eur(o.brokers.feesEur, 2)} za obdobia v exportoch.` : `Brokers: ${eur(o.brokers.feesEur, 2)} over the periods in the exports.`)
     return out(lines, [src.kraken, ...allBrokerSrc])
@@ -133,7 +133,7 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
     return out(
       [
         sk ? `Držíte ${F.btc(b.btc, lang)}, dnes v hodnote ${eur(b.valueEur)} pri cene ${eur(priceEur)}.` : `You hold ${F.btc(b.btc, lang)}, worth ${eur(b.valueEur)} today at ${eur(priceEur)}.`,
-        sk ? `Vložili ste ${eur(b.netInvestedEur)} (${b.buys} nákupov, priemerná cena ${eur(b.avgBuyPrice)}).` : `You put in ${eur(b.netInvestedEur)} (${b.buys} buys, average price ${eur(b.avgBuyPrice)}).`,
+        sk ? `Vložili ste ${eur(b.netInvestedEur)} (počet nákupov: ${b.buys}, priemerná cena ${eur(b.avgBuyPrice)}).` : `You put in ${eur(b.netInvestedEur)} (${b.buys} buys, average price ${eur(b.avgBuyPrice)}).`,
         sk ? `Bitcoin tvorí ${pct(o.btcSharePct)} vášho majetku.` : `Bitcoin is ${pct(o.btcSharePct)} of your assets.`,
       ],
       [src.kraken, src.prices],

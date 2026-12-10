@@ -13,7 +13,7 @@
 <script src="/partner-capture.js" defer></script>
 <script>if(location.hostname!=='staging.virtuse.com'){(function(w,d,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function load(){if(done)return;done=1;var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}function idle(){(w.requestIdleCallback||function(f){setTimeout(f,200)})(load,{timeout:2000});}if(d.readyState==='complete')idle();else w.addEventListener('load',idle,{once:true});['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true});});})(window,document,'dataLayer','GTM-KXX4Q6WH');}</script>
 <title>Bitcoin realizált ár: grafikon 2010 óta | Virtuse</title>
-<meta name="description" content="A Bitcoin ára a realizált ár mellett, vagyis az az átlagár, amelyen minden érme utoljára mozgott. Napi adatok 2010 óta, MVRV-mutatóval.">
+<meta name="description" content="A Bitcoin ára a realizált ár, vagyis az érmék utolsó mozgásakori átlagára mellett. Napi adatok 2010 óta, MVRV-aránnyal.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://virtuse.com/hu/realized-price.html">
 <link rel="alternate" hreflang="en" href="https://virtuse.com/realized-price.html">
@@ -35,7 +35,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
 <meta property="og:title" content="Bitcoin realizált ár: grafikon 2010 óta | Virtuse">
-<meta property="og:description" content="A Bitcoin ára a realizált ár mellett, vagyis az az átlagár, amelyen minden érme utoljára mozgott. Napi adatok 2010 óta, MVRV-mutatóval.">
+<meta property="og:description" content="A Bitcoin ára a realizált ár, vagyis az érmék utolsó mozgásakori átlagára mellett. Napi adatok 2010 óta, MVRV-aránnyal.">
 <meta property="og:url" content="https://virtuse.com/hu/realized-price.html">
 <meta property="og:image" content="https://virtuse.com/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
 <meta property="og:locale" content="hu_HU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bitcoin realizált ár: grafikon 2010 óta | Virtuse">
-<meta name="twitter:description" content="A Bitcoin ára a realizált ár mellett, vagyis az az átlagár, amelyen minden érme utoljára mozgott. Napi adatok 2010 óta, MVRV-mutatóval.">
+<meta name="twitter:description" content="A Bitcoin ára a realizált ár, vagyis az érmék utolsó mozgásakori átlagára mellett. Napi adatok 2010 óta, MVRV-aránnyal.">
 <meta name="twitter:image" content="https://virtuse.com/og-cover.jpg">
 <meta name="twitter:image:alt" content="Virtuse: a Bitcoin ára és realizált ára 2010 óta, logaritmikus skálán.">
 <script type="application/ld+json">{
@@ -79,7 +79,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Bitcoin adatok",
+          "name": "Bitcoin-adatok",
           "item": "https://virtuse.com/hu/bitcoin-data.html"
         },
         {
@@ -131,7 +131,7 @@
           "name": "Hogyan számoljuk ezen az oldalon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A CoinMetrics közösségi adataiból: a napi árból (PriceUSD) és az MVRV-mutatóból (CapMVRVCur, a piaci kapitalizáció osztva a realizált kapitalizációval). Realizált ár = ár ÷ MVRV. Más szolgáltatók kissé eltérő árforrásokat és kínálati szabályokat használnak, így az értékeik néhány százalékkal eltérhetnek."
+            "text": "A CoinMetrics közösségi adataiból: a napi árból (PriceUSD) és az MVRV-arányból (CapMVRVCur, a piaci kapitalizáció osztva a realizált kapitalizációval). Realizált ár = ár ÷ MVRV. Más szolgáltatók kissé eltérő árforrásokat és kínálati szabályokat használnak, így az értékeik néhány százalékkal eltérhetnek."
           }
         },
         {
@@ -139,12 +139,12 @@
           "name": "Mit jelent, ha az ár a realizált ár alatt van?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Az átlagos érme ekkor kevesebbet ér, mint utolsó mozgásakor, így sok tulajdonos papíron veszteségben van. Történelmileg ez főleg a mély piaci esések késői szakaszában fordult elő. Ez a múlt leírása, nem jelzés: az ár hónapokig a realizált ár alatt maradhat, vagy tovább eshet."
+            "text": "Az átlagos érme ekkor kevesebbet ér, mint utolsó mozgásakor, így sok tulajdonos papíron veszteségben van. A múltban ez főleg a mély piaci esések késői szakaszában fordult elő. Ez a múlt leírása, nem jelzés: az ár hónapokig a realizált ár alatt maradhat, vagy tovább eshet."
           }
         },
         {
           "@type": "Question",
-          "name": "Mi az MVRV-mutató?",
+          "name": "Mi az MVRV-arány?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Market Value to Realized Value: a piaci kapitalizáció osztva a realizált kapitalizációval, ami ugyanaz, mint az ár osztva a realizált árral. Az 1-es érték azt jelenti, hogy az ár megegyezik a realizált árral; a 2 azt, hogy az ár kétszer akkora."
@@ -155,7 +155,7 @@
           "name": "Ez befektetési tanács?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nem. Az oldal nyilvános on-chain és piaci adatokat mutat, kizárólag tájékoztató jelleggel. A múltbeli értékek nem garantálják a jövőbeli eredményeket, és a Virtuse nem ajánlja, mikor vegyen vagy adjon el."
+            "text": "Nem. Az oldal nyilvános on-chain és piaci adatokat mutat, kizárólag tájékoztatásként. A múltbeli értékek nem garantálják a jövőbeli eredményeket, és a Virtuse nem ad ajánlást arra, mikor vegyen vagy adjon el."
           }
         }
       ]
@@ -247,18 +247,18 @@
 
   <!-- 1. HERO + latest values -->
   <div class="buy-hero2 pf-hero">
-    <div class="eyebrow"><i></i>Bitcoin adatok · On-chain</div>
+    <div class="eyebrow"><i></i>Bitcoin-adatok · On-chain</div>
     <h1>A Bitcoin realizált ára <span class="h1-grey">A piac átlagos bekerülési ára, 2010 óta.</span></h1>
     <p class="sp-lead">A realizált ár minden bitcoint azon az áron értékel, amelyen utoljára mozgott a blokkláncon, majd az összeget elosztja a kínálattal. Ez a forgalomban lévő összes érme hozzávetőleges átlagos vételára. A grafikon a piaci árral veti össze.</p>
-    <div class="rp-tiles"><div class="bd-m" data-k="price"><span class="bd-l">Bitcoin ár</span><b class="bd-v">47 682 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="realized"><span class="bd-l">Realizált ár</span><b class="bd-v">51 652 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="mvrv"><span class="bd-l">MVRV-mutató</span><b class="bd-v">0,92</b><span class="bd-s">Ár ÷ realizált ár</span></div><div class="bd-m" data-k="gap"><span class="bd-l">Ár vs. realizált ár</span><b class="bd-v"><span class="neg">−7,7%</span></b><span class="bd-s">alatt</span></div></div>
-    <p class="rp-asof"><span id="rpAsOf">Adatok: 2026. 12. 07.</span> · CoinMetrics</p>
+    <div class="rp-tiles"><div class="bd-m" data-k="price"><span class="bd-l">A Bitcoin ára</span><b class="bd-v">47 682 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="realized"><span class="bd-l">Realizált ár</span><b class="bd-v">51 652 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="mvrv"><span class="bd-l">MVRV-arány</span><b class="bd-v">0,92</b><span class="bd-s">Ár ÷ realizált ár</span></div><div class="bd-m" data-k="gap"><span class="bd-l">Ár vs. realizált ár</span><b class="bd-v"><span class="neg">−7,7%</span></b><span class="bd-s">alatt</span></div></div>
+    <p class="rp-asof"><span id="rpAsOf">Adatok állapota: 2026. 12. 07.</span> · CoinMetrics</p>
   </div>
-  <noscript><p class="pf-noscript">Az alábbi számok a legutóbbi összeállítást mutatják. A grafikonhoz JavaScript szükséges.</p></noscript>
+  <noscript><p class="pf-noscript">Az alábbi számok a legutóbbi frissítés állapotát mutatják. A grafikonhoz JavaScript szükséges.</p></noscript>
 
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Ár és realizált ár. <span>USD, logaritmikus skála.</span></h2></div></div>
-    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 év</button><button type="button" class="seg-btn" data-r="4">4 év</button><button type="button" class="seg-btn on" data-r="0">Mind</button></span>
+    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 év</button><button type="button" class="seg-btn" data-r="4">4 év</button><button type="button" class="seg-btn on" data-r="0">Összes</button></span>
       <div class="rp-key"><span><i style="--c:#f7931a"></i>Ár</span><span><i style="--c:#3987e5"></i>Realizált ár</span><span><i class="zone"></i>A realizált ár alatt</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Grafikon: a Bitcoin ára és realizált ára USD-ben 2010 óta, logaritmikus skála"></svg><div class="rp-tip" id="rpTip"></div></div>
     <p class="rp-note">Napi értékek. Az árnyékolt területek azokat az időszakokat jelölik, amikor az ár a realizált ár alatt zárt. Logaritmikus skálán az egyenlő távolságok egyenlő százalékos mozgást jelentenek.</p>
@@ -268,7 +268,7 @@
   <section id="below">
     <div class="sec-head one"><div class="sec-copy"><h2>A realizált ár alatt. <span>Minden hosszabb időszak 2010 óta.</span></h2></div></div>
     <p class="sp-lead" style="margin:-20px 0 22px" id="rpBelowLead">Az ár 2010 júliusa óta a napok 13%-ában a realizált ár alatt zárt. A táblázat a legalább 14 napig tartó időszakokat sorolja fel; a legfeljebb 30 napos megszakításokat egy időszakká vonjuk össze.</p>
-    <div class="rp-wrap"><table class="rp-table"><thead><tr><th>Kezdete</th><th>Vége</th><th>Nap</th><th>Legalacsonyabb MVRV</th></tr></thead><tbody id="rpRows"><tr class="rp-now"><td>2026. 12. 04.</td><td>tart</td><td>4</td><td>0,83</td></tr><tr><td>2022. 06. 13.</td><td>2023. 01. 12.</td><td>214</td><td>0,75</td></tr><tr><td>2018. 11. 19.</td><td>2019. 04. 01.</td><td>134</td><td>0,69</td></tr><tr><td>2014. 12. 17.</td><td>2015. 10. 22.</td><td>310</td><td>0,56</td></tr><tr><td>2014. 10. 04.</td><td>2014. 11. 04.</td><td>32</td><td>0,93</td></tr><tr><td>2012. 02. 14.</td><td>2012. 04. 08.</td><td>55</td><td>0,85</td></tr><tr><td>2011. 09. 09.</td><td>2012. 01. 03.</td><td>117</td><td>0,39</td></tr></tbody></table></div>
+    <div class="rp-wrap"><table class="rp-table"><thead><tr><th>Kezdete</th><th>Vége</th><th>Nap</th><th>Legalacsonyabb MVRV</th></tr></thead><tbody id="rpRows"><tr class="rp-now"><td>2026. 12. 04.</td><td>folyamatban</td><td>4</td><td>0,83</td></tr><tr><td>2022. 06. 13.</td><td>2023. 01. 12.</td><td>214</td><td>0,75</td></tr><tr><td>2018. 11. 19.</td><td>2019. 04. 01.</td><td>134</td><td>0,69</td></tr><tr><td>2014. 12. 17.</td><td>2015. 10. 22.</td><td>310</td><td>0,56</td></tr><tr><td>2014. 10. 04.</td><td>2014. 11. 04.</td><td>32</td><td>0,93</td></tr><tr><td>2012. 02. 14.</td><td>2012. 04. 08.</td><td>55</td><td>0,85</td></tr><tr><td>2011. 09. 09.</td><td>2012. 01. 03.</td><td>117</td><td>0,39</td></tr></tbody></table></div>
     <p class="rp-note">A múltbeli időszakok nem mutatják meg, meddig tartana egy jövőbeli, és hogy egyáltalán lesz-e ilyen.</p>
   </section>
 
@@ -276,19 +276,19 @@
   <section id="faq" class="qa">
     <div class="sec-head one"><div class="sec-copy"><h2>Kérdések <span>és válaszok</span></h2></div></div>
     <details open><summary>Mi a Bitcoin realizált ára?</summary><p>A realizált kapitalizáció osztva a forgalomban lévő bitcoinok számával. A realizált kapitalizáció minden érmét annak a napnak az árán értékel, amikor utoljára mozgott a blokkláncon, nem a mai áron. Az eredmény az összes tulajdonos hozzávetőleges átlagos bekerülési ára, beleértve az elveszett és az évek óta nem mozgatott érméket is.</p></details>
-    <details><summary>Hogyan számoljuk ezen az oldalon?</summary><p>A CoinMetrics közösségi adataiból: a napi árból (PriceUSD) és az MVRV-mutatóból (CapMVRVCur, a piaci kapitalizáció osztva a realizált kapitalizációval). Realizált ár = ár ÷ MVRV. Más szolgáltatók kissé eltérő árforrásokat és kínálati szabályokat használnak, így az értékeik néhány százalékkal eltérhetnek.</p></details>
-    <details><summary>Mit jelent, ha az ár a realizált ár alatt van?</summary><p>Az átlagos érme ekkor kevesebbet ér, mint utolsó mozgásakor, így sok tulajdonos papíron veszteségben van. Történelmileg ez főleg a mély piaci esések késői szakaszában fordult elő. Ez a múlt leírása, nem jelzés: az ár hónapokig a realizált ár alatt maradhat, vagy tovább eshet.</p></details>
-    <details><summary>Mi az MVRV-mutató?</summary><p>Market Value to Realized Value: a piaci kapitalizáció osztva a realizált kapitalizációval, ami ugyanaz, mint az ár osztva a realizált árral. Az 1-es érték azt jelenti, hogy az ár megegyezik a realizált árral; a 2 azt, hogy az ár kétszer akkora.</p></details>
-    <details><summary>Ez befektetési tanács?</summary><p>Nem. Az oldal nyilvános on-chain és piaci adatokat mutat, kizárólag tájékoztató jelleggel. A múltbeli értékek nem garantálják a jövőbeli eredményeket, és a Virtuse nem ajánlja, mikor vegyen vagy adjon el.</p></details>
+    <details><summary>Hogyan számoljuk ezen az oldalon?</summary><p>A CoinMetrics közösségi adataiból: a napi árból (PriceUSD) és az MVRV-arányból (CapMVRVCur, a piaci kapitalizáció osztva a realizált kapitalizációval). Realizált ár = ár ÷ MVRV. Más szolgáltatók kissé eltérő árforrásokat és kínálati szabályokat használnak, így az értékeik néhány százalékkal eltérhetnek.</p></details>
+    <details><summary>Mit jelent, ha az ár a realizált ár alatt van?</summary><p>Az átlagos érme ekkor kevesebbet ér, mint utolsó mozgásakor, így sok tulajdonos papíron veszteségben van. A múltban ez főleg a mély piaci esések késői szakaszában fordult elő. Ez a múlt leírása, nem jelzés: az ár hónapokig a realizált ár alatt maradhat, vagy tovább eshet.</p></details>
+    <details><summary>Mi az MVRV-arány?</summary><p>Market Value to Realized Value: a piaci kapitalizáció osztva a realizált kapitalizációval, ami ugyanaz, mint az ár osztva a realizált árral. Az 1-es érték azt jelenti, hogy az ár megegyezik a realizált árral; a 2 azt, hogy az ár kétszer akkora.</p></details>
+    <details><summary>Ez befektetési tanács?</summary><p>Nem. Az oldal nyilvános on-chain és piaci adatokat mutat, kizárólag tájékoztatásként. A múltbeli értékek nem garantálják a jövőbeli eredményeket, és a Virtuse nem ad ajánlást arra, mikor vegyen vagy adjon el.</p></details>
   </section>
 
   <!-- 5. METHODOLOGY -->
   <section id="methodology" class="rp-method">
     <div class="sec-head one"><div class="sec-copy"><h2>Módszertan <span>és források.</span></h2></div></div>
     <p>Forrás: a CoinMetrics közösségi adatai, naponta 2010. július 18. óta: PriceUSD (a CoinMetrics referencia-árfolyama) és CapMVRVCur. A realizált árat PriceUSD ÷ CapMVRVCur képlettel számoljuk, ami megegyezik a realizált kapitalizáció ÷ aktuális kínálat értékével.</p>
-    <p>Az adatkészletet egy nyilvános szkript minden nap újraépíti és JSON-ként közzéteszi. Az oldal a legfrissebb fájlt olvassa, egyébként a szerveren lévő másolatot használja. A CoinMetrics a napi értékeket a nap zárása után teszi közzé, így az utolsó pont általában a tegnapi.</p>
+    <p>Az adatkészletet egy nyilvános szkript minden nap újraépíti és JSON-ként közzéteszi. Az oldal a legfrissebb fájlt olvassa, ha pedig az nem érhető el, a szerveren lévő másolatot használja. A CoinMetrics a napi értékeket a nap zárása után teszi közzé, így az utolsó pont általában a tegnapi.</p>
     <p>A realizált ár alatti időszak azokat a napokat számolja, amelyeken a záróár alacsonyabb volt az aznapi realizált árnál. A 14 napnál rövidebb időszakokat kihagyjuk, a legfeljebb 30 napos megszakításokat összevonjuk.</p>
-    <p class="bd-links"><a href="/hu/ma-200w.html">200 hetes mozgóátlag →</a> · <a href="/hu/bitcoin-data.html">Élő Bitcoin adatok →</a></p>
+    <p class="bd-links"><a href="/hu/ma-200w.html">200 hetes mozgóátlag →</a> · <a href="/hu/bitcoin-data.html">Élő Bitcoin-adatok →</a></p>
   </section>
 
   <!-- 6. BRIEF -->
@@ -326,8 +326,8 @@
   <!-- 7. RELATED -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Kapcsolódó <span>oldalak</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/hu/ma-200w.html"><b>200 hetes mozgóátlag</b><span>Az ár a 200 hetes átlagához képest.</span></a><a class="gcard" href="/hu/rainbow-chart.html"><b>Szivárvány grafikon</b><span>Hosszú távú ársávok logaritmikus skálán.</span></a><a class="gcard" href="/hu/bitcoin-data.html"><b>Bitcoin adatok</b><span>Ár, díjak és hálózati adatok élőben.</span></a><a class="gcard" href="/hu/btc-monthly-returns.html"><b>Havi hozamok</b><span>A Bitcoin hozama minden hónapra 2010 óta.</span></a><a class="gcard" href="/hu/bitcoin-dca-kalkulator/"><b>DCA kalkulátor</b><span>Mit hozott volna egy havi terv 2014 óta.</span></a><a class="gcard" href="/hu/buy-bitcoin.html"><b>Bitcoin vásárlás</b><span>Ellenőrzött partnerek, 0%-tól.</span></a></div>
-    <p class="tx-fine fi-disc">Az adatok csak tájékoztató jellegűek és késhetnek. Nem befektetési tanács. A múltbeli teljesítmény nem megbízható mutatója a jövőbeli eredményeknek. A Virtuse kizárólag Bitcoinnal foglalkozó hub, nem tőzsde, és soha nem kezeli az Ön kulcsait vagy pénzét.</p>
+    <div class="gcards"><a class="gcard" href="/hu/ma-200w.html"><b>200 hetes mozgóátlag</b><span>Az ár a 200 hetes átlagához képest.</span></a><a class="gcard" href="/hu/rainbow-chart.html"><b>Szivárványgrafikon</b><span>Hosszú távú ársávok logaritmikus skálán.</span></a><a class="gcard" href="/hu/bitcoin-data.html"><b>Bitcoin-adatok</b><span>Árfolyam, díjak és hálózati adatok, élőben.</span></a><a class="gcard" href="/hu/btc-monthly-returns.html"><b>Havi hozamok</b><span>A Bitcoin hozama minden hónapban 2010 óta.</span></a><a class="gcard" href="/hu/bitcoin-dca-kalkulator/"><b>DCA-kalkulátor</b><span>Mit hozott volna egy havi terv 2014 óta.</span></a><a class="gcard" href="/hu/buy-bitcoin.html"><b>Bitcoin-vásárlás</b><span>Ellenőrzött partnerek, 0%-os díjtól.</span></a></div>
+    <p class="tx-fine fi-disc">Az adatok csak tájékoztató jellegűek és késhetnek. Nem befektetési tanács. A múltbeli teljesítmény nem megbízható mutatója a jövőbeli eredményeknek. A Virtuse kizárólag Bitcoinnal foglalkozó központ, nem tőzsde, és soha nem őrzi az Ön kulcsait vagy pénzét.</p>
   </section>
 
   <footer class="footer-main">
@@ -349,7 +349,7 @@
   </footer>
 </main>
 
-<script type="application/json" id="rp-i18n">{"c_asof": "Adatok: {d}", "c_unavailable": "Az adatok átmenetileg nem érhetők el. A számok a legutóbbi összeállítást mutatják.", "c_t_price": "Bitcoin ár", "c_t_realized": "Realizált ár", "c_t_mvrv": "MVRV-mutató", "c_t_mvrv_sub": "Ár ÷ realizált ár", "c_t_gap": "Ár vs. realizált ár", "c_above": "felett", "c_below": "alatt", "c_r_1y": "1 év", "c_r_4y": "4 év", "c_r_all": "Mind", "c_s_price": "Ár", "c_s_realized": "Realizált ár", "c_s_mvrv": "MVRV", "c_chart_aria": "Grafikon: a Bitcoin ára és realizált ára USD-ben 2010 óta, logaritmikus skála", "c_col_from": "Kezdete", "c_col_to": "Vége", "c_col_days": "Nap", "c_col_low": "Legalacsonyabb MVRV", "c_ongoing": "tart", "below_lead": "Az ár 2010 júliusa óta a napok {p}-ában a realizált ár alatt zárt. A táblázat a legalább 14 napig tartó időszakokat sorolja fel; a legfeljebb 30 napos megszakításokat egy időszakká vonjuk össze."}</script>
+<script type="application/json" id="rp-i18n">{"c_asof": "Adatok állapota: {d}", "c_unavailable": "Az adatok átmenetileg nem érhetők el. A számok a legutóbbi frissítés állapotát mutatják.", "c_t_price": "A Bitcoin ára", "c_t_realized": "Realizált ár", "c_t_mvrv": "MVRV-arány", "c_t_mvrv_sub": "Ár ÷ realizált ár", "c_t_gap": "Ár vs. realizált ár", "c_above": "felett", "c_below": "alatt", "c_r_1y": "1 év", "c_r_4y": "4 év", "c_r_all": "Összes", "c_s_price": "Ár", "c_s_realized": "Realizált ár", "c_s_mvrv": "MVRV", "c_chart_aria": "Grafikon: a Bitcoin ára és realizált ára USD-ben 2010 óta, logaritmikus skála", "c_col_from": "Kezdete", "c_col_to": "Vége", "c_col_days": "Nap", "c_col_low": "Legalacsonyabb MVRV", "c_ongoing": "folyamatban", "below_lead": "Az ár 2010 júliusa óta a napok {p}-ában a realizált ár alatt zárt. A táblázat a legalább 14 napig tartó időszakokat sorolja fel; a legfeljebb 30 napos megszakításokat egy időszakká vonjuk össze."}</script>
 <script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "hu", "locale": "hu-HU", "pctSpace": false, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
 <script src="/realized-price.js?v=1" defer></script>

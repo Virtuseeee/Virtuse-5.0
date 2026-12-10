@@ -91,7 +91,7 @@
   "h1_grey": "Az ár az elmúlt év átlagához képest.",
   "lead": "Az 50 hetes mozgóátlag az utolsó 50 heti záróár átlaga, vagyis nagyjából egy évé. Az oldal az ár mellett mutatja, és felsorol minden hetet, amikor az ár a másik oldalon zárt.",
   "t": [
-   "Bitcoin árfolyam",
+   "A Bitcoin ára",
    "50 hetes átlag",
    "Az ár helyzete",
    "Hetek az átlag felett"
@@ -99,7 +99,7 @@
   "c_price_vs": "az ár {p} az átlaghoz képest",
   "c_above": "Az átlag felett",
   "c_below": "Az átlag alatt",
-  "c_since_d": "a {d} heti zárás óta",
+  "c_since_d": "a heti zárás óta ({d})",
   "c_share_sub": "a heti zárásokból 2011 óta",
   "c_up": "Zárás felette",
   "c_down": "Zárás alatta",
@@ -129,14 +129,14 @@
     "A 200 hetes átlag nagyjából négy évet fed le, és sokkal lassabban mozog. Az 50 hetes átlag hamarabb reagál az irányváltásra, és az ár sokkal gyakrabban keresztezi."
    ],
    [
-    "Előrejelzi a kereszteződés az árat?",
-    "Nem megbízhatóan. Az átlag múltbeli záróárakból áll, ezért a kereszteződés mindig az azt kiváltó mozgás után jön. A táblázat felsorol minden korábbi kereszteződést, így Ön is ellenőrizheti."
+    "Előre jelzi a kereszteződés az árat?",
+    "Megbízhatóan nem. Az átlag múltbeli záróárakból áll, ezért a kereszteződés mindig az azt kiváltó mozgás után jön. A táblázat felsorol minden korábbi kereszteződést, így Ön is ellenőrizheti."
    ]
   ],
   "method_p1": "Heti záróárak egyszerű mozgóátlaga: minden napra az adott nap záróárának és a 7, 14, ... 343 nappal korábbi áraknak az átlaga (50 érték). Kereszteződés az a vasárnapi zárás (UTC), amely az átlag másik oldalán van, mint az előző vasárnapi zárás. Az átlag feletti hetek aránya az adatok első teljes 50 hete utáni vasárnapi zárásokat számolja."
  },
  "rsi": {
-  "title": "Bitcoin napi RSI grafikon (14 napos) | Virtuse",
+  "title": "Bitcoin napi RSI-grafikon (14 napos) | Virtuse",
   "description": "A Bitcoin 14 napos relatív erősségi indexe 2010 óta: a mai érték, milyen gyakran volt 70 felett vagy 30 alatt, és hogyan számítják.",
   "og_alt": "Virtuse: a Bitcoin napi RSI-je (14) 2010 óta, a 70-es és a 30-as küszöbbel.",
   "ds_name": "A Bitcoin napi RSI-je (14)",
@@ -301,7 +301,7 @@
   "c_median": "Medián",
   "chart_h2_a": "Hozamok negyedévenként.",
   "chart_h2_b": "Zárástól zárásig, USD.",
-  "chart_note": "* Folyamatban lévő negyedév. Nem szerepel az átlagban, a mediánban, sem a pozitív, a legerősebb és a leggyengébb negyedév csempéiben. Néhány nagyon nagy korai negyedév felfelé húzza az átlagot; a medián a középső érték.",
+  "chart_note": "* Folyamatban lévő negyedév. Nem szerepel az átlagban, a mediánban, sem a pozitív, a legerősebb és a leggyengébb negyedév kártyáiban. Néhány nagyon nagy korai negyedév felfelé húzza az átlagot; a medián a középső érték.",
   "cols": [
    "Év",
    "Q1",
@@ -365,7 +365,7 @@
     "Az ablakban az átlagos napi hozam nulla alatt volt. A negatív Sharpe-ráta nagysága nehezen értelmezhető, ezért olvassa egyszerűen veszteséges ablakként."
    ]
   ],
-  "method_p1": "Minden napra: az ablakban mért napi százalékos változások átlaga osztva azok mintabeli szórásával, szorozva √365-tel. A volatilitás csempéje ez a szórás szorozva √365-tel."
+  "method_p1": "Minden napra: az ablakban mért napi százalékos változások átlaga osztva azok mintabeli szórásával, szorozva √365-tel. A volatilitáskártyán ez a szórás szerepel, szorozva √365-tel."
  },
  "m2": {
   "title": "Bitcoin és amerikai M2 pénzmennyiség 2010 óta | Virtuse",
@@ -428,7 +428,7 @@
   "crumb_page": "Korreláció a részvényekkel",
   "eyebrow": "Bitcoin-adatok · Kockázat és hozam",
   "h1": "A Bitcoin korrelációja a részvényekkel",
-  "h1_grey": "Milyen gyakran mozog együtt a Bitcoin és az amerikai részvények.",
+  "h1_grey": "Milyen gyakran mozognak együtt a Bitcoin és az amerikai részvények.",
   "lead": "A korreláció −1 és +1 között mozog. +1 közelében két eszköz napi mozgásai jellemzően azonos irányúak, 0 közelében nincs köztük kapcsolat, 0 alatt jellemzően ellentétes irányúak.",
   "t": [
    "S&amp;P 500, 90 nap",

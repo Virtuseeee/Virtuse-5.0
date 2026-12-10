@@ -145,7 +145,7 @@
   "eyebrow": "Dane Bitcoina · Nastroje i momentum",
   "h1": "Dzienny RSI Bitcoina",
   "h1_grey": "Wskaźnik siły względnej, 14 dni.",
-  "lead": "RSI porównuje skalę ostatnich dziennych wzrostów ze skalą ostatnich dziennych spadków na skali od 0 do 100. Wartości powyżej 70 lub poniżej 30 oznaczają wyjątkowo silne ruchy w jednym kierunku.",
+  "lead": "RSI porównuje wielkość ostatnich dziennych wzrostów z wielkością ostatnich dziennych spadków na skali od 0 do 100. Wartości powyżej 70 lub poniżej 30 oznaczają wyjątkowo silne ruchy w jednym kierunku.",
   "t": [
    "RSI (14) dziś",
    "Dni powyżej 70",
@@ -244,7 +244,7 @@
    "Mediana dni do dołka"
   ],
   "c_from_high": "szczyt z {d}",
-  "c_peak_of": "po szczycie: {d}",
+  "c_peak_of": "po szczycie z {d}",
   "c_median_n": "zakończone epizody: {n}",
   "c_x_days": "Dni od szczytu",
   "chart_h2_a": "Spadki obok siebie.",
@@ -291,7 +291,7 @@
   "h1_grey": "Każdy kwartał od 2010 roku.",
   "lead": "Każda komórka to zmiana od ostatniego zamknięcia poprzedniego kwartału do ostatniego zamknięcia danego kwartału, w dolarach amerykańskich.",
   "t": [
-   "Bieżący kwartał dotychczas",
+   "Bieżący kwartał do dziś",
    "Dodatnie kwartały",
    "Najlepszy kwartał",
    "Najgorszy kwartał"
@@ -345,11 +345,11 @@
   "c_w_1y": "ostatnie 365 dni",
   "c_w_4y": "ostatnie 1 460 dni",
   "c_annualised": "w ujęciu rocznym",
-  "c_s_1y": "Okno 1 rok",
-  "c_s_4y": "Okno 4 lata",
+  "c_s_1y": "Okno roczne",
+  "c_s_4y": "Okno czteroletnie",
   "chart_h2_a": "Kroczący wskaźnik Sharpe'a.",
-  "chart_h2_b": "Okna 1 rok i 4 lata.",
-  "chart_note": "Obliczany z dziennych zwrotów przy stopie wolnej od ryzyka równej zero i przeliczany na ujęcie roczne pierwiastkiem kwadratowym z 365, ponieważ Bitcoinem handluje się codziennie.",
+  "chart_h2_b": "Okna roczne i czteroletnie.",
+  "chart_note": "Obliczany z dziennych zwrotów przy stopie wolnej od ryzyka równej zero i przeliczany na ujęcie roczne za pomocą pierwiastka kwadratowego z 365, ponieważ Bitcoinem handluje się codziennie.",
   "c_chart_aria": "Wykres: kroczący wskaźnik Sharpe'a Bitcoina w oknach rocznym i czteroletnim",
   "faq": [
    [
@@ -369,7 +369,7 @@
  },
  "m2": {
   "title": "Bitcoin a podaż pieniądza M2 w USA: wykres | Virtuse",
-  "description": "Cena Bitcoina obok podaży pieniądza M2 w USA od 2010 roku: najnowszy odczyt M2, jego zmiana w 12 miesięcy i tabela obu rok po roku.",
+  "description": "Cena Bitcoina obok podaży pieniądza M2 w USA od 2010 roku: najnowszy odczyt M2, jego zmiana w ciągu 12 miesięcy i tabela obu rok po roku.",
   "og_alt": "Virtuse: cena Bitcoina i podaż pieniądza M2 w USA od 2010 roku.",
   "ds_name": "Cena Bitcoina i podaż pieniądza M2 w USA",
   "ds_desc": "Dzienna cena Bitcoina w USD i miesięczna podaż pieniądza M2 w USA (wyrównana sezonowo, seria FRED M2SL) od 2010 roku.",
@@ -386,7 +386,7 @@
   ],
   "src_short": "CoinMetrics, FRED",
   "c_tril": "biliona USD",
-  "c_12m_to": "dane za {m}",
+  "c_12m_to": "12 miesięcy do {m}",
   "c_s_m2": "M2 (biliony USD, prawa oś)",
   "chart_h2_a": "Cena Bitcoina i M2 w USA.",
   "chart_h2_b": "Cena dziennie, M2 miesięcznie.",

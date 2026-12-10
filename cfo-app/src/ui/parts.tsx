@@ -73,7 +73,7 @@ export function closeNote(dates: (string | undefined)[], lang: Lang): string {
   const d = joinDates(dates, lang)
   return lang === 'sk'
     ? `Akcie a fondy: ${n > 1 ? 'posledné uzávierky' : 'posledná uzávierka'} ${d}, cenník Virtuse.`
-    : `Shares and funds: ${n > 1 ? 'last closes on' : 'last close on'} ${d}, Virtuse price file.`
+    : `Stocks and funds: ${n > 1 ? 'last closes on' : 'last close on'} ${d}, Virtuse price file.`
 }
 
 /** Where Bitcoin's daily change comes from: the live 24 hours, or the last close with its date. */
