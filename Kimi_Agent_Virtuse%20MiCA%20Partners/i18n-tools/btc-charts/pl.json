@@ -1,0 +1,581 @@
+{
+ "shared": {
+  "crumb_home": "Strona główna",
+  "crumb_data": "Dane Bitcoina",
+  "noscript": "Poniższe liczby pochodzą z ostatniej kompilacji strony. Wykres wymaga JavaScriptu.",
+  "c_asof": "Dane na dzień {d}",
+  "c_unavailable": "Dane chwilowo niedostępne. Liczby pochodzą z ostatniej kompilacji strony.",
+  "c_ongoing": "trwa",
+  "c_r_1y": "1 rok",
+  "c_r_4y": "4 lata",
+  "c_r_all": "Całość",
+  "c_s_price": "Cena",
+  "faq_h2_a": "Pytania",
+  "faq_h2_b": "i odpowiedzi",
+  "method_h2_a": "Metodologia",
+  "method_h2_b": "i źródła.",
+  "rel_h2_a": "Powiązane",
+  "disclaimer": "Dane wyłącznie informacyjne, mogą być opóźnione. To nie jest porada inwestycyjna. Wyniki osiągnięte w przeszłości nie są wiarygodnym wskaźnikiem przyszłych wyników. Virtuse to hub poświęcony wyłącznie Bitcoinowi, a nie giełda, i nigdy nie przechowuje Państwa kluczy ani środków.",
+  "q5": "Czy to jest porada inwestycyjna?",
+  "a5": "Nie. Strona pokazuje publiczne dane on-chain i dane rynkowe wyłącznie w celach informacyjnych. Wartości z przeszłości nie gwarantują przyszłych wyników, a Virtuse nie rekomenduje, kiedy kupować lub sprzedawać.",
+  "rel_data_t": "Dane Bitcoina",
+  "rel_data_p": "Cena, opłaty i dane sieci na żywo.",
+  "method_link_data": "Dane Bitcoina na żywo"
+ },
+ "common": {
+  "c_days": "dni",
+  "c_tip_day": "Dzień {n}",
+  "method_src": "Źródło: dane społecznościowe CoinMetrics, dzienny kurs referencyjny PriceUSD od 18 lipca 2010 r., jedna wartość zamknięcia dziennie w dolarach amerykańskich. Zbiór danych jest publikowany w formacie JSON, a strona oblicza z niego wszystko w przeglądarce.",
+  "rel_h2_b": "wykresy"
+ },
+ "ma": {
+  "title": "Bitcoin: średnia krocząca 50- i 200-dniowa | Virtuse",
+  "description": "Cena Bitcoina z 50- i 200-dniową średnią kroczącą od 2010 roku, każdy złoty krzyż i krzyż śmierci oraz obecne położenie ceny.",
+  "og_alt": "Virtuse: cena Bitcoina z 50- i 200-dniową średnią kroczącą, skala logarytmiczna.",
+  "ds_name": "Cena Bitcoina z 50- i 200-dniową średnią kroczącą",
+  "ds_desc": "Dzienna cena Bitcoina w USD z 50- i 200-dniową prostą średnią kroczącą oraz datami ich przecięć, od 2010 roku.",
+  "crumb_page": "Średnia 50- i 200-dniowa",
+  "eyebrow": "Dane Bitcoina · Cena i rynek",
+  "h1": "50- i 200-dniowa średnia krocząca Bitcoina",
+  "h1_grey": "Dwie linie trendu najczęściej obserwowane przez traderów.",
+  "lead": "Średnia krocząca to średnia cena zamknięcia z ostatnich 50 lub 200 dni. Strona pokazuje obie obok ceny i zaznacza każdy dzień, w którym się przecięły.",
+  "t": [
+   "Cena Bitcoina",
+   "Średnia 50-dniowa",
+   "Średnia 200-dniowa",
+   "Ostatnie przecięcie"
+  ],
+  "c_price_vs": "cena {p} względem średniej",
+  "c_golden": "Złoty krzyż",
+  "c_death": "Krzyż śmierci",
+  "c_s_50": "Średnia 50-dniowa",
+  "c_s_200": "Średnia 200-dniowa",
+  "chart_h2_a": "Cena i średnie kroczące.",
+  "chart_h2_b": "USD, skala logarytmiczna.",
+  "chart_note": "Dzienne ceny zamknięcia. Zielony punkt oznacza złoty krzyż (średnia 50-dniowa wzrasta powyżej 200-dniowej), czerwony punkt krzyż śmierci (spada poniżej niej).",
+  "c_chart_aria": "Wykres: cena Bitcoina z 50- i 200-dniową średnią kroczącą w USD, skala logarytmiczna",
+  "table_h2_a": "Każde przecięcie.",
+  "table_h2_b": "Od 2011 roku.",
+  "table_lead": "Średnia 200-dniowa wymaga 200 dni danych, dlatego pierwsze przecięcie pojawia się w 2011 roku.",
+  "table_note": "Przecięcie opisuje to, co cena już zrobiła. Nie mówi, co zrobi dalej.",
+  "cols": [
+   "Data",
+   "Przecięcie",
+   "Cena w tym dniu"
+  ],
+  "faq": [
+   [
+    "Czym jest złoty krzyż?",
+    "To dzień, w którym średnia 50-dniowa zamyka się powyżej średniej 200-dniowej. Oznacza to, że ostatnie 50 dni było średnio droższe niż ostatnie 200."
+   ],
+   [
+    "Czym jest krzyż śmierci?",
+    "Odwrotnością: średnia 50-dniowa zamyka się poniżej średniej 200-dniowej. Nazwa jest dramatyczna, definicja to zwykła arytmetyka."
+   ],
+   [
+    "Czy przecięcia przewidują cenę?",
+    "Nie w wiarygodny sposób. Obie średnie powstają z przeszłych cen zamknięcia, więc przecięcie zawsze następuje po ruchu, który je wywołał. Tabela na tej stronie zawiera każde dotychczasowe przecięcie, dzięki czemu można to sprawdzić samodzielnie."
+   ]
+  ],
+  "method_p1": "Proste średnie kroczące: średnia arytmetyczna z ostatnich 50 i z ostatnich 200 dziennych cen zamknięcia. Przecięcie to pierwszy dzień, w którym różnica między nimi zmienia znak."
+ },
+ "ma50w": {
+  "title": "50-tygodniowa średnia krocząca Bitcoina | Virtuse",
+  "description": "Cena Bitcoina względem 50-tygodniowej średniej kroczącej od 2011 roku: każde tygodniowe zamknięcie, które ją przecięło, i gdzie cena jest dziś.",
+  "og_alt": "Virtuse: cena Bitcoina z 50-tygodniową średnią kroczącą, skala logarytmiczna.",
+  "ds_name": "Cena Bitcoina z 50-tygodniową średnią kroczącą",
+  "ds_desc": "Dzienna cena Bitcoina w USD z prostą 50-tygodniową średnią kroczącą i tygodniowymi zamknięciami, które ją przecięły, od 2011 roku.",
+  "crumb_page": "50-tygodniowa średnia krocząca",
+  "eyebrow": "Dane Bitcoina · Cykle i wycena",
+  "h1": "50-tygodniowa średnia krocząca Bitcoina",
+  "h1_grey": "Cena względem swojej średniej z ostatniego roku.",
+  "lead": "50-tygodniowa średnia krocząca to średnia z ostatnich 50 tygodniowych cen zamknięcia, czyli mniej więcej roku. Strona pokazuje ją obok ceny i wymienia każdy tydzień, w którym cena zamknęła się po drugiej stronie.",
+  "t": [
+   "Cena Bitcoina",
+   "Średnia 50-tygodniowa",
+   "Położenie ceny",
+   "Tygodnie powyżej średniej"
+  ],
+  "c_price_vs": "cena {p} względem średniej",
+  "c_above": "Powyżej średniej",
+  "c_below": "Poniżej średniej",
+  "c_since_d": "od tygodniowego zamknięcia {d}",
+  "c_share_sub": "tygodniowych zamknięć od 2011 roku",
+  "c_up": "Zamknięcie powyżej",
+  "c_down": "Zamknięcie poniżej",
+  "c_s_50w": "Średnia 50-tygodniowa",
+  "c_s_gap": "Cena względem średniej",
+  "chart_h2_a": "Cena i średnia 50-tygodniowa.",
+  "chart_h2_b": "USD, skala logarytmiczna.",
+  "chart_note": "Dzienne ceny zamknięcia. Średnia dla każdego dnia wykorzystuje cenę zamknięcia z tego dnia i 49 cen zamknięcia w krokach co 7 dni przed nim. Zielony punkt oznacza tygodniowe zamknięcie powyżej średniej po zamknięciu poniżej, czerwony punkt odwrotnie.",
+  "c_chart_aria": "Wykres: cena Bitcoina z 50-tygodniową średnią kroczącą w USD, skala logarytmiczna",
+  "table_h2_a": "Każde przecięcie.",
+  "table_h2_b": "Tygodniowe zamknięcia od 2011 roku.",
+  "table_lead": "Liczą się tylko niedzielne ceny zamknięcia (UTC), więc spadek poniżej średniej w trakcie tygodnia pojawi się tu tylko wtedy, gdy tydzień również tam się zamknął.",
+  "table_note": "Przecięcie opisuje to, co cena już zrobiła. Nie mówi, co zrobi dalej.",
+  "cols": [
+   "Zamknięcie tygodnia",
+   "Przecięcie",
+   "Cena",
+   "Średnia 50-tygodniowa"
+  ],
+  "faq": [
+   [
+    "Czym jest 50-tygodniowa średnia krocząca?",
+    "Średnią arytmetyczną z ostatnich 50 tygodniowych cen zamknięcia. Obejmuje mniej więcej rok, więc porusza się powoli i wygładza pojedyncze tygodnie."
+   ],
+   [
+    "Czym różni się od średniej 200-tygodniowej?",
+    "Średnia 200-tygodniowa obejmuje mniej więcej cztery lata i porusza się znacznie wolniej. Średnia 50-tygodniowa szybciej reaguje na zmianę kierunku, a cena przecina ją znacznie częściej."
+   ],
+   [
+    "Czy przecięcie przewiduje cenę?",
+    "Nie w wiarygodny sposób. Średnia powstaje z przeszłych cen zamknięcia, więc przecięcie zawsze następuje po ruchu, który je wywołał. Tabela wymienia każde przeszłe przecięcie, aby można było to sprawdzić samodzielnie."
+   ]
+  ],
+  "method_p1": "Prosta średnia krocząca tygodniowych cen zamknięcia: dla każdego dnia średnia z ceny zamknięcia tego dnia oraz cen sprzed 7, 14, ... 343 dni (50 wartości). Przecięcie to niedzielne zamknięcie (UTC) po innej stronie średniej niż poprzednie niedzielne zamknięcie. Udział tygodni powyżej liczy niedzielne zamknięcia od pierwszych pełnych 50 tygodni danych."
+ },
+ "rsi": {
+  "title": "Dzienny RSI Bitcoina (14 dni): wykres | Virtuse",
+  "description": "14-dniowy wskaźnik siły względnej Bitcoina od 2010 roku: dzisiejsza wartość, jak często był powyżej 70 lub poniżej 30 i jak się go oblicza.",
+  "og_alt": "Virtuse: dzienny RSI (14) Bitcoina od 2010 roku z progami 70 i 30.",
+  "ds_name": "Dzienny RSI (14) Bitcoina",
+  "ds_desc": "14-dniowy wskaźnik siły względnej Bitcoina obliczony z dziennych cen zamknięcia w USD od 2010 roku.",
+  "crumb_page": "Dzienny RSI",
+  "eyebrow": "Dane Bitcoina · Nastroje i momentum",
+  "h1": "Dzienny RSI Bitcoina",
+  "h1_grey": "Wskaźnik siły względnej, 14 dni.",
+  "lead": "RSI porównuje skalę ostatnich dziennych wzrostów ze skalą ostatnich dziennych spadków na skali od 0 do 100. Wartości powyżej 70 lub poniżej 30 oznaczają wyjątkowo silne ruchy w jednym kierunku.",
+  "t": [
+   "RSI (14) dziś",
+   "Dni powyżej 70",
+   "Dni poniżej 30",
+   "Cena Bitcoina"
+  ],
+  "c_z_hi": "powyżej 70",
+  "c_z_mid": "między 30 a 70",
+  "c_z_lo": "poniżej 30",
+  "c_since": "wszystkich dni od 2010 roku",
+  "c_s_rsi": "RSI (14)",
+  "chart_h2_a": "RSI w czasie.",
+  "chart_h2_b": "Dziennie, od 0 do 100.",
+  "chart_note": "Zacieniowane pasma to umowne progi: powyżej 70 zwykle mówi się o wykupieniu, poniżej 30 o wyprzedaniu. To konwencje, a nie sygnały.",
+  "c_chart_aria": "Wykres: dzienny RSI (14) Bitcoina od 2010 roku na skali od 0 do 100",
+  "faq": [
+   [
+    "Czym jest RSI?",
+    "To wskaźnik siły względnej, wprowadzony przez J. Wellesa Wildera w 1978 roku. Bierze średni wzrost i średni spadek z ostatnich 14 dni i zamienia ich stosunek na liczbę od 0 do 100."
+   ],
+   [
+    "Co oznaczają poziomy 70 i 30?",
+    "To pierwotne progi Wildera. Powyżej 70 ostatnie wzrosty wyraźnie przeważają nad spadkami, poniżej 30 jest odwrotnie. Na silnych rynkach Bitcoin utrzymywał się powyżej 70 tygodniami, więc sam wysoki odczyt niewiele mówi o tym, co będzie dalej."
+   ],
+   [
+    "Dlaczego 14 dni?",
+    "To wartość domyślna zaproponowana przez Wildera i stosowana przez większość narzędzi do wykresów, dzięki czemu wartości są porównywalne."
+   ]
+  ],
+  "method_p1": "Wygładzanie Wildera: pierwszy średni wzrost i średni spadek to zwykłe średnie z pierwszych 14 dziennych zmian; potem każdy nowy dzień wchodzi z wagą 1/14. RSI = 100 − 100 / (1 + średni wzrost / średni spadek)."
+ },
+ "dsa": {
+  "title": "Dni od historycznego szczytu Bitcoina | Virtuse",
+  "description": "Ile dni minęło od ostatniego historycznego szczytu Bitcoina, jak daleko pod nim jest cena i najdłuższe okresy między szczytami od 2010 roku.",
+  "og_alt": "Virtuse: dni od historycznego szczytu Bitcoina, dziennie od 2010 roku.",
+  "ds_name": "Dni od historycznego szczytu Bitcoina",
+  "ds_desc": "Dla każdego dnia od 2010 roku liczba dni od najwyższej dziennej ceny zamknięcia Bitcoina w USD do tego dnia.",
+  "crumb_page": "Dni od szczytu",
+  "eyebrow": "Dane Bitcoina · Nastroje i momentum",
+  "h1": "Dni od historycznego szczytu Bitcoina",
+  "h1_grey": "Jak długo cena pozostaje poniżej rekordu.",
+  "lead": "Za każdym razem, gdy Bitcoin zamyka się na nowym rekordzie, licznik wraca do zera. Między rekordami liczy dni.",
+  "t": [
+   "Dni od szczytu",
+   "Historyczny szczyt",
+   "Cena względem szczytu",
+   "Najdłuższy okres"
+  ],
+  "c_s_days": "Dni od szczytu",
+  "c_s_vs_ath": "względem szczytu",
+  "chart_h2_a": "Dni od ostatniego rekordu.",
+  "chart_h2_b": "Dziennie od 2010 roku.",
+  "chart_note": "Linia rośnie każdego dnia o jeden i spada do zera przy nowym rekordowym zamknięciu. Strona korzysta z dziennych cen zamknięcia, więc szczyty w trakcie dnia nie są liczone.",
+  "c_chart_aria": "Wykres: liczba dni od historycznego szczytu Bitcoina, dziennie od 2010 roku",
+  "table_h2_a": "Najdłuższe oczekiwania.",
+  "table_h2_b": "Od jednego rekordu do następnego.",
+  "table_lead": "Osiem najdłuższych okresów bez nowego rekordowego zamknięcia.",
+  "table_note": "Przeszłe okresy nie mówią, jak długo potrwa obecny.",
+  "cols": [
+   "Data rekordu",
+   "Następny rekord",
+   "Dni",
+   "Rekordowa cena"
+  ],
+  "faq": [
+   [
+    "Co jest tu uznawane za historyczny szczyt?",
+    "Najwyższa dzienna cena zamknięcia w dolarach amerykańskich według kursu referencyjnego CoinMetrics. Giełdy mogą pokazywać nieco inną liczbę i datę, ponieważ podają szczyty śróddzienne."
+   ],
+   [
+    "Co mówi licznik?",
+    "Jedną liczbą: jak długo ktoś, kto kupił na rekordzie, pozostaje poniżej ceny zakupu. Opisuje przeszłość i niczego nie prognozuje."
+   ],
+   [
+    "Jakie było najdłuższe oczekiwanie?",
+    "Tabela na tej stronie zawiera najdłuższe okresy i jest przeliczana na podstawie najnowszych danych."
+   ]
+  ],
+  "method_p1": "Dla każdego dnia strona znajduje najwyższe zamknięcie do tego dnia i liczy dni, które od niego minęły. Późniejsze zamknięcie równe rekordowi nie zeruje licznika; robi to tylko wyższe."
+ },
+ "bear": {
+  "title": "Bessy Bitcoina: porównanie | Virtuse",
+  "description": "Każdy spadek Bitcoina o 50% lub więcej od 2010 roku na jednym wykresie: jak był głęboki, ile trwało dojście do dołka, a ile do nowego szczytu.",
+  "og_alt": "Virtuse: spadki Bitcoina o 50% lub więcej porównane według liczby dni od szczytu.",
+  "ds_name": "Spadki Bitcoina o 50% lub więcej od 2010 roku",
+  "ds_desc": "Każdy spadek o co najmniej 50% od rekordowej dziennej ceny zamknięcia Bitcoina w USD od 2010 roku, z datami szczytu, dołka i następnego rekordu.",
+  "crumb_page": "Bessy",
+  "eyebrow": "Dane Bitcoina · Cykle i wycena",
+  "h1": "Porównanie bess Bitcoina",
+  "h1_grey": "Każdy spadek o 50% lub więcej od 2010 roku.",
+  "lead": "Każda linia zaczyna się na rekordowym zamknięciu i śledzi cenę w dół jako procent tego rekordu, aż do następnego rekordu. Obecny spadek jest narysowany na pomarańczowo.",
+  "t": [
+   "Cena względem szczytu",
+   "Dni od szczytu",
+   "Najgłębszy spadek",
+   "Mediana dni do dołka"
+  ],
+  "c_from_high": "szczyt z {d}",
+  "c_peak_of": "po szczycie: {d}",
+  "c_median_n": "zakończone epizody: {n}",
+  "c_x_days": "Dni od szczytu",
+  "chart_h2_a": "Spadki obok siebie.",
+  "chart_h2_b": "Procent poniżej poprzedniego szczytu.",
+  "chart_note": "Dzienne ceny zamknięcia. Epizod jest uwzględniany, gdy zamknięcie spadło o 50% lub więcej poniżej poprzedniego rekordu; kończy się przy następnym rekordowym zamknięciu. Każda linia nosi nazwę miesiąca swojego szczytu.",
+  "c_chart_aria": "Wykres: spadki Bitcoina o 50% lub więcej, procent poniżej poprzedniego szczytu według liczby dni od tego szczytu",
+  "table_h2_a": "Każdy epizod.",
+  "table_h2_b": "Od najnowszego.",
+  "table_lead": "Szczyty i dołki to dzienne ceny zamknięcia w dolarach amerykańskich.",
+  "table_note": "Przeszłe spadki nie mówią, jak głęboki ani jak długi byłby przyszły.",
+  "cols": [
+   "Data szczytu",
+   "Szczyt",
+   "Data dołka",
+   "Najgłębszy spadek",
+   "Dni do dołka",
+   "Dni do nowego szczytu"
+  ],
+  "faq": [
+   [
+    "Co na tej stronie jest uznawane za bessę?",
+    "Spadek o co najmniej 50% od rekordowego zamknięcia, mierzony na dziennych cenach zamknięcia. Reguła 20%, powszechna na rynkach akcji, wskazywałaby na bessę Bitcoina niemal bez przerwy, dlatego strona stosuje ostrzejszy próg i wyraźnie go podaje."
+   ],
+   [
+    "Dlaczego w 2013 i w 2021 roku są po dwa epizody?",
+    "Ponieważ reguła jest mechaniczna. W obu tych latach cena spadła o ponad 50% od rekordu, a później ustanowiła nowy, więc każdy spadek jest osobnym epizodem."
+   ],
+   [
+    "Czy wykres pokazuje, kiedy skończy się obecny spadek?",
+    "Nie. Pokazuje, jak przebiegały wcześniejsze epizody. Nic w nich nie przesądza o następnym."
+   ]
+  ],
+  "method_p1": "Strona przechodzi przez dzienne ceny zamknięcia, zapamiętuje rekord i najniższe zamknięcie po nim, a epizod zapisuje wtedy, gdy po spadku o 50% lub więcej pojawia się nowy rekord. Ostatni epizod pozostaje otwarty do czasu nowego rekordu."
+ },
+ "qr": {
+  "title": "Kwartalne zwroty z Bitcoina od 2010 roku | Virtuse",
+  "description": "Zwrot z Bitcoina w każdym kwartale od 2010 roku w jednej tabeli, ze średnią i medianą dla każdego kwartału oraz kwartałem w toku.",
+  "og_alt": "Virtuse: zwrot z Bitcoina w każdym kwartale od 2010 roku.",
+  "ds_name": "Kwartalne zwroty z Bitcoina od 2010 roku",
+  "ds_desc": "Zwrot z Bitcoina w USD liczony od zamknięcia do zamknięcia dla każdego kwartału kalendarzowego od IV kwartału 2010 roku.",
+  "crumb_page": "Kwartalne zwroty",
+  "eyebrow": "Dane Bitcoina · Cena i rynek",
+  "h1": "Kwartalne zwroty z Bitcoina",
+  "h1_grey": "Każdy kwartał od 2010 roku.",
+  "lead": "Każda komórka to zmiana od ostatniego zamknięcia poprzedniego kwartału do ostatniego zamknięcia danego kwartału, w dolarach amerykańskich.",
+  "t": [
+   "Bieżący kwartał dotychczas",
+   "Dodatnie kwartały",
+   "Najlepszy kwartał",
+   "Najgorszy kwartał"
+  ],
+  "c_x_of_y": "{x} z {y} zakończonych kwartałów",
+  "c_avg": "Średnia",
+  "c_median": "Mediana",
+  "chart_h2_a": "Zwroty według kwartałów.",
+  "chart_h2_b": "Od zamknięcia do zamknięcia, USD.",
+  "chart_note": "* Kwartał w toku. Nie wchodzi do średniej, mediany ani do kafelków z dodatnimi, najlepszym i najgorszym kwartałem. Kilka bardzo dużych wczesnych kwartałów zawyża średnią; mediana to wartość środkowa.",
+  "cols": [
+   "Rok",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "faq": [
+   [
+    "Jak oblicza się kwartalny zwrot?",
+    "Ostatnie dzienne zamknięcie kwartału podzielone przez ostatnie dzienne zamknięcie poprzedniego kwartału, minus jeden. Bitcoin nie wypłaca dywidend, więc zmiana ceny i całkowity zwrot to to samo."
+   ],
+   [
+    "Dlaczego średnia i mediana tak bardzo się różnią?",
+    "W 2011 i 2013 roku Bitcoin miał kwartały ze wzrostami o kilkaset procent lub więcej. Podnoszą one średnią wysoko ponad to, jak wyglądał typowy kwartał. Mediana nie bierze pod uwagę skali wartości skrajnych."
+   ],
+   [
+    "Czy któryś kwartał jest w wiarygodny sposób lepszy od pozostałych?",
+    "Tabela zawiera mniej niż dwadzieścia wartości dla każdego kwartału i są one bardzo zróżnicowane. To za mało, aby którykolwiek kwartał uznać za wiarygodną prawidłowość."
+   ]
+  ],
+  "method_p1": "Kwartały są zgodne z kalendarzem (od stycznia do marca i tak dalej) w czasie UTC. Pierwszy kwartał w danych, III kwartał 2010 roku, nie ma wcześniejszego zamknięcia i został pominięty."
+ },
+ "sharpe": {
+  "title": "Wskaźnik Sharpe'a Bitcoina: 1 rok i 4 lata | Virtuse",
+  "description": "Kroczący wskaźnik Sharpe'a Bitcoina od 2011 roku: zwrot na jednostkę zmienności za rok i cztery lata, z dzisiejszymi wartościami i metodą.",
+  "og_alt": "Virtuse: kroczący wskaźnik Sharpe'a Bitcoina w oknach rocznym i czteroletnim.",
+  "ds_name": "Kroczący wskaźnik Sharpe'a Bitcoina",
+  "ds_desc": "Kroczący roczny i czteroletni wskaźnik Sharpe'a dziennych zwrotów z Bitcoina w USD, stopa wolna od ryzyka równa zero, od 2011 roku.",
+  "crumb_page": "Wskaźnik Sharpe'a",
+  "eyebrow": "Dane Bitcoina · Ryzyko i zwrot",
+  "h1": "Wskaźnik Sharpe'a Bitcoina",
+  "h1_grey": "Zwrot na jednostkę ryzyka, w ujęciu kroczącym.",
+  "lead": "Wskaźnik Sharpe'a dzieli średni zwrot przez jego zmienność. Wyższa liczba oznacza większy zwrot na każdą jednostkę wahań ceny w danym oknie; ujemna oznacza, że okno przyniosło stratę.",
+  "t": [
+   "Wskaźnik Sharpe'a, 1 rok",
+   "Wskaźnik Sharpe'a, 4 lata",
+   "Zwrot, 1 rok",
+   "Zmienność, 1 rok"
+  ],
+  "c_w_1y": "ostatnie 365 dni",
+  "c_w_4y": "ostatnie 1 460 dni",
+  "c_annualised": "w ujęciu rocznym",
+  "c_s_1y": "Okno 1 rok",
+  "c_s_4y": "Okno 4 lata",
+  "chart_h2_a": "Kroczący wskaźnik Sharpe'a.",
+  "chart_h2_b": "Okna 1 rok i 4 lata.",
+  "chart_note": "Obliczany z dziennych zwrotów przy stopie wolnej od ryzyka równej zero i przeliczany na ujęcie roczne pierwiastkiem kwadratowym z 365, ponieważ Bitcoinem handluje się codziennie.",
+  "c_chart_aria": "Wykres: kroczący wskaźnik Sharpe'a Bitcoina w oknach rocznym i czteroletnim",
+  "faq": [
+   [
+    "Czym jest wskaźnik Sharpe'a?",
+    "To miara wprowadzona przez Williama F. Sharpe'a w 1966 roku: zwrot ponad stopę wolną od ryzyka podzielony przez odchylenie standardowe zwrotów."
+   ],
+   [
+    "Dlaczego stopa wolna od ryzyka wynosi tu zero?",
+    "Aby obliczenie było przejrzyste i takie samo w całej historii. Przy dodatniej stopie wolnej od ryzyka każda wartość byłaby nieco niższa."
+   ],
+   [
+    "Co oznacza wartość ujemna?",
+    "Średni dzienny zwrot w oknie był poniżej zera. Wielkość ujemnego wskaźnika Sharpe'a trudno interpretować, dlatego należy go odczytywać po prostu jako okno ze stratą."
+   ]
+  ],
+  "method_p1": "Dla każdego dnia: średnia dziennych zmian procentowych w oknie podzielona przez ich odchylenie standardowe z próby, pomnożona przez √365. Kafelek zmienności to to samo odchylenie standardowe pomnożone przez √365."
+ },
+ "m2": {
+  "title": "Bitcoin a podaż pieniądza M2 w USA: wykres | Virtuse",
+  "description": "Cena Bitcoina obok podaży pieniądza M2 w USA od 2010 roku: najnowszy odczyt M2, jego zmiana w 12 miesięcy i tabela obu rok po roku.",
+  "og_alt": "Virtuse: cena Bitcoina i podaż pieniądza M2 w USA od 2010 roku.",
+  "ds_name": "Cena Bitcoina i podaż pieniądza M2 w USA",
+  "ds_desc": "Dzienna cena Bitcoina w USD i miesięczna podaż pieniądza M2 w USA (wyrównana sezonowo, seria FRED M2SL) od 2010 roku.",
+  "crumb_page": "M2 w USA",
+  "eyebrow": "Dane Bitcoina · Ryzyko i zwrot",
+  "h1": "Bitcoin a podaż pieniądza M2 w USA",
+  "h1_grey": "Cena obok ilości dolarów.",
+  "lead": "M2 to miara Rezerwy Federalnej obejmująca pieniądz w posiadaniu ogółu społeczeństwa: gotówkę, depozyty bieżące i oszczędnościowe, niewielkie depozyty terminowe oraz detaliczne fundusze rynku pieniężnego. Wykres zestawia ją z ceną Bitcoina.",
+  "t": [
+   "M2 w USA",
+   "M2, 12 miesięcy",
+   "Bitcoin, 12 miesięcy",
+   "M2 od 2010 roku"
+  ],
+  "src_short": "CoinMetrics, FRED",
+  "c_tril": "biliona USD",
+  "c_12m_to": "dane za {m}",
+  "c_s_m2": "M2 (biliony USD, prawa oś)",
+  "chart_h2_a": "Cena Bitcoina i M2 w USA.",
+  "chart_h2_b": "Cena dziennie, M2 miesięcznie.",
+  "chart_note": "Cena Bitcoina jest na skali logarytmicznej po lewej, M2 na skali liniowej po prawej. Obie skale są niezależne, więc to, jak ściśle linie zdają się za sobą podążać, zależy od skal, a nie tylko od danych. M2 jest publikowane co miesiąc z kilkutygodniowym opóźnieniem, dlatego linia M2 kończy się wcześniej niż cena.",
+  "c_chart_aria": "Wykres: cena Bitcoina i podaż pieniądza M2 w USA od 2010 roku",
+  "table_h2_a": "Rok po roku.",
+  "table_h2_b": "M2 i Bitcoin.",
+  "table_lead": "M2 w grudniu każdego roku, jego zmiana względem poprzedniego grudnia oraz zmiana ceny Bitcoina między końcami tych samych dwóch miesięcy.",
+  "table_note": "* Bieżący rok liczony jest od ostatniego grudnia do najnowszego opublikowanego miesiąca M2. To, że dwa szeregi w niektórych latach poruszają się w tym samym kierunku, nie dowodzi, że jeden jest przyczyną drugiego.",
+  "cols": [
+   "Rok",
+   "M2 (biliony USD)",
+   "Zmiana M2",
+   "Zmiana Bitcoina"
+  ],
+  "faq": [
+   [
+    "Czym jest M2?",
+    "M2 Rezerwy Federalnej składa się z M1 (gotówka i płynne depozyty) oraz depozytów terminowych o niskich nominałach, poniżej 100 000 dolarów amerykańskich, i sald detalicznych funduszy rynku pieniężnego. Wartość na tej stronie to wyrównana sezonowo średnia miesięczna w dolarach amerykańskich."
+   ],
+   [
+    "Czy wzrost M2 wpływa na cenę Bitcoina?",
+    "Dane na tej stronie nie pozwalają na to odpowiedzieć. Oba szeregi rosły w długim okresie, a tabela pokazuje lata, w których poruszały się razem, i lata, w których tak nie było. Wspólny kierunek nie jest dowodem przyczyny."
+   ],
+   [
+    "Dlaczego linia M2 kończy się przed ceną?",
+    "Rezerwa Federalna publikuje M2 raz w miesiącu, zwykle w czwarty wtorek, za poprzedni miesiąc. Cena Bitcoina jest aktualizowana codziennie."
+   ]
+  ],
+  "method_p1": "Każdy dzień na wykresie ma przypisaną wartość M2 ze swojego miesiąca kalendarzowego. Zmiana 12-miesięczna porównuje najnowszy opublikowany miesiąc z tym samym miesiącem rok wcześniej; 12-miesięczna zmiana Bitcoina porównuje jego ceny zamknięcia z ostatniego dnia tych dwóch miesięcy. Wartości są nominalne, bez korekty o inflację.",
+  "method_src": "Źródła: M2 w USA z FRED, bazy danych Federal Reserve Bank of St. Louis, seria M2SL (Rada Gubernatorów Systemu Rezerwy Federalnej, publikacja H.6), dane miesięczne wyrównane sezonowo. Cena Bitcoina z danych społecznościowych CoinMetrics, dzienny kurs referencyjny PriceUSD od 18 lipca 2010 r. Oba zbiory są publikowane w formacie JSON, a strona oblicza z nich wszystko w przeglądarce."
+ },
+ "corr": {
+  "title": "Korelacja Bitcoina z akcjami: wykres 90-dniowy | Virtuse",
+  "description": "Krocząca 90-dniowa korelacja Bitcoina z indeksami S&P 500 i Nasdaq 100 od 2010 roku, z dzisiejszymi wartościami i tabelą rok po roku.",
+  "og_alt": "Virtuse: krocząca korelacja Bitcoina z indeksami S&P 500 i Nasdaq 100.",
+  "ds_name": "Korelacja Bitcoina z akcjami amerykańskimi",
+  "ds_desc": "Krocząca korelacja dziennych zwrotów z Bitcoina z indeksami S&P 500 i Nasdaq 100 z 90 dni sesyjnych, od 2010 roku.",
+  "crumb_page": "Korelacja z akcjami",
+  "eyebrow": "Dane Bitcoina · Ryzyko i zwrot",
+  "h1": "Korelacja Bitcoina z akcjami",
+  "h1_grey": "Jak często Bitcoin i amerykańskie akcje poruszają się razem.",
+  "lead": "Korelacja przyjmuje wartości od −1 do +1. W pobliżu +1 dzienne ruchy dwóch aktywów zwykle idą w tę samą stronę, w pobliżu 0 nie są ze sobą powiązane, poniżej 0 zwykle idą w przeciwne strony.",
+  "t": [
+   "S&amp;P 500, 90 dni",
+   "Nasdaq 100, 90 dni",
+   "S&amp;P 500, średnia",
+   "S&amp;P 500, najwyższa"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_w_90": "ostatnie 90 dni sesyjnych",
+  "c_all_days": "wszystkie dni od 2010 roku",
+  "c_s_spx": "S&P 500",
+  "c_s_ndx": "Nasdaq 100",
+  "chart_h2_a": "Krocząca 90-dniowa korelacja.",
+  "chart_h2_b": "S&amp;P 500 i Nasdaq 100.",
+  "chart_note": "Każdy punkt to korelacja zwrotów z ostatnich 90 amerykańskich dni sesyjnych. Korelacja mierzy kierunek, a nie skalę: dwa aktywa mogą być silnie skorelowane, choć jedno porusza się kilkakrotnie mocniej niż drugie.",
+  "c_chart_aria": "Wykres: krocząca 90-dniowa korelacja Bitcoina z indeksami S&P 500 i Nasdaq 100 od 2010 roku",
+  "table_h2_a": "Rok po roku.",
+  "table_h2_b": "Jedna liczba na rok kalendarzowy.",
+  "table_lead": "Korelacja dziennych zwrotów w każdym roku kalendarzowym, obliczona wyłącznie z dni sesyjnych danego roku.",
+  "table_note": "* Bieżący rok nie jest pełny. Przeszła korelacja nie mówi, jak aktywa będą poruszać się względem siebie w przyszłości.",
+  "cols": [
+   "Rok",
+   "S&amp;P 500",
+   "Nasdaq 100",
+   "Dni sesyjne"
+  ],
+  "faq": [
+   [
+    "Co oznacza korelacja 0,5?",
+    "Dzienne zwroty z dwóch aktywów w danym oknie zwykle szły w tym samym kierunku, ale bynajmniej nie zawsze. Po podniesieniu do kwadratu daje to 0,25: około jednej czwartej zmienności jednego szeregu jest statystycznie powiązane z drugim."
+   ],
+   [
+    "Dlaczego tylko dni sesyjne, skoro Bitcoinem handluje się codziennie?",
+    "Indeksy giełdowe nie mają notowań w weekendy i amerykańskie święta. Strona łączy zmianę indeksu z każdego amerykańskiego dnia sesyjnego ze zmianą Bitcoina od poprzedniego dnia sesyjnego, więc weekendowe ruchy Bitcoina są ujęte w jego wartości poniedziałkowej."
+   ],
+   [
+    "Czy wysoka korelacja oznacza, że Bitcoin podąża za rynkiem akcji?",
+    "Nie. Korelacja opisuje, jak dwa szeregi poruszały się razem w przeszłości, i nie pokazuje, który z nich, o ile którykolwiek, wpływa na drugi. Wykres pokazuje, że wartość ta mocno zmieniała się w czasie."
+   ]
+  ],
+  "method_p1": "Dla każdego amerykańskiego dnia sesyjnego strona bierze zmianę procentową Bitcoina i indeksu od poprzedniego dnia sesyjnego, a następnie oblicza korelację Pearsona z ostatnich 90 takich par. Wartości indeksów to indeksy cenowe, bez dywidend.",
+  "method_src": "Źródła: dzienne zamknięcia indeksów S&amp;P 500 (^GSPC) i Nasdaq 100 (^NDX) z Yahoo Finance. Cena Bitcoina z danych społecznościowych CoinMetrics, dzienny kurs referencyjny PriceUSD od 18 lipca 2010 r. Oba zbiory są publikowane w formacie JSON, a strona oblicza z nich wszystko w przeglądarce."
+ },
+ "mvrv": {
+  "title": "MVRV Z-score Bitcoina: wykres od 2011 roku | Virtuse",
+  "description": "MVRV Z-score Bitcoina od 2011 roku: odległość kapitalizacji rynkowej od zrealizowanej w odchyleniach standardowych, z dzisiejszą wartością.",
+  "og_alt": "Virtuse: MVRV Z-score Bitcoina, dziennie od 2011 roku.",
+  "ds_name": "MVRV Z-score Bitcoina",
+  "ds_desc": "Dzienny MVRV Z-score Bitcoina od 2011 roku: kapitalizacja rynkowa minus kapitalizacja zrealizowana, podzielone przez odchylenie standardowe kapitalizacji rynkowej.",
+  "crumb_page": "MVRV Z-score",
+  "eyebrow": "Dane Bitcoina · Cykle i wycena",
+  "h1": "MVRV Z-score Bitcoina",
+  "h1_grey": "Wartość rynkowa wobec tego, ile zapłacili posiadacze.",
+  "lead": "Kapitalizacja rynkowa wycenia każdą monetę po dzisiejszej cenie. Kapitalizacja zrealizowana wycenia każdą monetę po cenie z chwili, gdy ostatnio została przeniesiona w łańcuchu bloków. Z-score pokazuje, jak daleko są od siebie te dwie wartości, w odchyleniach standardowych kapitalizacji rynkowej.",
+  "t": [
+   "MVRV Z-score",
+   "Wskaźnik MVRV",
+   "Kapitalizacja rynkowa",
+   "Kapitalizacja zrealizowana"
+  ],
+  "c_std": "w odchyleniach standardowych",
+  "c_ratio_sub": "kapitalizacja rynkowa / zrealizowana",
+  "c_tril": "biliona USD",
+  "c_s_z": "MVRV Z-score",
+  "c_s_ratio": "Wskaźnik MVRV",
+  "chart_h2_a": "MVRV Z-score.",
+  "chart_h2_b": "Dziennie od 2011 roku.",
+  "chart_note": "Powyżej zera rynek wycenia Bitcoina powyżej kapitalizacji zrealizowanej, poniżej zera poniżej niej. Pierwszy rok danych został pominięty, ponieważ odchylenie standardowe z tak krótkiej historii sprawia, że Z-score jest niestabilny.",
+  "c_chart_aria": "Wykres: MVRV Z-score Bitcoina, dziennie od 2011 roku",
+  "table_h2_a": "Rok po roku.",
+  "table_h2_b": "Najniższy, najwyższy i końcowy Z-score.",
+  "table_lead": "Zakres Z-score w każdym roku kalendarzowym i jego wartość w ostatnim dniu roku.",
+  "table_note": "* Bieżący rok nie jest pełny; ostatnia kolumna pokazuje najnowszą wartość. Wiersz 2011 zaczyna się 19 lipca 2011 r., w pierwszym dniu z obliczonym Z-score. Przeszłe skrajne wartości Z-score nie mówią, dokąd zmierza cena.",
+  "cols": [
+   "Rok",
+   "Najniższy",
+   "Najwyższy",
+   "Koniec roku"
+  ],
+  "faq": [
+   [
+    "Czym jest MVRV Z-score?",
+    "To kapitalizacja rynkowa minus kapitalizacja zrealizowana, podzielone przez odchylenie standardowe kapitalizacji rynkowej z całej historii do danego dnia. Opiera się na wskaźniku MVRV, który Murad Mahmudov i David Puell wprowadzili w 2018 roku."
+   ],
+   [
+    "Czym różni się od wskaźnika MVRV?",
+    "Wskaźnik dzieli kapitalizację rynkową przez zrealizowaną. Z-score bierze ich różnicę i skaluje ją tym, jak bardzo kapitalizacja rynkowa zmieniała się historycznie, dzięki czemu odczyty z różnych cykli łatwiej porównać."
+   ],
+   [
+    "Czy wysoki lub niski Z-score mówi, kiedy kupować lub sprzedawać?",
+    "Nie. Z-score opisuje różnicę między bieżącą ceną a średnim kosztem monet zapisanym w łańcuchu bloków. Przeszłe szczyty i dołki Z-score wypadały na różnych poziomach i nic nie gwarantuje, że schemat się powtórzy."
+   ]
+  ],
+  "method_p1": "Dla każdego dnia: kapitalizacja rynkowa minus kapitalizacja zrealizowana, podzielone przez odchylenie standardowe populacji wszystkich dziennych kapitalizacji rynkowych od 18 lipca 2010 r. do danego dnia. Kapitalizacja zrealizowana to kapitalizacja rynkowa pomnożona przez cenę zrealizowaną i podzielona przez cenę. Z-score jest liczony od 366. dnia danych.",
+  "method_src": "Źródło: dane społecznościowe CoinMetrics, dzienne metryki CapMrktCurUSD (kapitalizacja rynkowa), CapMVRVCur (wskaźnik MVRV) i PriceUSD od 18 lipca 2010 r. Dane są publikowane w formacie JSON, a strona oblicza z nich wszystko w przeglądarce."
+ },
+ "etf": {
+  "title": "Średnia cena ETF-ów na Bitcoina w USA: wykres | Virtuse",
+  "description": "Średnia cena Bitcoina ważona wolumenem, po której od stycznia 2024 r. handlowano ETF-ami spot w USA, obok dzisiejszej ceny, fundusz po funduszu.",
+  "og_alt": "Virtuse: średnia cena Bitcoina ważona wolumenem w obrocie amerykańskimi ETF-ami spot od 2024 roku.",
+  "ds_name": "Średnia cena ważona wolumenem amerykańskich ETF-ów spot na Bitcoina",
+  "ds_desc": "Dzienny dolarowy wolumen obrotu amerykańskimi ETF-ami spot na Bitcoina od 11 stycznia 2024 r. i wyprowadzona z niego średnia cena Bitcoina ważona wolumenem.",
+  "crumb_page": "Średnia cena ETF-ów",
+  "eyebrow": "Dane Bitcoina · Cykle i wycena",
+  "h1": "Średnia cena amerykańskich ETF-ów na Bitcoina",
+  "h1_grey": "Średnia cena w obrocie ETF-ami od ich startu.",
+  "lead": "Każdego dnia obrót amerykańskimi ETF-ami spot na Bitcoina osiąga określoną kwotę w dolarach przy cenie Bitcoina z tego dnia. Zważenie ceny z każdego dnia tą kwotą daje jedną średnią cenę dla całego obrotu od startu funduszy.",
+  "t": [
+   "Średnia cena (VWAP)",
+   "Cena względem średniej",
+   "Cena Bitcoina",
+   "Obrót od startu"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_since": "od {d}",
+  "c_bil": "miliarda USD",
+  "c_s_vwap": "Średnia cena ETF-ów",
+  "chart_h2_a": "Cena Bitcoina i średnia ETF-ów.",
+  "chart_h2_b": "Dziennie od stycznia 2024 r.",
+  "chart_note": "To nie jest koszt nabycia funduszy wynikający z tworzenia i umarzania jednostek. To szacunek oparty na wolumenie obrotu na rynku wtórnym: jednostki, które wielokrotnie zmieniają właściciela, są liczone za każdym razem, a szacunek nie mówi nic o tym, kto nadal je posiada.",
+  "c_chart_aria": "Wykres: cena Bitcoina i średnia cena ważona wolumenem w obrocie amerykańskimi ETF-ami spot na Bitcoina od stycznia 2024 r.",
+  "table_h2_a": "Fundusz po funduszu.",
+  "table_h2_b": "Średnia cena i udział w obrocie.",
+  "table_lead": "To samo obliczenie dla każdego funduszu osobno, w kolejności według dolarowego wolumenu od startu.",
+  "table_note": "Nazwy funduszy według Yahoo Finance. Średnia funduszu jest wyższa lub niższa głównie w zależności od tego, kiedy koncentrował się jego wolumen obrotu.",
+  "cols": [
+   "Ticker",
+   "Fundusz",
+   "Średnia cena",
+   "Udział w wolumenie",
+   "Cena względem średniej"
+  ],
+  "faq": [
+   [
+    "Czym jest średnia cena ważona wolumenem?",
+    "To łączna kwota obrotu w dolarach podzielona przez łączną ilość będącą przedmiotem obrotu. Tutaj dzienny dolarowy wolumen ETF-ów jest przeliczany na bitcoiny po cenie zamknięcia z danego dnia, a suma dolarów jest dzielona przez sumę bitcoinów."
+   ],
+   [
+    "Czy to jest koszt nabycia inwestorów ETF-ów?",
+    "Niezupełnie. Rzeczywisty koszt nabycia wymagałby śledzenia każdej jednostki od zakupu do sprzedaży albo przynajmniej dziennych napływów netto do funduszy. Ta strona korzysta zamiast tego z publicznego wolumenu obrotu, jest więc przybliżoną wskazówką co do poziomów cen, na których odbyła się większość obrotu ETF-ami."
+   ],
+   [
+    "Które fundusze są uwzględnione?",
+    "Amerykańskie ETF-y spot na Bitcoina wymienione w tabeli na tej stronie, od 11 stycznia 2024 r., ich pierwszego dnia notowań jako ETF-ów spot. Fundusze uruchomione później są liczone od ich pierwszego dnia notowań."
+   ]
+  ],
+  "method_p1": "Dla każdego dnia sesyjnego i funduszu: wolumen w jednostkach pomnożony przez cenę zamknięcia jednostki daje wolumen dolarowy. Podzielenie go przez cenę zamknięcia Bitcoina z tego dnia daje ekwiwalent w bitcoinach. Średnia cena to narastająca suma dolarów podzielona przez narastającą sumę ekwiwalentów w bitcoinach. Opłaty funduszy i ceny śróddzienne nie są uwzględniane.",
+  "method_src": "Źródła: dzienny wolumen jednostek i ceny zamknięcia jednostek ETF-ów z Yahoo Finance. Cena Bitcoina z danych społecznościowych CoinMetrics, dzienny kurs referencyjny PriceUSD. Oba zbiory są publikowane w formacie JSON, a strona oblicza z nich wszystko w przeglądarce."
+ }
+}

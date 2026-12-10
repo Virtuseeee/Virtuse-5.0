@@ -1,0 +1,582 @@
+{
+ "shared": {
+  "crumb_home": "Inicio",
+  "crumb_data": "Datos de Bitcoin",
+  "noscript": "Las cifras de abajo corresponden a la última compilación. El gráfico necesita JavaScript.",
+  "c_asof": "Datos al {d}",
+  "c_unavailable": "Datos no disponibles temporalmente. Las cifras corresponden a la última compilación.",
+  "c_ongoing": "en curso",
+  "c_r_1y": "1 año",
+  "c_r_4y": "4 años",
+  "c_r_all": "Todo",
+  "c_s_price": "Precio",
+  "faq_h2_a": "Preguntas",
+  "faq_h2_b": "y respuestas",
+  "method_h2_a": "Metodología",
+  "method_h2_b": "y fuentes.",
+  "rel_h2_a": "Gráficos",
+  "disclaimer": "Datos solo informativos que pueden tener retraso. No es asesoramiento de inversión. La rentabilidad pasada no es un indicador fiable de resultados futuros. Virtuse es un hub solo de Bitcoin, no un exchange, y nunca custodia sus claves ni sus fondos.",
+  "q5": "¿Es esto asesoramiento de inversión?",
+  "a5": "No. La página muestra datos públicos on-chain y de mercado solo con fines informativos. Los valores pasados no garantizan resultados futuros, y Virtuse no recomienda cuándo comprar ni vender.",
+  "rel_data_t": "Datos de Bitcoin",
+  "rel_data_p": "Precio, comisiones y datos de la red, en directo.",
+  "method_link_data": "Datos de Bitcoin en directo"
+ },
+ "common": {
+  "c_days": "días",
+  "c_tip_day": "Día {n}",
+  "method_src": "Fuente: datos comunitarios de CoinMetrics, el tipo de referencia diario PriceUSD desde el 18 de julio de 2010, un valor de cierre por día en dólares estadounidenses. El conjunto de datos se publica en formato JSON y la página lo calcula todo a partir de él en su navegador.",
+  "rel_h2_b": "relacionados",
+  "c_qp": "T"
+ },
+ "ma": {
+  "title": "Bitcoin: medias móviles de 50 y 200 días | Virtuse",
+  "description": "El precio de Bitcoin con sus medias móviles de 50 y 200 días desde 2010, cada cruce dorado y cruce de la muerte, y dónde está hoy el precio.",
+  "og_alt": "Virtuse: precio de Bitcoin con sus medias móviles de 50 y 200 días, escala logarítmica.",
+  "ds_name": "Precio de Bitcoin con medias móviles de 50 y 200 días",
+  "ds_desc": "Precio diario de Bitcoin en USD con sus medias móviles simples de 50 y 200 días y las fechas en que se cruzaron, desde 2010.",
+  "crumb_page": "Media de 50 y 200 días",
+  "eyebrow": "Datos de Bitcoin · Precio y mercado",
+  "h1": "Medias móviles de 50 y 200 días de Bitcoin",
+  "h1_grey": "Las dos líneas de tendencia que más siguen los traders.",
+  "lead": "Una media móvil es el precio de cierre medio de los últimos 50 o 200 días. La página muestra ambas junto al precio y marca cada día en que se cruzaron.",
+  "t": [
+   "Precio de Bitcoin",
+   "Media de 50 días",
+   "Media de 200 días",
+   "Último cruce"
+  ],
+  "c_price_vs": "precio {p} frente a la media",
+  "c_golden": "Cruce dorado",
+  "c_death": "Cruce de la muerte",
+  "c_s_50": "Media de 50 días",
+  "c_s_200": "Media de 200 días",
+  "chart_h2_a": "Precio y medias móviles.",
+  "chart_h2_b": "USD, escala logarítmica.",
+  "chart_note": "Cierres diarios. Un punto verde marca un cruce dorado (la media de 50 días sube por encima de la de 200 días) y un punto rojo, un cruce de la muerte (cae por debajo).",
+  "c_chart_aria": "Gráfico: precio de Bitcoin con sus medias móviles de 50 y 200 días en USD, escala logarítmica",
+  "table_h2_a": "Todos los cruces.",
+  "table_h2_b": "Desde 2011.",
+  "table_lead": "La media de 200 días necesita 200 días de datos, por eso el primer cruce aparece en 2011.",
+  "table_note": "Un cruce describe lo que el precio ya hizo. No dice lo que hará después.",
+  "cols": [
+   "Fecha",
+   "Cruce",
+   "Precio ese día"
+  ],
+  "faq": [
+   [
+    "¿Qué es un cruce dorado?",
+    "El día en que la media de 50 días cierra por encima de la media de 200 días. Significa que los últimos 50 días fueron, de media, más caros que los últimos 200."
+   ],
+   [
+    "¿Qué es un cruce de la muerte?",
+    "Lo contrario: la media de 50 días cierra por debajo de la media de 200 días. El nombre es dramático; la definición es pura aritmética."
+   ],
+   [
+    "¿Predicen los cruces el precio?",
+    "No de forma fiable. Ambas medias se construyen con cierres pasados, de modo que un cruce siempre llega después del movimiento que lo causó. La tabla de esta página recoge todos los cruces pasados para que pueda comprobarlo usted mismo."
+   ]
+  ],
+  "method_p1": "Medias móviles simples: la media aritmética de los últimos 50 y de los últimos 200 cierres diarios. Un cruce es el primer día en que la diferencia entre ambas cambia de signo."
+ },
+ "ma50w": {
+  "title": "Media móvil de 50 semanas de Bitcoin | Virtuse",
+  "description": "El precio de Bitcoin frente a su media móvil de 50 semanas desde 2011: cada cierre semanal que la cruzó y dónde está hoy el precio.",
+  "og_alt": "Virtuse: precio de Bitcoin con su media móvil de 50 semanas, escala logarítmica.",
+  "ds_name": "Precio de Bitcoin con su media móvil de 50 semanas",
+  "ds_desc": "Precio diario de Bitcoin en USD con su media móvil simple de 50 semanas y los cierres semanales que la cruzaron, desde 2011.",
+  "crumb_page": "MM 50 sem.",
+  "eyebrow": "Datos de Bitcoin · Ciclos y valoración",
+  "h1": "Media móvil de 50 semanas de Bitcoin",
+  "h1_grey": "El precio frente a su media del último año.",
+  "lead": "La media móvil de 50 semanas es el promedio de los últimos 50 cierres semanales, es decir, de aproximadamente un año. La página la muestra junto al precio y enumera cada semana en que el cierre pasó al otro lado.",
+  "t": [
+   "Precio de Bitcoin",
+   "Media de 50 semanas",
+   "Posición del precio",
+   "Semanas por encima"
+  ],
+  "c_price_vs": "precio {p} frente a la media",
+  "c_above": "Por encima de la media",
+  "c_below": "Por debajo de la media",
+  "c_since_d": "desde el cierre semanal del {d}",
+  "c_share_sub": "de los cierres semanales desde 2011",
+  "c_up": "Cierre por encima",
+  "c_down": "Cierre por debajo",
+  "c_s_50w": "Media de 50 semanas",
+  "c_s_gap": "Precio frente a la media",
+  "chart_h2_a": "Precio y media de 50 semanas.",
+  "chart_h2_b": "USD, escala logarítmica.",
+  "chart_note": "Cierres diarios. La media de cada día usa el cierre de ese día y los 49 cierres tomados cada 7 días antes. Un punto verde marca un cierre semanal por encima de la media tras uno por debajo, un punto rojo lo contrario.",
+  "c_chart_aria": "Gráfico: precio de Bitcoin con su media móvil de 50 semanas en USD, escala logarítmica",
+  "table_h2_a": "Cada cruce.",
+  "table_h2_b": "Cierres semanales desde 2011.",
+  "table_lead": "Solo cuentan los cierres del domingo (UTC), así que una caída por debajo de la media durante la semana solo aparece aquí si la semana también cerró allí.",
+  "table_note": "Un cruce describe lo que el precio ya hizo. No dice lo que hará después.",
+  "cols": [
+   "Cierre semanal",
+   "Cruce",
+   "Precio",
+   "Media de 50 semanas"
+  ],
+  "faq": [
+   [
+    "¿Qué es la media móvil de 50 semanas?",
+    "La media aritmética de los últimos 50 cierres semanales. Cubre aproximadamente un año, por lo que se mueve despacio y suaviza las semanas aisladas."
+   ],
+   [
+    "¿En qué se diferencia de la media de 200 semanas?",
+    "La media de 200 semanas cubre unos cuatro años y se mueve mucho más despacio. La de 50 semanas reacciona antes a un cambio de dirección y el precio la cruza con mucha más frecuencia."
+   ],
+   [
+    "¿Un cruce predice el precio?",
+    "No de forma fiable. La media se construye con cierres pasados, así que un cruce siempre llega después del movimiento que lo causó. La tabla enumera cada cruce pasado para que pueda comprobarlo usted mismo."
+   ]
+  ],
+  "method_p1": "Media móvil simple de cierres semanales: para cada día, la media del cierre de ese día y de los cierres de 7, 14, ... 343 días antes (50 valores). Un cruce es un cierre de domingo (UTC) al otro lado de la media respecto al cierre del domingo anterior. La proporción de semanas por encima cuenta los cierres de domingo desde las primeras 50 semanas completas de datos."
+ },
+ "rsi": {
+  "title": "RSI diario de Bitcoin (14 días): gráfico | Virtuse",
+  "description": "El índice de fuerza relativa de 14 días de Bitcoin desde 2010: el valor de hoy, cuántas veces superó 70 o bajó de 30 y cómo se calcula.",
+  "og_alt": "Virtuse: RSI diario (14) de Bitcoin desde 2010 con los umbrales de 70 y 30.",
+  "ds_name": "RSI diario (14) de Bitcoin",
+  "ds_desc": "Índice de fuerza relativa de 14 días de Bitcoin, calculado a partir de los precios de cierre diarios en USD desde 2010.",
+  "crumb_page": "RSI diario",
+  "eyebrow": "Datos de Bitcoin · Sentimiento y momentum",
+  "h1": "RSI diario de Bitcoin",
+  "h1_grey": "Índice de fuerza relativa, 14 días.",
+  "lead": "El RSI compara el tamaño de las subidas diarias recientes con el de las caídas diarias recientes en una escala de 0 a 100. Los valores por encima de 70 o por debajo de 30 marcan movimientos inusualmente fuertes en una dirección.",
+  "t": [
+   "RSI (14) hoy",
+   "Días por encima de 70",
+   "Días por debajo de 30",
+   "Precio de Bitcoin"
+  ],
+  "c_z_hi": "por encima de 70",
+  "c_z_mid": "entre 30 y 70",
+  "c_z_lo": "por debajo de 30",
+  "c_since": "de todos los días desde 2010",
+  "c_s_rsi": "RSI (14)",
+  "chart_h2_a": "El RSI a lo largo del tiempo.",
+  "chart_h2_b": "Diario, de 0 a 100.",
+  "chart_note": "Las bandas sombreadas son los umbrales convencionales: por encima de 70 se suele hablar de sobrecompra y por debajo de 30, de sobreventa. Son convenciones, no señales.",
+  "c_chart_aria": "Gráfico: RSI diario (14) de Bitcoin desde 2010 en una escala de 0 a 100",
+  "faq": [
+   [
+    "¿Qué es el RSI?",
+    "El índice de fuerza relativa, presentado por J. Welles Wilder en 1978. Toma la ganancia media y la pérdida media de los últimos 14 días y convierte su cociente en un número entre 0 y 100."
+   ],
+   [
+    "¿Qué significan 70 y 30?",
+    "Son los umbrales originales de Wilder. Por encima de 70, las ganancias recientes superan claramente a las pérdidas; por debajo de 30, ocurre lo contrario. Bitcoin se ha mantenido por encima de 70 durante semanas en mercados fuertes, así que una lectura alta por sí sola dice poco sobre lo que viene después."
+   ],
+   [
+    "¿Por qué 14 días?",
+    "Es el valor por defecto que propuso Wilder y el que usa la mayoría de las herramientas de gráficos, lo que mantiene los valores comparables."
+   ]
+  ],
+  "method_p1": "Suavizado de Wilder: la primera ganancia media y la primera pérdida media son medias simples de las 14 primeras variaciones diarias; después, cada nuevo día entra con un peso de 1/14. RSI = 100 − 100 / (1 + ganancia media / pérdida media)."
+ },
+ "dsa": {
+  "title": "Días desde el máximo histórico de Bitcoin | Virtuse",
+  "description": "Cuántos días han pasado desde el último máximo histórico de Bitcoin, cuánto está el precio por debajo y los periodos más largos entre máximos desde 2010.",
+  "og_alt": "Virtuse: días desde el máximo histórico de Bitcoin, a diario desde 2010.",
+  "ds_name": "Días desde el máximo histórico de Bitcoin",
+  "ds_desc": "Para cada día desde 2010, el número de días transcurridos desde el cierre diario más alto de Bitcoin en USD hasta ese día.",
+  "crumb_page": "Días desde el máximo",
+  "eyebrow": "Datos de Bitcoin · Sentimiento y momentum",
+  "h1": "Días desde el máximo histórico de Bitcoin",
+  "h1_grey": "Cuánto tiempo lleva el precio por debajo de su récord.",
+  "lead": "Cada vez que Bitcoin cierra en un nuevo récord, el contador vuelve a cero. Entre un récord y otro, cuenta los días.",
+  "t": [
+   "Días desde el máximo",
+   "Máximo histórico",
+   "Precio frente al máximo",
+   "Periodo más largo"
+  ],
+  "c_s_days": "Días desde el máximo",
+  "c_s_vs_ath": "frente al máximo",
+  "chart_h2_a": "Días desde el último récord.",
+  "chart_h2_b": "A diario desde 2010.",
+  "chart_note": "La línea sube una unidad cada día y cae a cero con un nuevo cierre récord. La página usa precios de cierre diarios, por lo que no se cuentan los máximos intradía.",
+  "c_chart_aria": "Gráfico: número de días desde el máximo histórico de Bitcoin, a diario desde 2010",
+  "table_h2_a": "Las esperas más largas.",
+  "table_h2_b": "De un récord al siguiente.",
+  "table_lead": "Los ocho periodos más largos sin un nuevo cierre récord.",
+  "table_note": "Los periodos pasados no dicen cuánto durará el actual.",
+  "cols": [
+   "Récord el",
+   "Récord siguiente",
+   "Días",
+   "Precio récord"
+  ],
+  "faq": [
+   [
+    "¿Qué se considera aquí un máximo histórico?",
+    "El precio de cierre diario más alto en dólares estadounidenses del tipo de referencia de CoinMetrics. Los exchanges pueden mostrar una cifra y una fecha algo distintas porque publican máximos intradía."
+   ],
+   [
+    "¿Qué me dice el contador?",
+    "En una sola cifra, cuánto tiempo lleva por debajo del precio de compra quien compró en el récord. Describe el pasado y no es una previsión."
+   ],
+   [
+    "¿Cuál fue la espera más larga?",
+    "La tabla de esta página recoge los periodos más largos y se recalcula con los datos más recientes."
+   ]
+  ],
+  "method_p1": "Para cada día, la página busca el cierre más alto hasta ese día y cuenta los días transcurridos desde entonces. Un cierre posterior igual al récord no reinicia el contador; solo lo hace uno más alto."
+ },
+ "bear": {
+  "title": "Mercados bajistas de Bitcoin, comparados | Virtuse",
+  "description": "Todas las caídas de Bitcoin del 50 % o más desde 2010 en un gráfico: su profundidad, cuánto tardó el mínimo y cuánto hasta un nuevo máximo.",
+  "og_alt": "Virtuse: caídas de Bitcoin del 50 % o más comparadas por días desde el máximo.",
+  "ds_name": "Caídas de Bitcoin del 50 % o más desde 2010",
+  "ds_desc": "Todas las caídas de al menos el 50 % desde un cierre diario récord de Bitcoin en USD desde 2010, con las fechas del máximo, del mínimo y del récord siguiente.",
+  "crumb_page": "Mercados bajistas",
+  "eyebrow": "Datos de Bitcoin · Ciclos y valoración",
+  "h1": "Mercados bajistas de Bitcoin, comparados",
+  "h1_grey": "Todas las caídas del 50 % o más desde 2010.",
+  "lead": "Cada línea empieza en un cierre récord y sigue el descenso del precio como porcentaje de ese récord, hasta el récord siguiente. La actual se dibuja en naranja.",
+  "t": [
+   "Precio frente al máximo",
+   "Días desde el máximo",
+   "Caída más profunda",
+   "Mediana de días hasta el mínimo"
+  ],
+  "c_from_high": "máximo del {d}",
+  "c_peak_of": "tras el máximo de {d}",
+  "c_median_n": "{n} episodios completados",
+  "c_x_days": "Días desde el máximo",
+  "chart_h2_a": "Las caídas, una junto a otra.",
+  "chart_h2_b": "Porcentaje por debajo del máximo anterior.",
+  "chart_note": "Cierres diarios. Un episodio se incluye cuando el cierre ha caído un 50 % o más por debajo del récord anterior; termina con el siguiente cierre récord. Cada línea lleva el nombre del mes de su máximo.",
+  "c_chart_aria": "Gráfico: caídas de Bitcoin del 50 % o más, porcentaje por debajo del máximo anterior según los días transcurridos desde ese máximo",
+  "table_h2_a": "Todos los episodios.",
+  "table_h2_b": "Primero los más recientes.",
+  "table_lead": "Los máximos y los mínimos son cierres diarios en dólares estadounidenses.",
+  "table_note": "Las caídas pasadas no dicen qué profundidad ni qué duración tendría una futura.",
+  "cols": [
+   "Máximo el",
+   "Máximo",
+   "Mínimo el",
+   "Caída más profunda",
+   "Días hasta el mínimo",
+   "Días hasta un nuevo máximo"
+  ],
+  "faq": [
+   [
+    "¿Qué se considera un mercado bajista en esta página?",
+    "Una caída de al menos el 50 % desde un cierre récord, medida con cierres diarios. La regla del 20 % habitual en los mercados bursátiles señalaría a Bitcoin casi constantemente, así que la página usa un umbral más estricto y lo indica."
+   ],
+   [
+    "¿Por qué hay dos episodios en 2013 y en 2021?",
+    "Porque la regla es mecánica. En ambos años el precio cayó más de un 50 % desde un récord y después marcó uno nuevo, de modo que cada caída es un episodio propio."
+   ],
+   [
+    "¿Muestra el gráfico cuándo termina la caída actual?",
+    "No. Muestra cómo transcurrieron los episodios anteriores. Nada en ellos determina el siguiente."
+   ]
+  ],
+  "method_p1": "La página recorre los cierres diarios, guarda el récord y el cierre más bajo posterior, y registra un episodio cuando llega un nuevo récord tras una caída del 50 % o más. El último episodio queda abierto hasta un nuevo récord."
+ },
+ "qr": {
+  "title": "Rendimientos trimestrales de Bitcoin desde 2010 | Virtuse",
+  "description": "El rendimiento de Bitcoin en cada trimestre desde 2010 en una sola tabla, con la media y la mediana de cada trimestre y el trimestre en curso.",
+  "og_alt": "Virtuse: el rendimiento de Bitcoin en cada trimestre desde 2010.",
+  "ds_name": "Rendimientos trimestrales de Bitcoin desde 2010",
+  "ds_desc": "Rendimiento de cierre a cierre de Bitcoin en USD en cada trimestre natural desde el T4 de 2010.",
+  "crumb_page": "Rendimientos trimestrales",
+  "eyebrow": "Datos de Bitcoin · Precio y mercado",
+  "h1": "Rendimientos trimestrales de Bitcoin",
+  "h1_grey": "Todos los trimestres desde 2010.",
+  "lead": "Cada celda es la variación entre el último cierre del trimestre anterior y el último cierre de ese trimestre, en dólares estadounidenses.",
+  "t": [
+   "Este trimestre hasta ahora",
+   "Trimestres positivos",
+   "Mayor subida trimestral",
+   "Mayor caída trimestral"
+  ],
+  "c_x_of_y": "{x} de {y} trimestres completados",
+  "c_avg": "Media",
+  "c_median": "Mediana",
+  "chart_h2_a": "Rendimientos por trimestre.",
+  "chart_h2_b": "De cierre a cierre, USD.",
+  "chart_note": "* Trimestre en curso. No forma parte de la media, de la mediana ni de los indicadores de trimestres positivos, mayor subida y mayor caída. Unos pocos trimestres iniciales muy grandes elevan la media; la mediana es el valor central.",
+  "cols": [
+   "Año",
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "faq": [
+   [
+    "¿Cómo se calcula un rendimiento trimestral?",
+    "El último cierre diario del trimestre dividido entre el último cierre diario del trimestre anterior, menos uno. Bitcoin no paga dividendos, así que la variación del precio y la rentabilidad total coinciden."
+   ],
+   [
+    "¿Por qué son tan distintas la media y la mediana?",
+    "En 2011 y 2013 Bitcoin tuvo trimestres con subidas de varios cientos por ciento o más. Elevan la media muy por encima de lo que fue un trimestre típico. La mediana no tiene en cuenta la magnitud de los extremos."
+   ],
+   [
+    "¿Hay algún trimestre que rinda más que los demás de forma fiable?",
+    "La tabla tiene menos de veinte valores por trimestre y varían mucho. Es demasiado poco para considerar fiable ningún trimestre."
+   ]
+  ],
+  "method_p1": "Los trimestres siguen el calendario (de enero a marzo, y así sucesivamente) en UTC. El primer trimestre de los datos, el T3 de 2010, no tiene un cierre anterior y queda excluido."
+ },
+ "sharpe": {
+  "title": "Ratio de Sharpe de Bitcoin: móvil a 1 y 4 años | Virtuse",
+  "description": "El ratio de Sharpe móvil de Bitcoin desde 2011: rentabilidad por unidad de volatilidad a uno y cuatro años, con los valores de hoy y el método.",
+  "og_alt": "Virtuse: ratio de Sharpe móvil de Bitcoin en ventanas de uno y cuatro años.",
+  "ds_name": "Ratio de Sharpe móvil de Bitcoin",
+  "ds_desc": "Ratio de Sharpe móvil a uno y cuatro años de los rendimientos diarios de Bitcoin en USD, con tipo libre de riesgo cero, desde 2011.",
+  "crumb_page": "Ratio de Sharpe",
+  "eyebrow": "Datos de Bitcoin · Riesgo y rentabilidad",
+  "h1": "Ratio de Sharpe de Bitcoin",
+  "h1_grey": "Rentabilidad por unidad de riesgo, en ventana móvil.",
+  "lead": "El ratio de Sharpe divide la rentabilidad media entre su volatilidad. Una cifra más alta significa más rentabilidad por cada unidad de oscilación del precio en esa ventana; una negativa significa que la ventana perdió dinero.",
+  "t": [
+   "Ratio de Sharpe, 1 año",
+   "Ratio de Sharpe, 4 años",
+   "Rentabilidad, 1 año",
+   "Volatilidad, 1 año"
+  ],
+  "c_w_1y": "últimos 365 días",
+  "c_w_4y": "últimos 1460 días",
+  "c_annualised": "anualizada",
+  "c_s_1y": "Ventana de 1 año",
+  "c_s_4y": "Ventana de 4 años",
+  "chart_h2_a": "Ratio de Sharpe móvil.",
+  "chart_h2_b": "Ventanas de 1 y 4 años.",
+  "chart_note": "Calculado a partir de los rendimientos diarios con un tipo libre de riesgo de cero y anualizado con la raíz cuadrada de 365, porque Bitcoin cotiza todos los días.",
+  "c_chart_aria": "Gráfico: ratio de Sharpe móvil de Bitcoin en ventanas de uno y cuatro años",
+  "faq": [
+   [
+    "¿Qué es el ratio de Sharpe?",
+    "Una medida que William F. Sharpe presentó en 1966: la rentabilidad por encima de un tipo libre de riesgo dividida entre la desviación estándar de los rendimientos."
+   ],
+   [
+    "¿Por qué el tipo libre de riesgo es cero aquí?",
+    "Para que el cálculo sea transparente e igual en todo el historial. Con un tipo libre de riesgo positivo, todos los valores serían algo más bajos."
+   ],
+   [
+    "¿Qué significa un valor negativo?",
+    "El rendimiento diario medio de la ventana fue inferior a cero. La magnitud de un ratio de Sharpe negativo es difícil de interpretar, así que basta con leerlo como una ventana con pérdidas."
+   ]
+  ],
+  "method_p1": "Para cada día: la media de las variaciones porcentuales diarias de la ventana dividida entre su desviación estándar muestral, multiplicada por √365. El indicador de volatilidad es esa desviación estándar multiplicada por √365."
+ },
+ "m2": {
+  "title": "Bitcoin y la M2 de EE. UU.: gráfico desde 2010 | Virtuse",
+  "description": "El precio de Bitcoin junto a la masa monetaria M2 de EE. UU. desde 2010: el último dato de M2, su variación a 12 meses y una tabla año a año.",
+  "og_alt": "Virtuse: el precio de Bitcoin y la masa monetaria M2 de EE. UU. desde 2010.",
+  "ds_name": "Precio de Bitcoin y masa monetaria M2 de EE. UU.",
+  "ds_desc": "Precio diario de Bitcoin en USD y masa monetaria M2 mensual de EE. UU. (desestacionalizada, serie M2SL de FRED) desde 2010.",
+  "crumb_page": "M2 de EE. UU.",
+  "eyebrow": "Datos de Bitcoin · Riesgo y rentabilidad",
+  "h1": "Bitcoin y la masa monetaria M2 de EE. UU.",
+  "h1_grey": "El precio junto a la cantidad de dólares.",
+  "lead": "La M2 es la medida de la Reserva Federal del dinero en manos del público: efectivo, depósitos a la vista y de ahorro, pequeños depósitos a plazo y fondos del mercado monetario minoristas. El gráfico la sitúa junto al precio de Bitcoin.",
+  "t": [
+   "M2 de EE. UU.",
+   "M2, 12 meses",
+   "Bitcoin, 12 meses",
+   "M2 desde 2010"
+  ],
+  "src_short": "CoinMetrics, FRED",
+  "c_tril": "billones de USD",
+  "c_12m_to": "12 meses hasta {m}",
+  "c_s_m2": "M2 (billones de USD, eje derecho)",
+  "chart_h2_a": "Precio de Bitcoin y M2 de EE. UU.",
+  "chart_h2_b": "Precio diario, M2 mensual.",
+  "chart_note": "El precio de Bitcoin está en escala logarítmica a la izquierda y la M2, en escala lineal a la derecha. Las dos escalas son independientes, de modo que lo cerca que parecen seguirse las líneas depende de las escalas y no solo de los datos. La M2 se publica cada mes con un retraso de varias semanas, por lo que la línea de la M2 termina antes que la del precio.",
+  "c_chart_aria": "Gráfico: el precio de Bitcoin y la masa monetaria M2 de EE. UU. desde 2010",
+  "table_h2_a": "Año a año.",
+  "table_h2_b": "M2 y Bitcoin.",
+  "table_lead": "La M2 en diciembre de cada año, su variación respecto al diciembre anterior y la variación de Bitcoin entre esos mismos dos cierres de mes.",
+  "table_note": "* El año en curso va desde el pasado diciembre hasta el último mes de M2 publicado. Que dos series se muevan en la misma dirección en algunos años no demuestra que una cause la otra.",
+  "cols": [
+   "Año",
+   "M2 (billones de USD)",
+   "Variación de M2",
+   "Variación de Bitcoin"
+  ],
+  "faq": [
+   [
+    "¿Qué es la M2?",
+    "La M2 de la Reserva Federal se compone de la M1 (efectivo y depósitos líquidos) más los depósitos a plazo de pequeña cuantía, inferiores a 100.000 dólares estadounidenses, y los saldos de fondos del mercado monetario minoristas. La cifra de esta página es la media mensual desestacionalizada en dólares estadounidenses."
+   ],
+   [
+    "¿Mueve el crecimiento de la M2 el precio de Bitcoin?",
+    "Los datos de esta página no pueden responder a eso. Ambas series han subido a largo plazo, y la tabla muestra años en que se movieron juntas y años en que no. Una dirección compartida no es prueba de causalidad."
+   ],
+   [
+    "¿Por qué la línea de la M2 termina antes que la del precio?",
+    "La Reserva Federal publica la M2 una vez al mes, normalmente el cuarto martes, con el dato del mes anterior. El precio de Bitcoin se actualiza a diario."
+   ]
+  ],
+  "method_p1": "Cada día del gráfico lleva la cifra de M2 de su mes natural. La variación a 12 meses compara el último mes publicado con el mismo mes del año anterior; la variación a 12 meses de Bitcoin compara sus precios de cierre del último día de esos dos meses. Las cifras son nominales, sin ajustar por la inflación.",
+  "method_src": "Fuentes: M2 de EE. UU. de FRED, la base de datos del Banco de la Reserva Federal de San Luis, serie M2SL (Junta de Gobernadores del Sistema de la Reserva Federal, publicación H.6), mensual y desestacionalizada. Precio de Bitcoin de los datos comunitarios de CoinMetrics, el tipo de referencia diario PriceUSD desde el 18 de julio de 2010. Ambos se publican en formato JSON y la página lo calcula todo a partir de ellos en su navegador."
+ },
+ "corr": {
+  "title": "Correlación de Bitcoin con la bolsa: 90 días | Virtuse",
+  "description": "La correlación móvil de 90 días de Bitcoin con el S&P 500 y el Nasdaq 100 desde 2010, con los valores de hoy y una tabla año a año.",
+  "og_alt": "Virtuse: correlación móvil de Bitcoin con el S&P 500 y el Nasdaq 100.",
+  "ds_name": "Correlación de Bitcoin con la renta variable de EE. UU.",
+  "ds_desc": "Correlación móvil de 90 sesiones bursátiles entre los rendimientos diarios de Bitcoin y los del S&P 500 y el Nasdaq 100 desde 2010.",
+  "crumb_page": "Correlación con la bolsa",
+  "eyebrow": "Datos de Bitcoin · Riesgo y rentabilidad",
+  "h1": "Correlación de Bitcoin con la bolsa",
+  "h1_grey": "Con qué frecuencia Bitcoin y la renta variable de EE. UU. se mueven juntos.",
+  "lead": "La correlación va de −1 a +1. Cerca de +1, los movimientos diarios de dos activos tienden a ir en el mismo sentido; cerca de 0, no guardan relación; por debajo de 0, tienden a ir en sentidos opuestos.",
+  "t": [
+   "S&amp;P 500, 90 días",
+   "Nasdaq 100, 90 días",
+   "S&amp;P 500, media",
+   "S&amp;P 500, máximo"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_w_90": "últimas 90 sesiones bursátiles",
+  "c_all_days": "todos los días desde 2010",
+  "c_s_spx": "S&P 500",
+  "c_s_ndx": "Nasdaq 100",
+  "chart_h2_a": "Correlación móvil de 90 días.",
+  "chart_h2_b": "S&amp;P 500 y Nasdaq 100.",
+  "chart_note": "Cada punto es la correlación de los rendimientos de las últimas 90 sesiones bursátiles de EE. UU. La correlación mide la dirección, no la magnitud: dos activos pueden estar muy correlacionados aunque uno se mueva varias veces más que el otro.",
+  "c_chart_aria": "Gráfico: correlación móvil de 90 días de Bitcoin con el S&P 500 y el Nasdaq 100 desde 2010",
+  "table_h2_a": "Año a año.",
+  "table_h2_b": "Una cifra por año natural.",
+  "table_lead": "La correlación de los rendimientos diarios dentro de cada año natural, calculada solo con las sesiones bursátiles de ese año.",
+  "table_note": "* El año en curso no está completo. La correlación pasada no dice cómo se moverán juntos los activos en el futuro.",
+  "cols": [
+   "Año",
+   "S&amp;P 500",
+   "Nasdaq 100",
+   "Sesiones bursátiles"
+  ],
+  "faq": [
+   [
+    "¿Qué significa una correlación de 0,5?",
+    "Los rendimientos diarios de los dos activos tendieron a moverse en la misma dirección durante la ventana, pero ni mucho menos siempre. Al cuadrado da 0,25: alrededor de una cuarta parte de la variación de una serie está asociada estadísticamente con la otra."
+   ],
+   [
+    "¿Por qué solo sesiones bursátiles si Bitcoin cotiza todos los días?",
+    "Los índices bursátiles no tienen precio los fines de semana ni los festivos de EE. UU. La página empareja la variación del índice en cada sesión bursátil de EE. UU. con la variación de Bitcoin desde la sesión anterior, de modo que los movimientos de Bitcoin del fin de semana quedan incluidos en su cifra del lunes."
+   ],
+   [
+    "¿Una correlación alta significa que Bitcoin sigue a la bolsa?",
+    "No. La correlación describe cómo se movieron juntas dos series en el pasado y no muestra cuál de ellas, si es que alguna, impulsa a la otra. El gráfico muestra que la cifra ha cambiado mucho con el tiempo."
+   ]
+  ],
+  "method_p1": "Para cada sesión bursátil de EE. UU., la página toma la variación porcentual de Bitcoin y la del índice desde la sesión anterior y calcula la correlación de Pearson de los últimos 90 pares. Los valores de los índices son índices de precios, sin dividendos.",
+  "method_src": "Fuentes: cierres diarios del S&amp;P 500 (^GSPC) y del Nasdaq 100 (^NDX) de Yahoo Finance. Precio de Bitcoin de los datos comunitarios de CoinMetrics, el tipo de referencia diario PriceUSD desde el 18 de julio de 2010. Ambos se publican en formato JSON y la página lo calcula todo a partir de ellos en su navegador."
+ },
+ "mvrv": {
+  "title": "MVRV Z-score de Bitcoin: gráfico desde 2011 | Virtuse",
+  "description": "El MVRV Z-score de Bitcoin desde 2011: la distancia entre la capitalización de mercado y la realizada, en desviaciones estándar, con el valor de hoy.",
+  "og_alt": "Virtuse: MVRV Z-score de Bitcoin, a diario desde 2011.",
+  "ds_name": "MVRV Z-score de Bitcoin",
+  "ds_desc": "MVRV Z-score diario de Bitcoin desde 2011: capitalización de mercado menos capitalización realizada, dividida entre la desviación estándar de la capitalización de mercado.",
+  "crumb_page": "MVRV Z-score",
+  "eyebrow": "Datos de Bitcoin · Ciclos y valoración",
+  "h1": "MVRV Z-score de Bitcoin",
+  "h1_grey": "El valor de mercado frente a lo que pagaron los tenedores.",
+  "lead": "La capitalización de mercado valora cada moneda al precio de hoy. La capitalización realizada valora cada moneda al precio que tenía cuando se movió por última vez on-chain. El Z-score muestra la distancia entre ambas, en desviaciones estándar de la capitalización de mercado.",
+  "t": [
+   "MVRV Z-score",
+   "Ratio MVRV",
+   "Capitalización de mercado",
+   "Capitalización realizada"
+  ],
+  "c_std": "desviaciones estándar",
+  "c_ratio_sub": "capitalización de mercado / capitalización realizada",
+  "c_tril": "billones de USD",
+  "c_s_z": "MVRV Z-score",
+  "c_s_ratio": "Ratio MVRV",
+  "chart_h2_a": "MVRV Z-score.",
+  "chart_h2_b": "A diario desde 2011.",
+  "chart_note": "Por encima de cero, el mercado valora Bitcoin por encima de la capitalización realizada; por debajo de cero, por debajo de ella. El primer año de datos queda excluido porque la desviación estándar de un historial tan corto hace que el indicador sea inestable.",
+  "c_chart_aria": "Gráfico: MVRV Z-score de Bitcoin, a diario desde 2011",
+  "table_h2_a": "Año a año.",
+  "table_h2_b": "Valor mínimo, máximo y de cierre.",
+  "table_lead": "El rango del Z-score dentro de cada año natural y su valor el último día del año.",
+  "table_note": "* El año en curso no está completo; la última columna muestra el valor más reciente. La fila de 2011 empieza el 19 de julio de 2011, el primer día con valor. Los extremos pasados del indicador no dicen hacia dónde irá el precio después.",
+  "cols": [
+   "Año",
+   "Mínimo",
+   "Máximo",
+   "Cierre del año"
+  ],
+  "faq": [
+   [
+    "¿Qué es el MVRV Z-score?",
+    "La capitalización de mercado menos la capitalización realizada, dividida entre la desviación estándar de la capitalización de mercado en todo el historial hasta ese día. Se basa en el ratio MVRV, que Murad Mahmudov y David Puell presentaron en 2018."
+   ],
+   [
+    "¿En qué se diferencia del ratio MVRV?",
+    "El ratio divide la capitalización de mercado entre la capitalización realizada. El Z-score toma su diferencia y la escala según cuánto ha variado históricamente la capitalización de mercado, de modo que las lecturas de distintos ciclos son más fáciles de comparar."
+   ],
+   [
+    "¿Un valor alto o bajo indica cuándo comprar o vender?",
+    "No. El indicador describe la distancia entre el precio actual y el coste medio on-chain de las monedas. Los máximos y mínimos pasados del indicador se dieron en niveles distintos, y nada garantiza que el patrón se repita."
+   ]
+  ],
+  "method_p1": "Para cada día: la capitalización de mercado menos la capitalización realizada, dividida entre la desviación estándar poblacional de todas las capitalizaciones de mercado diarias desde el 18 de julio de 2010 hasta ese día. La capitalización realizada es la capitalización de mercado multiplicada por el precio realizado y dividida entre el precio. Los valores empiezan el día 366 de los datos.",
+  "method_src": "Fuente: datos comunitarios de CoinMetrics, las métricas diarias CapMrktCurUSD (capitalización de mercado), CapMVRVCur (ratio MVRV) y PriceUSD desde el 18 de julio de 2010. Los datos se publican en formato JSON y la página lo calcula todo a partir de ellos en su navegador."
+ },
+ "etf": {
+  "title": "Precio medio de los ETF de Bitcoin de EE. UU. | Virtuse",
+  "description": "El precio medio de Bitcoin, ponderado por volumen, al que han cotizado los ETF spot de EE. UU. desde enero de 2024, frente al precio de hoy, fondo a fondo.",
+  "og_alt": "Virtuse: precio medio de Bitcoin ponderado por volumen de la negociación de los ETF spot de EE. UU. desde 2024.",
+  "ds_name": "Precio medio ponderado por volumen de los ETF spot de Bitcoin de EE. UU.",
+  "ds_desc": "Volumen de negociación diario en dólares de los ETF spot de Bitcoin de EE. UU. desde el 11 de enero de 2024 y el precio medio de Bitcoin ponderado por volumen que se deriva de él.",
+  "crumb_page": "Precio medio de los ETF",
+  "eyebrow": "Datos de Bitcoin · Ciclos y valoración",
+  "h1": "Precio medio de los ETF de Bitcoin de EE. UU.",
+  "h1_grey": "El precio medio de la negociación de los ETF desde su lanzamiento.",
+  "lead": "Cada día, los ETF spot de Bitcoin de EE. UU. negocian un determinado importe en dólares al precio de Bitcoin de ese día. Al ponderar el precio de cada día por ese importe se obtiene un único precio medio de toda la negociación desde el lanzamiento de los fondos.",
+  "t": [
+   "Precio medio (VWAP)",
+   "Precio frente a la media",
+   "Precio de Bitcoin",
+   "Negociado desde el lanzamiento"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_since": "desde el {d}",
+  "c_bil": "miles de millones de USD",
+  "c_s_vwap": "Precio medio de los ETF",
+  "chart_h2_a": "Precio de Bitcoin y media de los ETF.",
+  "chart_h2_b": "A diario desde enero de 2024.",
+  "chart_note": "No es el coste de adquisición de los fondos derivado de las creaciones y los reembolsos. Es una estimación a partir del volumen negociado en el mercado secundario: las participaciones que cambian de manos muchas veces cuentan cada vez, y no dice nada sobre quién las sigue teniendo.",
+  "c_chart_aria": "Gráfico: el precio de Bitcoin y el precio medio ponderado por volumen de la negociación de los ETF spot de Bitcoin de EE. UU. desde enero de 2024",
+  "table_h2_a": "Fondo a fondo.",
+  "table_h2_b": "Precio medio y cuota de la negociación.",
+  "table_lead": "El mismo cálculo para cada fondo por separado, ordenado por volumen en dólares desde el lanzamiento.",
+  "table_note": "Nombres de los fondos tal como figuran en Yahoo Finance. La media de un fondo es más alta o más baja sobre todo por el momento en que se concentró su volumen de negociación.",
+  "cols": [
+   "Ticker",
+   "Fondo",
+   "Precio medio",
+   "Cuota del volumen",
+   "Precio frente a la media"
+  ],
+  "faq": [
+   [
+    "¿Qué es un precio medio ponderado por volumen?",
+    "El total de dólares negociados dividido entre la cantidad total negociada. Aquí, el volumen diario en dólares de los ETF se convierte en bitcoin al precio de cierre de ese día, y la suma de dólares se divide entre la suma de bitcoin."
+   ],
+   [
+    "¿Es este el coste de adquisición de los inversores en ETF?",
+    "No exactamente. Un coste de adquisición real seguiría cada participación desde la compra hasta la venta, o al menos las entradas netas diarias de los fondos. Esta página usa en su lugar el volumen de negociación público, por lo que es una guía aproximada de los niveles de precio en los que tuvo lugar la mayor parte de la negociación de los ETF."
+   ],
+   [
+    "¿Qué fondos se incluyen?",
+    "Los ETF spot de Bitcoin de EE. UU. que figuran en la tabla de esta página, desde el 11 de enero de 2024, su primer día de negociación como ETF spot. Los fondos lanzados más tarde se cuentan desde su primer día de negociación."
+   ]
+  ],
+  "method_p1": "Para cada día de negociación y cada fondo: el volumen de participaciones multiplicado por el precio de cierre de la participación da el volumen en dólares. Al dividirlo entre el precio de cierre de Bitcoin de ese día se obtiene el equivalente en bitcoin. El precio medio es la suma acumulada de dólares dividida entre la suma acumulada de equivalentes en bitcoin. No se tienen en cuenta las comisiones de los fondos ni los precios intradía.",
+  "method_src": "Fuentes: volumen diario de participaciones y precios de cierre de las participaciones de los ETF de Yahoo Finance. Precio de Bitcoin de los datos comunitarios de CoinMetrics, el tipo de referencia diario PriceUSD. Ambos se publican en formato JSON y la página lo calcula todo a partir de ellos en su navegador."
+ }
+}

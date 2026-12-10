@@ -1022,12 +1022,12 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <nav class="subnav" aria-label="Stránky sekce Bitcoin data">
     <a href="bitcoin-data.html">&#9670; Dashboard</a>
     <a href="retirement-calculator.html">&#9670; Důchodová kalkulačka</a>
-    <a href="btc-dominance.html">&#9670; Dominance BTC</a>
+    <a href="btc-dominance.html">&#9670; Tržní podíl Bitcoinu</a>
     <a href="ma-200w.html" class="active">&#9670; 200 WMA</a>
     <a href="rainbow-chart.html">&#9670; Duhový graf</a>
     <a href="root-cycles.html">&#9670; Odmocninové cykly</a>
   
-    <a href="asset-returns.html">&#9670; Výnosy aktiv</a>
+    <a href="asset-returns.html">&#9670; Výnosy tříd aktiv</a>
     <a href="btc-monthly-returns.html">&#9670; Měsíční výnosy</a>
     <a href="bitcoin-vs-gold.html">&#9670; Bitcoin vs. zlato</a>
   </nav>
@@ -1356,7 +1356,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     if (!best || bestD > 40) { tooltip.style.display = 'none'; return; }
     var mult = best.price / best.wma;
     var dt = new Date(best.ts);
-    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { month: 'short', year: 'numeric' }) +
+    tooltip.innerHTML = dt.toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }) +
       '<br>Price: <b>' + fmtUsd(best.price) + '</b><br>' +
       '200 WMA: <b>' + fmtUsd(best.wma) + '</b><br>' +
       '<span style="color:' + zoneFor(mult).color + '">&#9632;</span> ' + mult.toFixed(2) + '× the floor';

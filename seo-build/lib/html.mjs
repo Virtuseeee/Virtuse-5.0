@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import {
   esc,
   jsonLd,
@@ -125,6 +126,15 @@ const CSS = `
   .seo .answer { background: #f4f4f4; border-color: #ccc; }
 }
 `.trim();
+
+// "Back to Bitcoin Data" on the DCA calculator (a tool of the Bitcoin Data hub). Same block and text as
+// i18n-tools/bitcoin-data/build_bitcoin_data.py backlinks(), which also rewrites it: keep the two in step.
+const BD_I18N = new URL('../../Kimi_Agent_Virtuse%2520MiCA%2520Partners/i18n-tools/bitcoin-data/', import.meta.url);
+function bdBack(relFile, lang) {
+  const T = JSON.parse(fs.readFileSync(new URL(`${lang}.json`, BD_I18N), 'utf8'));
+  const href = path.posix.relative(path.posix.dirname(relFile), langFile(lang, 'bitcoin-data.html'));
+  return `<!-- BD-BACK:START --><p class="bd-back" style="margin:8px 0 0;font-size:14px;line-height:1.4"><a href="${href}" style="display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none">\u2190 ${T.back}</a></p><!-- BD-BACK:END -->\n`;
+}
 
 export function renderPage({
   relFile,
@@ -268,7 +278,7 @@ ${v2.i18n ? v2.i18n + '\n' : ''}</head>
 ${nav}
 
 <main class="wrap${accent ? ` acc acc-${accent}` : ''}" id="top">
-${tool ? `<div class="dcap">
+${tool ? `${bdBack(relFile, lang)}<div class="dcap">
   <nav class="crumbs" aria-label="${esc(CRUMBS_LABEL[lang] || 'Breadcrumb')}">${crumbHtml}</nav>
   ${bodyHtml.replace('<!--ASOF-->', `<p class="asof">${esc(chrome.asOfPrefix)} ${esc(asOfLabel)}</p>`)}
   <aside class="disclaimers">

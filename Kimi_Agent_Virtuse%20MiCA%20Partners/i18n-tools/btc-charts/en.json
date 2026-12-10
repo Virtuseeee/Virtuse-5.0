@@ -1,0 +1,558 @@
+{
+ "common": {
+  "c_days": "days",
+  "c_tip_day": "Day {n}",
+  "method_src": "Source: CoinMetrics community data, the daily reference rate PriceUSD since 18 July 2010, one closing value per day in US dollars. The dataset is published as JSON and the page calculates everything from it in your browser.",
+  "rel_h2_b": "charts"
+ },
+ "ma": {
+  "title": "Bitcoin 50-Day and 200-Day Moving Average | Virtuse",
+  "description": "Bitcoin's price with its 50-day and 200-day moving averages since 2010, every golden cross and death cross, and where the price stands today.",
+  "og_alt": "Virtuse: Bitcoin price with its 50-day and 200-day moving averages, logarithmic scale.",
+  "ds_name": "Bitcoin price with 50-day and 200-day moving averages",
+  "ds_desc": "Daily Bitcoin price in USD with its 50-day and 200-day simple moving averages and the dates they crossed, since 2010.",
+  "crumb_page": "50-day and 200-day average",
+  "eyebrow": "Bitcoin Data · Price and market",
+  "h1": "Bitcoin 50-day and 200-day moving average",
+  "h1_grey": "The two trend lines traders watch most.",
+  "lead": "A moving average is the mean closing price of the last 50 or 200 days. The page shows both next to the price and marks every day they crossed.",
+  "t": [
+   "Bitcoin price",
+   "50-day average",
+   "200-day average",
+   "Latest cross"
+  ],
+  "c_price_vs": "price {p} vs the average",
+  "c_golden": "Golden cross",
+  "c_death": "Death cross",
+  "c_s_50": "50-day average",
+  "c_s_200": "200-day average",
+  "chart_h2_a": "Price and moving averages.",
+  "chart_h2_b": "USD, logarithmic scale.",
+  "chart_note": "Daily closes. A green dot marks a golden cross (the 50-day average rises above the 200-day average), a red dot a death cross (it falls below).",
+  "c_chart_aria": "Chart: Bitcoin price with its 50-day and 200-day moving averages in USD, logarithmic scale",
+  "table_h2_a": "Every cross.",
+  "table_h2_b": "Since 2011.",
+  "table_lead": "The 200-day average needs 200 days of data, so the first cross appears in 2011.",
+  "table_note": "A cross describes what the price already did. It does not say what it will do next.",
+  "cols": [
+   "Date",
+   "Cross",
+   "Price on that day"
+  ],
+  "faq": [
+   [
+    "What is a golden cross?",
+    "The day the 50-day average closes above the 200-day average. It means the last 50 days were on average more expensive than the last 200."
+   ],
+   [
+    "What is a death cross?",
+    "The opposite: the 50-day average closes below the 200-day average. The name is dramatic, the definition is plain arithmetic."
+   ],
+   [
+    "Do the crosses predict the price?",
+    "Not reliably. Both averages are built from past closes, so a cross always comes after the move that caused it. The table on this page lists every past cross so you can check for yourself."
+   ]
+  ],
+  "method_p1": "Simple moving averages: the arithmetic mean of the last 50 and of the last 200 daily closes. A cross is the first day on which the difference between the two changes sign."
+ },
+ "ma50w": {
+  "title": "Bitcoin 50-Week Moving Average Chart | Virtuse",
+  "description": "Bitcoin's price against its 50-week moving average since 2011: every weekly close that crossed it and where the price stands today.",
+  "og_alt": "Virtuse: Bitcoin price with its 50-week moving average, logarithmic scale.",
+  "ds_name": "Bitcoin price with its 50-week moving average",
+  "ds_desc": "Daily Bitcoin price in USD with its 50-week simple moving average and the weekly closes that crossed it, since 2011.",
+  "crumb_page": "50-week moving average",
+  "eyebrow": "Bitcoin Data · Cycles and valuation",
+  "h1": "Bitcoin 50-week moving average",
+  "h1_grey": "The price against its average of the last year.",
+  "lead": "The 50-week moving average is the mean of the last 50 weekly closes, roughly one year. The page shows it next to the price and lists every week the close moved to the other side.",
+  "t": [
+   "Bitcoin price",
+   "50-week average",
+   "Current position",
+   "Weeks above the average"
+  ],
+  "c_price_vs": "price {p} vs the average",
+  "c_above": "Above the average",
+  "c_below": "Below the average",
+  "c_since_d": "since the weekly close of {d}",
+  "c_share_sub": "of weekly closes since 2011",
+  "c_up": "Closed above",
+  "c_down": "Closed below",
+  "c_s_50w": "50-week average",
+  "c_s_gap": "Price vs the average",
+  "chart_h2_a": "Price and the 50-week average.",
+  "chart_h2_b": "USD, logarithmic scale.",
+  "chart_note": "Daily closes. The average for each day uses that day's close and the 49 closes at 7-day steps before it. A green dot marks a weekly close above the average after one below it, a red dot the opposite.",
+  "c_chart_aria": "Chart: Bitcoin price with its 50-week moving average in USD, logarithmic scale",
+  "table_h2_a": "Every cross.",
+  "table_h2_b": "Weekly closes since 2011.",
+  "table_lead": "Only Sunday closes (UTC) count, so a dip below the average during the week appears here only if the week also closed there.",
+  "table_note": "A cross describes what the price already did. It does not say what it will do next.",
+  "cols": [
+   "Weekly close",
+   "Cross",
+   "Price",
+   "50-week average"
+  ],
+  "faq": [
+   [
+    "What is the 50-week moving average?",
+    "The arithmetic mean of the last 50 weekly closing prices. It covers about a year, so it moves slowly and smooths out single weeks."
+   ],
+   [
+    "How is it different from the 200-week average?",
+    "The 200-week average covers about four years and moves much more slowly. The 50-week average reacts to a change of direction sooner, and the price crosses it far more often."
+   ],
+   [
+    "Does a cross predict the price?",
+    "Not reliably. The average is built from past closes, so a cross always comes after the move that caused it. The table lists every past cross so you can check for yourself."
+   ]
+  ],
+  "method_p1": "Simple moving average of weekly closes: for each day, the mean of that day's close and of the closes 7, 14, ... 343 days earlier (50 values). A cross is a Sunday close (UTC) on the other side of the average than the previous Sunday close. The share of weeks above counts Sunday closes from the first full 50 weeks of data."
+ },
+ "rsi": {
+  "title": "Bitcoin Daily RSI Chart (14-Day) | Virtuse",
+  "description": "Bitcoin's 14-day relative strength index since 2010: today's value, how often it was above 70 or below 30, and how it is calculated.",
+  "og_alt": "Virtuse: Bitcoin daily RSI (14) since 2010 with the 70 and 30 thresholds.",
+  "ds_name": "Bitcoin daily RSI (14)",
+  "ds_desc": "Bitcoin's 14-day relative strength index calculated from daily closing prices in USD since 2010.",
+  "crumb_page": "Daily RSI",
+  "eyebrow": "Bitcoin Data · Sentiment and momentum",
+  "h1": "Bitcoin daily RSI",
+  "h1_grey": "Relative strength index, 14 days.",
+  "lead": "The RSI compares the size of recent daily gains with recent daily losses on a scale from 0 to 100. Values above 70 or below 30 mark unusually strong moves in one direction.",
+  "t": [
+   "RSI (14) today",
+   "Days above 70",
+   "Days below 30",
+   "Bitcoin price"
+  ],
+  "c_z_hi": "above 70",
+  "c_z_mid": "between 30 and 70",
+  "c_z_lo": "below 30",
+  "c_since": "of all days since 2010",
+  "c_s_rsi": "RSI (14)",
+  "chart_h2_a": "RSI over time.",
+  "chart_h2_b": "Daily, 0 to 100.",
+  "chart_note": "The shaded bands are the conventional thresholds: above 70 is commonly called overbought, below 30 oversold. They are conventions, not signals.",
+  "c_chart_aria": "Chart: Bitcoin daily RSI (14) since 2010 on a scale from 0 to 100",
+  "faq": [
+   [
+    "What is the RSI?",
+    "The relative strength index, introduced by J. Welles Wilder in 1978. It takes the average gain and the average loss of the last 14 days and turns their ratio into a number between 0 and 100."
+   ],
+   [
+    "What do 70 and 30 mean?",
+    "They are Wilder's original thresholds. Above 70 recent gains clearly outweigh losses, below 30 the reverse. Bitcoin has stayed above 70 for weeks in strong markets, so a high reading alone says little about what comes next."
+   ],
+   [
+    "Why 14 days?",
+    "It is the default Wilder proposed and the one most charting tools use, which keeps the values comparable."
+   ]
+  ],
+  "method_p1": "Wilder's smoothing: the first average gain and average loss are plain means of the first 14 daily changes; after that each new day enters with a weight of 1/14. RSI = 100 − 100 / (1 + average gain / average loss)."
+ },
+ "dsa": {
+  "title": "Days Since Bitcoin's All-Time High | Virtuse",
+  "description": "How many days have passed since Bitcoin's last all-time high, how far the price is below it, and the longest stretches between highs since 2010.",
+  "og_alt": "Virtuse: days since Bitcoin's all-time high, daily since 2010.",
+  "ds_name": "Days since Bitcoin's all-time high",
+  "ds_desc": "For each day since 2010, the number of days since Bitcoin's highest daily close in USD up to that day.",
+  "crumb_page": "Days since the all-time high",
+  "eyebrow": "Bitcoin Data · Sentiment and momentum",
+  "h1": "Days since Bitcoin's all-time high",
+  "h1_grey": "How long the price has been below its record.",
+  "lead": "Every time Bitcoin closes at a new record the counter returns to zero. Between records it counts the days.",
+  "t": [
+   "Days since the high",
+   "All-time high",
+   "Price vs the high",
+   "Longest stretch"
+  ],
+  "c_s_days": "Days since the high",
+  "c_s_vs_ath": "vs the high",
+  "chart_h2_a": "Days since the last record.",
+  "chart_h2_b": "Daily since 2010.",
+  "chart_note": "The line climbs by one each day and drops to zero on a new record close. The page uses daily closing prices, so intraday highs are not counted.",
+  "c_chart_aria": "Chart: number of days since Bitcoin's all-time high, daily since 2010",
+  "table_h2_a": "The longest waits.",
+  "table_h2_b": "From one record to the next.",
+  "table_lead": "The eight longest stretches without a new record close.",
+  "table_note": "Past stretches do not say how long the current one will last.",
+  "cols": [
+   "Record on",
+   "Next record",
+   "Days",
+   "Record price"
+  ],
+  "faq": [
+   [
+    "What counts as an all-time high here?",
+    "The highest daily closing price in US dollars in the CoinMetrics reference rate. Exchanges can show a slightly different number and date because they report intraday highs."
+   ],
+   [
+    "What does the counter tell me?",
+    "In one number, how long someone who bought at the record has been below the purchase price. It describes the past and does not forecast."
+   ],
+   [
+    "What was the longest wait?",
+    "The table on this page lists the longest stretches and is recalculated from the latest data."
+   ]
+  ],
+  "method_p1": "For each day the page finds the highest close up to that day and counts the days since it. A later close equal to the record does not reset the counter; only a higher one does."
+ },
+ "bear": {
+  "title": "Bitcoin Bear Markets Compared | Virtuse",
+  "description": "Every Bitcoin drawdown of 50% or more since 2010 on one chart: how deep it went, how long the low took and how long until a new high.",
+  "og_alt": "Virtuse: Bitcoin drawdowns of 50% or more compared by days since the high.",
+  "ds_name": "Bitcoin drawdowns of 50% or more since 2010",
+  "ds_desc": "Every fall of at least 50% from a record daily close of Bitcoin in USD since 2010, with the dates of the high, the low and the next record.",
+  "crumb_page": "Bear markets",
+  "eyebrow": "Bitcoin Data · Cycles and valuation",
+  "h1": "Bitcoin bear markets compared",
+  "h1_grey": "Every drop of 50% or more since 2010.",
+  "lead": "Each line starts at a record close and follows the price down as a percentage of that record, until the next record. The current one is drawn in orange.",
+  "t": [
+   "Price vs the high",
+   "Days since the high",
+   "Deepest drop",
+   "Median days to the low"
+  ],
+  "c_from_high": "high of {d}",
+  "c_peak_of": "after the high of {d}",
+  "c_median_n": "{n} completed episodes",
+  "c_x_days": "Days since the high",
+  "chart_h2_a": "Drawdowns side by side.",
+  "chart_h2_b": "Percent below the previous high.",
+  "chart_note": "Daily closes. An episode is included once the close fell 50% or more below the previous record; it ends on the next record close. Each line is named after the month of its high.",
+  "c_chart_aria": "Chart: Bitcoin drawdowns of 50% or more, percent below the previous high by days since that high",
+  "table_h2_a": "Every episode.",
+  "table_h2_b": "Newest first.",
+  "table_lead": "Highs and lows are daily closes in US dollars.",
+  "table_note": "Past drawdowns do not say how deep or how long a future one would be.",
+  "cols": [
+   "High on",
+   "High",
+   "Low on",
+   "Deepest drop",
+   "Days to the low",
+   "Days to a new high"
+  ],
+  "faq": [
+   [
+    "What counts as a bear market on this page?",
+    "A fall of at least 50% from a record close, measured on daily closes. The 20% rule common in stock markets would flag Bitcoin almost constantly, so the page uses a stricter threshold and states it."
+   ],
+   [
+    "Why are there two episodes in 2013 and in 2021?",
+    "Because the rule is mechanical. In both years the price fell more than 50% from a record and later set a new one, so each fall is its own episode."
+   ],
+   [
+    "Does the chart show when the current drop ends?",
+    "No. It shows how earlier episodes went. Nothing in them determines the next one."
+   ]
+  ],
+  "method_p1": "The page walks through the daily closes, remembers the record and the lowest close after it, and records an episode when a new record arrives after a fall of 50% or more. The last episode stays open until a new record."
+ },
+ "qr": {
+  "title": "Bitcoin Quarterly Returns Since 2010 | Virtuse",
+  "description": "Bitcoin's return for every quarter since 2010 in one table, with the average and median for each quarter and the quarter in progress.",
+  "og_alt": "Virtuse: Bitcoin's return for every quarter since 2010.",
+  "ds_name": "Bitcoin quarterly returns since 2010",
+  "ds_desc": "Close-to-close return of Bitcoin in USD for every calendar quarter since Q4 2010.",
+  "crumb_page": "Quarterly returns",
+  "eyebrow": "Bitcoin Data · Price and market",
+  "h1": "Bitcoin quarterly returns",
+  "h1_grey": "Every quarter since 2010.",
+  "lead": "Each cell is the change from the last close of the previous quarter to the last close of that quarter, in US dollars.",
+  "t": [
+   "This quarter so far",
+   "Positive quarters",
+   "Best quarter",
+   "Worst quarter"
+  ],
+  "c_x_of_y": "{x} of {y} completed quarters",
+  "c_avg": "Average",
+  "c_median": "Median",
+  "chart_h2_a": "Returns by quarter.",
+  "chart_h2_b": "Close to close, USD.",
+  "chart_note": "* Quarter in progress. It is not part of the average, the median or the tiles for positive, best and worst quarters. A few very large early quarters pull the average up; the median is the middle value.",
+  "cols": [
+   "Year",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "faq": [
+   [
+    "How is a quarterly return calculated?",
+    "The last daily close of the quarter divided by the last daily close of the quarter before, minus one. Bitcoin pays no dividends, so price change and total return are the same."
+   ],
+   [
+    "Why are the average and the median so different?",
+    "In 2011 and 2013 Bitcoin had quarters with gains of several hundred percent or more. They lift the average far above what a typical quarter looked like. The median ignores how large the extremes were."
+   ],
+   [
+    "Is one quarter reliably better than the others?",
+    "The table has fewer than twenty values per quarter and they vary widely. That is too little to call any quarter reliable."
+   ]
+  ],
+  "method_p1": "Quarters follow the calendar (January to March and so on) in UTC. The first quarter in the data, Q3 2010, has no earlier close and is left out."
+ },
+ "sharpe": {
+  "title": "Bitcoin Sharpe Ratio: Rolling 1-Year and 4-Year | Virtuse",
+  "description": "Bitcoin's rolling Sharpe ratio since 2011: return per unit of volatility over one and four years, with today's values and the method.",
+  "og_alt": "Virtuse: Bitcoin's rolling Sharpe ratio over one-year and four-year windows.",
+  "ds_name": "Bitcoin rolling Sharpe ratio",
+  "ds_desc": "Rolling one-year and four-year Sharpe ratio of Bitcoin's daily returns in USD, risk-free rate zero, since 2011.",
+  "crumb_page": "Sharpe ratio",
+  "eyebrow": "Bitcoin Data · Risk and return",
+  "h1": "Bitcoin Sharpe ratio",
+  "h1_grey": "Return per unit of risk, rolling.",
+  "lead": "The Sharpe ratio divides the average return by its volatility. A higher number means more return for each unit of price swings over that window; a negative one means the window lost money.",
+  "t": [
+   "Sharpe ratio, 1 year",
+   "Sharpe ratio, 4 years",
+   "Return, 1 year",
+   "Volatility, 1 year"
+  ],
+  "c_w_1y": "last 365 days",
+  "c_w_4y": "last 1,460 days",
+  "c_annualised": "annualised",
+  "c_s_1y": "1-year window",
+  "c_s_4y": "4-year window",
+  "chart_h2_a": "Rolling Sharpe ratio.",
+  "chart_h2_b": "1-year and 4-year windows.",
+  "chart_note": "Calculated from daily returns with a risk-free rate of zero, annualised with the square root of 365 because Bitcoin trades every day.",
+  "c_chart_aria": "Chart: Bitcoin's rolling Sharpe ratio over one-year and four-year windows",
+  "faq": [
+   [
+    "What is the Sharpe ratio?",
+    "A measure William F. Sharpe introduced in 1966: the return above a risk-free rate divided by the standard deviation of returns."
+   ],
+   [
+    "Why is the risk-free rate zero here?",
+    "To keep the calculation transparent and the same across the whole history. With a positive risk-free rate every value would be slightly lower."
+   ],
+   [
+    "What does a negative value mean?",
+    "The average daily return over the window was below zero. The size of a negative Sharpe ratio is hard to interpret, so read it simply as a losing window."
+   ]
+  ],
+  "method_p1": "For each day: the mean of the daily percentage changes in the window divided by their sample standard deviation, multiplied by √365. The volatility tile is that standard deviation multiplied by √365."
+ },
+ "m2": {
+  "title": "Bitcoin vs US M2 Money Supply: Chart Since 2010 | Virtuse",
+  "description": "Bitcoin's price next to the US M2 money stock since 2010: the latest M2 figure, its 12-month change and a year-by-year table of both.",
+  "og_alt": "Virtuse: Bitcoin's price and the US M2 money stock since 2010.",
+  "ds_name": "Bitcoin price and US M2 money stock",
+  "ds_desc": "Daily Bitcoin price in USD and the monthly US M2 money stock (seasonally adjusted, FRED series M2SL) since 2010.",
+  "crumb_page": "US M2",
+  "eyebrow": "Bitcoin Data · Risk and return",
+  "h1": "Bitcoin and US M2 money supply",
+  "h1_grey": "The price next to the amount of dollars.",
+  "lead": "M2 is the Federal Reserve's measure of money held by the public: cash, checking and savings deposits, small time deposits and retail money market funds. The chart puts it next to Bitcoin's price.",
+  "t": [
+   "US M2",
+   "M2, 12 months",
+   "Bitcoin, 12 months",
+   "M2 since 2010"
+  ],
+  "src_short": "CoinMetrics, FRED",
+  "c_tril": "trillion USD",
+  "c_12m_to": "12 months to {m}",
+  "c_s_m2": "M2 (trillion USD, right axis)",
+  "chart_h2_a": "Bitcoin price and US M2.",
+  "chart_h2_b": "Daily price, monthly M2.",
+  "chart_note": "Bitcoin's price is on a logarithmic scale on the left, M2 on a linear scale on the right. The two scales are independent, so how closely the lines appear to follow each other depends on the scales, not only on the data. M2 is published monthly with a delay of several weeks, so the M2 line ends earlier than the price.",
+  "c_chart_aria": "Chart: Bitcoin's price and the US M2 money stock since 2010",
+  "table_h2_a": "Year by year.",
+  "table_h2_b": "M2 and Bitcoin.",
+  "table_lead": "M2 in December of each year, its change from the previous December, and Bitcoin's change between the same two month-ends.",
+  "table_note": "* The current year runs from last December to the latest published M2 month. Two series moving in the same direction in some years does not show that one causes the other.",
+  "cols": [
+   "Year",
+   "M2 (trillion USD)",
+   "M2 change",
+   "Bitcoin change"
+  ],
+  "faq": [
+   [
+    "What is M2?",
+    "The Federal Reserve's M2 consists of M1 (currency and liquid deposits) plus small-denomination time deposits under 100,000 US dollars and retail money market fund balances. The figure on this page is the seasonally adjusted monthly average in US dollars."
+   ],
+   [
+    "Does M2 growth move Bitcoin's price?",
+    "The data on this page cannot answer that. Both series have risen over the long run, and the table shows years when they moved together and years when they did not. A shared direction is not proof of cause."
+   ],
+   [
+    "Why does the M2 line end before the price?",
+    "The Federal Reserve publishes M2 once a month, usually on the fourth Tuesday, for the previous month. Bitcoin's price is updated daily."
+   ]
+  ],
+  "method_p1": "Each day on the chart carries the M2 figure of its calendar month. The 12-month change compares the latest published month with the same month a year earlier; Bitcoin's 12-month change compares its closing prices on the last day of those two months. Figures are nominal, not adjusted for inflation.",
+  "method_src": "Sources: US M2 from FRED, the database of the Federal Reserve Bank of St. Louis, series M2SL (Board of Governors of the Federal Reserve System, release H.6), monthly and seasonally adjusted. Bitcoin price from CoinMetrics community data, the daily reference rate PriceUSD since 18 July 2010. Both are published as JSON and the page calculates everything from them in your browser."
+ },
+ "corr": {
+  "title": "Bitcoin Correlation With Stocks: 90-Day Chart | Virtuse",
+  "description": "Bitcoin's rolling 90-day correlation with the S&P 500 and the Nasdaq 100 since 2010, with today's values and a year-by-year table.",
+  "og_alt": "Virtuse: Bitcoin's rolling correlation with the S&P 500 and the Nasdaq 100.",
+  "ds_name": "Bitcoin correlation with US equities",
+  "ds_desc": "Rolling 90-trading-day correlation of Bitcoin's daily returns with the S&P 500 and the Nasdaq 100 since 2010.",
+  "crumb_page": "Correlation with stocks",
+  "eyebrow": "Bitcoin Data · Risk and return",
+  "h1": "Bitcoin correlation with stocks",
+  "h1_grey": "How often Bitcoin and US equities move together.",
+  "lead": "Correlation runs from −1 to +1. Near +1 the daily moves of two assets tend to go the same way, near 0 they are unrelated, below 0 they tend to go opposite ways.",
+  "t": [
+   "S&amp;P 500, 90 days",
+   "Nasdaq 100, 90 days",
+   "S&amp;P 500, average",
+   "S&amp;P 500, highest"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_w_90": "last 90 trading days",
+  "c_all_days": "all days since 2010",
+  "c_s_spx": "S&P 500",
+  "c_s_ndx": "Nasdaq 100",
+  "chart_h2_a": "Rolling 90-day correlation.",
+  "chart_h2_b": "S&amp;P 500 and Nasdaq 100.",
+  "chart_note": "Each point is the correlation of the returns over the last 90 US trading days. Correlation measures direction, not size: two assets can be highly correlated while one moves several times more than the other.",
+  "c_chart_aria": "Chart: Bitcoin's rolling 90-day correlation with the S&P 500 and the Nasdaq 100 since 2010",
+  "table_h2_a": "Year by year.",
+  "table_h2_b": "One number per calendar year.",
+  "table_lead": "The correlation of daily returns within each calendar year, calculated from that year's trading days only.",
+  "table_note": "* The current year is not complete. Past correlation does not say how the assets will move together in the future.",
+  "cols": [
+   "Year",
+   "S&amp;P 500",
+   "Nasdaq 100",
+   "Trading days"
+  ],
+  "faq": [
+   [
+    "What does a correlation of 0.5 mean?",
+    "The daily returns of the two assets tended to move in the same direction over the window, but far from always. Squared, it gives 0.25: about a quarter of the variation in one series is statistically associated with the other."
+   ],
+   [
+    "Why only trading days when Bitcoin trades every day?",
+    "Stock indices have no price at weekends and on US holidays. The page pairs each US trading day's index change with Bitcoin's change since the previous trading day, so Bitcoin's weekend moves are included in its Monday figure."
+   ],
+   [
+    "Does a high correlation mean Bitcoin follows the stock market?",
+    "No. Correlation describes how two series moved together in the past and does not show which one, if either, drives the other. The chart shows that the figure has changed a lot over time."
+   ]
+  ],
+  "method_p1": "For each US trading day the page takes the percentage change of Bitcoin and of the index since the previous trading day, then calculates the Pearson correlation of the last 90 such pairs. The index values are price indices without dividends.",
+  "method_src": "Sources: daily closes of the S&amp;P 500 (^GSPC) and the Nasdaq 100 (^NDX) from Yahoo Finance. Bitcoin price from CoinMetrics community data, the daily reference rate PriceUSD since 18 July 2010. Both are published as JSON and the page calculates everything from them in your browser."
+ },
+ "mvrv": {
+  "title": "Bitcoin MVRV Z-Score: Chart Since 2011 | Virtuse",
+  "description": "Bitcoin's MVRV Z-score since 2011: how far the market cap is from the realized cap, measured in standard deviations, with today's value.",
+  "og_alt": "Virtuse: Bitcoin's MVRV Z-score, daily since 2011.",
+  "ds_name": "Bitcoin MVRV Z-score",
+  "ds_desc": "Daily MVRV Z-score of Bitcoin since 2011: market cap minus realized cap, divided by the standard deviation of the market cap.",
+  "crumb_page": "MVRV Z-score",
+  "eyebrow": "Bitcoin Data · Cycles and valuation",
+  "h1": "Bitcoin MVRV Z-score",
+  "h1_grey": "Market value against what holders paid.",
+  "lead": "The market cap values every coin at today's price. The realized cap values every coin at the price when it last moved on-chain. The Z-score shows how far apart the two are, in standard deviations of the market cap.",
+  "t": [
+   "MVRV Z-score",
+   "MVRV ratio",
+   "Market cap",
+   "Realized cap"
+  ],
+  "c_std": "standard deviations",
+  "c_ratio_sub": "market cap / realized cap",
+  "c_tril": "trillion USD",
+  "c_s_z": "MVRV Z-score",
+  "c_s_ratio": "MVRV ratio",
+  "chart_h2_a": "MVRV Z-score.",
+  "chart_h2_b": "Daily since 2011.",
+  "chart_note": "Above zero the market values Bitcoin above the realized cap, below zero under it. The first year of data is left out because the standard deviation of so short a history makes the score unstable.",
+  "c_chart_aria": "Chart: Bitcoin's MVRV Z-score, daily since 2011",
+  "table_h2_a": "Year by year.",
+  "table_h2_b": "Lowest, highest and closing score.",
+  "table_lead": "The range of the Z-score within each calendar year and its value on the last day of the year.",
+  "table_note": "* The current year is not complete; the last column shows the latest value. The 2011 row starts on 19 July 2011, the first day with a score. Past extremes of the score do not say where the price goes next.",
+  "cols": [
+   "Year",
+   "Lowest",
+   "Highest",
+   "Year-end"
+  ],
+  "faq": [
+   [
+    "What is the MVRV Z-score?",
+    "Market cap minus realized cap, divided by the standard deviation of the market cap over the whole history up to that day. It builds on the MVRV ratio, which Murad Mahmudov and David Puell introduced in 2018."
+   ],
+   [
+    "How is it different from the MVRV ratio?",
+    "The ratio divides market cap by realized cap. The Z-score takes their difference and scales it by how much the market cap has varied historically, so the readings of different cycles are easier to compare."
+   ],
+   [
+    "Does a high or low score say when to buy or sell?",
+    "No. The score describes the gap between the current price and the average on-chain cost of coins. Past peaks and lows of the score happened at different levels, and nothing guarantees the pattern repeats."
+   ]
+  ],
+  "method_p1": "For each day: market cap minus realized cap, divided by the population standard deviation of all daily market caps from 18 July 2010 to that day. The realized cap is the market cap multiplied by realized price and divided by price. Scores start on the 366th day of data.",
+  "method_src": "Source: CoinMetrics community data, the daily metrics CapMrktCurUSD (market cap), CapMVRVCur (MVRV ratio) and PriceUSD since 18 July 2010. The data are published as JSON and the page calculates everything from them in your browser."
+ },
+ "etf": {
+  "title": "US Bitcoin ETF Average Price: Chart Since 2024 | Virtuse",
+  "description": "The volume-weighted average Bitcoin price at which US spot Bitcoin ETFs have traded since January 2024, next to today's price, fund by fund.",
+  "og_alt": "Virtuse: volume-weighted average Bitcoin price of US spot ETF trading since 2024.",
+  "ds_name": "US spot Bitcoin ETF volume-weighted average price",
+  "ds_desc": "Daily dollar trading volume of US spot Bitcoin ETFs since 11 January 2024 and the volume-weighted average Bitcoin price derived from it.",
+  "crumb_page": "ETF average price",
+  "eyebrow": "Bitcoin Data · Cycles and valuation",
+  "h1": "US Bitcoin ETF average price",
+  "h1_grey": "The average price of ETF trading since launch.",
+  "lead": "Every day the US spot Bitcoin ETFs trade a certain dollar amount at that day's Bitcoin price. Weighting each day's price by that amount gives one average price for all trading since the funds launched.",
+  "t": [
+   "Average price (VWAP)",
+   "Price vs average",
+   "Bitcoin price",
+   "Traded since launch"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_since": "since {d}",
+  "c_bil": "billion USD",
+  "c_s_vwap": "ETF average price",
+  "chart_h2_a": "Bitcoin price and the ETF average.",
+  "chart_h2_b": "Daily since January 2024.",
+  "chart_note": "This is not the funds' cost basis from creations and redemptions. It is an estimate from secondary-market trading volume: shares that change hands many times count each time, and it says nothing about who still holds them.",
+  "c_chart_aria": "Chart: Bitcoin's price and the volume-weighted average price of US spot Bitcoin ETF trading since January 2024",
+  "table_h2_a": "Fund by fund.",
+  "table_h2_b": "Average price and share of trading.",
+  "table_lead": "The same calculation for each fund separately, ordered by dollar volume since launch.",
+  "table_note": "Fund names as listed by Yahoo Finance. A fund's average is higher or lower mainly because of when its trading volume was concentrated.",
+  "cols": [
+   "Ticker",
+   "Fund",
+   "Average price",
+   "Share of volume",
+   "Price vs average"
+  ],
+  "faq": [
+   [
+    "What is a volume-weighted average price?",
+    "The total dollars traded divided by the total amount traded. Here each day's ETF dollar volume is converted into bitcoin at that day's closing price, and the sum of dollars is divided by the sum of bitcoin."
+   ],
+   [
+    "Is this the cost basis of ETF investors?",
+    "Not exactly. A true cost basis would follow each share from purchase to sale, or at least the funds' daily net inflows. This page uses public trading volume instead, so it is a rough guide to the price levels where most ETF trading took place."
+   ],
+   [
+    "Which funds are included?",
+    "The US spot Bitcoin ETFs listed in the table on this page, from 11 January 2024, their first trading day as spot ETFs. Funds that launched later are counted from their first trading day."
+   ]
+  ],
+  "method_p1": "For each trading day and fund: share volume multiplied by the closing share price gives the dollar volume. Dividing it by Bitcoin's closing price that day gives the bitcoin equivalent. The average price is the running sum of dollars divided by the running sum of bitcoin equivalents. Fund fees and intraday prices are not taken into account.",
+  "method_src": "Sources: daily share volume and closing share prices of the ETFs from Yahoo Finance. Bitcoin price from CoinMetrics community data, the daily reference rate PriceUSD. Both are published as JSON and the page calculates everything from them in your browser."
+ }
+}

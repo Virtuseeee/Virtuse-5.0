@@ -20,12 +20,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
 <link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html">
 <link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html">
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html">
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -993,7 +996,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== HERO ===== -->
 <section class="hero">
   <h1>Félelem <span class="highlight">és kapzsiság</span></h1>
-  <p class="hero-desc">Napi 0–100 közötti index a volatilitás, a momentum, a közösségi aktivitás, a dominancia és a keresési trendek alapján. Az extrém félelem gyakran túladott piacot jelez, az extrém kapzsiság gyakran közelgő korrekciót. Önmagában nem kereskedési jelzés.</p>
+  <p class="hero-desc">Napi 0–100 közötti index a volatilitás, a momentum, a közösségi aktivitás, a dominancia és a keresési trendek alapján. Az alacsony értékek óvatos, a magas értékek optimista piaci hangulatot írnak le. Önmagában nem kereskedési jelzés.</p>
 </section>
 
 <!-- ===== SUB MENU ===== -->
@@ -1284,11 +1287,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   // Legend: the five zones
   var legend = document.getElementById('legend');
   [
-    { label: '0–25: extrém félelem, a piac túladott lehet', color: '#f85149' },
+    { label: '0–25: extrém félelem, az aggodalom uralja a piacot', color: '#f85149' },
     { label: '25–45: félelem, az óvatosság uralja a hangulatot', color: '#f7931a' },
     { label: '45–55: semleges, nincs erős hangulat egyik irányban sem', color: '#ffe600' },
     { label: '55–75: kapzsiság, erősödik az optimizmus', color: '#7ee787' },
-    { label: '75–100: extrém kapzsiság, korrekció jöhet', color: '#3fb950' }
+    { label: '75–100: extrém kapzsiság, erős optimizmus uralja a piacot', color: '#3fb950' }
   ].forEach(function (b) {
     var item = document.createElement('span');
     item.className = 'legend-item';

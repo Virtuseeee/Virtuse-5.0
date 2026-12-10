@@ -1,0 +1,581 @@
+{
+ "shared": {
+  "crumb_home": "Főoldal",
+  "crumb_data": "Bitcoin-adatok",
+  "noscript": "Az alábbi számok a legutóbbi frissítés állapotát mutatják. A grafikonhoz JavaScript szükséges.",
+  "c_asof": "Adatok állapota: {d}",
+  "c_unavailable": "Az adatok átmenetileg nem érhetők el. A számok a legutóbbi frissítés állapotát mutatják.",
+  "c_ongoing": "folyamatban",
+  "c_r_1y": "1 év",
+  "c_r_4y": "4 év",
+  "c_r_all": "Összes",
+  "c_s_price": "Ár",
+  "faq_h2_a": "Kérdések",
+  "faq_h2_b": "és válaszok",
+  "method_h2_a": "Módszertan",
+  "method_h2_b": "és források.",
+  "rel_h2_a": "Kapcsolódó",
+  "disclaimer": "Az adatok csak tájékoztató jellegűek és késhetnek. Nem befektetési tanács. A múltbeli teljesítmény nem megbízható mutatója a jövőbeli eredményeknek. A Virtuse kizárólag Bitcoinnal foglalkozó központ, nem tőzsde, és soha nem őrzi az Ön kulcsait vagy pénzét.",
+  "q5": "Ez befektetési tanács?",
+  "a5": "Nem. Az oldal nyilvános on-chain és piaci adatokat mutat, kizárólag tájékoztatásként. A múltbeli értékek nem garantálják a jövőbeli eredményeket, és a Virtuse nem ad ajánlást arra, mikor vegyen vagy adjon el.",
+  "rel_data_t": "Bitcoin-adatok",
+  "rel_data_p": "Árfolyam, díjak és hálózati adatok, élőben.",
+  "method_link_data": "Élő Bitcoin-adatok"
+ },
+ "common": {
+  "c_days": "nap",
+  "c_tip_day": "{n}. nap",
+  "method_src": "Forrás: a CoinMetrics közösségi adatai, a PriceUSD napi referenciaárfolyam 2010. július 18. óta, naponta egy záróérték amerikai dollárban. Az adatkészlet JSON formátumban jelenik meg, és az oldal mindent ebből számol ki az Ön böngészőjében.",
+  "rel_h2_b": "grafikonok"
+ },
+ "ma": {
+  "title": "Bitcoin: 50 és 200 napos mozgóátlag | Virtuse",
+  "description": "A Bitcoin ára az 50 és a 200 napos mozgóátlaggal 2010 óta, minden aranykereszttel és halálkereszttel, valamint azzal, hol áll ma az ár.",
+  "og_alt": "Virtuse: a Bitcoin ára az 50 és a 200 napos mozgóátlaggal, logaritmikus skálán.",
+  "ds_name": "A Bitcoin ára az 50 és a 200 napos mozgóátlaggal",
+  "ds_desc": "A Bitcoin napi ára USD-ben az 50 és a 200 napos egyszerű mozgóátlaggal és a kereszteződések dátumaival, 2010 óta.",
+  "crumb_page": "50 és 200 napos átlag",
+  "eyebrow": "Bitcoin-adatok · Ár és piac",
+  "h1": "A Bitcoin 50 és 200 napos mozgóátlaga",
+  "h1_grey": "A két trendvonal, amelyet a kereskedők a leggyakrabban figyelnek.",
+  "lead": "A mozgóátlag az utolsó 50 vagy 200 nap záróárainak átlaga. Az oldal mindkettőt az ár mellett mutatja, és megjelöl minden napot, amikor keresztezték egymást.",
+  "t": [
+   "A Bitcoin ára",
+   "50 napos átlag",
+   "200 napos átlag",
+   "Legutóbbi kereszteződés"
+  ],
+  "c_price_vs": "az ár {p} az átlaghoz képest",
+  "c_golden": "Aranykereszt",
+  "c_death": "Halálkereszt",
+  "c_s_50": "50 napos átlag",
+  "c_s_200": "200 napos átlag",
+  "chart_h2_a": "Ár és mozgóátlagok.",
+  "chart_h2_b": "USD, logaritmikus skála.",
+  "chart_note": "Napi záróárak. A zöld pont aranykeresztet jelöl (az 50 napos átlag a 200 napos átlag fölé emelkedik), a piros pont halálkeresztet (alá süllyed).",
+  "c_chart_aria": "Grafikon: a Bitcoin ára az 50 és a 200 napos mozgóátlaggal USD-ben, logaritmikus skálán",
+  "table_h2_a": "Minden kereszteződés.",
+  "table_h2_b": "2011 óta.",
+  "table_lead": "A 200 napos átlaghoz 200 napnyi adat kell, ezért az első kereszteződés 2011-ben jelenik meg.",
+  "table_note": "A kereszteződés azt írja le, amit az ár már megtett. Azt nem mondja meg, mit tesz ezután.",
+  "cols": [
+   "Dátum",
+   "Kereszteződés",
+   "Aznapi ár"
+  ],
+  "faq": [
+   [
+    "Mi az aranykereszt?",
+    "Az a nap, amikor az 50 napos átlag a 200 napos átlag felett zár. Azt jelenti, hogy az utolsó 50 nap átlagosan drágább volt, mint az utolsó 200."
+   ],
+   [
+    "Mi a halálkereszt?",
+    "Az ellenkezője: az 50 napos átlag a 200 napos átlag alatt zár. A név drámai, a meghatározás egyszerű számtan."
+   ],
+   [
+    "Előre jelzik a kereszteződések az árat?",
+    "Megbízhatóan nem. Mindkét átlag múltbeli záróárakból készül, ezért a kereszteződés mindig az azt kiváltó mozgás után következik. Az oldalon található táblázat minden korábbi kereszteződést felsorol, így Ön is ellenőrizheti."
+   ]
+  ],
+  "method_p1": "Egyszerű mozgóátlagok: az utolsó 50, illetve az utolsó 200 napi záróár számtani közepe. Kereszteződés az első olyan nap, amelyen a kettő különbsége előjelet vált."
+ },
+ "ma50w": {
+  "title": "Bitcoin 50 hetes mozgóátlag: grafikon | Virtuse",
+  "description": "A Bitcoin ára az 50 hetes mozgóátlaghoz képest 2011 óta: minden heti záróár, amely keresztezte, és hol áll ma az ár.",
+  "og_alt": "Virtuse: a Bitcoin ára az 50 hetes mozgóátlaggal, logaritmikus skála.",
+  "ds_name": "A Bitcoin ára 50 hetes mozgóátlaggal",
+  "ds_desc": "A Bitcoin napi ára USD-ben, egyszerű 50 hetes mozgóátlaggal és az azt keresztező heti záróárakkal, 2011 óta.",
+  "crumb_page": "50 hetes mozgóátlag",
+  "eyebrow": "Bitcoin-adatok · Ciklusok és értékeltség",
+  "h1": "A Bitcoin 50 hetes mozgóátlaga",
+  "h1_grey": "Az ár az elmúlt év átlagához képest.",
+  "lead": "Az 50 hetes mozgóátlag az utolsó 50 heti záróár átlaga, vagyis nagyjából egy évé. Az oldal az ár mellett mutatja, és felsorol minden hetet, amikor az ár a másik oldalon zárt.",
+  "t": [
+   "Bitcoin árfolyam",
+   "50 hetes átlag",
+   "Az ár helyzete",
+   "Hetek az átlag felett"
+  ],
+  "c_price_vs": "az ár {p} az átlaghoz képest",
+  "c_above": "Az átlag felett",
+  "c_below": "Az átlag alatt",
+  "c_since_d": "a {d} heti zárás óta",
+  "c_share_sub": "a heti zárásokból 2011 óta",
+  "c_up": "Zárás felette",
+  "c_down": "Zárás alatta",
+  "c_s_50w": "50 hetes átlag",
+  "c_s_gap": "Ár az átlaghoz képest",
+  "chart_h2_a": "Ár és 50 hetes átlag.",
+  "chart_h2_b": "USD, logaritmikus skála.",
+  "chart_note": "Napi záróárak. Az egyes napok átlaga az adott nap záróárát és az előtte 7 napos lépésekben lévő 49 záróárat használja. A zöld pont az átlag feletti heti zárást jelöli egy alatta lévő után, a piros pont az ellenkezőjét.",
+  "c_chart_aria": "Grafikon: a Bitcoin ára az 50 hetes mozgóátlaggal USD-ben, logaritmikus skála",
+  "table_h2_a": "Minden kereszteződés.",
+  "table_h2_b": "Heti zárások 2011 óta.",
+  "table_lead": "Csak a vasárnapi záróárak számítanak (UTC), így egy héten belüli esés az átlag alá csak akkor jelenik meg itt, ha a hét is ott zárt.",
+  "table_note": "A kereszteződés azt írja le, amit az ár már megtett. Azt nem mondja meg, mit tesz ezután.",
+  "cols": [
+   "Heti zárás",
+   "Kereszteződés",
+   "Ár",
+   "50 hetes átlag"
+  ],
+  "faq": [
+   [
+    "Mi az 50 hetes mozgóátlag?",
+    "Az utolsó 50 heti záróár számtani átlaga. Nagyjából egy évet fed le, ezért lassan mozog, és kisimítja az egyes heteket."
+   ],
+   [
+    "Miben különbözik a 200 hetes átlagtól?",
+    "A 200 hetes átlag nagyjából négy évet fed le, és sokkal lassabban mozog. Az 50 hetes átlag hamarabb reagál az irányváltásra, és az ár sokkal gyakrabban keresztezi."
+   ],
+   [
+    "Előrejelzi a kereszteződés az árat?",
+    "Nem megbízhatóan. Az átlag múltbeli záróárakból áll, ezért a kereszteződés mindig az azt kiváltó mozgás után jön. A táblázat felsorol minden korábbi kereszteződést, így Ön is ellenőrizheti."
+   ]
+  ],
+  "method_p1": "Heti záróárak egyszerű mozgóátlaga: minden napra az adott nap záróárának és a 7, 14, ... 343 nappal korábbi áraknak az átlaga (50 érték). Kereszteződés az a vasárnapi zárás (UTC), amely az átlag másik oldalán van, mint az előző vasárnapi zárás. Az átlag feletti hetek aránya az adatok első teljes 50 hete utáni vasárnapi zárásokat számolja."
+ },
+ "rsi": {
+  "title": "Bitcoin napi RSI grafikon (14 napos) | Virtuse",
+  "description": "A Bitcoin 14 napos relatív erősségi indexe 2010 óta: a mai érték, milyen gyakran volt 70 felett vagy 30 alatt, és hogyan számítják.",
+  "og_alt": "Virtuse: a Bitcoin napi RSI-je (14) 2010 óta, a 70-es és a 30-as küszöbbel.",
+  "ds_name": "A Bitcoin napi RSI-je (14)",
+  "ds_desc": "A Bitcoin 14 napos relatív erősségi indexe, az USD-ben mért napi záróárakból számítva, 2010 óta.",
+  "crumb_page": "Napi RSI",
+  "eyebrow": "Bitcoin-adatok · Hangulat és lendület",
+  "h1": "A Bitcoin napi RSI-je",
+  "h1_grey": "Relatív erősségi index, 14 nap.",
+  "lead": "Az RSI a közelmúlt napi emelkedéseinek nagyságát veti össze a közelmúlt napi eséseivel, 0-tól 100-ig terjedő skálán. A 70 feletti vagy 30 alatti értékek szokatlanul erős, egyirányú mozgást jeleznek.",
+  "t": [
+   "RSI (14) ma",
+   "70 feletti napok",
+   "30 alatti napok",
+   "A Bitcoin ára"
+  ],
+  "c_z_hi": "70 felett",
+  "c_z_mid": "30 és 70 között",
+  "c_z_lo": "30 alatt",
+  "c_since": "a 2010 óta eltelt összes napból",
+  "c_s_rsi": "RSI (14)",
+  "chart_h2_a": "Az RSI időbeli alakulása.",
+  "chart_h2_b": "Naponta, 0-tól 100-ig.",
+  "chart_note": "A színezett sávok a szokásos küszöbértékek: 70 felett általában túlvettnek, 30 alatt túladottnak nevezik a piacot. Ezek konvenciók, nem jelzések.",
+  "c_chart_aria": "Grafikon: a Bitcoin napi RSI-je (14) 2010 óta, 0-tól 100-ig terjedő skálán",
+  "faq": [
+   [
+    "Mi az RSI?",
+    "A relatív erősségi index, amelyet J. Welles Wilder vezetett be 1978-ban. Az utolsó 14 nap átlagos emelkedését és átlagos esését veszi, és a kettő arányát 0 és 100 közötti számmá alakítja."
+   ],
+   [
+    "Mit jelent a 70 és a 30?",
+    "Ezek Wilder eredeti küszöbértékei. 70 felett a közelmúlt emelkedései egyértelműen túlsúlyban vannak az esésekkel szemben, 30 alatt fordítva. Erős piacokon a Bitcoin hetekig 70 felett maradt, ezért a magas érték önmagában keveset mond arról, mi következik."
+   ],
+   [
+    "Miért 14 nap?",
+    "Ez a Wilder által javasolt alapértelmezés, és a legtöbb grafikonkészítő eszköz is ezt használja, így az értékek összehasonlíthatók maradnak."
+   ]
+  ],
+  "method_p1": "Wilder-féle simítás: az első átlagos emelkedés és átlagos esés az első 14 napi változás egyszerű átlaga; ezután minden új nap 1/14 súllyal kerül be. RSI = 100 − 100 / (1 + átlagos emelkedés / átlagos esés)."
+ },
+ "dsa": {
+  "title": "Napok a Bitcoin történelmi csúcsa óta | Virtuse",
+  "description": "Hány nap telt el a Bitcoin legutóbbi történelmi csúcsa óta, mennyivel van alatta az ár, és a leghosszabb időszakok két csúcs között 2010 óta.",
+  "og_alt": "Virtuse: napok a Bitcoin történelmi csúcsa óta, naponta 2010 óta.",
+  "ds_name": "Napok a Bitcoin történelmi csúcsa óta",
+  "ds_desc": "2010 óta minden napra az addigi legmagasabb, USD-ben mért napi Bitcoin-záróár óta eltelt napok száma.",
+  "crumb_page": "Napok a csúcs óta",
+  "eyebrow": "Bitcoin-adatok · Hangulat és lendület",
+  "h1": "Napok a Bitcoin történelmi csúcsa óta",
+  "h1_grey": "Mióta van az ár a rekordja alatt.",
+  "lead": "Valahányszor a Bitcoin új rekordon zár, a számláló visszaáll nullára. Két rekord között a napokat számolja.",
+  "t": [
+   "Napok a csúcs óta",
+   "Történelmi csúcs",
+   "Ár a csúcshoz képest",
+   "Leghosszabb időszak"
+  ],
+  "c_s_days": "Napok a csúcs óta",
+  "c_s_vs_ath": "a csúcshoz képest",
+  "chart_h2_a": "Napok a legutóbbi rekord óta.",
+  "chart_h2_b": "Naponta 2010 óta.",
+  "chart_note": "A vonal naponta eggyel emelkedik, és új rekordzáráskor nullára esik. Az oldal napi záróárakat használ, ezért a napon belüli csúcsok nem számítanak.",
+  "c_chart_aria": "Grafikon: a Bitcoin történelmi csúcsa óta eltelt napok száma, naponta 2010 óta",
+  "table_h2_a": "A leghosszabb várakozások.",
+  "table_h2_b": "Egyik rekordtól a következőig.",
+  "table_lead": "A nyolc leghosszabb időszak új rekordzárás nélkül.",
+  "table_note": "A múltbeli időszakok nem mondják meg, meddig tart a mostani.",
+  "cols": [
+   "Rekord napja",
+   "Következő rekord",
+   "Napok",
+   "Rekordár"
+  ],
+  "faq": [
+   [
+    "Mi számít itt történelmi csúcsnak?",
+    "A CoinMetrics referenciaárfolyama szerinti legmagasabb napi záróár amerikai dollárban. A tőzsdék kissé eltérő számot és dátumot mutathatnak, mert ők a napon belüli csúcsokat közlik."
+   ],
+   [
+    "Mit mutat meg a számláló?",
+    "Egyetlen számmal azt, mióta van a vételára alatt az, aki a rekordon vásárolt. A múltat írja le, előrejelzést nem ad."
+   ],
+   [
+    "Mennyi volt a leghosszabb várakozás?",
+    "Az oldalon található táblázat felsorolja a leghosszabb időszakokat, és a legfrissebb adatokból számolódik újra."
+   ]
+  ],
+  "method_p1": "Az oldal minden napra megkeresi az addigi legmagasabb záróárat, és megszámolja az azóta eltelt napokat. A rekorddal megegyező későbbi záróár nem nullázza a számlálót, csak a magasabb."
+ },
+ "bear": {
+  "title": "Bitcoin-medvepiacok összehasonlítása | Virtuse",
+  "description": "A Bitcoin minden 50%-os vagy nagyobb visszaesése 2010 óta egy grafikonon: milyen mély volt, mennyi idő telt el a mélypontig és az új csúcsig.",
+  "og_alt": "Virtuse: a Bitcoin 50%-os vagy nagyobb visszaesései a csúcs óta eltelt napok szerint összehasonlítva.",
+  "ds_name": "A Bitcoin 50%-os vagy nagyobb visszaesései 2010 óta",
+  "ds_desc": "A Bitcoin USD-ben mért rekord napi záróárától számított minden, legalább 50%-os esés 2010 óta, a csúcs, a mélypont és a következő rekord dátumával.",
+  "crumb_page": "Medvepiacok",
+  "eyebrow": "Bitcoin-adatok · Ciklusok és értékeltség",
+  "h1": "A Bitcoin medvepiacai összehasonlítva",
+  "h1_grey": "Minden 50%-os vagy nagyobb esés 2010 óta.",
+  "lead": "Minden vonal egy rekordzárásnál indul, és az árat a rekord százalékában követi lefelé, a következő rekordig. A mostanit narancssárga vonal jelöli.",
+  "t": [
+   "Ár a csúcshoz képest",
+   "Napok a csúcs óta",
+   "Legmélyebb esés",
+   "Napok a mélypontig (medián)"
+  ],
+  "c_from_high": "csúcs: {d}",
+  "c_peak_of": "a csúcs ({d}) után",
+  "c_median_n": "{n} lezárult epizód",
+  "c_x_days": "Napok a csúcs óta",
+  "chart_h2_a": "Visszaesések egymás mellett.",
+  "chart_h2_b": "Százalék az előző csúcs alatt.",
+  "chart_note": "Napi záróárak. Egy epizód akkor kerül be, ha a záróár 50%-kal vagy többel az előző rekord alá esett; a következő rekordzárással ér véget. Minden vonal a csúcsa hónapjáról kapta a nevét.",
+  "c_chart_aria": "Grafikon: a Bitcoin 50%-os vagy nagyobb visszaesései, százalék az előző csúcs alatt, a csúcs óta eltelt napok szerint",
+  "table_h2_a": "Minden epizód.",
+  "table_h2_b": "A legújabbal kezdve.",
+  "table_lead": "A csúcsok és a mélypontok napi záróárak amerikai dollárban.",
+  "table_note": "A múltbeli visszaesések nem mondják meg, milyen mély vagy milyen hosszú lenne egy jövőbeli.",
+  "cols": [
+   "Csúcs napja",
+   "Csúcs",
+   "Mélypont napja",
+   "Legmélyebb esés",
+   "Napok a mélypontig",
+   "Napok az új csúcsig"
+  ],
+  "faq": [
+   [
+    "Mi számít medvepiacnak ezen az oldalon?",
+    "Legalább 50%-os esés egy rekordzárástól, napi záróárakon mérve. A részvénypiacokon megszokott 20%-os szabály a Bitcoint szinte folyamatosan medvepiacnak jelezné, ezért az oldal szigorúbb küszöböt használ, és ezt meg is nevezi."
+   ],
+   [
+    "Miért van két epizód 2013-ban és 2021-ben?",
+    "Mert a szabály mechanikus. Mindkét évben az ár több mint 50%-ot esett egy rekordról, később pedig új rekordot ért el, így mindkét esés külön epizód."
+   ],
+   [
+    "Megmutatja a grafikon, mikor ér véget a mostani esés?",
+    "Nem. Azt mutatja, hogyan alakultak a korábbi epizódok. Ezekből semmi sem határozza meg a következőt."
+   ]
+  ],
+  "method_p1": "Az oldal végighalad a napi záróárakon, megjegyzi a rekordot és az utána következő legalacsonyabb záróárat, és akkor rögzít egy epizódot, amikor egy 50%-os vagy nagyobb esés után új rekord születik. Az utolsó epizód az új rekordig nyitva marad."
+ },
+ "qr": {
+  "title": "Bitcoin negyedéves hozamok 2010 óta | Virtuse",
+  "description": "A Bitcoin hozama minden negyedévben 2010 óta egy táblázatban, negyedévenkénti átlaggal és mediánnal, valamint a folyamatban lévő negyedévvel.",
+  "og_alt": "Virtuse: a Bitcoin hozama minden negyedévben 2010 óta.",
+  "ds_name": "A Bitcoin negyedéves hozamai 2010 óta",
+  "ds_desc": "A Bitcoin USD-ben mért, zárástól zárásig számított hozama minden naptári negyedévben 2010 negyedik negyedéve óta.",
+  "crumb_page": "Negyedéves hozamok",
+  "eyebrow": "Bitcoin-adatok · Ár és piac",
+  "h1": "A Bitcoin negyedéves hozamai",
+  "h1_grey": "Minden negyedév 2010 óta.",
+  "lead": "Minden cella az előző negyedév utolsó záróárától az adott negyedév utolsó záróáráig mért változás, amerikai dollárban.",
+  "t": [
+   "Ez a negyedév eddig",
+   "Pozitív negyedévek",
+   "Legerősebb negyedév",
+   "Leggyengébb negyedév"
+  ],
+  "c_x_of_y": "{y} lezárult negyedévből {x}",
+  "c_avg": "Átlag",
+  "c_median": "Medián",
+  "chart_h2_a": "Hozamok negyedévenként.",
+  "chart_h2_b": "Zárástól zárásig, USD.",
+  "chart_note": "* Folyamatban lévő negyedév. Nem szerepel az átlagban, a mediánban, sem a pozitív, a legerősebb és a leggyengébb negyedév csempéiben. Néhány nagyon nagy korai negyedév felfelé húzza az átlagot; a medián a középső érték.",
+  "cols": [
+   "Év",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "faq": [
+   [
+    "Hogyan számítják a negyedéves hozamot?",
+    "A negyedév utolsó napi záróára osztva az előző negyedév utolsó napi záróárával, mínusz egy. A Bitcoin nem fizet osztalékot, így az árváltozás és a teljes hozam megegyezik."
+   ],
+   [
+    "Miért tér el ennyire az átlag és a medián?",
+    "2011-ben és 2013-ban a Bitcoinnak voltak több száz százalékos vagy még nagyobb emelkedést hozó negyedévei. Ezek az átlagot jóval a tipikus negyedév szintje fölé emelik. A medián nem veszi figyelembe, mekkorák voltak a szélsőségek."
+   ],
+   [
+    "Megbízhatóan jobb valamelyik negyedév a többinél?",
+    "A táblázatban negyedévenként húsznál kevesebb érték szerepel, és ezek erősen szóródnak. Ez túl kevés ahhoz, hogy bármelyik negyedévet megbízhatónak lehessen nevezni."
+   ]
+  ],
+  "method_p1": "A negyedévek a naptárt követik (januártól márciusig és így tovább), UTC szerint. Az adatok első negyedévének, 2010 harmadik negyedévének nincs korábbi záróára, ezért kimarad."
+ },
+ "sharpe": {
+  "title": "Bitcoin Sharpe-ráta: gördülő 1 és 4 éves | Virtuse",
+  "description": "A Bitcoin gördülő Sharpe-rátája 2011 óta: egységnyi volatilitásra jutó hozam egy és négy év alatt, a mai értékekkel és a módszerrel.",
+  "og_alt": "Virtuse: a Bitcoin gördülő Sharpe-rátája egyéves és négyéves ablakban.",
+  "ds_name": "A Bitcoin gördülő Sharpe-rátája",
+  "ds_desc": "A Bitcoin USD-ben mért napi hozamainak gördülő egyéves és négyéves Sharpe-rátája, nulla kockázatmentes hozammal, 2011 óta.",
+  "crumb_page": "Sharpe-ráta",
+  "eyebrow": "Bitcoin-adatok · Kockázat és hozam",
+  "h1": "A Bitcoin Sharpe-rátája",
+  "h1_grey": "Egységnyi kockázatra jutó hozam, gördülő ablakban.",
+  "lead": "A Sharpe-ráta az átlagos hozamot elosztja annak volatilitásával. A magasabb szám azt jelenti, hogy az adott ablakban az áringadozás minden egységére több hozam jutott; a negatív azt, hogy az ablak veszteséges volt.",
+  "t": [
+   "Sharpe-ráta, 1 év",
+   "Sharpe-ráta, 4 év",
+   "Hozam, 1 év",
+   "Volatilitás, 1 év"
+  ],
+  "c_w_1y": "az utolsó 365 nap",
+  "c_w_4y": "az utolsó 1 460 nap",
+  "c_annualised": "évesítve",
+  "c_s_1y": "1 éves ablak",
+  "c_s_4y": "4 éves ablak",
+  "chart_h2_a": "Gördülő Sharpe-ráta.",
+  "chart_h2_b": "1 éves és 4 éves ablak.",
+  "chart_note": "Napi hozamokból számítva, nulla kockázatmentes hozammal, 365 négyzetgyökével évesítve, mert a Bitcoinnal minden nap kereskednek.",
+  "c_chart_aria": "Grafikon: a Bitcoin gördülő Sharpe-rátája egyéves és négyéves ablakban",
+  "faq": [
+   [
+    "Mi a Sharpe-ráta?",
+    "William F. Sharpe 1966-ban bevezetett mutatója: a kockázatmentes hozam feletti hozam osztva a hozamok szórásával."
+   ],
+   [
+    "Miért nulla itt a kockázatmentes hozam?",
+    "Azért, hogy a számítás átlátható és a teljes időszakra azonos legyen. Pozitív kockázatmentes hozam mellett minden érték valamivel alacsonyabb lenne."
+   ],
+   [
+    "Mit jelent a negatív érték?",
+    "Az ablakban az átlagos napi hozam nulla alatt volt. A negatív Sharpe-ráta nagysága nehezen értelmezhető, ezért olvassa egyszerűen veszteséges ablakként."
+   ]
+  ],
+  "method_p1": "Minden napra: az ablakban mért napi százalékos változások átlaga osztva azok mintabeli szórásával, szorozva √365-tel. A volatilitás csempéje ez a szórás szorozva √365-tel."
+ },
+ "m2": {
+  "title": "Bitcoin és amerikai M2 pénzmennyiség 2010 óta | Virtuse",
+  "description": "A Bitcoin ára az amerikai M2 pénzmennyiség mellett 2010 óta: a legfrissebb M2-adat, annak 12 havi változása és mindkettő éves táblázata.",
+  "og_alt": "Virtuse: a Bitcoin ára és az amerikai M2 pénzmennyiség 2010 óta.",
+  "ds_name": "A Bitcoin ára és az amerikai M2 pénzmennyiség",
+  "ds_desc": "A Bitcoin napi ára USD-ben és az amerikai M2 pénzmennyiség havi adata (szezonálisan kiigazított, FRED M2SL idősor) 2010 óta.",
+  "crumb_page": "Amerikai M2",
+  "eyebrow": "Bitcoin-adatok · Kockázat és hozam",
+  "h1": "A Bitcoin és az amerikai M2 pénzmennyiség",
+  "h1_grey": "Az ár a dollár mennyisége mellett.",
+  "lead": "Az M2 a Federal Reserve mutatója a nagyközönség által tartott pénzről: készpénz, folyószámla- és megtakarítási betétek, kis összegű lekötött betétek és lakossági pénzpiaci alapok. A grafikon a Bitcoin ára mellé helyezi.",
+  "t": [
+   "Amerikai M2",
+   "M2, 12 hónap",
+   "Bitcoin, 12 hónap",
+   "M2 2010 óta"
+  ],
+  "src_short": "CoinMetrics, FRED",
+  "c_tril": "billió USD",
+  "c_12m_to": "12 hónap, utolsó hónap: {m}",
+  "c_s_m2": "M2 (billió USD, jobb tengely)",
+  "chart_h2_a": "A Bitcoin ára és az amerikai M2.",
+  "chart_h2_b": "Napi ár, havi M2.",
+  "chart_note": "A Bitcoin ára bal oldalon, logaritmikus skálán, az M2 jobb oldalon, lineáris skálán látható. A két skála független egymástól, ezért az, hogy a vonalak látszólag mennyire követik egymást, a skáláktól is függ, nem csak az adatoktól. Az M2-t havonta, több hetes késéssel teszik közzé, ezért az M2 vonala korábban ér véget, mint az áré.",
+  "c_chart_aria": "Grafikon: a Bitcoin ára és az amerikai M2 pénzmennyiség 2010 óta",
+  "table_h2_a": "Évről évre.",
+  "table_h2_b": "M2 és Bitcoin.",
+  "table_lead": "Az M2 minden év decemberében, változása az előző decemberhez képest, valamint a Bitcoin változása ugyanazon két hónap vége között.",
+  "table_note": "* A folyó év a tavalyi decembertől a legutóbb közzétett M2-hónapig tart. Az, hogy két idősor egyes években azonos irányba mozog, nem mutatja, hogy az egyik okozza a másikat.",
+  "cols": [
+   "Év",
+   "M2 (billió USD)",
+   "M2 változása",
+   "Bitcoin változása"
+  ],
+  "faq": [
+   [
+    "Mi az M2?",
+    "A Federal Reserve M2 mutatója az M1-ből (készpénz és likvid betétek), valamint a 100 000 amerikai dollár alatti, kis összegű lekötött betétekből és a lakossági pénzpiaci alapok egyenlegeiből áll. Az oldalon szereplő adat a szezonálisan kiigazított havi átlag amerikai dollárban."
+   ],
+   [
+    "Mozgatja az M2 növekedése a Bitcoin árát?",
+    "Az oldalon szereplő adatok erre nem tudnak választ adni. Hosszú távon mindkét idősor emelkedett, a táblázat pedig olyan éveket is mutat, amikor együtt mozogtak, és olyanokat is, amikor nem. A közös irány nem bizonyíték az ok-okozati kapcsolatra."
+   ],
+   [
+    "Miért ér véget az M2 vonala az ár előtt?",
+    "A Federal Reserve havonta egyszer, rendszerint a hónap negyedik keddjén teszi közzé az M2-t az előző hónapra. A Bitcoin ára naponta frissül."
+   ]
+  ],
+  "method_p1": "A grafikon minden napja a saját naptári hónapjának M2-adatát viseli. A 12 havi változás a legutóbb közzétett hónapot az egy évvel korábbi azonos hónappal veti össze; a Bitcoin 12 havi változása a két hónap utolsó napjának záróárait hasonlítja össze. Az adatok nominálisak, inflációval nem korrigáltak.",
+  "method_src": "Források: az amerikai M2 a FRED-ből, a Federal Reserve Bank of St. Louis adatbázisából, M2SL idősor (Board of Governors of the Federal Reserve System, H.6 közlemény), havi és szezonálisan kiigazított. A Bitcoin ára a CoinMetrics közösségi adataiból, a PriceUSD napi referenciaárfolyam 2010. július 18. óta. Mindkettő JSON formátumban jelenik meg, és az oldal mindent ezekből számol ki az Ön böngészőjében."
+ },
+ "corr": {
+  "title": "Bitcoin és a részvények korrelációja, 90 nap | Virtuse",
+  "description": "A Bitcoin gördülő 90 napos korrelációja az S&P 500 és a Nasdaq 100 indexszel 2010 óta, a mai értékekkel és éves táblázattal.",
+  "og_alt": "Virtuse: a Bitcoin gördülő korrelációja az S&P 500 és a Nasdaq 100 indexszel.",
+  "ds_name": "A Bitcoin korrelációja az amerikai részvényekkel",
+  "ds_desc": "A Bitcoin napi hozamainak gördülő, 90 kereskedési napos korrelációja az S&P 500 és a Nasdaq 100 indexszel 2010 óta.",
+  "crumb_page": "Korreláció a részvényekkel",
+  "eyebrow": "Bitcoin-adatok · Kockázat és hozam",
+  "h1": "A Bitcoin korrelációja a részvényekkel",
+  "h1_grey": "Milyen gyakran mozog együtt a Bitcoin és az amerikai részvények.",
+  "lead": "A korreláció −1 és +1 között mozog. +1 közelében két eszköz napi mozgásai jellemzően azonos irányúak, 0 közelében nincs köztük kapcsolat, 0 alatt jellemzően ellentétes irányúak.",
+  "t": [
+   "S&amp;P 500, 90 nap",
+   "Nasdaq 100, 90 nap",
+   "S&amp;P 500, átlag",
+   "S&amp;P 500, legmagasabb"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_w_90": "az utolsó 90 kereskedési nap",
+  "c_all_days": "minden nap 2010 óta",
+  "c_s_spx": "S&P 500",
+  "c_s_ndx": "Nasdaq 100",
+  "chart_h2_a": "Gördülő 90 napos korreláció.",
+  "chart_h2_b": "S&amp;P 500 és Nasdaq 100.",
+  "chart_note": "Minden pont az utolsó 90 amerikai kereskedési nap hozamainak korrelációja. A korreláció az irányt méri, nem a nagyságot: két eszköz akkor is erősen korrelálhat, ha az egyik többszörösen nagyobbat mozdul, mint a másik.",
+  "c_chart_aria": "Grafikon: a Bitcoin gördülő 90 napos korrelációja az S&P 500 és a Nasdaq 100 indexszel 2010 óta",
+  "table_h2_a": "Évről évre.",
+  "table_h2_b": "Egy szám naptári évenként.",
+  "table_lead": "A napi hozamok korrelációja az egyes naptári éveken belül, kizárólag az adott év kereskedési napjaiból számítva.",
+  "table_note": "* A folyó év még nem teljes. A múltbeli korreláció nem mondja meg, hogyan mozognak majd együtt az eszközök a jövőben.",
+  "cols": [
+   "Év",
+   "S&amp;P 500",
+   "Nasdaq 100",
+   "Kereskedési napok"
+  ],
+  "faq": [
+   [
+    "Mit jelent a 0,5-ös korreláció?",
+    "A két eszköz napi hozamai az ablakban jellemzően azonos irányba mozogtak, de korántsem mindig. Négyzetre emelve 0,25-öt ad: az egyik idősor változékonyságának nagyjából a negyede áll statisztikai kapcsolatban a másikkal."
+   ],
+   [
+    "Miért csak kereskedési napok, ha a Bitcoinnal minden nap kereskednek?",
+    "A részvényindexeknek hétvégén és az amerikai ünnepnapokon nincs árfolyamuk. Az oldal minden amerikai kereskedési nap indexváltozását a Bitcoin előző kereskedési nap óta mért változásával párosítja, így a Bitcoin hétvégi mozgásai a hétfői értékében szerepelnek."
+   ],
+   [
+    "A magas korreláció azt jelenti, hogy a Bitcoin a részvénypiacot követi?",
+    "Nem. A korreláció azt írja le, hogyan mozgott együtt két idősor a múltban, és nem mutatja meg, melyik mozgatja a másikat, ha egyáltalán valamelyik. A grafikon azt mutatja, hogy az érték az idők során sokat változott."
+   ]
+  ],
+  "method_p1": "Az oldal minden amerikai kereskedési napra veszi a Bitcoin és az index százalékos változását az előző kereskedési nap óta, majd kiszámítja az utolsó 90 ilyen értékpár Pearson-féle korrelációját. Az indexértékek osztalék nélküli árindexek.",
+  "method_src": "Források: az S&amp;P 500 (^GSPC) és a Nasdaq 100 (^NDX) napi záróértékei a Yahoo Finance-ről. A Bitcoin ára a CoinMetrics közösségi adataiból, a PriceUSD napi referenciaárfolyam 2010. július 18. óta. Mindkettő JSON formátumban jelenik meg, és az oldal mindent ezekből számol ki az Ön böngészőjében."
+ },
+ "mvrv": {
+  "title": "Bitcoin MVRV Z-pontszám: grafikon 2011 óta | Virtuse",
+  "description": "A Bitcoin MVRV Z-pontszáma 2011 óta: milyen messze van a piaci kapitalizáció a realizálttól, szórásban mérve, a mai értékkel.",
+  "og_alt": "Virtuse: a Bitcoin MVRV Z-pontszáma, naponta 2011 óta.",
+  "ds_name": "A Bitcoin MVRV Z-pontszáma",
+  "ds_desc": "A Bitcoin napi MVRV Z-pontszáma 2011 óta: a piaci kapitalizáció mínusz a realizált kapitalizáció, osztva a piaci kapitalizáció szórásával.",
+  "crumb_page": "MVRV Z-pontszám",
+  "eyebrow": "Bitcoin-adatok · Ciklusok és értékeltség",
+  "h1": "A Bitcoin MVRV Z-pontszáma",
+  "h1_grey": "A piaci érték ahhoz képest, amit a tulajdonosok fizettek.",
+  "lead": "A piaci kapitalizáció minden érmét a mai áron értékel. A realizált kapitalizáció minden érmét azon az áron értékel, amelyen utoljára mozgott a blokkláncon. A Z-pontszám azt mutatja, milyen messze van egymástól a kettő, a piaci kapitalizáció szórásában kifejezve.",
+  "t": [
+   "MVRV Z-pontszám",
+   "MVRV-arány",
+   "Piaci kapitalizáció",
+   "Realizált kapitalizáció"
+  ],
+  "c_std": "szórás",
+  "c_ratio_sub": "piaci / realizált kapitalizáció",
+  "c_tril": "billió USD",
+  "c_s_z": "MVRV Z-pontszám",
+  "c_s_ratio": "MVRV-arány",
+  "chart_h2_a": "MVRV Z-pontszám.",
+  "chart_h2_b": "Naponta 2011 óta.",
+  "chart_note": "Nulla felett a piac a realizált kapitalizáció fölé értékeli a Bitcoint, nulla alatt az alá. Az első év adatai kimaradnak, mert ilyen rövid időszak szórása instabillá teszi a pontszámot.",
+  "c_chart_aria": "Grafikon: a Bitcoin MVRV Z-pontszáma, naponta 2011 óta",
+  "table_h2_a": "Évről évre.",
+  "table_h2_b": "Legalacsonyabb, legmagasabb és év végi pontszám.",
+  "table_lead": "A Z-pontszám tartománya az egyes naptári éveken belül, valamint értéke az év utolsó napján.",
+  "table_note": "* A folyó év még nem teljes; az utolsó oszlop a legfrissebb értéket mutatja. A 2011-es sor 2011. július 19-én indul, az első olyan napon, amelyre van pontszám. A pontszám múltbeli szélsőértékei nem mondják meg, merre megy ezután az ár.",
+  "cols": [
+   "Év",
+   "Legalacsonyabb",
+   "Legmagasabb",
+   "Év vége"
+  ],
+  "faq": [
+   [
+    "Mi az MVRV Z-pontszám?",
+    "A piaci kapitalizáció mínusz a realizált kapitalizáció, osztva a piaci kapitalizációnak az adott napig tartó teljes időszakra számított szórásával. Az MVRV-arányra épül, amelyet Murad Mahmudov és David Puell vezetett be 2018-ban."
+   ],
+   [
+    "Miben különbözik az MVRV-aránytól?",
+    "Az arány a piaci kapitalizációt elosztja a realizált kapitalizációval. A Z-pontszám a kettő különbségét veszi, és azzal skálázza, hogy a piaci kapitalizáció történetileg mennyire ingadozott, így a különböző ciklusok értékei könnyebben összevethetők."
+   ],
+   [
+    "Megmondja a magas vagy az alacsony pontszám, mikor kell venni vagy eladni?",
+    "Nem. A pontszám az aktuális ár és az érmék átlagos on-chain bekerülési ára közötti különbséget írja le. A pontszám múltbeli csúcsai és mélypontjai eltérő szinteken alakultak ki, és semmi sem garantálja, hogy a minta megismétlődik."
+   ]
+  ],
+  "method_p1": "Minden napra: a piaci kapitalizáció mínusz a realizált kapitalizáció, osztva a 2010. július 18. és az adott nap közötti összes napi piaci kapitalizáció sokasági szórásával. A realizált kapitalizáció a piaci kapitalizáció szorozva a realizált árral és osztva az árral. A pontszámok az adatok 366. napján indulnak.",
+  "method_src": "Forrás: a CoinMetrics közösségi adatai, a CapMrktCurUSD (piaci kapitalizáció), a CapMVRVCur (MVRV-arány) és a PriceUSD napi mutatók 2010. július 18. óta. Az adatok JSON formátumban jelennek meg, és az oldal mindent ezekből számol ki az Ön böngészőjében."
+ },
+ "etf": {
+  "title": "Amerikai Bitcoin ETF-ek átlagára 2024 óta | Virtuse",
+  "description": "A forgalommal súlyozott átlagos Bitcoin-ár, amelyen az amerikai spot Bitcoin ETF-ekkel 2024 januárja óta kereskedtek, a mai ár mellett, alaponként.",
+  "og_alt": "Virtuse: az amerikai spot ETF-ek kereskedésének forgalommal súlyozott átlagos Bitcoin-ára 2024 óta.",
+  "ds_name": "Az amerikai spot Bitcoin ETF-ek forgalommal súlyozott átlagára",
+  "ds_desc": "Az amerikai spot Bitcoin ETF-ek napi dollárforgalma 2024. január 11. óta és az ebből levezetett, forgalommal súlyozott átlagos Bitcoin-ár.",
+  "crumb_page": "ETF-átlagár",
+  "eyebrow": "Bitcoin-adatok · Ciklusok és értékeltség",
+  "h1": "Az amerikai Bitcoin ETF-ek átlagára",
+  "h1_grey": "Az ETF-kereskedés átlagára az indulás óta.",
+  "lead": "Az amerikai spot Bitcoin ETF-ekkel minden nap bizonyos dollárösszegben kereskednek, az aznapi Bitcoin-áron. Ha minden nap árát ezzel az összeggel súlyozzuk, egyetlen átlagárat kapunk az alapok indulása óta zajló teljes kereskedésre.",
+  "t": [
+   "Átlagár (VWAP)",
+   "Ár az átlaghoz képest",
+   "A Bitcoin ára",
+   "Forgalom az indulás óta"
+  ],
+  "src_short": "CoinMetrics, Yahoo Finance",
+  "c_since": "{d} óta",
+  "c_bil": "milliárd USD",
+  "c_s_vwap": "ETF-átlagár",
+  "chart_h2_a": "A Bitcoin ára és az ETF-átlag.",
+  "chart_h2_b": "Naponta 2024 januárja óta.",
+  "chart_note": "Ez nem az alapok jegykibocsátásokból és -visszaváltásokból adódó bekerülési ára. Becslés a másodpiaci kereskedési forgalom alapján: a többször gazdát cserélő befektetési jegyek minden alkalommal beleszámítanak, és a mutató semmit sem mond arról, ki tartja őket ma is.",
+  "c_chart_aria": "Grafikon: a Bitcoin ára és az amerikai spot Bitcoin ETF-ek kereskedésének forgalommal súlyozott átlagára 2024 januárja óta",
+  "table_h2_a": "Alaponként.",
+  "table_h2_b": "Átlagár és részesedés a kereskedésből.",
+  "table_lead": "Ugyanez a számítás minden alapra külön, az indulás óta mért dollárforgalom szerint rendezve.",
+  "table_note": "Az alapok neve a Yahoo Finance szerint. Egy alap átlaga főként attól függően magasabb vagy alacsonyabb, hogy mikor összpontosult a kereskedési forgalma.",
+  "cols": [
+   "Ticker",
+   "Alap",
+   "Átlagár",
+   "Részesedés a forgalomból",
+   "Ár az átlaghoz képest"
+  ],
+  "faq": [
+   [
+    "Mi a forgalommal súlyozott átlagár?",
+    "Az összes forgalmazott dollár osztva az összes forgalmazott mennyiséggel. Itt az ETF-ek napi dollárforgalmát az aznapi záróáron bitcoinra váltjuk, majd a dollárok összegét elosztjuk a bitcoinok összegével."
+   ],
+   [
+    "Ez az ETF-befektetők bekerülési ára?",
+    "Nem pontosan. A valódi bekerülési ár minden befektetési jegyet követne a vételtől az eladásig, vagy legalább az alapok napi nettó tőkebeáramlását. Ez az oldal ehelyett a nyilvános kereskedési forgalmat használja, így hozzávetőleges képet ad azokról az árszintekről, ahol az ETF-kereskedés nagy része zajlott."
+   ],
+   [
+    "Mely alapok szerepelnek benne?",
+    "Az oldalon található táblázatban felsorolt amerikai spot Bitcoin ETF-ek, 2024. január 11-től, azaz az első spot ETF-ként töltött kereskedési napjuktól. A később indult alapok az első kereskedési napjuktól számítanak."
+   ]
+  ],
+  "method_p1": "Minden kereskedési napra és alapra: a befektetési jegyek darabszámban mért forgalma szorozva a jegy záróárával adja a dollárforgalmat. Ezt elosztva a Bitcoin aznapi záróárával kapjuk a bitcoinban kifejezett megfelelőjét. Az átlagár a dollárok göngyölített összege osztva a bitcoinban kifejezett megfelelők göngyölített összegével. Az alapok díjait és a napon belüli árakat nem vesszük figyelembe.",
+  "method_src": "Források: az ETF-ek befektetési jegyeinek napi forgalma és záróárai a Yahoo Finance-ről. A Bitcoin ára a CoinMetrics közösségi adataiból, a PriceUSD napi referenciaárfolyam. Mindkettő JSON formátumban jelenik meg, és az oldal mindent ezekből számol ki az Ön böngészőjében."
+ }
+}

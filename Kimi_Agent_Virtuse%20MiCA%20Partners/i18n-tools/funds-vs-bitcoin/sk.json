@@ -1,7 +1,7 @@
 {
   "crumb_home": "Domov",
   "crumb_data": "Bitcoin dáta",
-  "crumb_page": "Fondy vs Bitcoin",
+  "crumb_page": "Fondy oproti Bitcoinu",
   "rel_h2a": "Súvisiace",
   "rel_h2b": "nástroje",
   "rel_monthly_t": "Mesačné výnosy Bitcoinu",
@@ -35,7 +35,7 @@
   "notice": "Informatívne porovnanie verejných dát, nie investičná rada ani odporúčanie. Minulé výnosy nie sú zárukou budúcich. Virtuse nie je licencovaný obchodník s cennými papiermi ani investičný poradca.",
   "notice_more": "Celé upozornenie",
   "eyebrow": "Bitcoin dáta",
-  "title": "Fondy druhého piliera vs Bitcoin: čísla v eurách | Virtuse",
+  "title": "Fondy druhého piliera oproti Bitcoinu v eurách | Virtuse",
   "q5": "Prečo pri niektorých ETF chýba výnos?",
   "a5": "Emitenti týchto ETF zverejňujú výnos len v amerických dolároch, lebo to je základná mena fondu. Prepočet na eurá by bol náš vlastný výpočet, nie oficiálne číslo, preto ho neuvádzame. Náklady z kľúčového informačného dokumentu pri nich uvádzame.",
   "description": "Fondy druhého piliera, podielové fondy a ETF vedľa Bitcoinu v eurách: výnos za 1, 5 a 10 rokov, po inflácii, prepad a náklady, každé číslo so zdrojom.",

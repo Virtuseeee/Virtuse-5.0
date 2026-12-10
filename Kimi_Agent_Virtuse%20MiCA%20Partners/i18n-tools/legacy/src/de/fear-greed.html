@@ -20,12 +20,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <link rel="alternate" hreflang="en" href="https://virtuse.com/fear-greed.html">
-<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
 <link rel="alternate" hreflang="fr" href="https://virtuse.com/fr/fear-greed.html">
 <link rel="alternate" hreflang="es" href="https://virtuse.com/es/fear-greed.html">
 <link rel="alternate" hreflang="pl" href="https://virtuse.com/pl/fear-greed.html">
 <link rel="alternate" hreflang="hu" href="https://virtuse.com/hu/fear-greed.html">
 <link rel="alternate" hreflang="de" href="https://virtuse.com/de/fear-greed.html">
+<link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/fear-greed.html">
+<link rel="alternate" hreflang="cs" href="https://virtuse.com/cs/fear-greed.html">
+<link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html">
+<link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html">
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse">
@@ -1061,21 +1064,21 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== HERO ===== -->
 <section class="hero">
   <h1>Angst-und-Gier-Index <span class="highlight">für Bitcoin heute</span></h1>
-  <p class="hero-desc">Ein täglicher Index von 0 bis 100, zusammengesetzt aus Volatilität, Momentum, Social-Media-Volumen, Dominanz und Suchtrends. Extreme Angst bedeutet oft, dass der Markt überverkauft ist; extreme Gier deutet oft auf eine bevorstehende Korrektur hin. Für sich allein kein Handelssignal.</p>
+  <p class="hero-desc">Ein täglicher Index von 0 bis 100, zusammengesetzt aus Volatilität, Momentum, Social-Media-Volumen, Dominanz und Suchtrends. Niedrige Werte beschreiben eine vorsichtige Marktstimmung, hohe Werte eine optimistische. Für sich allein kein Handelssignal.</p>
 </section>
 
 <!-- ===== SUB MENU ===== -->
 <div class="subnav-wrap">
   <nav class="subnav" aria-label="Bitcoin-Daten-Unterseiten">
     <a href="bitcoin-data.html">&#9670; Dashboard</a>
-    <a href="retirement-calculator.html">&#9670; Ruhestandsrechner</a>
-    <a href="btc-dominance.html">&#9670; BTC-Dominanz</a>
-    <a href="ma-200w.html">&#9670; 200-Wochen-GD</a>
+    <a href="retirement-calculator.html">&#9670; Rentenrechner</a>
+    <a href="btc-dominance.html">&#9670; Marktanteil von Bitcoin</a>
+    <a href="ma-200w.html">&#9670; 200-Wochen-Durchschnitt</a>
     <a href="rainbow-chart.html">&#9670; Regenbogen-Chart</a>
     <a href="root-cycles.html">&#9670; Wurzelzyklen-Modell</a>
     <a href="trading-volume.html">&#9670; Handelsvolumen</a>
     <a href="fear-greed.html" class="active">&#9670; Angst &amp; Gier</a>
-    <a href="asset-returns.html">&#9670; Anlagerenditen</a>
+    <a href="asset-returns.html">&#9670; Renditen von Anlageklassen</a>
     <a href="btc-monthly-returns.html">&#9670; Monatliche Renditen</a>
     <a href="bitcoin-vs-gold.html">&#9670; Bitcoin vs. Gold</a>
   </nav>
@@ -1363,11 +1366,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   // Legend: the five zones
   var legend = document.getElementById('legend');
   [
-    { label: '0\u201325: Extreme Angst, der Markt könnte überverkauft sein', color: '#f85149' },
+    { label: '0\u201325: Extreme Angst, Sorgen prägen den Markt', color: '#f85149' },
     { label: '25\u201345: Angst, Vorsicht dominiert die Stimmung', color: '#f7931a' },
     { label: '45\u201355: Neutral, keine klare Stimmungsrichtung', color: '#ffe600' },
     { label: '55\u201375: Gier, Optimismus baut sich auf', color: '#7ee787' },
-    { label: '75\u2013100: Extreme Gier, eine Korrektur könnte bevorstehen', color: '#3fb950' }
+    { label: '75\u2013100: Extreme Gier, starker Optimismus prägt den Markt', color: '#3fb950' }
   ].forEach(function (b) {
     var item = document.createElement('span');
     item.className = 'legend-item';
