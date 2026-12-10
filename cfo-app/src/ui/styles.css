@@ -1016,3 +1016,6 @@ button, select, .sel select { min-height: 44px; }
 button.link, button.link.plain, .link-a, .sub-fine a { display: inline-flex; align-items: center; min-height: 44px; }
 button.sq { width: 44px; height: 44px; }
 .ask-bar .mode, .chip { min-height: 44px; }
+
+/* ---- Axe/Lighthouse check after the production deploy, 10 December 2026 ---- */
+input[type=search] { min-height: 44px; }

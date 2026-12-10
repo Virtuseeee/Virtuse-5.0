@@ -469,7 +469,7 @@ const SK = {
   watchLead: 'Sledujte ETF, akcie alebo Bitcoin z cenníka Virtuse, aj keď ich nevlastníte.',
   watchSearch: 'Hľadať ETF, akcie, Bitcoin',
   watchPopular: 'Z cenníka',
-  watchAdd: (s: string) => `Pridať ${s} do sledovaných`,
+  watchAdd: (s: string, n: string) => `${s} ${n}: pridať do sledovaných`,
   watchRemove: (s: string) => `Odobrať ${s}`,
   connect: 'Pripojiť účet',
   // Portfolio
@@ -992,7 +992,7 @@ const EN: typeof SK = {
   watchLead: 'Follow ETFs, shares or Bitcoin from the Virtuse price file, whether you own them or not.',
   watchSearch: 'Search ETFs, shares, Bitcoin',
   watchPopular: 'From the price list',
-  watchAdd: (s: string) => `Add ${s} to watchlist`,
+  watchAdd: (s: string, n: string) => `${s} ${n}: add to watchlist`,
   watchRemove: (s: string) => `Remove ${s}`,
   connect: 'Connect account',
   portfolios: 'Portfolios',
