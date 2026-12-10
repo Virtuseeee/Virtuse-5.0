@@ -86,14 +86,14 @@ def build(lang):
     h = open(site + ('/index.html' if en else '/%s/index.html' % lang), encoding='utf-8').read()
     T, D = esc(meta['title']), esc(meta['description'])
     h = re.sub(r'<title>.*?</title>', lambda m: '<title>'+T+'</title>', h, 1)
-    h, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="'+D+'">\n<meta name="robots" content="noindex, follow">', h, 1); assert n == 1
+    h, n = re.subn(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="'+D+'">\n<meta name="robots" content="@ROBOTS@">', h, 1); assert n == 1
     h = re.sub(r'<meta name="robots" content="index[^"]*">\n?', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', h)
     h, n1 = re.subn(r'<link rel="canonical" href="[^"]*">\n', '', h); h, n2 = re.subn(r'<meta property="og:url" content="[^"]*">\n', '', h); assert n1 == 1 and n2 == 1, (lang, n1, n2)
     url = lambda l: 'https://virtuse.com/sophie-cfo.html' if l == 'en' else 'https://virtuse.com/%s/cfo.html' % l
     links = ''.join('<link rel="alternate" hreflang="%s" href="%s">\n' % (l, url(l)) for l in ['en'] + LANGS)
     links += '<link rel="alternate" hreflang="x-default" href="%s">\n<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n' % (url('en'), url(lang), url(lang))
-    h, n = re.subn(r'(<meta name="robots" content="noindex, follow">\n)', lambda m: m.group(1) + links, h, 1); assert n == 1, lang
+    h, n = re.subn(r'(<meta name="robots" content="@ROBOTS@">\n)', lambda m: '<meta name="robots" content="index, follow">\n' + links, h, 1); assert n == 1, lang
     for k, v in (('og:title', T), ('twitter:title', T), ('og:description', D), ('twitter:description', D)):
         h = re.sub('(' + k + r'" content=")[^"]*', lambda m: m.group(1) + v, h)
     h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
@@ -150,3 +150,19 @@ def build(lang):
     return True
 
 for l in ['en'] + LANGS: build(l)
+
+# sitemap block (kept between its own markers, before the BVG block)
+import datetime
+def sitemap():
+    p = site + '/sitemap.xml'; s = open(p, encoding='utf-8').read()
+    url = lambda l: 'https://virtuse.com/sophie-cfo.html' if l == 'en' else 'https://virtuse.com/%s/cfo.html' % l
+    m = re.search(r'<!-- SOPHIE:START -->.*?<!-- SOPHIE:END -->\n', s, re.S)
+    old = dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', m.group(0))) if m else {}
+    today = os.environ.get('SOPHIE_DATE') or datetime.date.today().isoformat()
+    alts = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n' % (l, url(l)) for l in ['en'] + LANGS) + '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n' % url('en')
+    block = '<!-- SOPHIE:START -->\n' + ''.join('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n%s  </url>\n' % (url(l), old.get(url(l), today), alts) for l in ['en'] + LANGS) + '<!-- SOPHIE:END -->\n'
+    if m: s = s[:m.start()] + block + s[m.end():]
+    else:
+        a = '<!-- BVG:START -->'; assert s.count(a) == 1; s = s.replace(a, block + a)
+    open(p, 'w', encoding='utf-8').write(s)
+sitemap()
