@@ -1116,8 +1116,8 @@
     function n1(v, d) { return Number(v).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }); }
     function eur(v) { return Number(Math.round(v)).toLocaleString(LOC, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }); }
     function pct(v) { var x = v * 100, a = Math.abs(x); return (x >= 0 ? '+' : '−') + n1(a, a >= 10 ? 0 : 1); }
-    /* YYYY-MM-DD -> 12. 11. 2026 / 12 Nov 2026 */
-    function day(iso) { var p = String(iso).split('-'); return LANG === 'sk' ? (+p[2]) + '. ' + (+p[1]) + '. ' + p[0] : new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+    /* YYYY-MM-DD -> 12. novembra 2026 / 12 Nov 2026 (Slovak: month as a word, no numeric dates) */
+    function day(iso) { var d = new Date(iso + 'T12:00:00Z'); return LANG === 'sk' ? d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
     function pctFull(v) { var x = v * 100; return (x >= 0 ? '+' : '\u2212') + n1(Math.abs(x), 1) + (LANG === 'sk' ? '\u00a0%' : '%'); }
     function chips(box, values, label, current, pick) {
       box.innerHTML = '';
