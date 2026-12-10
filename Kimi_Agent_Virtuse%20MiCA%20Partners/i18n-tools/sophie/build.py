@@ -73,6 +73,33 @@ LOCAL_PAGES = ['privacy-policy.html', 'terms-and-conditions.html', 'withdrawal.h
 
 def esc(v): return v.replace('&', '&amp;').replace('"', '&quot;')
 
+import html as _html, datetime as _dt
+def _text(x): return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
+
+def ld(lang, meta, body, url):
+    """JSON-LD for this page: the app with its three prices, the FAQ shown on the page, and a breadcrumb."""
+    faq = re.search(r'<section id="faq".*?</section>', body, re.S); assert faq, lang
+    qa = re.findall(r'<details[^>]*><summary>(.*?)</summary>(.*?)</details>', faq.group(0), re.S); assert len(qa) >= 5, (lang, len(qa))
+    home = 'https://virtuse.com/' if lang == 'en' else 'https://virtuse.com/%s/' % lang
+    day = os.environ.get('SOPHIE_DATE') or _dt.date.today().isoformat()
+    def offer(name, price, unit=None):
+        o = {'@type': 'Offer', 'name': name, 'price': price, 'priceCurrency': 'EUR'}
+        if unit: o['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': price, 'priceCurrency': 'EUR', 'unitCode': unit, 'valueAddedTaxIncluded': True}
+        return o
+    g = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': 'https://virtuse.com/#org', 'name': 'Virtuse', 'legalName': 'Virtuse Wealth Management, a.s.', 'url': 'https://virtuse.com/', 'logo': 'https://virtuse.com/email-virtuse-v-mark.png',
+         'address': {'@type': 'PostalAddress', 'streetAddress': 'Borinka 65', 'postalCode': '900 32', 'addressLocality': 'Borinka', 'addressCountry': 'SK'}, 'vatID': 'SK2022293042', 'taxID': '36709042'},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Virtuse', 'item': home},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Sophie CFO', 'item': url(lang)}]},
+        {'@type': 'WebApplication', 'name': 'Sophie CFO', 'url': url(lang), 'description': meta['description'], 'inLanguage': lang,
+         'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': True,
+         'offers': [offer('Free', '0'), offer('Pro, monthly', '9', 'MON'), offer('Pro, yearly', '90', 'ANN')],
+         'publisher': {'@id': 'https://virtuse.com/#org'}, 'dateModified': day},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': _text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _text(a)}} for q, a in qa]},
+    ]}
+    return '<script type="application/ld+json" id="sophie-ld">\n' + json.dumps(g, ensure_ascii=False, indent=2).replace('</', '<\\/') + '\n</script>\n'
+
 def build(lang):
     en = lang == 'en'
     pre = '' if en else '../'
@@ -98,6 +125,7 @@ def build(lang):
         h = re.sub('(' + k + r'" content=")[^"]*', lambda m: m.group(1) + v, h)
     h = re.sub(r'<script type="application/ld\+json" id="virtuse-ld">.*?</script>\n?', '', h, 1, flags=re.S)
     assert 'application/ld+json' not in h, lang
+    i = h.index('</head>'); h = h[:i] + ld(lang, meta, body, url) + h[i:]
     # the homepage's stage switch is not read on this page; paid plans are open
     h, n = re.subn(r'<meta name="vb-cfo-stage" content="[^"]*">\n', '', h); assert n == 1, lang
     # body for this language: paths, app language, Slovak screens, note about the app language
