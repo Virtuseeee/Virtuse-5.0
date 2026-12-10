@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13212,7 +13212,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-10-19</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13284,7 +13284,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/10/</loc>
-    <lastmod>2020-07-16</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/ru/stories/</loc>
@@ -14155,6 +14155,10 @@
     <lastmod>2026-03-11</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/trump-kritizuje-fed-za-dvihanie-sadzieb/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
@@ -14949,6 +14953,10 @@
   <url>
     <loc>https://virtuse.com/stories/top-8-powerful-lessons-lockdown-has-taught-me/</loc>
     <lastmod>2021-03-17</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/</loc>
