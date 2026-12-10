@@ -21,3 +21,15 @@ describe('P2-4: close dates say which prices they belong to', () => {
     expect(closeNote([undefined], 'sk')).toBe('')
   })
 })
+
+describe('Bank card wording (decision of 10 December 2026)', () => {
+  it('says data is stored on the device and names the route through Enable Banking and our server', async () => {
+    const { ux } = await import('../src/ui/strings-ux')
+    for (const lang of ['sk', 'en'] as const) {
+      const a = ux(lang).acct
+      expect(a.safe.join(' ')).not.toMatch(/zostávajú v zariadení|stays on this device/)
+      expect(a.note).toMatch(/Enable Banking/)
+      expect(a.note).toMatch(/neukladá|does not store/)
+    }
+  })
+})

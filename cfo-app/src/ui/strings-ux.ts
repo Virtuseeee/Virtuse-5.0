@@ -196,13 +196,13 @@ const SK = {
   acct: {
     title: 'Pridať účet',
     lead: 'Vyberte, ako chcete účet pridať do portfólia.',
-    safe: ['Prístup len na čítanie', 'Prihlasovacie údaje nevidíme', 'Údaje zostávajú v zariadení', 'Odpojíte kedykoľvek'],
+    safe: ['Prístup len na čítanie', 'Prihlasovacie údaje nevidíme', 'Ukladá sa len vo vašom zariadení', 'Odpojíte kedykoľvek'],
     more: 'Viac o súkromí',
     sources: [['bank', 'Banka', 'Pripojenie cez PSD2'], ['csv', 'Výpis z banky', 'Súbor CSV'], ['kraken', 'Kraken', 'Export obchodov'], ['xtb', 'XTB', 'Export z xStation'], ['ibkr', 'Interactive Brokers', 'Activity Statement'], ['t212', 'Trading 212', 'Export histórie']] as [string, string, string][],
     or: 'alebo',
     manual: 'Ručne',
     manualLead: 'Hotovosť, investície, nehnuteľnosť, Bitcoin, záväzok a ďalšie zadáte sami.',
-    note: 'Banku pripájate cez licencovaného poskytovateľa Enable Banking, zatiaľ len s testovacími bankami. Exporty sa čítajú priamo v tomto zariadení.',
+    note: 'Údaje z banky prechádzajú cez licencovaného poskytovateľa Enable Banking a náš server, ktorý ich neukladá. Zatiaľ len s testovacími bankami. Exporty sa čítajú priamo v tomto zariadení.',
   },
   blur: {
     net: 'Od zobrazenia čistého majetku vás delí jeden krok.',
@@ -720,13 +720,13 @@ const EN: typeof SK = {
   acct: {
     title: 'Add account',
     lead: 'Choose how you want to add a financial account to your portfolio.',
-    safe: ['Read-only access', 'We never see your login', 'Data stays on this device', 'Disconnect anytime'],
+    safe: ['Read-only access', 'We never see your login', 'Stored only on this device', 'Disconnect anytime'],
     more: 'More on privacy',
     sources: [['bank', 'Bank', 'Connection via PSD2'], ['csv', 'Bank statement', 'CSV file'], ['kraken', 'Kraken', 'Trade export'], ['xtb', 'XTB', 'xStation export'], ['ibkr', 'Interactive Brokers', 'Activity Statement'], ['t212', 'Trading 212', 'History export']] as [string, string, string][],
     or: 'or',
     manual: 'Manual',
     manualLead: 'Add cash, investments, property, Bitcoin, liabilities and more by hand.',
-    note: 'Banks connect through the licensed provider Enable Banking, with test banks only for now. Exports are read on this device.',
+    note: 'Bank data passes through the licensed provider Enable Banking and our server, which does not store it. Test banks only for now. Exports are read on this device.',
   },
   blur: {
     net: "You're one step away from seeing your net worth.",
