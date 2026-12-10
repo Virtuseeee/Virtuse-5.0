@@ -97,7 +97,7 @@ const OWN_SECTIONS = ['bank-connect', 'import']
 function Brand({ lang, id }: { lang: Lang; id: string }) {
   const s = start(lang)
   return (
-    <a className="brand" href={s.backUrl} aria-label={s.back}>
+    <a className="brand" href={s.backUrl} aria-label={`Sophie CFO – ${s.back}`}>
       <svg className="vmark" viewBox="0 0 760 483" aria-hidden="true"><defs><linearGradient id={`vA${id}`} x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stopColor="#A5E0FB" /><stop offset="1" stopColor="#5FAEDE" /></linearGradient><linearGradient id={`vB${id}`} x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#4D94EC" /><stop offset="1" stopColor="#2B62C0" /></linearGradient></defs><path fill={`url(#vA${id})`} d="M30 0h220l250 483H280Z" /><path fill={`url(#vB${id})`} d="M510 0h245L645 205H400Z" /></svg>
       <span className="logo">Sophie</span> <span className="muted">CFO</span>
     </a>

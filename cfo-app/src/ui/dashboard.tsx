@@ -566,7 +566,7 @@ function Watchlist({ lang, profile, setProfile }: WProps) {
       )}
       <input className="watch-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={u.watchSearch} aria-label={u.watchSearch} />
       {!norm && FLAGS.watchlist && <span className="k">{u.watchPopular}</span>}
-      <div className="chips">{(norm || FLAGS.watchlist ? found : []).map((i) => <button key={i.id} className="chip" aria-label={u.watchAdd(i.id)} onClick={() => { set((w) => [...w, i.id]); setQ('') }}>+ {i.id} <small>{i.name}</small></button>)}</div>
+      <div className="chips">{(norm || FLAGS.watchlist ? found : []).map((i) => <button key={i.id} className="chip" aria-label={u.watchAdd(i.id, i.name)} onClick={() => { set((w) => [...w, i.id]); setQ('') }}>+ {i.id} <small>{i.name}</small></button>)}</div>
     </section>
   )
 }
