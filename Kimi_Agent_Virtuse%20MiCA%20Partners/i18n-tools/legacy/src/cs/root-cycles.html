@@ -257,7 +257,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -266,7 +266,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -318,7 +318,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1060,7 +1060,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Cena na odmocninové škále</h3>
+    <h2><span class="ico">&#9670;</span> Cena na odmocninové škále</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Graf Bitcoin Root-Scale Cycles od Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1075,15 +1075,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Jak číst tento graf</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>h-Scale (osa x)</h4>
+      <h3>h-Scale (osa x)</h3>
       <p>Lineární počet halvingových epoch od vzniku Bitcoinu, každé celé číslo (H1, H2, H3&hellip;) označuje blok halvingu, takže každý cyklus zabírá přibližně stejný vodorovný úsek bez ohledu na kalendářní rok.</p>
     </div>
     <div class="guide-card">
-      <h4>Cena ^ (1/5,4) (osa y)</h4>
+      <h3>Cena ^ (1/5,4) (osa y)</h3>
       <p>Cena stlačená odmocninovou transformací namísto přímé logaritmické škály; díky tomu model napasuje raná, prudká období i pozdější, klidnější cykly na jednu konzistentní křivku.</p>
     </div>
     <div class="guide-card">
-      <h4>Pásma PL / W</h4>
+      <h3>Pásma PL / W</h3>
       <p>PL0 je středová mocninová křivka modelu, pásma PL a W nad a pod ní označují historická rozpětí nadhodnocení a podhodnocení, ve kterých se každý cyklus obchodoval.</p>
     </div>
   </div>

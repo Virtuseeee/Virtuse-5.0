@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var b = document.createElement('div');
       var m = document.createElement('span'); m.className = 'm';
       var dt = new Date(it.date + 'T12:00:00');
-      m.textContent = dt.toLocaleDateString(L.datefmt, { day: 'numeric', month: 'short', year: 'numeric' }) + (it.read_min ? ' · ' + it.read_min + ' ' + L.min : '');
+      m.textContent = dt.toLocaleDateString(L.datefmt, { day: 'numeric', month: 'long', year: 'numeric' }) + (it.read_min ? ' · ' + it.read_min + ' ' + L.min : '');
       var h = document.createElement('h3'); h.textContent = it.title;
       b.appendChild(m); b.appendChild(h); a.appendChild(img); a.appendChild(b); box.appendChild(a);
     });

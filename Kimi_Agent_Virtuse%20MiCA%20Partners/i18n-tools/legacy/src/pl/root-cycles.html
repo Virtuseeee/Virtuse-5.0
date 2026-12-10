@@ -257,7 +257,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -266,7 +266,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -318,7 +318,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1069,7 +1069,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Cena w skali pierwiastkowej</h3>
+    <h2><span class="ico">&#9670;</span> Cena w skali pierwiastkowej</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Wykres cykli Bitcoina w skali pierwiastkowej od Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1084,15 +1084,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Jak czytać ten wykres</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>Skala h (oś x)</h4>
+      <h3>Skala h (oś x)</h3>
       <p>Liniowa liczba epok halvingu od powstania Bitcoina: każda liczba całkowita (H1, H2, H3…) oznacza blok halvingu, więc każdy cykl zajmuje mniej więcej tę samą szerokość niezależnie od roku kalendarzowego.</p>
     </div>
     <div class="guide-card">
-      <h4>Cena ^ (1/5,4) (oś y)</h4>
+      <h3>Cena ^ (1/5,4) (oś y)</h3>
       <p>Cena skompresowana transformacją pierwiastkową zamiast zwykłej skali logarytmicznej: w ten sposób model mieści wczesne, gwałtowne cykle i późniejsze, spokojniejsze na jednej spójnej krzywej.</p>
     </div>
     <div class="guide-card">
-      <h4>Pasma PL / W</h4>
+      <h3>Pasma PL / W</h3>
       <p>PL0 to centralne dopasowanie potęgowe modelu; pasma PL i W powyżej i poniżej wyznaczają historyczne zakresy przewartościowania i niedowartościowania, w których poruszał się każdy cykl.</p>
     </div>
   </div>

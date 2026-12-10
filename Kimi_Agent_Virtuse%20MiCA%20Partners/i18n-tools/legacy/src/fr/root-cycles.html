@@ -254,7 +254,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -263,7 +263,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -315,7 +315,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1123,7 +1123,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Prix sur l'échelle racine</h3>
+    <h2><span class="ico">&#9670;</span> Prix sur l'échelle racine</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Graphique des cycles Bitcoin en échelle racine, par Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1138,15 +1138,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Comment lire ce graphique</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>Échelle h (axe des x)</h4>
+      <h3>Échelle h (axe des x)</h3>
       <p>Un décompte linéaire des époques de halving depuis la genèse du Bitcoin&nbsp;: chaque nombre entier (H1, H2, H3&hellip;) marque un bloc de halving, si bien que chaque cycle occupe à peu près la même étendue horizontale, quelle que soit l'année civile.</p>
     </div>
     <div class="guide-card">
-      <h4>Prix ^ (1/5,4) (axe des y)</h4>
+      <h3>Prix ^ (1/5,4) (axe des y)</h3>
       <p>Le prix est comprimé par une transformation en racine plutôt que par une simple échelle logarithmique&nbsp;: c'est la manière dont le modèle fait tenir les premiers cycles explosifs et les cycles plus récents et plus calmes sur une courbe cohérente unique.</p>
     </div>
     <div class="guide-card">
-      <h4>Bandes PL / W</h4>
+      <h3>Bandes PL / W</h3>
       <p>PL0 est l'ajustement central en loi de puissance du modèle&nbsp;; les bandes PL et W au-dessus et en dessous marquent les zones de survalorisation et de sous-valorisation historiques dans lesquelles chaque cycle a évolué.</p>
     </div>
   </div>

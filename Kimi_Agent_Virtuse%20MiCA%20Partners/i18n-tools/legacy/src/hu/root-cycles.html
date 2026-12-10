@@ -257,7 +257,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -266,7 +266,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -318,7 +318,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1069,7 +1069,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Ár gyökérskálán</h3>
+    <h2><span class="ico">&#9670;</span> Ár gyökérskálán</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Bitcoin gyökérskálás ciklusok grafikon a Bitcoin Wave-től" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1084,15 +1084,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Hogyan olvassuk a grafikont</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>h-skála (x tengely)</h4>
+      <h3>h-skála (x tengely)</h3>
       <p>A felezési epochák lineáris számlálása a Bitcoin születése óta: minden egész szám (H1, H2, H3…) egy felezési blokkot jelöl, így minden ciklus nagyjából azonos vízszintes szakaszt foglal el, naptári évtől függetlenül.</p>
     </div>
     <div class="guide-card">
-      <h4>Ár ^ (1/5,4) (y tengely)</h4>
+      <h3>Ár ^ (1/5,4) (y tengely)</h3>
       <p>Az árat egyszerű logaritmikus skála helyett gyökhatvány-transzformáció sűríti: így illeszti a modell a korai, robbanásszerű és a későbbi, nyugodtabb ciklusokat egyetlen egységes görbére.</p>
     </div>
     <div class="guide-card">
-      <h4>PL / W sávok</h4>
+      <h3>PL / W sávok</h3>
       <p>A PL0 a modell központi hatványtörvény-illesztése; a felette és alatta lévő PL és W sávok a történeti túl- és alulértékeltségi tartományokat jelölik, amelyeken belül az egyes ciklusok mozogtak.</p>
     </div>
   </div>

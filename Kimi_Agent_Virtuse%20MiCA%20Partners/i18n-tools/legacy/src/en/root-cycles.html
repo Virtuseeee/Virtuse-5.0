@@ -257,7 +257,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   position: relative;
 }
 
-.chart-panel h3 {
+.chart-panel h2 {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -266,7 +266,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   gap: 8px;
 }
 
-.chart-panel h3 .ico { color: var(--btc-orange); }
+.chart-panel h2 .ico { color: var(--btc-orange); }
 
 .chart-frame-wrap {
   border-radius: 10px;
@@ -318,7 +318,7 @@ body { font-family: 'Inter', -apple-system, 'SF Pro Display', 'system-ui', 'Sego
   padding: 20px 22px;
 }
 
-.guide-card h4 {
+.guide-card h3 {
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -1061,7 +1061,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <!-- ===== CHART ===== -->
 <section class="chart-section">
   <div class="chart-panel">
-    <h3><span class="ico">&#9670;</span> Price on the Root Scale</h3>
+    <h2><span class="ico">&#9670;</span> Price on the Root Scale</h2>
     <div class="chart-frame-wrap">
       <iframe src="https://bitcoinwave.net/rootchart.htm" title="Bitcoin Root-Scale Cycles chart by Bitcoin Wave" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -1076,15 +1076,15 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Reading This Chart</div>
   <div class="guide-grid">
     <div class="guide-card">
-      <h4>h-Scale (x-axis)</h4>
+      <h3>h-Scale (x-axis)</h3>
       <p>A linear count of halving epochs since Bitcoin's genesis — each whole number (H1, H2, H3&hellip;) marks a halving block, so every cycle occupies roughly the same horizontal span regardless of calendar year.</p>
     </div>
     <div class="guide-card">
-      <h4>Price ^ (1/5.4) (y-axis)</h4>
+      <h3>Price ^ (1/5.4) (y-axis)</h3>
       <p>Price compressed by a root-power transform rather than a straight log scale — the model's way of fitting early, explosive cycles and later, calmer ones onto one consistent curve.</p>
     </div>
     <div class="guide-card">
-      <h4>PL / W bands</h4>
+      <h3>PL / W bands</h3>
       <p>PL0 is the model's central power-law fit; the PL and W bands above and below mark historical over- and under-valuation ranges each cycle has traded within.</p>
     </div>
   </div>
