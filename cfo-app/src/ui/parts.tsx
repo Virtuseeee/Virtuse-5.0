@@ -422,9 +422,10 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove, go }: { lan
     // Igdrasil keeps fetched data: removing the last connected bank erases it there too.
     const ig = linked.some((x) => x.link!.sessionId === sessionId && x.link!.provider === 'igdrasil')
     const last = ig && !linked.some((x) => x.link!.provider === 'igdrasil' && x.link!.sessionId !== sessionId)
-    if (base) await endSession(base, sessionId, fetch, last)
+    const r = base ? await endSession(base, sessionId, fetch, last) : null
     onRemove(sessionId)
-    setMsg(a.bankDisconnected)
+    // Erase asked but Igdrasil did not confirm it: say so instead of a plain "done".
+    setMsg(last && r && (!r.ok || r.value.ok === false) ? a.bankEraseFail : a.bankDisconnected)
   }
 
   const shown = (banks ?? []).filter((b) => b.name.toLowerCase().includes(find.trim().toLowerCase()))

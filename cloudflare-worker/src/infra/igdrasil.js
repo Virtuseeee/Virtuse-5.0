@@ -56,7 +56,7 @@ export function createIgdrasil({ clientId, clientSecret, fetchImpl, now, newId =
     if (res.status === 401) res = await send(await token(true));
     let parsed = null;
     try { parsed = await res.json(); } catch { parsed = null; }
-    return { ok: res.ok, status: res.status, body: parsed };
+    return { ok: res.ok, status: res.status, body: parsed, headers: { retryAfter: res.headers?.get?.('Retry-After') || null } };
   }
 
   const co = (companyId) => `/external/companies/${encodeURIComponent(companyId)}`;

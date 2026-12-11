@@ -28,6 +28,10 @@ export async function companyRef(secret, subId) {
   return `vcfo-${(await hmacSha256Hex(secret, `igdrasil-ref:${subId}`)).slice(0, 32)}`;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Retry-After in seconds, capped so a request never waits long.
+const retryAfterMs = (res) => Math.min(Math.max(Number(res.headers?.retryAfter) || 2, 1), 5) * 1000;
+
 const bad = (origin, what) => json(400, { error: 'bad_request', field: what }, origin);
 const upstream = (origin, res) => json(502, { error: 'bank', code: igError(res) }, origin);
 
@@ -100,17 +104,23 @@ export async function handleIgdrasil(ctx, action, body) {
   if (action === 'end') {
     const connectionId = cleanUuid(body.session_id);
     if (!connectionId && body.erase !== true) return bad(origin, 'session_id');
-    let ok = true;
-    if (connectionId) {
-      const res = await igd.endConnection(companyId, connectionId);
-      ok = res.ok || res.status === 404;
-    }
-    // Erase: deletes the company with every account and transaction Igdrasil holds.
+    // Erase: deleting the company removes every account and transaction Igdrasil
+    // holds and withdraws the bank consent itself. Right after a connection was
+    // ended Igdrasil may answer 409 for a moment, so delete first and retry once.
     if (body.erase === true) {
-      const del = await igd.deleteCompany(companyId);
-      ok = ok && (del.ok || del.status === 404);
+      let del = await igd.deleteCompany(companyId);
+      if (del.status === 409) {
+        await (ctx.sleep || sleep)(retryAfterMs(del));
+        del = await igd.deleteCompany(companyId);
+      }
+      if (del.ok || del.status === 404) return json(200, { ok: true, erased: true }, origin);
+      console.error('cfo-bank igdrasil: erase ' + igError(del));
+      // Not erased: at least stop the bank feed.
+      if (connectionId) await igd.endConnection(companyId, connectionId);
+      return json(200, { ok: false, erased: false, code: igError(del) }, origin);
     }
-    return json(200, { ok }, origin);
+    const res = await igd.endConnection(companyId, connectionId);
+    return json(200, { ok: res.ok || res.status === 404 }, origin);
   }
 
   return json(404, { error: 'Not found' }, origin);

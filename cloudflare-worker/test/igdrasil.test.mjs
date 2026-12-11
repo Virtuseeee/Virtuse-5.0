@@ -246,17 +246,44 @@ test('igdrasil data: balance, booked rows over pages, pending count, revoked fee
   [`GET ${P}/bank-transactions/pending`]: () => [200, { object: 'list', data: [{ id: 'p1' }] }],
 }));
 
-test('igdrasil end: revokes the connection; erase deletes the company; works for a lapsed key', withIgd(async (calls, key) => {
+test('igdrasil end: revokes the connection; erase deletes the company without ending first; works for a lapsed key', withIgd(async (calls, key) => {
   const res = await worker.fetch(bankReq('end', { key, session_id: CONN }), igEnv({ CFO_PAID: '1', CFO_SUB_ENABLED: '1' }));
   assert.deepEqual(await res.json(), { ok: true });
   assert.ok(calls.some((c) => c.method === 'DELETE' && c.path === `${P}/bank-connections/${CONN}`));
   assert.ok(!calls.some((c) => c.method === 'DELETE' && c.path === P));
-  await worker.fetch(bankReq('end', { key, session_id: CONN, erase: true }), igEnv());
+  calls.length = 0;
+  const er = await worker.fetch(bankReq('end', { key, session_id: CONN, erase: true }), igEnv());
+  assert.deepEqual(await er.json(), { ok: true, erased: true });
   assert.ok(calls.some((c) => c.method === 'DELETE' && c.path === P));
+  assert.ok(!calls.some((c) => c.method === 'DELETE' && c.path.includes('/bank-connections/')));
 }, {
   [`DELETE ${P}/bank-connections/${CONN}`]: () => [200, FX.connection],
   [`DELETE ${P}`]: () => [200, { object: 'company', id: COMPANY, deleted: true }],
 }));
+
+test('igdrasil erase: one retry after a 409; if it still fails, the feed is stopped and ok is false', async () => {
+  for (const [answers, want] of [[[409, 200], { ok: true, erased: true }], [[409, 409], { ok: false, erased: false, code: 'integrations_retiring' }]]) {
+    _resetTokenCache();
+    let n = 0;
+    const { calls, fetchImpl } = mockFetch({
+      'POST /oauth/token': TOKEN(),
+      'POST /external/companies': () => [200, FX.company],
+      [`DELETE ${P}`]: () => (answers[n++] === 200 ? [200, { deleted: true }] : [409, { error: { code: 'integrations_retiring' } }]),
+      [`DELETE ${P}/bank-connections/${CONN}`]: () => [200, FX.connection],
+    });
+    const orig = globalThis.fetch;
+    globalThis.fetch = fetchImpl;
+    try {
+      const key = await makeKey(KEY_SECRET, 'sub_1TestSub123');
+      const { handleIgdrasil } = await import('../src/features/cfo-bank/igdrasil-handler.js');
+      const ctx = { env: igEnv(), origin: ORIGIN, now: NOW, fetch: fetchImpl, sleep: async () => {} };
+      const res = await handleIgdrasil(ctx, 'end', { key, session_id: CONN, erase: true });
+      assert.deepEqual(await res.json(), want);
+      assert.equal(calls.filter((c) => c.method === 'DELETE' && c.path === P).length, 2);
+      assert.equal(calls.some((c) => c.path.includes('/bank-connections/')), want.ok === false);
+    } finally { globalThis.fetch = orig; }
+  }
+});
 
 test('igdrasil: token failure -> 502 AUTH, no secret in the answer', async () => {
   _resetTokenCache();
