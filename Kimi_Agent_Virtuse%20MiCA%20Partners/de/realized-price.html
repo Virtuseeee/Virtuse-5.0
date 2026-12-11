@@ -123,7 +123,7 @@
           "name": "Was ist der Realized Price von Bitcoin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es ist die Realized Cap geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben."
+            "text": "Es ist die Realized Cap (realisierte Kapitalisierung) geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben."
           }
         },
         {
@@ -139,7 +139,7 @@
           "name": "Was bedeutet es, wenn der Preis unter dem Realized Price liegt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist spät in tiefen Marktrückgängen vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen."
+            "text": "Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist in der Spätphase tiefer Kursrückgänge vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen."
           }
         },
         {
@@ -253,7 +253,7 @@
     <div class="rp-tiles"><div class="bd-m" data-k="price"><span class="bd-l">Bitcoin-Preis</span><b class="bd-v">47.682 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="realized"><span class="bd-l">Realized Price</span><b class="bd-v">51.652 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="mvrv"><span class="bd-l">MVRV-Verhältnis</span><b class="bd-v">0,92</b><span class="bd-s">Preis ÷ Realized Price</span></div><div class="bd-m" data-k="gap"><span class="bd-l">Preis vs. Realized Price</span><b class="bd-v"><span class="neg">−7,7 %</span></b><span class="bd-s">darunter</span></div></div>
     <p class="rp-asof"><span id="rpAsOf">Daten vom 07.12.2026</span> · CoinMetrics</p>
   </div>
-  <noscript><p class="pf-noscript">Die Zahlen unten zeigen den letzten Build. Das Diagramm benötigt JavaScript.</p></noscript>
+  <noscript><p class="pf-noscript">Die Zahlen unten zeigen den letzten Datenstand. Das Diagramm benötigt JavaScript.</p></noscript>
 
   <!-- 2. CHART -->
   <section id="chart">
@@ -275,9 +275,9 @@
   <!-- 4. FAQ -->
   <section id="faq" class="qa">
     <div class="sec-head one"><div class="sec-copy"><h2>Fragen <span>und Antworten</span></h2></div></div>
-    <details open><summary>Was ist der Realized Price von Bitcoin?</summary><p>Es ist die Realized Cap geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben.</p></details>
+    <details open><summary>Was ist der Realized Price von Bitcoin?</summary><p>Es ist die Realized Cap (realisierte Kapitalisierung) geteilt durch die Anzahl der umlaufenden Bitcoin. Die Realized Cap bewertet jede Münze zum Preis des Tages, an dem sie zuletzt auf der Blockchain bewegt wurde, statt zum heutigen Preis. Das Ergebnis ist ein grober durchschnittlicher Einstandspreis aller Halter, einschließlich verlorener Münzen und solcher, die sich seit Jahren nicht bewegt haben.</p></details>
     <details><summary>Wie wird er auf dieser Seite berechnet?</summary><p>Aus den Community-Daten von CoinMetrics: dem Tagespreis (PriceUSD) und dem MVRV-Verhältnis (CapMVRVCur, Marktkapitalisierung geteilt durch Realized Cap). Realized Price = Preis ÷ MVRV. Andere Anbieter verwenden leicht abweichende Preisquellen und Angebotsregeln, daher können ihre Werte um einige Prozent abweichen.</p></details>
-    <details><summary>Was bedeutet es, wenn der Preis unter dem Realized Price liegt?</summary><p>Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist spät in tiefen Marktrückgängen vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen.</p></details>
+    <details><summary>Was bedeutet es, wenn der Preis unter dem Realized Price liegt?</summary><p>Die durchschnittliche Münze ist dann weniger wert als bei ihrer letzten Bewegung, viele Halter haben also Buchverluste. Historisch kam das meist in der Spätphase tiefer Kursrückgänge vor. Das ist eine Beschreibung der Vergangenheit, kein Signal: Der Preis kann monatelang unter dem Realized Price bleiben oder weiter fallen.</p></details>
     <details><summary>Was ist das MVRV-Verhältnis?</summary><p>Market Value to Realized Value: die Marktkapitalisierung geteilt durch die Realized Cap, also dasselbe wie Preis geteilt durch Realized Price. Ein Wert von 1 bedeutet, dass der Preis dem Realized Price entspricht; 2 bedeutet, dass der Preis doppelt so hoch ist.</p></details>
     <details><summary>Ist das eine Anlageberatung?</summary><p>Nein. Die Seite zeigt öffentliche On-Chain- und Marktdaten nur zur Information. Vergangene Werte garantieren keine künftigen Ergebnisse, und Virtuse empfiehlt nicht, wann gekauft oder verkauft werden soll.</p></details>
   </section>
@@ -286,7 +286,7 @@
   <section id="methodology" class="rp-method">
     <div class="sec-head one"><div class="sec-copy"><h2>Methodik <span>und Quellen.</span></h2></div></div>
     <p>Quelle: Community-Daten von CoinMetrics, täglich seit dem 18. Juli 2010: PriceUSD (CoinMetrics-Referenzkurs) und CapMVRVCur. Der Realized Price wird als PriceUSD ÷ CapMVRVCur berechnet, was Realized Cap ÷ aktuellem Angebot entspricht.</p>
-    <p>Der Datensatz wird jeden Tag von einem öffentlichen Skript neu erstellt und als JSON veröffentlicht. Die Seite liest die neueste Datei und greift sonst auf die Kopie auf diesem Server zurück. CoinMetrics veröffentlicht die Werte eines Tages nach dessen Abschluss, der letzte Punkt ist daher meist gestern.</p>
+    <p>Der Datensatz wird jeden Tag von einem öffentlichen Skript neu erstellt und als JSON veröffentlicht. Die Seite liest die neueste Datei und greift sonst auf die Kopie auf diesem Server zurück. CoinMetrics veröffentlicht die Werte eines Tages nach dessen Abschluss, der letzte Datenpunkt stammt daher meist von gestern.</p>
     <p>Eine Phase unter dem Realized Price zählt die Tage, deren Schlusskurs unter dem Realized Price desselben Tages lag. Phasen unter 14 Tagen werden weggelassen, Unterbrechungen von bis zu 30 Tagen zusammengefasst.</p>
     <p class="bd-links"><a href="/de/ma-200w.html">200-Wochen-Durchschnitt →</a> · <a href="/de/bitcoin-data.html">Live-Bitcoin-Daten →</a></p>
   </section>
@@ -326,7 +326,7 @@
   <!-- 7. RELATED -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Verwandte <span>Seiten</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/de/ma-200w.html"><b>200-Wochen-Durchschnitt</b><span>Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.</span></a><a class="gcard" href="/de/rainbow-chart.html"><b>Rainbow Chart</b><span>Langfristige Preisbänder auf logarithmischer Skala.</span></a><a class="gcard" href="/de/bitcoin-data.html"><b>Bitcoin-Daten</b><span>Preis, Gebühren und Netzwerkdaten, live.</span></a><a class="gcard" href="/de/btc-monthly-returns.html"><b>Monatsrenditen</b><span>Die Bitcoin-Rendite für jeden Monat seit 2010.</span></a><a class="gcard" href="/de/bitcoin-dca-rechner/"><b>DCA-Rechner</b><span>Was ein monatlicher Sparplan seit 2014 ergeben hätte.</span></a><a class="gcard" href="/de/buy-bitcoin.html"><b>Bitcoin kaufen</b><span>Geprüfte Partner, ab 0 % Gebühren.</span></a></div>
+    <div class="gcards"><a class="gcard" href="/de/ma-200w.html"><b>200-Wochen-Durchschnitt</b><span>Der Preis im Vergleich zu seinem 200-Wochen-Durchschnitt.</span></a><a class="gcard" href="/de/rainbow-chart.html"><b>Regenbogen-Chart</b><span>Langfristige Preisbänder auf logarithmischer Skala.</span></a><a class="gcard" href="/de/bitcoin-data.html"><b>Bitcoin-Daten</b><span>Preis, Gebühren und Netzwerkdaten, live.</span></a><a class="gcard" href="/de/btc-monthly-returns.html"><b>Monatliche Renditen</b><span>Die Bitcoin-Rendite für jeden Monat seit 2010.</span></a><a class="gcard" href="/de/bitcoin-dca-rechner/"><b>DCA-Rechner</b><span>Was ein monatlicher Sparplan seit 2014 ergeben hätte.</span></a><a class="gcard" href="/de/buy-bitcoin.html"><b>Bitcoin kaufen</b><span>Geprüfte Partner, ab 0 % Gebühren.</span></a></div>
     <p class="tx-fine fi-disc">Daten nur zur Information, sie können verzögert sein. Keine Anlageberatung. Die Wertentwicklung in der Vergangenheit ist kein verlässlicher Indikator für künftige Ergebnisse. Virtuse ist ein reiner Bitcoin-Hub, keine Börse, und verwahrt nie Ihre Schlüssel oder Gelder.</p>
   </section>
 
@@ -349,7 +349,7 @@
   </footer>
 </main>
 
-<script type="application/json" id="rp-i18n">{"c_asof": "Daten vom {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den letzten Build.", "c_t_price": "Bitcoin-Preis", "c_t_realized": "Realized Price", "c_t_mvrv": "MVRV-Verhältnis", "c_t_mvrv_sub": "Preis ÷ Realized Price", "c_t_gap": "Preis vs. Realized Price", "c_above": "darüber", "c_below": "darunter", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alles", "c_s_price": "Preis", "c_s_realized": "Realized Price", "c_s_mvrv": "MVRV", "c_chart_aria": "Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala", "c_col_from": "Von", "c_col_to": "Bis", "c_col_days": "Tage", "c_col_low": "Tiefstes MVRV", "c_ongoing": "laufend", "below_lead": "Der Preis schloss an {p} aller Tage seit Juli 2010 unter dem Realized Price. Die Tabelle listet die Phasen, die mindestens 14 Tage dauerten; Unterbrechungen von bis zu 30 Tagen werden zu einer Phase zusammengefasst."}</script>
+<script type="application/json" id="rp-i18n">{"c_asof": "Daten vom {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den letzten Datenstand.", "c_t_price": "Bitcoin-Preis", "c_t_realized": "Realized Price", "c_t_mvrv": "MVRV-Verhältnis", "c_t_mvrv_sub": "Preis ÷ Realized Price", "c_t_gap": "Preis vs. Realized Price", "c_above": "darüber", "c_below": "darunter", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alles", "c_s_price": "Preis", "c_s_realized": "Realized Price", "c_s_mvrv": "MVRV", "c_chart_aria": "Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala", "c_col_from": "Von", "c_col_to": "Bis", "c_col_days": "Tage", "c_col_low": "Tiefstes MVRV", "c_ongoing": "laufend", "below_lead": "Der Preis schloss an {p} aller Tage seit Juli 2010 unter dem Realized Price. Die Tabelle listet die Phasen, die mindestens 14 Tage dauerten; Unterbrechungen von bis zu 30 Tagen werden zu einer Phase zusammengefasst."}</script>
 <script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "de", "locale": "de-DE", "pctSpace": true, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
 <script src="/realized-price.js?v=1" defer></script>

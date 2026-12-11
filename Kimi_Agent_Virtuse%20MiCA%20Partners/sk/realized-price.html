@@ -261,7 +261,7 @@
     <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 rok</button><button type="button" class="seg-btn" data-r="4">4 roky</button><button type="button" class="seg-btn on" data-r="0">Všetko</button></span>
       <div class="rp-key"><span><i style="--c:#f7931a"></i>Cena</span><span><i style="--c:#3987e5"></i>Realizovaná cena</span><span><i class="zone"></i>Pod realizovanou cenou</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Graf: cena Bitcoinu a realizovaná cena v USD od roku 2010, logaritmická mierka"></svg><div class="rp-tip" id="rpTip"></div></div>
-    <p class="rp-note">Denné hodnoty. Vyfarbené oblasti označujú obdobia, keď sa cena uzavrela pod realizovanou cenou. Na logaritmickej mierke znamená rovnaká vzdialenosť rovnakú percentuálnu zmenu.</p>
+    <p class="rp-note">Denné hodnoty. Vyfarbené oblasti označujú obdobia, keď sa cena uzavrela pod realizovanou cenou. V logaritmickej mierke znamená rovnaká vzdialenosť rovnakú percentuálnu zmenu.</p>
   </section>
 
   <!-- 3. PERIODS BELOW THE REALIZED PRICE -->
@@ -286,7 +286,7 @@
   <section id="methodology" class="rp-method">
     <div class="sec-head one"><div class="sec-copy"><h2>Metodika <span>a zdroje.</span></h2></div></div>
     <p>Zdroj: komunitné dáta CoinMetrics, denne od 18. júla 2010: PriceUSD (referenčný kurz CoinMetrics) a CapMVRVCur. Realizovaná cena sa odvodzuje ako PriceUSD ÷ CapMVRVCur, čo sa rovná realizovanej kapitalizácii ÷ aktuálnej ponuke.</p>
-    <p>Dátový súbor sa každý deň znova zostaví verejným skriptom a zverejní ako JSON. Stránka načíta najnovší súbor, a ak nie je dostupný, použije kópiu na tomto serveri. CoinMetrics zverejňuje hodnoty za deň až po jeho skončení, takže posledný bod je zvyčajne včerajšok.</p>
+    <p>Dátový súbor každý deň znova zostavuje verejný skript a zverejňuje ho ako JSON. Stránka načíta najnovší súbor, a ak nie je dostupný, použije kópiu na tomto serveri. CoinMetrics zverejňuje hodnoty za deň až po jeho skončení, takže posledný bod je zvyčajne za včerajší deň.</p>
     <p>Obdobie pod realizovanou cenou počíta dni, keď bola záverečná cena nižšia ako realizovaná cena v ten istý deň. Obdobia kratšie ako 14 dní sú vynechané a prestávky do 30 dní sú zlúčené.</p>
     <p class="bd-links"><a href="/sk/ma-200w.html">200-týždňový kĺzavý priemer →</a> · <a href="/sk/bitcoin-data.html">Bitcoin dáta naživo →</a></p>
   </section>
@@ -333,7 +333,7 @@
   <!-- 7. RELATED -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Súvisiace <span>stránky</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/sk/ma-200w.html"><b>200-týždňový kĺzavý priemer</b><span>Cena v porovnaní s jej 200-týždňovým priemerom.</span></a><a class="gcard" href="/sk/rainbow-chart.html"><b>Dúhový graf</b><span>Dlhodobé cenové pásma na logaritmickej mierke.</span></a><a class="gcard" href="/sk/bitcoin-data.html"><b>Bitcoin dáta</b><span>Cena, poplatky a dáta siete naživo.</span></a><a class="gcard" href="/sk/btc-monthly-returns.html"><b>Mesačné výnosy</b><span>Výnos Bitcoinu za každý mesiac od roku 2010.</span></a><a class="gcard" href="/sk/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Čo by urobil mesačný plán od roku 2014.</span></a><a class="gcard" href="/sk/buy-bitcoin.html"><b>Kúpiť Bitcoin</b><span>Overení partneri, poplatky od 0 %.</span></a></div>
+    <div class="gcards"><a class="gcard" href="/sk/ma-200w.html"><b>200-týždňový kĺzavý priemer</b><span>Cena v porovnaní s jej 200-týždňovým priemerom.</span></a><a class="gcard" href="/sk/rainbow-chart.html"><b>Dúhový graf</b><span>Dlhodobé cenové pásma v logaritmickej mierke.</span></a><a class="gcard" href="/sk/bitcoin-data.html"><b>Bitcoin dáta</b><span>Cena, poplatky a dáta siete naživo.</span></a><a class="gcard" href="/sk/btc-monthly-returns.html"><b>Mesačné výnosy</b><span>Výnos Bitcoinu za každý mesiac od roku 2010.</span></a><a class="gcard" href="/sk/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Ako by dopadol mesačný plán od roku 2014.</span></a><a class="gcard" href="/sk/buy-bitcoin.html"><b>Kúpiť Bitcoin</b><span>Overení partneri, poplatky od 0 %.</span></a></div>
     <p class="tx-fine fi-disc">Dáta slúžia len na informáciu a môžu byť oneskorené. Nie je to investičné poradenstvo. Minulá výkonnosť nie je spoľahlivým ukazovateľom budúcich výsledkov. Virtuse je hub len pre Bitcoin, nie burza, a nikdy nedrží vaše kľúče ani prostriedky.</p>
   </section>
 

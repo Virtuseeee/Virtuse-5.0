@@ -87,7 +87,7 @@
   "ds_desc": "Täglicher Bitcoin-Preis in USD mit einfachem gleitendem 50-Wochen-Durchschnitt und den Wochenschlüssen, die ihn kreuzten, seit 2011.",
   "crumb_page": "50-Wochen-Durchschnitt",
   "eyebrow": "Bitcoin-Daten · Zyklen und Bewertung",
-  "h1": "Bitcoin 50-Wochen-Durchschnitt",
+  "h1": "Bitcoin: 50-Wochen-Durchschnitt",
   "h1_grey": "Der Preis gegenüber seinem Mittel des letzten Jahres.",
   "lead": "Der gleitende 50-Wochen-Durchschnitt ist das Mittel der letzten 50 Wochenschlusskurse, also etwa eines Jahres. Die Seite zeigt ihn neben dem Preis und listet jede Woche, in der der Schlusskurs auf die andere Seite wechselte.",
   "t": [
@@ -108,7 +108,7 @@
   "chart_h2_a": "Preis und 50-Wochen-Durchschnitt.",
   "chart_h2_b": "USD, logarithmische Skala.",
   "chart_note": "Tagesschlusskurse. Der Durchschnitt jedes Tages nutzt den Schlusskurs dieses Tages und die 49 Schlusskurse in 7-Tage-Schritten davor. Ein grüner Punkt markiert einen Wochenschluss über dem Durchschnitt nach einem darunter, ein roter Punkt das Gegenteil.",
-  "c_chart_aria": "Diagramm: Bitcoin-Preis mit gleitendem 50-Wochen-Durchschnitt in USD, logarithmische Skala",
+  "c_chart_aria": "Chart: Bitcoin-Preis mit gleitendem 50-Wochen-Durchschnitt in USD, logarithmische Skala",
   "table_h2_a": "Jede Kreuzung.",
   "table_h2_b": "Wochenschlüsse seit 2011.",
   "table_lead": "Es zählen nur Sonntagsschlusskurse (UTC). Ein Rutsch unter den Durchschnitt innerhalb der Woche erscheint hier nur, wenn die Woche auch dort schloss.",
@@ -333,7 +333,7 @@
   "ds_desc": "Rollierende Sharpe-Ratio der Tagesrenditen von Bitcoin in USD über ein Jahr und vier Jahre, risikofreier Zins null, seit 2011.",
   "crumb_page": "Sharpe-Ratio",
   "eyebrow": "Bitcoin-Daten · Risiko und Rendite",
-  "h1": "Bitcoin Sharpe-Ratio",
+  "h1": "Bitcoin: Sharpe-Ratio",
   "h1_grey": "Rendite je Einheit Risiko, rollierend.",
   "lead": "Die Sharpe-Ratio teilt die durchschnittliche Rendite durch ihre Volatilität. Eine höhere Zahl bedeutet mehr Rendite je Einheit Kursschwankung in diesem Fenster; eine negative bedeutet, dass das Fenster mit Verlust endete.",
   "t": [
@@ -480,7 +480,7 @@
   "ds_desc": "Täglicher MVRV Z-Score von Bitcoin seit 2011: Marktkapitalisierung minus realisierte Kapitalisierung, geteilt durch die Standardabweichung der Marktkapitalisierung.",
   "crumb_page": "MVRV Z-Score",
   "eyebrow": "Bitcoin-Daten · Zyklen und Bewertung",
-  "h1": "Bitcoin MVRV Z-Score",
+  "h1": "Bitcoin: MVRV Z-Score",
   "h1_grey": "Der Marktwert gegenüber dem, was die Halter bezahlt haben.",
   "lead": "Die Marktkapitalisierung bewertet jeden Coin zum heutigen Preis. Die realisierte Kapitalisierung bewertet jeden Coin zu dem Preis, zu dem er zuletzt on-chain bewegt wurde. Der Z-Score zeigt, wie weit beide auseinanderliegen, in Standardabweichungen der Marktkapitalisierung.",
   "t": [
@@ -522,7 +522,7 @@
     "Nein. Der Score beschreibt den Abstand zwischen dem aktuellen Preis und den durchschnittlichen On-Chain-Kosten der Coins. Frühere Hochs und Tiefs des Scores traten auf unterschiedlichen Niveaus auf, und nichts garantiert, dass sich das Muster wiederholt."
    ]
   ],
-  "method_p1": "Für jeden Tag: Marktkapitalisierung minus realisierte Kapitalisierung, geteilt durch die Standardabweichung der Grundgesamtheit aller täglichen Marktkapitalisierungen vom 18. Juli 2010 bis zu diesem Tag. Die realisierte Kapitalisierung ist die Marktkapitalisierung, multipliziert mit dem realisierten Preis und geteilt durch den Preis. Die Scores beginnen am 366. Tag der Daten.",
+  "method_p1": "Für jeden Tag: Marktkapitalisierung minus realisierte Kapitalisierung, geteilt durch die Standardabweichung der Grundgesamtheit aller täglichen Marktkapitalisierungen vom 18. Juli 2010 bis zu diesem Tag. Die realisierte Kapitalisierung ist die Marktkapitalisierung, multipliziert mit dem Realized Price und geteilt durch den Preis. Die Scores beginnen am 366. Tag der Daten.",
   "method_src": "Quelle: Community-Daten von CoinMetrics, die täglichen Kennzahlen CapMrktCurUSD (Marktkapitalisierung), CapMVRVCur (MVRV-Verhältnis) und PriceUSD seit dem 18. Juli 2010. Die Daten werden als JSON veröffentlicht, und die Seite berechnet alles daraus in Ihrem Browser."
  },
  "etf": {
@@ -548,7 +548,7 @@
   "c_s_vwap": "ETF-Durchschnittspreis",
   "chart_h2_a": "Bitcoin-Preis und ETF-Durchschnitt.",
   "chart_h2_b": "Täglich seit Januar 2024.",
-  "chart_note": "Das ist nicht der Einstandspreis der Fonds aus Anteilsausgaben und -rücknahmen. Es ist eine Schätzung aus dem Handelsvolumen am Sekundärmarkt: Anteile, die mehrfach den Besitzer wechseln, zählen jedes Mal, und sie sagt nichts darüber, wer sie noch hält.",
+  "chart_note": "Das ist nicht der Einstandspreis der Fonds aus Anteilsausgaben und -rücknahmen. Es ist eine Schätzung aus dem Handelsvolumen am Sekundärmarkt: Anteile, die mehrfach den Besitzer wechseln, zählen jedes Mal, und die Schätzung sagt nichts darüber, wer sie noch hält.",
   "c_chart_aria": "Chart: der Bitcoin-Preis und der volumengewichtete Durchschnittspreis des Handels mit US-Spot-Bitcoin-ETFs seit Januar 2024",
   "table_h2_a": "Fonds für Fonds.",
   "table_h2_b": "Durchschnittspreis und Anteil am Handel.",
@@ -568,7 +568,7 @@
    ],
    [
     "Ist das der Einstandspreis der ETF-Anleger?",
-    "Nicht genau. Ein echter Einstandspreis würde jeden Anteil vom Kauf bis zum Verkauf verfolgen oder zumindest die täglichen Nettozuflüsse der Fonds. Diese Seite verwendet stattdessen das öffentliche Handelsvolumen und ist damit eine grobe Orientierung für die Preisniveaus, auf denen der größte Teil des ETF-Handels stattfand."
+    "Nicht genau. Ein echter Einstandspreis würde jeden Anteil vom Kauf bis zum Verkauf verfolgen oder zumindest die täglichen Nettozuflüsse der Fonds. Diese Seite verwendet stattdessen das öffentliche Handelsvolumen; der Wert ist daher eine grobe Orientierung für die Preisniveaus, auf denen der größte Teil des ETF-Handels stattfand."
    ],
    [
     "Welche Fonds sind enthalten?",

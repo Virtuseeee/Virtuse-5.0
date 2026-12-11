@@ -15,7 +15,7 @@
   "method_h2_a": "Metodika",
   "method_h2_b": "a zdroje.",
   "rel_h2_a": "Související",
-  "disclaimer": "Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství. Minulá výkonnost není spolehlivým ukazatelem budoucích výsledků. Virtuse je hub zaměřený výhradně na Bitcoin, ne burza, a nikdy nedrží vaše klíče ani prostředky.",
+  "disclaimer": "Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství. Minulá výkonnost není spolehlivým ukazatelem budoucích výsledků. Virtuse je hub jen pro Bitcoin, ne burza, a nikdy nedrží vaše klíče ani prostředky.",
   "q5": "Jde o investiční poradenství?",
   "a5": "Ne. Stránka ukazuje veřejná on-chain a tržní data jen pro informaci. Minulé hodnoty nezaručují budoucí výsledky a Virtuse nedoporučuje, kdy nakupovat nebo prodávat.",
   "rel_data_t": "Bitcoin data",
@@ -66,11 +66,11 @@
   "faq": [
    [
     "Co je zlatý kříž?",
-    "Den, kdy 50denní průměr uzavře nad 200denním. Znamená to, že posledních 50 dní bylo v průměru dražších než posledních 200."
+    "Den, kdy 50denní průměr skončí nad 200denním. Znamená to, že posledních 50 dní bylo v průměru dražších než posledních 200."
    ],
    [
     "Co je kříž smrti?",
-    "Opak: 50denní průměr uzavře pod 200denním. Název je dramatický, definice je obyčejná aritmetika."
+    "Opak: 50denní průměr skončí pod 200denním. Název je dramatický, definice je obyčejná aritmetika."
    ],
    [
     "Předpovídají křížení cenu?",
@@ -89,7 +89,7 @@
   "eyebrow": "Bitcoin data · Cykly a ocenění",
   "h1": "50týdenní klouzavý průměr Bitcoinu",
   "h1_grey": "Cena vůči svému průměru za poslední rok.",
-  "lead": "50týdenní klouzavý průměr je průměr posledních 50 týdenních závěrečných cen, tedy zhruba jednoho roku. Stránka ho ukazuje vedle ceny a uvádí každý týden, kdy se cena uzavřela na druhé straně.",
+  "lead": "50týdenní klouzavý průměr je průměr posledních 50 týdenních závěrečných cen, tedy zhruba jednoho roku. Stránka ho ukazuje vedle ceny a uvádí každý týden, kdy se týdenní závěr přesunul na druhou stranu průměru.",
   "t": [
    "Cena Bitcoinu",
    "50týdenní průměr",
@@ -187,7 +187,7 @@
   "eyebrow": "Bitcoin data · Nálada a momentum",
   "h1": "Dny od historického maxima Bitcoinu",
   "h1_grey": "Jak dlouho je cena pod svým rekordem.",
-  "lead": "Pokaždé, když Bitcoin uzavře na novém rekordu, počítadlo se vrátí na nulu. Mezi rekordy počítá dny.",
+  "lead": "Pokaždé, když Bitcoin zakončí den na novém rekordu, počítadlo se vrátí na nulu. Mezi rekordy počítá dny.",
   "t": [
    "Dny od maxima",
    "Historické maximum",
@@ -205,7 +205,7 @@
   "table_lead": "Osm nejdelších období bez nového rekordního závěru.",
   "table_note": "Minulá období neříkají, jak dlouho potrvá to současné.",
   "cols": [
-   "Rekord dne",
+   "Datum rekordu",
    "Další rekord",
    "Dny",
    "Rekordní cena"
@@ -256,9 +256,9 @@
   "table_lead": "Maxima a dna jsou denní závěrečné ceny v amerických dolarech.",
   "table_note": "Minulé poklesy neříkají, jak hluboký nebo dlouhý by byl ten příští.",
   "cols": [
-   "Maximum dne",
+   "Datum maxima",
    "Maximum",
-   "Dno dne",
+   "Datum dna",
    "Nejhlubší pokles",
    "Dny do dna",
    "Dny do nového maxima"
@@ -515,7 +515,7 @@
    ],
    [
     "Čím se liší od poměru MVRV?",
-    "Poměr dělí tržní kapitalizaci realizovanou. Z-skóre bere jejich rozdíl a škáluje ho tím, jak moc se tržní kapitalizace historicky měnila, takže hodnoty z různých cyklů se dají snáze porovnat."
+    "Poměr dělí tržní kapitalizaci realizovanou kapitalizací. Z-skóre bere jejich rozdíl a škáluje ho tím, jak moc se tržní kapitalizace historicky měnila, takže hodnoty z různých cyklů se dají snáze porovnat."
    ],
    [
     "Říká vysoké nebo nízké skóre, kdy koupit nebo prodat?",

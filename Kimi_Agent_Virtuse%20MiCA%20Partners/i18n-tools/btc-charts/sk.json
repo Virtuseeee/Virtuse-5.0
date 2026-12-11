@@ -43,11 +43,11 @@
   "faq": [
    [
     "Čo je zlatý kríž?",
-    "Deň, keď 50-dňový priemer uzavrie nad 200-dňovým. Znamená to, že posledných 50 dní bolo v priemere drahších ako posledných 200."
+    "Deň, keď sa 50-dňový priemer uzavrie nad 200-dňovým. Znamená to, že posledných 50 dní bolo v priemere drahších ako posledných 200."
    ],
    [
     "Čo je smrtiaci kríž?",
-    "Opak: 50-dňový priemer uzavrie pod 200-dňovým. Názov je dramatický, definícia je obyčajná aritmetika."
+    "Opak: 50-dňový priemer sa uzavrie pod 200-dňovým. Názov je dramatický, definícia je obyčajná aritmetika."
    ],
    [
     "Predpovedajú kríženia cenu?",
@@ -164,7 +164,7 @@
   "eyebrow": "Bitcoin dáta · Nálada a momentum",
   "h1": "Dni od historického maxima Bitcoinu",
   "h1_grey": "Ako dlho je cena pod svojím rekordom.",
-  "lead": "Vždy, keď Bitcoin uzavrie na novom rekorde, počítadlo sa vráti na nulu. Medzi rekordmi počíta dni.",
+  "lead": "Vždy, keď sa Bitcoin uzavrie na novom rekorde, počítadlo sa vráti na nulu. Medzi rekordmi počíta dni.",
   "t": [
    "Dni od maxima",
    "Historické maximum",
@@ -205,7 +205,7 @@
  },
  "bear": {
   "title": "Medvedie trhy Bitcoinu: porovnanie | Virtuse",
-  "description": "Každý pokles Bitcoinu o 50 % a viac od roku 2010 na jednom grafe: ako hlboko klesol, ako dlho trvalo dno a ako dlho nové maximum.",
+  "description": "Každý pokles Bitcoinu o 50 % a viac od roku 2010 na jednom grafe: ako hlboko klesol, za aký čas prišlo dno a nové maximum.",
   "og_alt": "Virtuse: poklesy Bitcoinu o 50 % a viac porovnané podľa dní od maxima.",
   "ds_name": "Poklesy Bitcoinu o 50 % a viac od roku 2010",
   "ds_desc": "Každý pokles aspoň o 50 % z rekordnej dennej záverečnej ceny Bitcoinu v USD od roku 2010 s dátumami maxima, dna a ďalšieho rekordu.",
@@ -226,7 +226,7 @@
   "c_x_days": "Dni od maxima",
   "chart_h2_a": "Poklesy vedľa seba.",
   "chart_h2_b": "Percentá pod predchádzajúcim maximom.",
-  "chart_note": "Denné záverečné ceny. Obdobie sa započíta, keď záver klesne o 50 % alebo viac pod predchádzajúci rekord; končí sa ďalším rekordným záverom. Každá čiara nesie mesiac svojho maxima.",
+  "chart_note": "Denné záverečné ceny. Obdobie sa započíta, keď záver klesne o 50 % alebo viac pod predchádzajúci rekord; končí sa ďalším rekordným záverom. Každá čiara je pomenovaná podľa mesiaca svojho maxima.",
   "c_chart_aria": "Graf: poklesy Bitcoinu o 50 % a viac, percentá pod predchádzajúcim maximom podľa dní od tohto maxima",
   "table_h2_a": "Každé obdobie.",
   "table_h2_b": "Od najnovšieho.",
@@ -326,7 +326,7 @@
   "c_s_4y": "Okno 4 roky",
   "chart_h2_a": "Kĺzavý Sharpeho pomer.",
   "chart_h2_b": "Okná 1 rok a 4 roky.",
-  "chart_note": "Počíta sa z denných výnosov s bezrizikovou sadzbou nula a prepočítava sa na rok druhou odmocninou z 365, pretože Bitcoin sa obchoduje každý deň.",
+  "chart_note": "Počíta sa z denných výnosov s bezrizikovou sadzbou nula a na ročnú hodnotu sa prepočítava vynásobením druhou odmocninou z 365, pretože Bitcoin sa obchoduje každý deň.",
   "c_chart_aria": "Graf: kĺzavý Sharpeho pomer Bitcoinu za jednoročné a štvorročné okno",
   "faq": [
    [

@@ -110,7 +110,7 @@
     "Not reliably. The average is built from past closes, so a cross always comes after the move that caused it. The table lists every past cross so you can check for yourself."
    ]
   ],
-  "method_p1": "Simple moving average of weekly closes: for each day, the mean of that day's close and of the closes 7, 14, ... 343 days earlier (50 values). A cross is a Sunday close (UTC) on the other side of the average than the previous Sunday close. The share of weeks above counts Sunday closes from the first full 50 weeks of data."
+  "method_p1": "Simple moving average of weekly closes: for each day, the mean of that day's close and of the closes 7, 14, ... 343 days earlier (50 values). A cross is a Sunday close (UTC) on the opposite side of the average from the previous Sunday close. The share of weeks above counts Sunday closes from the first full 50 weeks of data."
  },
  "rsi": {
   "title": "Bitcoin Daily RSI Chart (14-Day) | Virtuse",

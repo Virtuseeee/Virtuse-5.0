@@ -152,10 +152,10 @@
         },
         {
           "@type": "Question",
-          "name": "Je to investiční doporučení?",
+          "name": "Jde o investiční poradenství?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ne. Stránka ukazuje veřejná on-chain a tržní data pouze pro informaci. Minulé hodnoty nezaručují budoucí výsledky a Virtuse nedoporučuje, kdy nakupovat nebo prodávat."
+            "text": "Ne. Stránka ukazuje veřejná on-chain a tržní data jen pro informaci. Minulé hodnoty nezaručují budoucí výsledky a Virtuse nedoporučuje, kdy nakupovat nebo prodávat."
           }
         }
       ]
@@ -261,13 +261,13 @@
     <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 rok</button><button type="button" class="seg-btn" data-r="4">4 roky</button><button type="button" class="seg-btn on" data-r="0">Vše</button></span>
       <div class="rp-key"><span><i style="--c:#f7931a"></i>Cena</span><span><i style="--c:#3987e5"></i>Realizovaná cena</span><span><i class="zone"></i>Pod realizovanou cenou</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Graf: cena Bitcoinu a realizovaná cena v USD od roku 2010, logaritmická stupnice"></svg><div class="rp-tip" id="rpTip"></div></div>
-    <p class="rp-note">Denní hodnoty. Stínované oblasti označují období, kdy cena uzavřela pod realizovanou cenou. Na logaritmické stupnici znamenají stejné vzdálenosti stejné procentní pohyby.</p>
+    <p class="rp-note">Denní hodnoty. Stínované oblasti označují období, kdy byla závěrečná cena pod realizovanou cenou. Na logaritmické stupnici znamenají stejné vzdálenosti stejné procentní pohyby.</p>
   </section>
 
   <!-- 3. PERIODS BELOW THE REALIZED PRICE -->
   <section id="below">
     <div class="sec-head one"><div class="sec-copy"><h2>Pod realizovanou cenou. <span>Všechna delší období od roku 2010.</span></h2></div></div>
-    <p class="sp-lead" style="margin:-20px 0 22px" id="rpBelowLead">Cena uzavřela pod realizovanou cenou v 13 % všech dní od července 2010. Tabulka uvádí období, která trvala alespoň 14 dní; přestávky do 30 dní jsou sloučeny do jednoho období.</p>
+    <p class="sp-lead" style="margin:-20px 0 22px" id="rpBelowLead">Závěrečná cena byla pod realizovanou cenou v 13 % všech dní od července 2010. Tabulka uvádí období, která trvala alespoň 14 dní; přestávky do 30 dní jsou sloučeny do jednoho období.</p>
     <div class="rp-wrap"><table class="rp-table"><thead><tr><th>Od</th><th>Do</th><th>Dní</th><th>Nejnižší MVRV</th></tr></thead><tbody id="rpRows"><tr class="rp-now"><td>4. 12. 2026</td><td>trvá</td><td>4</td><td>0,83</td></tr><tr><td>13. 6. 2022</td><td>12. 1. 2023</td><td>214</td><td>0,75</td></tr><tr><td>19. 11. 2018</td><td>1. 4. 2019</td><td>134</td><td>0,69</td></tr><tr><td>17. 12. 2014</td><td>22. 10. 2015</td><td>310</td><td>0,56</td></tr><tr><td>4. 10. 2014</td><td>4. 11. 2014</td><td>32</td><td>0,93</td></tr><tr><td>14. 2. 2012</td><td>8. 4. 2012</td><td>55</td><td>0,85</td></tr><tr><td>9. 9. 2011</td><td>3. 1. 2012</td><td>117</td><td>0,39</td></tr></tbody></table></div>
     <p class="rp-note">Minulá období neříkají, jak dlouho by trvalo budoucí, ani zda vůbec nastane.</p>
   </section>
@@ -279,14 +279,14 @@
     <details><summary>Jak se počítá na této stránce?</summary><p>Z komunitních dat CoinMetrics: z denní ceny (PriceUSD) a poměru MVRV (CapMVRVCur, tržní kapitalizace dělená realizovanou kapitalizací). Realizovaná cena = cena ÷ MVRV. Jiní poskytovatelé používají mírně odlišné zdroje cen a pravidla pro nabídku, proto se jejich čísla mohou lišit o několik procent.</p></details>
     <details><summary>Co znamená, když je cena pod realizovanou cenou?</summary><p>Průměrná mince má pak nižší hodnotu než při svém posledním pohybu, takže mnoho držitelů je v papírové ztrátě. Historicky se to dělo hlavně v pozdní fázi hlubokých propadů trhu. Je to popis minulosti, ne signál: cena může zůstat pod realizovanou cenou měsíce nebo dál klesat.</p></details>
     <details><summary>Co je poměr MVRV?</summary><p>Market Value to Realized Value: tržní kapitalizace dělená realizovanou kapitalizací, což je totéž jako cena dělená realizovanou cenou. Hodnota 1 znamená, že cena se rovná realizované ceně; 2 znamená, že cena je dvakrát vyšší.</p></details>
-    <details><summary>Je to investiční doporučení?</summary><p>Ne. Stránka ukazuje veřejná on-chain a tržní data pouze pro informaci. Minulé hodnoty nezaručují budoucí výsledky a Virtuse nedoporučuje, kdy nakupovat nebo prodávat.</p></details>
+    <details><summary>Jde o investiční poradenství?</summary><p>Ne. Stránka ukazuje veřejná on-chain a tržní data jen pro informaci. Minulé hodnoty nezaručují budoucí výsledky a Virtuse nedoporučuje, kdy nakupovat nebo prodávat.</p></details>
   </section>
 
   <!-- 5. METHODOLOGY -->
   <section id="methodology" class="rp-method">
     <div class="sec-head one"><div class="sec-copy"><h2>Metodika <span>a zdroje.</span></h2></div></div>
     <p>Zdroj: komunitní data CoinMetrics, denně od 18. července 2010: PriceUSD (referenční kurz CoinMetrics) a CapMVRVCur. Realizovaná cena se odvozuje jako PriceUSD ÷ CapMVRVCur, což se rovná realizované kapitalizaci ÷ aktuální nabídce.</p>
-    <p>Dataset každý den znovu sestaví veřejný skript a zveřejní ho jako JSON. Stránka čte nejnovější soubor a jinak použije kopii na tomto serveru. CoinMetrics zveřejňuje hodnoty dne až po jeho skončení, takže poslední bod je obvykle včerejší.</p>
+    <p>Datovou sadu každý den znovu sestaví veřejný skript a zveřejní ji jako JSON. Stránka načítá nejnovější soubor, a pokud není dostupný, použije kopii na tomto serveru. CoinMetrics zveřejňuje hodnoty dne až po jeho skončení, takže poslední bod je obvykle včerejší.</p>
     <p>Období pod realizovanou cenou počítá dny, kdy byla závěrečná cena pod realizovanou cenou téhož dne. Období kratší než 14 dní jsou vynechána a přestávky do 30 dní sloučeny.</p>
     <p class="bd-links"><a href="/cs/ma-200w.html">200týdenní klouzavý průměr →</a> · <a href="/cs/bitcoin-data.html">Bitcoin data živě →</a></p>
   </section>
@@ -326,8 +326,8 @@
   <!-- 7. RELATED -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Související <span>stránky</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/cs/ma-200w.html"><b>200týdenní klouzavý průměr</b><span>Cena v porovnání s jejím 200týdenním průměrem.</span></a><a class="gcard" href="/cs/rainbow-chart.html"><b>Duhový graf</b><span>Dlouhodobá cenová pásma na logaritmické stupnici.</span></a><a class="gcard" href="/cs/bitcoin-data.html"><b>Bitcoin data</b><span>Cena, poplatky a data sítě, živě.</span></a><a class="gcard" href="/cs/btc-monthly-returns.html"><b>Měsíční výnosy</b><span>Výnos Bitcoinu za každý měsíc od roku 2010.</span></a><a class="gcard" href="/cs/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Co by udělal měsíční plán od roku 2014.</span></a><a class="gcard" href="/cs/buy-bitcoin.html"><b>Koupit Bitcoin</b><span>Prověření partneři, od 0 % poplatků.</span></a></div>
-    <p class="tx-fine fi-disc">Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství. Minulá výkonnost není spolehlivým ukazatelem budoucích výsledků. Virtuse je hub pouze pro Bitcoin, ne burza, a nikdy nedrží vaše klíče ani prostředky.</p>
+    <div class="gcards"><a class="gcard" href="/cs/ma-200w.html"><b>200týdenní klouzavý průměr</b><span>Cena v porovnání s jejím 200týdenním průměrem.</span></a><a class="gcard" href="/cs/rainbow-chart.html"><b>Duhový graf</b><span>Dlouhodobá cenová pásma v logaritmickém měřítku.</span></a><a class="gcard" href="/cs/bitcoin-data.html"><b>Bitcoin data</b><span>Cena, poplatky a data sítě živě.</span></a><a class="gcard" href="/cs/btc-monthly-returns.html"><b>Měsíční výnosy</b><span>Výnos Bitcoinu za každý měsíc od roku 2010.</span></a><a class="gcard" href="/cs/bitcoin-dca-kalkulacka/"><b>DCA kalkulačka</b><span>Jak by dopadl měsíční nákup od roku 2014.</span></a><a class="gcard" href="/cs/buy-bitcoin.html"><b>Koupit Bitcoin</b><span>Prověření partneři, od 0 % poplatků.</span></a></div>
+    <p class="tx-fine fi-disc">Data slouží jen pro informaci a mohou být zpožděná. Nejde o investiční poradenství. Minulá výkonnost není spolehlivým ukazatelem budoucích výsledků. Virtuse je hub jen pro Bitcoin, ne burza, a nikdy nedrží vaše klíče ani prostředky.</p>
   </section>
 
   <footer class="footer-main">
@@ -349,7 +349,7 @@
   </footer>
 </main>
 
-<script type="application/json" id="rp-i18n">{"c_asof": "Data k {d}", "c_unavailable": "Data jsou dočasně nedostupná. Čísla ukazují poslední sestavení.", "c_t_price": "Cena Bitcoinu", "c_t_realized": "Realizovaná cena", "c_t_mvrv": "Poměr MVRV", "c_t_mvrv_sub": "Cena ÷ realizovaná cena", "c_t_gap": "Cena vs. realizovaná cena", "c_above": "nad", "c_below": "pod", "c_r_1y": "1 rok", "c_r_4y": "4 roky", "c_r_all": "Vše", "c_s_price": "Cena", "c_s_realized": "Realizovaná cena", "c_s_mvrv": "MVRV", "c_chart_aria": "Graf: cena Bitcoinu a realizovaná cena v USD od roku 2010, logaritmická stupnice", "c_col_from": "Od", "c_col_to": "Do", "c_col_days": "Dní", "c_col_low": "Nejnižší MVRV", "c_ongoing": "trvá", "below_lead": "Cena uzavřela pod realizovanou cenou v {p} všech dní od července 2010. Tabulka uvádí období, která trvala alespoň 14 dní; přestávky do 30 dní jsou sloučeny do jednoho období."}</script>
+<script type="application/json" id="rp-i18n">{"c_asof": "Data k {d}", "c_unavailable": "Data jsou dočasně nedostupná. Čísla ukazují poslední sestavení.", "c_t_price": "Cena Bitcoinu", "c_t_realized": "Realizovaná cena", "c_t_mvrv": "Poměr MVRV", "c_t_mvrv_sub": "Cena ÷ realizovaná cena", "c_t_gap": "Cena vs. realizovaná cena", "c_above": "nad", "c_below": "pod", "c_r_1y": "1 rok", "c_r_4y": "4 roky", "c_r_all": "Vše", "c_s_price": "Cena", "c_s_realized": "Realizovaná cena", "c_s_mvrv": "MVRV", "c_chart_aria": "Graf: cena Bitcoinu a realizovaná cena v USD od roku 2010, logaritmická stupnice", "c_col_from": "Od", "c_col_to": "Do", "c_col_days": "Dní", "c_col_low": "Nejnižší MVRV", "c_ongoing": "trvá", "below_lead": "Závěrečná cena byla pod realizovanou cenou v {p} všech dní od července 2010. Tabulka uvádí období, která trvala alespoň 14 dní; přestávky do 30 dní jsou sloučeny do jednoho období."}</script>
 <script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "cs", "locale": "cs-CZ", "pctSpace": true, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
 <script src="/realized-price.js?v=1" defer></script>

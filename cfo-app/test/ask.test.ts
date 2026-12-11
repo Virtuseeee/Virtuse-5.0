@@ -24,7 +24,7 @@ describe('questions that ask for a judgement of the person’s situation', () =>
     expect(qs.length).toBeGreaterThanOrEqual(20)
     for (const c of qs) expect(ask(c.question, p, 80000, null, c.lang).kind, c.question).toBe('advice')
     expect(ask('Je 60 % v Bitcoine priveľa?', p, 80000, null, 'sk').lines[0]).toMatch(/nehodnotí, či je podiel, dlh alebo rozloženie/)
-    expect(ask('Is my portfolio too concentrated?', p, 80000, null, 'en').lines[0]).toMatch(/does not judge whether a share, a debt or your split/)
+    expect(ask('Is my portfolio too concentrated?', p, 80000, null, 'en').lines[0]).toMatch(/does not judge whether a share, a debt or the way your assets are split/)
   })
   it('number questions next to them are not declined', () => {
     for (const c of edge.filter((x) => x.group === 'edge_ok')) expect(ask(c.question, p, 80000, null, c.lang).kind, c.question).not.toBe('advice')

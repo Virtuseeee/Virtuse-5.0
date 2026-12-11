@@ -110,7 +110,7 @@
   "chart_h2_b": "USD, escala logarítmica.",
   "chart_note": "Cierres diarios. La media de cada día usa el cierre de ese día y los 49 cierres tomados cada 7 días antes. Un punto verde marca un cierre semanal por encima de la media tras uno por debajo, un punto rojo lo contrario.",
   "c_chart_aria": "Gráfico: precio de Bitcoin con su media móvil de 50 semanas en USD, escala logarítmica",
-  "table_h2_a": "Cada cruce.",
+  "table_h2_a": "Todos los cruces.",
   "table_h2_b": "Cierres semanales desde 2011.",
   "table_lead": "Solo cuentan los cierres del domingo (UTC), así que una caída por debajo de la media durante la semana solo aparece aquí si la semana también cerró allí.",
   "table_note": "Un cruce describe lo que el precio ya hizo. No dice lo que hará después.",

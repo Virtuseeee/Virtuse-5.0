@@ -131,7 +131,7 @@
           "name": "¿Cómo se calcula en esta página?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Con los datos comunitarios de CoinMetrics: el precio diario (PriceUSD) y el ratio MVRV (CapMVRVCur, capitalización de mercado dividida por la capitalización realizada). Precio realizado = precio ÷ MVRV. Otros proveedores usan fuentes de precio y reglas de oferta algo distintas, por lo que sus cifras pueden diferir en unos pocos puntos porcentuales."
+            "text": "Con los datos comunitarios de CoinMetrics: el precio diario (PriceUSD) y el ratio MVRV (CapMVRVCur, capitalización de mercado dividida por la capitalización realizada). Precio realizado = precio ÷ MVRV. Otros proveedores usan fuentes de precio y reglas de suministro algo distintas, por lo que sus cifras pueden diferir en un pequeño porcentaje."
           }
         },
         {
@@ -249,7 +249,7 @@
   <div class="buy-hero2 pf-hero">
     <div class="eyebrow"><i></i>Datos de Bitcoin · On-chain</div>
     <h1>Precio realizado de Bitcoin <span class="h1-grey">El coste medio de adquisición del mercado, desde 2010.</span></h1>
-    <p class="sp-lead">El precio realizado valora cada bitcoin al precio que tenía en su último movimiento en la blockchain y divide el total entre la oferta. Es un precio medio de compra aproximado de todas las monedas en circulación. El gráfico lo compara con el precio de mercado.</p>
+    <p class="sp-lead">El precio realizado valora cada bitcoin al precio que tenía en su último movimiento en la blockchain y divide el total entre el suministro en circulación. Es un precio medio de compra aproximado de todas las monedas en circulación. El gráfico lo compara con el precio de mercado.</p>
     <div class="rp-tiles"><div class="bd-m" data-k="price"><span class="bd-l">Precio de Bitcoin</span><b class="bd-v">47.682 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="realized"><span class="bd-l">Precio realizado</span><b class="bd-v">51.652 $</b><span class="bd-s">USD</span></div><div class="bd-m" data-k="mvrv"><span class="bd-l">Ratio MVRV</span><b class="bd-v">0,92</b><span class="bd-s">Precio ÷ precio realizado</span></div><div class="bd-m" data-k="gap"><span class="bd-l">Precio vs precio realizado</span><b class="bd-v"><span class="neg">−7,7 %</span></b><span class="bd-s">por debajo</span></div></div>
     <p class="rp-asof"><span id="rpAsOf">Datos a 07/12/2026</span> · CoinMetrics</p>
   </div>
@@ -276,7 +276,7 @@
   <section id="faq" class="qa">
     <div class="sec-head one"><div class="sec-copy"><h2>Preguntas <span>y respuestas</span></h2></div></div>
     <details open><summary>¿Qué es el precio realizado de Bitcoin?</summary><p>Es la capitalización realizada dividida por el número de bitcoins en circulación. La capitalización realizada valora cada moneda al precio del día en que se movió por última vez en la blockchain, en lugar del precio actual. El resultado es un coste medio aproximado de todos los tenedores, incluidas las monedas perdidas o inmóviles desde hace años.</p></details>
-    <details><summary>¿Cómo se calcula en esta página?</summary><p>Con los datos comunitarios de CoinMetrics: el precio diario (PriceUSD) y el ratio MVRV (CapMVRVCur, capitalización de mercado dividida por la capitalización realizada). Precio realizado = precio ÷ MVRV. Otros proveedores usan fuentes de precio y reglas de oferta algo distintas, por lo que sus cifras pueden diferir en unos pocos puntos porcentuales.</p></details>
+    <details><summary>¿Cómo se calcula en esta página?</summary><p>Con los datos comunitarios de CoinMetrics: el precio diario (PriceUSD) y el ratio MVRV (CapMVRVCur, capitalización de mercado dividida por la capitalización realizada). Precio realizado = precio ÷ MVRV. Otros proveedores usan fuentes de precio y reglas de suministro algo distintas, por lo que sus cifras pueden diferir en un pequeño porcentaje.</p></details>
     <details><summary>¿Qué significa que el precio esté por debajo del precio realizado?</summary><p>La moneda media vale entonces menos que en su último movimiento, así que muchos tenedores acumulan pérdidas no realizadas. Históricamente ocurrió sobre todo en la fase final de caídas profundas del mercado. Es una descripción del pasado, no una señal: el precio puede quedarse por debajo del precio realizado durante meses o seguir bajando.</p></details>
     <details><summary>¿Qué es el ratio MVRV?</summary><p>Market Value to Realized Value: la capitalización de mercado dividida por la capitalización realizada, lo mismo que el precio dividido por el precio realizado. Un valor de 1 significa que el precio es igual al precio realizado; 2 significa que el precio es el doble.</p></details>
     <details><summary>¿Es asesoramiento de inversión?</summary><p>No. La página muestra datos públicos on-chain y de mercado solo a título informativo. Los valores pasados no garantizan resultados futuros, y Virtuse no recomienda cuándo comprar o vender.</p></details>
@@ -285,7 +285,7 @@
   <!-- 5. METHODOLOGY -->
   <section id="methodology" class="rp-method">
     <div class="sec-head one"><div class="sec-copy"><h2>Metodología <span>y fuentes.</span></h2></div></div>
-    <p>Fuente: datos comunitarios de CoinMetrics, diarios desde el 18 de julio de 2010: PriceUSD (tipo de referencia de CoinMetrics) y CapMVRVCur. El precio realizado se obtiene como PriceUSD ÷ CapMVRVCur, que equivale a la capitalización realizada ÷ la oferta actual.</p>
+    <p>Fuente: datos comunitarios de CoinMetrics, diarios desde el 18 de julio de 2010: PriceUSD (tipo de referencia de CoinMetrics) y CapMVRVCur. El precio realizado se obtiene como PriceUSD ÷ CapMVRVCur, que equivale a la capitalización realizada ÷ el suministro actual.</p>
     <p>Un script público reconstruye el conjunto de datos cada día y lo publica en JSON. La página lee el archivo más reciente y, si no está disponible, la copia de este servidor. CoinMetrics publica los valores de cada día tras su cierre, por lo que el último punto suele ser el de ayer.</p>
     <p>Un periodo por debajo del precio realizado cuenta los días cuyo precio de cierre fue inferior al precio realizado del mismo día. Se omiten los periodos de menos de 14 días y se unen las interrupciones de hasta 30 días.</p>
     <p class="bd-links"><a href="/es/ma-200w.html">Media móvil de 200 semanas →</a> · <a href="/es/bitcoin-data.html">Datos de Bitcoin en directo →</a></p>
@@ -326,8 +326,8 @@
   <!-- 7. RELATED -->
   <section id="related">
     <div class="sec-head one"><div class="sec-copy"><h2>Páginas <span>relacionadas</span></h2></div></div>
-    <div class="gcards"><a class="gcard" href="/es/ma-200w.html"><b>Media móvil de 200 semanas</b><span>El precio frente a su media de 200 semanas.</span></a><a class="gcard" href="/es/rainbow-chart.html"><b>Gráfico arcoíris</b><span>Bandas de precio a largo plazo en escala logarítmica.</span></a><a class="gcard" href="/es/bitcoin-data.html"><b>Datos de Bitcoin</b><span>Precio, comisiones y datos de la red en directo.</span></a><a class="gcard" href="/es/btc-monthly-returns.html"><b>Rentabilidad mensual</b><span>La rentabilidad de Bitcoin de cada mes desde 2010.</span></a><a class="gcard" href="/es/bitcoin-calculadora-dca/"><b>Calculadora DCA</b><span>Lo que habría dado un plan mensual desde 2014.</span></a><a class="gcard" href="/es/buy-bitcoin.html"><b>Comprar Bitcoin</b><span>Socios verificados, desde 0 % de comisión.</span></a></div>
-    <p class="tx-fine fi-disc">Datos solo informativos que pueden tener retraso. No es asesoramiento de inversión. La rentabilidad pasada no es un indicador fiable de resultados futuros. Virtuse es un hub exclusivo de Bitcoin, no un exchange, y nunca custodia tus claves ni tus fondos.</p>
+    <div class="gcards"><a class="gcard" href="/es/ma-200w.html"><b>Media móvil de 200 semanas</b><span>El precio frente a su media de 200 semanas.</span></a><a class="gcard" href="/es/rainbow-chart.html"><b>Gráfico arcoíris</b><span>Bandas de precio a largo plazo en escala logarítmica.</span></a><a class="gcard" href="/es/bitcoin-data.html"><b>Datos de Bitcoin</b><span>Precio, comisiones y datos de la red, en directo.</span></a><a class="gcard" href="/es/btc-monthly-returns.html"><b>Rendimientos mensuales</b><span>El rendimiento de Bitcoin en cada mes desde 2010.</span></a><a class="gcard" href="/es/bitcoin-calculadora-dca/"><b>Calculadora DCA</b><span>Lo que habría dado un plan mensual desde 2014.</span></a><a class="gcard" href="/es/buy-bitcoin.html"><b>Comprar Bitcoin</b><span>Partners verificados, comisiones desde el 0 %.</span></a></div>
+    <p class="tx-fine fi-disc">Datos solo informativos que pueden tener retraso. No es asesoramiento de inversión. La rentabilidad pasada no es un indicador fiable de resultados futuros. Virtuse es un hub solo de Bitcoin, no un exchange, y nunca custodia sus claves ni sus fondos.</p>
   </section>
 
   <footer class="footer-main">

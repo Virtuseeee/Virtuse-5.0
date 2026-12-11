@@ -108,7 +108,7 @@ function assetFields(type: ManualType, lang: Lang, profile: Profile): Field[] {
     case 'business':
       return [name(lang === 'sk' ? 'napríklad Moja s.r.o.' : 'e.g. My company Ltd'), { key: 'ownershipPct', label: f.ownership, kind: 'num', req: true, def: '100', hint: f.ownershipHint }, value(f.companyValue)]
     case 'other':
-      return [name(lang === 'sk' ? 'napríklad 3. pilier' : 'e.g. Pension fund'), { key: 'otherType', label: f.otherType, kind: 'select', opts: u.opts.otherType }, value(f.valueNow), { key: 'note', label: f.note + opt(false), kind: 'text' }]
+      return [name(lang === 'sk' ? 'napríklad tretí pilier' : 'e.g. Pension fund'), { key: 'otherType', label: f.otherType, kind: 'select', opts: u.opts.otherType }, value(f.valueNow), { key: 'note', label: f.note + opt(false), kind: 'text' }]
   }
 }
 
