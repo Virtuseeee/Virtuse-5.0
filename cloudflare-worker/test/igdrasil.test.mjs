@@ -143,3 +143,131 @@ test('helpers: uuid check, error code without bank data', () => {
   assert.equal(igError({ status: 502, body: 'oops' }), 'HTTP_502');
   assert.equal(IGD_API, 'https://accounting.igdrasil.se/api/v1');
 });
+
+// ---- /cfo/bank/* with CFO_BANK_PROVIDER = "igdrasil" ----
+import worker from '../src/index.js';
+import { makeKey } from '../src/features/cfo-sub/domain.js';
+import { companyRef } from '../src/features/cfo-bank/igdrasil-handler.js';
+
+const KEY_SECRET = 'test-key-secret';
+const ORIGIN = 'https://staging.virtuse.com';
+const CONN = FX.connection.id;
+const ACC = FX.accounts.data.find((a) => a.iban).id;
+const kv = () => { const m = new Map(); return { async get(k) { return m.has(k) ? m.get(k) : null; }, async put(k, v) { m.set(k, v); } }; };
+const igEnv = (extra = {}) => ({ RATE_LIMIT_KV: kv(), CFO_BANK_ENABLED: '1', CFO_BANK_PROVIDER: 'igdrasil', IGD_CLIENT_ID: 'igd_app_x', IGD_CLIENT_SECRET: 's3cret', CFO_KEY_SECRET: KEY_SECRET, ...extra });
+const bankReq = (action, body) => new Request(`https://w.example/cfo/bank/${action}`, { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '1.2.3.4' }, body: JSON.stringify(body) });
+
+function withIgd(fn, routes) {
+  return async () => {
+    _resetTokenCache();
+    const { calls, fetchImpl } = mockFetch({ 'POST /oauth/token': TOKEN(), 'POST /external/companies': () => [200, FX.company], ...routes });
+    const orig = globalThis.fetch;
+    globalThis.fetch = fetchImpl;
+    try { await fn(calls, await makeKey(KEY_SECRET, 'sub_1TestSub123')); } finally { globalThis.fetch = orig; }
+  };
+}
+const P = `/external/companies/${COMPANY}`;
+
+test('igdrasil: closed without its secrets; Enable Banking secrets are not needed', withIgd(async (calls, key) => {
+  for (const e of [igEnv({ IGD_CLIENT_SECRET: '' }), igEnv({ IGD_CLIENT_ID: '' }), igEnv({ CFO_KEY_SECRET: '' }), igEnv({ CFO_BANK_ENABLED: '0' })]) {
+    assert.equal((await worker.fetch(bankReq('start', { key }), e)).status, 503);
+  }
+  assert.equal(calls.length, 0);
+  const res = await worker.fetch(bankReq('banks', { country: 'SK', key }), igEnv());
+  assert.deepEqual(await res.json(), { banks: [], hosted: true });
+}, {}));
+
+test('igdrasil: a key is required, company ref is an HMAC of the subscription id', withIgd(async (calls, key) => {
+  assert.equal((await worker.fetch(bankReq('start', {}), igEnv())).status, 402);
+  assert.equal((await worker.fetch(bankReq('start', { key: key.slice(0, -1) + 'x' }), igEnv())).status, 402);
+  assert.equal(calls.length, 0);
+  const res = await worker.fetch(bankReq('start', { key }), igEnv());
+  assert.equal(res.status, 200);
+  const co = calls.find((c) => c.path === '/external/companies');
+  const sent = JSON.parse(co.body);
+  assert.equal(sent.external_ref, await companyRef(KEY_SECRET, 'sub_1TestSub123'));
+  assert.match(sent.external_ref, /^vcfo-[a-f0-9]{32}$/);
+  assert.ok(!co.body.includes('1TestSub123'));
+}, { [`POST ${P}/bank-connections`]: () => [201, FX.link] }));
+
+test('igdrasil start: personal link to the fixed return URL, optional bank', withIgd(async (calls, key) => {
+  const res = await worker.fetch(bankReq('start', { key, redirect_url: 'https://evil.example/' }), igEnv());
+  assert.deepEqual(await res.json(), { url: FX.link.url, connection_id: FX.link.id });
+  const link = calls.find((c) => c.path.endsWith('/bank-connections'));
+  assert.deepEqual(JSON.parse(link.body), { return_url: 'https://staging.virtuse.com/cfo/', psu_type: 'personal', accounts: 'ask', times_per_day: 4 });
+  await worker.fetch(bankReq('start', { key, aspsp: { name: 'Mock ASPSP', country: 'SK' } }), igEnv());
+  const second = calls.filter((c) => c.path.endsWith('/bank-connections'))[1];
+  assert.deepEqual(JSON.parse(second.body).bank, { name: 'Mock ASPSP', country: 'SK' });
+  assert.equal((await worker.fetch(bankReq('start', { key, aspsp: { name: 'X', country: 'sk' } }), igEnv())).status, 400);
+}, { [`POST ${P}/bank-connections`]: () => [201, FX.link] }));
+
+test('igdrasil session: connected -> accounts; unfinished -> 409; unknown -> 410', withIgd(async (calls, key) => {
+  const res = await worker.fetch(bankReq('session', { key, connection_id: CONN }), igEnv());
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.session_id, CONN);
+  assert.equal(body.valid_until, '2027-06-09T11:05:20.000000Z');
+  assert.deepEqual(body.aspsp, { name: 'Mock ASPSP', country: 'SK' });
+  assert.equal(body.accounts.length, 2);
+  assert.doesNotMatch(JSON.stringify(body), /DK0550517826136334|Ida Jensen|Oliver Virtanen/);
+  const open = await worker.fetch(bankReq('session', { key, connection_id: FX.link.id.replace(/.$/, '0') }), igEnv());
+  assert.equal(open.status, 409);
+  const gone = await worker.fetch(bankReq('session', { key, connection_id: '00000000-0000-4000-8000-000000000000' }), igEnv());
+  assert.equal(gone.status, 410);
+  assert.equal((await worker.fetch(bankReq('session', { key, connection_id: 'x' }), igEnv())).status, 400);
+}, {
+  [`GET ${P}/bank-connections/${CONN}`]: () => [200, FX.connection],
+  [`GET ${P}/bank-connections/${FX.link.id.replace(/.$/, '0')}`]: () => [200, { ...FX.link, status: 'failed', failure_code: 'bank_step_cancelled' }],
+  [`GET ${P}/bank-accounts`]: () => [200, FX.accounts],
+}));
+
+test('igdrasil data: balance, booked rows over pages, pending count, revoked feed -> 410', withIgd(async (calls, key) => {
+  const res = await worker.fetch(bankReq('data', { key, account: ACC, date_from: '2025-11-01' }), igEnv());
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.deepEqual(body.balance, { amount: 13066.2, currency: 'EUR', type: 'booked', date: '2026-11-28' });
+  assert.equal(body.txs.length, FX.transactions.data.length + 1);
+  assert.equal(body.more, false);
+  assert.equal(body.pending, 1);
+  const tx = calls.filter((c) => c.path.endsWith('/bank-transactions'));
+  assert.equal(tx.length, 2);
+  assert.equal(tx[0].query.from_date, '2025-11-01');
+  assert.equal(tx[1].query.starting_after, FX.transactions.next_cursor);
+  const rev = await worker.fetch(bankReq('data', { key, account: '00000000-0000-4000-8000-00000000000a' }), igEnv());
+  assert.equal(rev.status, 410);
+  assert.equal((await rev.json()).code, 'feed_revoked');
+}, {
+  [`GET ${P}/bank-accounts/${ACC}`]: () => [200, { ...FX.accounts.data.find((a) => a.id === ACC), balance: { amount: '13066.20', currency: 'EUR', date: '2026-11-28' } }],
+  [`GET ${P}/bank-accounts/00000000-0000-4000-8000-00000000000a`]: () => [200, { ...FX.accounts.data[0], id: '00000000-0000-4000-8000-00000000000a', feed: { status: 'revoked' } }],
+  [`GET ${P}/bank-transactions`]: (c) => (c.query.starting_after
+    ? [200, { object: 'list', data: [{ date: '2025-12-20', amount: '-5.00', currency: 'EUR', description: 'Kaffe' }], has_more: false, next_cursor: null }]
+    : [200, FX.transactions]),
+  [`GET ${P}/bank-transactions/pending`]: () => [200, { object: 'list', data: [{ id: 'p1' }] }],
+}));
+
+test('igdrasil end: revokes the connection; erase deletes the company; works for a lapsed key', withIgd(async (calls, key) => {
+  const res = await worker.fetch(bankReq('end', { key, session_id: CONN }), igEnv({ CFO_PAID: '1', CFO_SUB_ENABLED: '1' }));
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.ok(calls.some((c) => c.method === 'DELETE' && c.path === `${P}/bank-connections/${CONN}`));
+  assert.ok(!calls.some((c) => c.method === 'DELETE' && c.path === P));
+  await worker.fetch(bankReq('end', { key, session_id: CONN, erase: true }), igEnv());
+  assert.ok(calls.some((c) => c.method === 'DELETE' && c.path === P));
+}, {
+  [`DELETE ${P}/bank-connections/${CONN}`]: () => [200, FX.connection],
+  [`DELETE ${P}`]: () => [200, { object: 'company', id: COMPANY, deleted: true }],
+}));
+
+test('igdrasil: token failure -> 502 AUTH, no secret in the answer', async () => {
+  _resetTokenCache();
+  const { fetchImpl } = mockFetch({ 'POST /oauth/token': () => [401, { error: { code: 'invalid_client' } }] });
+  const orig = globalThis.fetch;
+  globalThis.fetch = fetchImpl;
+  try {
+    const key = await makeKey(KEY_SECRET, 'sub_1TestSub123');
+    const res = await worker.fetch(bankReq('start', { key }), igEnv());
+    assert.equal(res.status, 502);
+    const text = await res.text();
+    assert.match(text, /AUTH/);
+    assert.doesNotMatch(text, /s3cret/);
+  } finally { globalThis.fetch = orig; }
+});
