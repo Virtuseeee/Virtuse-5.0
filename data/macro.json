@@ -1,68 +1,60 @@
 {
- "generated": "2026-12-10T10:41:12.636Z",
+ "generated": "2026-12-11T11:43:00.557Z",
  "quotes": {
-  "gold": {
-   "value": 3792.5,
-   "prev": 3801.8,
-   "change_pct": -0.24,
+  "eurusd": {
+   "value": 1.0831,
+   "prev": 1.0892,
+   "change_pct": -0.56,
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "us10y": {
+   "value": 4.929,
+   "prev": 4.937,
+   "change_pct": -0.16,
    "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "gold": {
+   "value": 3755.8,
+   "prev": 3745.8,
+   "change_pct": 0.27,
+   "date": "2026-12-11",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
   },
   "spx": {
-   "value": 7258.07,
-   "prev": 7257.08,
-   "change_pct": 0.01,
-   "date": "2026-12-09",
+   "value": 7046.57,
+   "prev": 7258.07,
+   "change_pct": -2.91,
+   "date": "2026-12-10",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
-  "us10y": {
-   "value": 4.937,
-   "prev": 5.004,
-   "change_pct": -1.34,
-   "date": "2026-12-09",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
   "brent": {
-   "value": 90.24,
-   "prev": 89.7,
-   "change_pct": 0.6,
-   "date": "2026-12-10",
+   "value": 83.69,
+   "prev": 90.18,
+   "change_pct": -7.2,
+   "date": "2026-12-11",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
-  },
-  "eurusd": {
-   "value": 1.0875,
-   "prev": 1.0866,
-   "change_pct": 0.09,
-   "date": "2026-12-10",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   }
  },
  "inflation": {
   "us": {
    "value": 3.7,
-   "month": "2026-09",
-   "yoy_published": false,
-   "latest_month": "2026-10",
-   "mom": 0.4,
-   "mom_month": "2026-10",
-   "core_mom": 0.3,
-   "note": "BLS did not publish a 2026-10 y/y figure: the year-ago index was never collected (2025 shutdown).",
-   "note_url": "https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm",
+   "month": "2026-11",
+   "yoy_published": true,
+   "latest_month": "2026-11",
+   "mom": -0.1,
+   "mom_month": "2026-11",
+   "core_mom": 0.2,
+   "note": null,
+   "note_url": null,
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
-  },
-  "ea": {
-   "value": 3.7,
-   "month": "2026-11",
-   "flash": true,
-   "status_flag": "e",
-   "source": "Eurostat, HICP euro area",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   },
   "sk": {
    "value": 2.2,
@@ -71,6 +63,14 @@
    "status_flag": "e",
    "source": "Eurostat, HICP SK",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "ea": {
+   "value": 3.7,
+   "month": "2026-11",
+   "flash": true,
+   "status_flag": "e",
+   "source": "Eurostat, HICP euro area",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
  "central_banks": {
@@ -78,7 +78,7 @@
    "rate": "3.75–4.00%",
    "low": 3.75,
    "high": 4,
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -94,9 +94,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 67,
+    "prob": 65,
     "meeting": "2027-01-27",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -105,7 +105,7 @@
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -121,45 +121,18 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 93,
+    "prob": 72,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
-   }
-  },
-  "boj": {
-   "rate": "1.25%",
-   "low": 1.25,
-   "high": 1.25,
-   "date": "2026-12-08",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-09-24",
-    "effective": true,
-    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
-   },
-   "label": "Policy rate (overnight call rate target)",
-   "source": "Bank of Japan",
-   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
-   "next_meeting": "2026-12-18",
-   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "expects": {
-    "scenario": "Hike 25 bp",
-    "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 99,
-    "meeting": "2026-12-18",
-    "as_of": "2026-12-10",
-    "source": "Kalshi prediction market",
-    "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
   },
   "ecb": {
    "rate": "2.50%",
    "low": 2.5,
    "high": 2.5,
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -177,22 +150,40 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 99,
     "meeting": "2026-12-17",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
+   }
+  },
+  "boj": {
+   "rate": "1.25%",
+   "low": 1.25,
+   "high": 1.25,
+   "date": "2026-12-09",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-09-24",
+    "effective": true,
+    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+   },
+   "label": "Policy rate (overnight call rate target)",
+   "source": "Bank of Japan",
+   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
+   "next_meeting": "2026-12-18",
+   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "expects": {
+    "scenario": "Hike 25 bp",
+    "scenario_sk": "Zvýšenie o 25 bp",
+    "prob": 99,
+    "meeting": "2026-12-18",
+    "as_of": "2026-12-11",
+    "source": "Kalshi prediction market",
+    "source_url": "https://kalshi.com/markets/kxcbdecisionjapan"
    }
   }
  },
  "calendar": [
-  {
-   "date": "2026-12-10",
-   "time": "2026-12-10T13:30:00Z",
-   "kind": "cpi",
-   "impact": "high",
-   "title": "US CPI",
-   "title_sk": "Inflácia v USA (CPI)",
-   "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
-  },
   {
    "date": "2026-12-17",
    "time": "2026-12-17T12:00:00Z",
@@ -255,6 +246,15 @@
    "title": "Bank of England rate decision",
    "title_sk": "Rozhodnutie Bank of England",
    "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+  },
+  {
+   "date": "2027-02-04",
+   "time": "2027-02-04T13:15:00Z",
+   "kind": "ecb",
+   "impact": "high",
+   "title": "ECB rate decision",
+   "title_sk": "Rozhodnutie ECB",
+   "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
   }
  ],
  "recent_events": [
@@ -275,6 +275,15 @@
    "title": "Fed rate decision (FOMC)",
    "title_sk": "Rozhodnutie Fedu (FOMC)",
    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "2026-12-10T13:30:00Z",
+   "kind": "cpi",
+   "impact": "high",
+   "title": "US CPI",
+   "title_sk": "Inflácia v USA (CPI)",
+   "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
   }
  ],
  "europe": {
