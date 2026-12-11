@@ -130,6 +130,7 @@ test('txView / txList: signed amounts, counterparty + first line, no repeats', (
   const shop = txs.find((t) => t.amount === -12.95);
   assert.equal(shop.description, 'Kvickly Middelfart ))))');
   assert.equal(txs.find((t) => t.amount === -112).description, 'Til Mad');
+  assert.equal(txView({ amount: '-496.00', date: '2026-11-03', description: 'Zalando Payments GmbH\\ \\Berlin\\' }).description, 'Zalando Payments GmbH Berlin');
   assert.equal(txView({ amount: 'x', date: '2026-01-01' }), null);
   assert.equal(txView({ amount: '1.00', date: '01.01.2026' }), null);
   assert.equal(nextCursor(FX.transactions), FX.transactions.next_cursor);

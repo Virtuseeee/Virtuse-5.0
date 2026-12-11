@@ -8,7 +8,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const cleanUuid = (v) => (typeof v === 'string' && UUID.test(v) ? v.toLowerCase() : null);
 
 const tail = (iban) => (typeof iban === 'string' && iban.length >= 4 ? iban.replace(/\s+/g, '').slice(-4) : null);
-const one = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : '');
+// Bank texts use backslashes as field separators ("Zalando\\ \\Berlin\\").
+const one = (s) => (typeof s === 'string' ? s.replace(/\\+/g, ' ').replace(/\s+/g, ' ').trim() : '');
 
 // Bank connection session -> what the app needs after the return.
 // status: created | connected | failed | expired; connection.status: active | revoked | expired.
