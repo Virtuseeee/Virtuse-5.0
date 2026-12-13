@@ -2,6 +2,57 @@
  "sponsor": null,
  "issues": [
   {
+   "date": "2026-12-14",
+   "title": "Bitcoin Is “Dead” Again. Meanwhile, $1.8 Trillion in Pensions Went Dark",
+   "excerpt": "Bitcoin was declared dead again over an AI threat nobody has carried out. The same week, a US retirement giant administering $1.84 trillion locked customers out of their accounts.",
+   "slug": "bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark",
+   "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-dead-again-pensions-dark-cover.jpg",
+   "read_min": 3,
+   "author": "Ras Vasilisin",
+   "facts": [
+    "On 5 December the price briefly dipped below $41,000 over an AI threat nobody has carried out",
+    "Principal Financial Group, which administers $1.84 trillion, shut its customer portals on 3 December",
+    "Nvidia has lost more than $2.7 trillion in market value since its 6 October peak, nearly three times all of Bitcoin"
+   ],
+   "og_image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-dead-again-pensions-dark-cover.jpg",
+   "slug_sk": "bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme",
+   "alt_url": "/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Five Charts Say This Looks Like Every Bitcoin Bottom",
+   "excerpt": "Bitcoin fell to $41,300, 67% below its record, before bouncing. Fear, volatility and ETF losses look like every past bottom. Here is what the data says.",
+   "slug": "five-charts-say-this-looks-like-every-bitcoin-bottom",
+   "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/five-charts-say-this-looks-like-every-bitcoin-bottom-cover.jpg",
+   "read_min": 4,
+   "author": "Ras Vasilisin",
+   "facts": [
+    "Bitcoin fell as low as $41,300 on Saturday, 67% below its $126,272 record of 6 October 2025",
+    "The Fear & Greed Index read 6 out of 100 on Friday, and implied volatility jumped above 100 during the week",
+    "BlackRock’s IBIT traded at $27.97 on Thursday, below its January 2024 starting price"
+   ],
+   "og_image": "https://blog.virtuse.com/wp-content/uploads/2026/12/five-charts-say-this-looks-like-every-bitcoin-bottom-cover.jpg",
+   "slug_sk": "pat-grafov-toto-vyzera-ako-kazde-dno",
+   "alt_url": "/sk/stories/pat-grafov-toto-vyzera-ako-kazde-dno/"
+  },
+  {
+   "date": "2026-11-30",
+   "title": "Whales Buy the Discount While ETFs Bleed Billions",
+   "excerpt": "Analysts at JPMorgan argue that the Bitcoin selloff has reached capitulation, yet ETF flows show investors are still pulling money out. The market is caught between two conflicting signals.",
+   "slug": "whales-buy-the-discount-while-etfs-bleed-billions",
+   "image": "https://blog.virtuse.com/wp-content/uploads/2026/11/whales-buy-the-discount-hero.jpg",
+   "read_min": 2,
+   "author": "Ras Vasilisin",
+   "facts": [
+    "JPMorgan’s ratio of Strategy’s enterprise value to its Bitcoin holdings fell to a record low of 0.88",
+    "US spot Bitcoin ETFs saw a record monthly outflow in November, reported at $5.4 billion to $5.8 billion",
+    "Whales added 121,117 BTC (about $7.2 billion) in the fourth quarter during a roughly 30% price drop, per CryptoQuant"
+   ],
+   "og_image": "https://blog.virtuse.com/wp-content/uploads/2026/11/whales-buy-the-discount-hero.jpg",
+   "slug_sk": "velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy",
+   "alt_url": "/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/"
+  },
+  {
    "date": "2026-11-23",
    "title": "Bitcoin Just Bottomed (Shorts Destroyed)",
    "excerpt": "Bitcoin flushed into the mid-50s, its lowest since September 2024, then bounced toward 60k. Why the shallowest crash on the chart and the midterm cycle point to a bottom.",
