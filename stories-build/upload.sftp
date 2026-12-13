@@ -48,6 +48,7 @@
 -mkdir public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin
 -mkdir public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade
 -mkdir public_html/stories/bitcoin-is-an-antidote-against-cbdcs
+-mkdir public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark
 -mkdir public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag
 -mkdir public_html/stories/bitcoin-is-now-the-largest-financial-service-company
 -mkdir public_html/stories/bitcoin-just-bottomed
@@ -284,6 +285,7 @@
 -mkdir public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu
 -mkdir public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne
 -mkdir public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne
+-mkdir public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme
 -mkdir public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju
 -mkdir public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov
 -mkdir public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete
@@ -532,6 +534,7 @@ put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_ht
 put sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html
 put sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html
 put sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html
+put sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html
 put sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html
 put sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html
 put sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html
@@ -754,6 +757,7 @@ put stories/bitcoin-in-gold-not-dollars/index.html public_html/stories/bitcoin-i
 put stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html
 put stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html
 put stories/bitcoin-is-an-antidote-against-cbdcs/index.html public_html/stories/bitcoin-is-an-antidote-against-cbdcs/index.html
+put stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html
 put stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html
 put stories/bitcoin-is-now-the-largest-financial-service-company/index.html public_html/stories/bitcoin-is-now-the-largest-financial-service-company/index.html
 put stories/bitcoin-just-bottomed/index.html public_html/stories/bitcoin-just-bottomed/index.html
