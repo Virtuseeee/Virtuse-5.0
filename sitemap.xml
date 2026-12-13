@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13585,6 +13585,13 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/</loc>
@@ -14443,6 +14450,13 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-is-an-antidote-against-cbdcs/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/</loc>
