@@ -111,7 +111,7 @@ Facts about the user's own numbers only. No buy/sell/hold or timing advice, no o
 
 ## Production deploy: what must go out together
 
-The Sophie CFO app (`cfo/`) links back to the landing page: in English the logo and
+The Virtuse CFO app (`cfo/`) links back to the landing page: in English the logo and
 "Back to virtuse.com" go to `/sophie-cfo.html`, in Slovak to `/sk/cfo.html`. On
 9 December 2026 `/sophie-cfo.html` was on staging only (production: 404), and the
 redirect from `/cfo.html` to `/sophie-cfo.html` is on `feat/sophie-cfo-source` and

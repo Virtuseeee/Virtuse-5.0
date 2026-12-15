@@ -1,4 +1,4 @@
-"""Sophie CFO is the first item of the Tools menu on every page, with the "New" badge.
+"""Virtuse CFO is the first item of the Tools menu on every page, with the "New" badge.
 
 Run from the site folder:  python3 i18n-tools/sophie/nav_sophie.py [--check]
 Idempotent. Also patches seo-build/data/chrome-v2.json and adds the footer link where a page has none.
@@ -12,7 +12,7 @@ for l in 'sk cs de pl hu fr es uk ru'.split():
     META[l] = json.load(open('%s/meta.%s.json' % (HERE, l), encoding='utf-8'))
 ITEM = re.compile(r'<a href="([^"]*)" id="nav(?:Cfo|Sophie)"( aria-current="page")?>.*?</a>', re.S)
 OPEN = '<div class="nav-drop" id="nd-tools">'
-FOOT = re.compile(r'(<a href="[^"]*verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)(?!<a href="[^"]*">Sophie CFO</a>)')
+FOOT = re.compile(r'(<a href="[^"]*verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)(?!<a href="[^"]*">Virtuse CFO</a>)')
 
 def patch(h, lang):
     if h.count(OPEN) != 1: return h
@@ -21,11 +21,11 @@ def patch(h, lang):
     href = found[0][0] if found else ('/sophie-cfo.html' if lang == 'en' else '/%s/cfo.html' % lang)
     cur = found[0][1] if found else ''
     h = ITEM.sub('', h)
-    item = '<a href="%s" id="navSophie"%s><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (href, cur, m['badge_new'], m['nav_desc'])
+    item = '<a href="%s" id="navSophie"%s><span class="nd-t">Virtuse CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (href, cur, m['badge_new'], m['nav_desc'])
     h = h.replace(OPEN, OPEN + item)
-    if '>Sophie CFO</a>' not in h.split('<footer', 1)[-1] and '<footer' in h:
+    if '>Virtuse CFO</a>' not in h.split('<footer', 1)[-1] and '<footer' in h:
         a, b = h.split('<footer', 1)
-        b = FOOT.sub(lambda x: x.group(1) + '<a href="%s">Sophie CFO</a>' % href, b, 1)
+        b = FOOT.sub(lambda x: x.group(1) + '<a href="%s">Virtuse CFO</a>' % href, b, 1)
         h = a + '<footer' + b
     return h
 

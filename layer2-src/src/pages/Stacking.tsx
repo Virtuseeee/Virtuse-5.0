@@ -449,14 +449,14 @@ export default function Stacking() {
         </div>
       </div>
 
-      {/* Sophie CFO, only for larger plans */}
+      {/* Virtuse CFO, only for larger plans */}
       {showCfo && (
         <div className="l2-panel l2-glow l2-acc-orange mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed text-ink">
             {tv(lang,
-              'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
-              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov je súčasťou Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
-              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků je součástí Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
+              'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.',
+              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov je súčasťou Virtuse CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků je součástí Virtuse CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
               [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
           </p>
           <a

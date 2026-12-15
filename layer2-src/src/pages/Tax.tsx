@@ -226,12 +226,12 @@ export default function Tax() {
       {/* ── VIRTUSE CFO ── */}
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line-strong bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="min-w-0 text-sm leading-relaxed text-ink">
-          <span className="font-semibold">Sophie CFO</span>
+          <span className="font-semibold">Virtuse CFO</span>
           <br />
           {tv(lang,
-            'Verdict is free; the fee audit comes with Sophie CFO. Paid plans: {0}/month or {1}/year.',
-            'Verdict je zadarmo, audit poplatkov je súčasťou Sophie CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
-            'Verdict je zdarma, audit poplatků je součástí Sophie CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
+            'Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.',
+            'Verdict je zadarmo, audit poplatkov je súčasťou Virtuse CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
+            'Verdict je zdarma, audit poplatků je součástí Virtuse CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
             [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
         </p>
         <a href={cfoHref(lang)} data-cta="cfo" className={`${SECONDARY_CTA} shrink-0`}>

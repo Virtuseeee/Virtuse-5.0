@@ -1,11 +1,11 @@
-# Translating the Sophie CFO landing page
+# Translating the Virtuse CFO landing page
 
 You translate one file, `body.html` (in this folder), into ONE target language and write two files in this folder:
 
 - `body.<lang>.html`: the same HTML with every visible English text translated.
 - `meta.<lang>.json`: a JSON object with these keys translated (values below are the English originals):
-  - "title": "Sophie CFO: your wealth in one place | Virtuse"  (max 60 characters, keep "Sophie CFO" and "| Virtuse")
-  - "description": "Sophie CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month."  (max 155 characters)
+  - "title": "Virtuse CFO: your wealth in one place | Virtuse"  (max 60 characters, keep "Virtuse CFO" and "| Virtuse")
+  - "description": "Virtuse CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month."  (max 155 characters)
   - "nav_desc": "Your wealth in one place, calculated on your device"
   - "nav_open": "Open Sophie"  (a short button label; the page adds " CFO" after it, so the label must read well as "<label> CFO", for example Slovak "Otvoriť Sophie")
   - "badge_new": "New"
@@ -15,7 +15,7 @@ You translate one file, `body.html` (in this folder), into ONE target language a
 
 1. Keep the markup byte for byte: every tag, attribute name, class, id, href, src, style, data-cta, data-period, width/height, SVG, HTML comment (including `<!--APPLANG-->`) stays exactly as it is and in the same order. Do not add, remove or reorder elements.
 2. Translate only: text between tags, and the values of these attributes: `aria-label`, `alt`, `data-month`, `data-year`, `data-play`, `data-pause`. Leave `data-consultation-lang="en"` as is.
-3. Do not translate: "Sophie CFO", "Sophie", "Virtuse", "Pro", "Max", "Radar", "Kraken", "Interactive Brokers", "Trading 212", "XTB", "Enable Banking", "Enable Banking Oy", "FIN-FSA", "Anthropic", "Stripe", "CSV", "AISP", file names such as `kraken-ledgers.csv`, the text in `.sf-app-bar` up to "·" (`virtuse.com/cfo`), "No. i" style numerals may be localised only if natural.
+3. Do not translate: "Virtuse CFO", "Sophie", "Virtuse", "Pro", "Max", "Radar", "Kraken", "Interactive Brokers", "Trading 212", "XTB", "Enable Banking", "Enable Banking Oy", "FIN-FSA", "Anthropic", "Stripe", "CSV", "AISP", file names such as `kraken-ledgers.csv`, the text in `.sf-app-bar` up to "·" (`virtuse.com/cfo`), "No. i" style numerals may be localised only if natural.
 4. Inline tags inside a sentence (`<span>`, `<b>`, `<a>`, `<small>`, `<br>`) must stay, but you may move words between the parts so the sentence is natural. Two-tone headings look like `<h2>First part <span>second part.</span></h2>`: keep one part outside and one inside the span.
 5. Names of app pages. The app exists only in English and Slovak.
    - Slovak: use the app's own Slovak names: Overview/Dashboard = Prehľad, Ask Sophie = Opýtajte sa Sophie, Analyses/Research = Analýzy, Radar = Radar, Portfolio = Portfólio, Vault = Trezor, Transactions = Transakcie, Goals = Ciele, Tax = Dane, Data and privacy = Údaje a súkromie.
