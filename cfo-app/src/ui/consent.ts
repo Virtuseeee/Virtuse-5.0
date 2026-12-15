@@ -40,8 +40,8 @@ export function loadFonts(): void {
 
 /** The sentence the cookie bar adds in the app, so the choice covers what it switches on. */
 const EXTRA: Record<Lang, string> = {
-  sk: 'V aplikácii Sophie CFO sa po súhlase s analytikou načíta aj písmo z Google Fonts a živá cena Bitcoinu z CoinGecko; tieto služby uvidia vašu IP adresu. Bez súhlasu aplikácia ukáže poslednú uzávierku z cenníka Virtuse.',
-  en: 'In the Sophie CFO app, accepting analytics also loads the font from Google Fonts and the live Bitcoin price from CoinGecko; these services see your IP address. Without consent the app shows the last close from the Virtuse price file.',
+  sk: 'V aplikácii Virtuse CFO sa po súhlase s analytikou načíta aj písmo z Google Fonts a živá cena Bitcoinu z CoinGecko; tieto služby uvidia vašu IP adresu. Bez súhlasu aplikácia ukáže poslednú uzávierku z cenníka Virtuse.',
+  en: 'In the Virtuse CFO app, accepting analytics also loads the font from Google Fonts and the live Bitcoin price from CoinGecko; these services see your IP address. Without consent the app shows the last close from the Virtuse price file.',
 }
 
 /** Loads the site's cookie bar once (same file as on virtuse.com). */

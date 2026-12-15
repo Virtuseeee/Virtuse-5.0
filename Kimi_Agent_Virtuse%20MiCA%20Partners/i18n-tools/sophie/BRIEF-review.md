@@ -1,4 +1,4 @@
-# Native-speaker review of one translation of the Sophie CFO landing page
+# Native-speaker review of one translation of the Virtuse CFO landing page
 
 You are a native speaker and professional editor of ONE target language. Read `body.<lang>.html` and `meta.<lang>.json` (this folder) against the English original `body.html`, and FIX the translation in place with the Edit tool. First read `BRIEF-translate.md` in this folder: every rule there still applies.
 

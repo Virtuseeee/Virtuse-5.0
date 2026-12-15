@@ -115,7 +115,7 @@
   var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   if (!T[lang]) lang = 'en';
   var S = T[lang];
-  // A page may add one sentence of its own (the Sophie CFO app: font and live Bitcoin price).
+  // A page may add one sentence of its own (the Virtuse CFO app: font and live Bitcoin price).
   var extra = window.VB_CONSENT_EXTRA ? (window.VB_CONSENT_EXTRA[lang] || window.VB_CONSENT_EXTRA.en) : '';
   if (typeof extra === 'string' && extra) {
     var S2 = {};

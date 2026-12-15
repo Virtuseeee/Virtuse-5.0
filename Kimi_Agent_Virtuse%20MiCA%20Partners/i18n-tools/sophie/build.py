@@ -1,4 +1,4 @@
-"""Builds the Sophie CFO landing page in 10 languages from the homepages.
+"""Builds the Virtuse CFO landing page in 10 languages from the homepages.
 
 Run from the site folder:  python3 i18n-tools/sophie/build.py . i18n-tools/sophie
 English: sophie-cfo.html. Other languages: <lang>/cfo.html (<lang>/sophie-cfo.html redirects there), from
@@ -8,9 +8,9 @@ import re, sys, os, json
 site, sp = sys.argv[1], sys.argv[2]
 css = open(sp+'/style.css', encoding='utf-8').read()
 LANGS = ['sk','cs','de','pl','hu','fr','es','uk','ru']
-EN_META = {'title': 'Sophie CFO: your wealth in one place | Virtuse',
-  'description': 'Sophie CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month.',
-  'nav_desc': 'Your wealth in one place, calculated on your device', 'nav_open': 'Open Sophie', 'badge_new': 'New', 'app_lang_note': ''}
+EN_META = {'title': 'Virtuse CFO: your wealth in one place | Virtuse',
+  'description': 'Virtuse CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month.',
+  'nav_desc': 'Your wealth in one place, calculated on your device', 'nav_open': 'Open Virtuse', 'badge_new': 'New', 'app_lang_note': ''}
 TOGGLE = """<script>
 (function () {
   var btns = document.querySelectorAll('.sf-toggle button');
@@ -62,11 +62,11 @@ STUB = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, follow">
-<title>Sophie CFO | Virtuse</title>
+<title>Virtuse CFO | Virtuse</title>
 <meta http-equiv="refresh" content="0; url=/%(l)s/cfo.html">
 <script>location.replace('/%(l)s/cfo.html' + location.search + location.hash);</script>
 </head>
-<body><p><a href="/%(l)s/cfo.html">Sophie CFO</a></p></body>
+<body><p><a href="/%(l)s/cfo.html">Virtuse CFO</a></p></body>
 </html>
 """
 LOCAL_PAGES = ['privacy-policy.html', 'terms-and-conditions.html', 'withdrawal.html', 'operator.html']
@@ -90,8 +90,8 @@ def ld(lang, meta, body, url):
          'address': {'@type': 'PostalAddress', 'streetAddress': 'Borinka 65', 'postalCode': '900 32', 'addressLocality': 'Borinka', 'addressCountry': 'SK'}, 'vatID': 'SK2022293042', 'taxID': '36709042'},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Virtuse', 'item': home},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Sophie CFO', 'item': url(lang)}]},
-        {'@type': 'WebApplication', 'name': 'Sophie CFO', 'url': url(lang), 'description': meta['description'], 'inLanguage': lang,
+            {'@type': 'ListItem', 'position': 2, 'name': 'Virtuse CFO', 'item': url(lang)}]},
+        {'@type': 'WebApplication', 'name': 'Virtuse CFO', 'url': url(lang), 'description': meta['description'], 'inLanguage': lang,
          'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': True,
          'offers': [offer('Free', '0'), offer('Pro, monthly', '9', 'MON'), offer('Pro, yearly', '90', 'ANN')],
          'publisher': {'@id': 'https://virtuse.com/#org'}, 'dateModified': day},
@@ -158,11 +158,11 @@ def build(lang):
     # nav: Sophie item first in Tools; the nav button opens the app
     a = '<div class="nav-drop" id="nd-tools">'; assert h.count(a) == 1
     h = re.sub(r'<a href="[^"]*" id="nav(?:Cfo|Sophie)"[^>]*>.*?</a>', '', h, flags=re.S)
-    h = h.replace(a, a + '<a href="%s" id="navSophie" aria-current="page"><span class="nd-t">Sophie CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (own, meta['badge_new'], meta['nav_desc']))
+    h = h.replace(a, a + '<a href="%s" id="navSophie" aria-current="page"><span class="nd-t">Virtuse CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (own, meta['badge_new'], meta['nav_desc']))
     h, n = re.subn(r'<a class="nav-cta" href="concierge\.html[^"]*">.*?</a>', lambda m: '<a class="nav-cta" href="%scfo/?lang=%s&amp;utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">%s<span class="sf-nav-long"> CFO</span></a>' % (pre, app_lang, meta['nav_open']), h, flags=re.S); assert n == 1, (lang, n)
-    # footer Tools: Sophie CFO after Verdict (replaces an older CFO link if the homepage has one)
+    # footer Tools: Virtuse CFO after Verdict (replaces an older CFO link if the homepage has one)
     h = re.sub(r'<a href="(?:sophie-)?cfo\.html">[^<]*CFO</a>', '', h)
-    h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="%s">Sophie CFO</a>' % own, h); assert n == 1, (lang, n)
+    h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="%s">Virtuse CFO</a>' % own, h); assert n == 1, (lang, n)
     # language links go to the same page in the other language
     def lang_link(m):
         # English lives at /sophie-cfo.html, every other language at <lang>/cfo.html

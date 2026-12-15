@@ -9,7 +9,7 @@ const SK = {
   backUrl: '/sk/cfo.html',
   // First visit
   startTitle: 'Ako chcete začať?',
-  startLead: 'Ukážka Anny má vymyslené čísla, aby ste videli, čo Sophie CFO ukáže. Vlastné údaje zadáte ručne alebo nahráte zo súborov a zostanú len v tomto zariadení.',
+  startLead: 'Ukážka Anny má vymyslené čísla, aby ste videli, čo Virtuse CFO ukáže. Vlastné údaje zadáte ručne alebo nahráte zo súborov a zostanú len v tomto zariadení.',
   startDemo: 'Vyskúšať ukážku Anny',
   startOwn: 'Použiť vlastné údaje',
   demoBar: 'Pozeráte ukážku Anny. Čísla sú vymyslené.',
@@ -50,7 +50,7 @@ const EN: Text = {
   back: 'Back to virtuse.com',
   backUrl: '/sophie-cfo.html',
   startTitle: 'How would you like to start?',
-  startLead: "Anna's demo has made-up numbers, so you can see what Sophie CFO shows. Your own data you enter by hand or load from files, and it stays on this device only.",
+  startLead: "Anna's demo has made-up numbers, so you can see what Virtuse CFO shows. Your own data you enter by hand or load from files, and it stays on this device only.",
   startDemo: "Try Anna's demo",
   startOwn: 'Use my own data',
   demoBar: "You are looking at Anna's demo. The numbers are made up.",
