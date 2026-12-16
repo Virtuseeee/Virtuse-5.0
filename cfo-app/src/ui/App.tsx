@@ -30,6 +30,7 @@ import { withBtcChange } from '../core/prices'
 import { loadSealed, open as openSealed } from '../core/vault'
 import { start } from './strings-start'
 import { StartCard } from './start'
+import { InstallButton } from './install'
 import { startConsent, useConsent } from './consent'
 import { app, type Page } from './strings-app'
 
@@ -382,6 +383,7 @@ export function App() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" /></svg>
             <span>{u.roadmap}</span>
           </button>
+          <InstallButton lang={lang} />
         </div>
         <div className="side-foot">
           <div className="seg full" role="group">

@@ -1019,3 +1019,6 @@ button.sq { width: 44px; height: 44px; }
 
 /* ---- Axe/Lighthouse check after the production deploy, 10 December 2026 ---- */
 input[type=search] { min-height: 44px; }
+
+/* PWA install hint in the side menu (iPhone) */
+.install-hint { margin: 4px 12px 8px; font-size: 13px; line-height: 1.45; }
