@@ -29,7 +29,7 @@ const S = {
     buys: 'Nákupy',
     since: 'od',
     allocation: 'Rozdelenie majetku',
-    import: 'Import z búrzy',
+    import: 'Import z burzy',
     importLead: 'Súbory sa prečítajú v tomto prehliadači. Môžete vybrať viac súborov naraz.',
     howto: [
       ['Kraken:', 'History → Export → Ledgers (CSV).'],
@@ -94,7 +94,7 @@ const S = {
     shortPass: 'Heslo musí mať aspoň 8 znakov.',
     nothingSaved: 'V tomto prehliadači nie je nič uložené.',
     forgotten: 'Vymazané.',
-    empty: 'Zatiaľ žiadne údaje. Načítajte export z búrzy alebo pridajte majetok.',
+    empty: 'Zatiaľ žiadne údaje. Načítajte export z burzy alebo pridajte majetok.',
     foot: 'Virtuse CFO ukazuje fakty o vašich vlastných údajoch. Nie je to investičné poradenstvo, nevykonáva obchody a nedrží vaše prostriedky.',
     classes: {
       bitcoin: 'Bitcoin',

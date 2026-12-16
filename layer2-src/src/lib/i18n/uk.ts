@@ -358,7 +358,7 @@ const uk: Record<string, string> = {
   "Open {0}": "Відкрити {0}",
   "Compare loan partners": "Порівняти партнерів з позик",
   "Check your country's tax rules": "Перевірити податкові правила вашої країни",
-  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Керуєте більшою позицією в Біткоїні? Verdict: перевірте безкоштовно, що ви пропустили у своєму рішенні. Далі CFO стежить за комісіями та ризиками. Verdict безкоштовний; аудит комісій входить до Virtuse CFO. Платні плани: {0}/міс. або {1}/рік.",
+  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. Virtuse CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Керуєте більшою позицією в Біткоїні? Verdict: перевірте безкоштовно, що ви пропустили у своєму рішенні. Далі Virtuse CFO стежить за комісіями та ризиками. Verdict безкоштовний; аудит комісій входить до Virtuse CFO. Платні плани: {0}/міс. або {1}/рік.",
   "See pricing": "Переглянути ціни",
   "Route": "Шлях",
   "Fee / purchase": "Комісія / покупка",

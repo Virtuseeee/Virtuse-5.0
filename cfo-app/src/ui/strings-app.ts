@@ -31,7 +31,7 @@ const SK = {
   radarAll: 'Celý Radar →',
   radarEmpty: 'Nič nové. Radar sleduje pohyby, poplatky, záväzky a chýbajúce údaje.',
   emptyTitle: 'Zatiaľ tu nič nie je',
-  emptyLead: 'Načítajte export z búrzy alebo brokera, prípadne pridajte majetok ručne.',
+  emptyLead: 'Načítajte export z burzy alebo brokera, prípadne pridajte majetok ručne.',
   emptyCta: 'Pridať údaje',
   demoReadOnly: 'V ukážke sa údaje nedajú meniť. Prepnite na „Vlastné údaje“.',
   // Ask
@@ -182,7 +182,7 @@ const SK = {
     ['Nehnuteľnosti', 'Byt, dom, pozemok'],
     ['Hotovosť a úspory', 'Bežný a sporiaci účet, termínovaný vklad'],
     ['Dôchodok', '2. a 3. pilier'],
-    ['Bitcoin mimo búrzy', 'Množstvo vo vlastnej peňaženke'],
+    ['Bitcoin mimo burzy', 'Množstvo vo vlastnej peňaženke'],
     ['Iné', 'Auto, zlato, podiel vo firme'],
   ] as [string, string][],
   noManual: 'Žiadny ručne zadaný majetok.',
@@ -196,7 +196,7 @@ const SK = {
   goalOf: 'z',
   setupTitle: (p: number) => `Nastavenie je na ${p} %`,
   setupLead: 'Tieto kroky ukážu aplikáciu naplno.',
-  setupSteps: ['Načítať export z búrzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa CFO', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
+  setupSteps: ['Načítať export z burzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa CFO', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
   chartTitle: 'Vývoj Bitcoinu',
   chartValue: 'Hodnota',
   chartInvested: 'Vložené',
@@ -522,7 +522,7 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'cash_share':
       return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'own_wallet':
-      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
+      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z burzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':
       return { title: sk ? `Predplatné za ${v.month}: ${eur(v.eur, 2)}.` : `Subscriptions in ${v.month}: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet platieb, ktoré aplikácia zaradila ako predplatné, z bankového výpisu.' : 'Payments the app sorted as subscriptions, from your bank statement.' }
     case 'spent_more':

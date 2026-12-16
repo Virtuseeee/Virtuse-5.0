@@ -358,7 +358,7 @@ const hu: Record<string, string> = {
   "Open {0}": "{0} megnyitása",
   "Compare loan partners": "Hitelpartnerek összehasonlítása",
   "Check your country's tax rules": "Az ország adószabályainak ellenőrzése",
-  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Nagyobb Bitcoin-pozíciót kezel? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Virtuse CFO része. Fizetős csomagok: havi {0} vagy évi {1}.",
+  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. Virtuse CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Nagyobb Bitcoin-pozíciót kezel? Verdict: nézze meg ingyen, mit hagyott ki a döntéséből. A Virtuse CFO ezután követi a díjakat és a kockázatokat. A Verdict ingyenes; a díjaudit a Virtuse CFO része. Fizetős csomagok: havi {0} vagy évi {1}.",
   "See pricing": "Árak megtekintése",
   "Route": "Út",
   "Fee / purchase": "Díj / vásárlás",

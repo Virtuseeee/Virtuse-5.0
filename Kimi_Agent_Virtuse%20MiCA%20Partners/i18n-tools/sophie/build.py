@@ -161,7 +161,7 @@ def build(lang):
     h = h.replace(a, a + '<a href="%s" id="navSophie" aria-current="page"><span class="nd-t">Virtuse CFO <span class="nav-badge">%s</span></span><span class="nd-d">%s</span></a>' % (own, meta['badge_new'], meta['nav_desc']))
     h, n = re.subn(r'<a class="nav-cta" href="concierge\.html[^"]*">.*?</a>', lambda m: '<a class="nav-cta" href="%scfo/?lang=%s&amp;utm_source=sophie&amp;utm_medium=nav" data-cta="sophie_open_nav">%s<span class="sf-nav-long"> CFO</span></a>' % (pre, app_lang, meta['nav_open']), h, flags=re.S); assert n == 1, (lang, n)
     # footer Tools: Virtuse CFO after Verdict (replaces an older CFO link if the homepage has one)
-    h = re.sub(r'<a href="(?:sophie-)?cfo\.html">[^<]*CFO</a>', '', h)
+    h = re.sub(r'<a href="(?:/[a-z]{2}/)?(?:sophie-)?cfo\.html">[^<]*CFO</a>', '', h)
     h, n = re.subn(r'(<a href="/?verdict\.html">[^<]*<span class="soon (?:cfo-)?foot-badge">[^<]*</span></a>)', r'\1<a href="%s">Virtuse CFO</a>' % own, h); assert n == 1, (lang, n)
     # language links go to the same page in the other language
     def lang_link(m):
