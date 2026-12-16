@@ -1021,7 +1021,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
       "publisher": {
         "@id": "https://virtuse.com/#org"
       },
-      "dateModified": "2026-12-15"
+      "dateModified": "2026-12-16"
     },
     {
       "@type": "FAQPage",
@@ -1122,6 +1122,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 .sf-head h2 { font-size: 42px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
 .sf-head h2 span { font-weight: 400; color: var(--muted); }
 .sf-head p { margin: 0; color: var(--muted); font-size: 17px; }
+.sec-copy .sec-sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
+#replaces .shelf6 p { -webkit-line-clamp: unset; display: block; overflow: visible; }
 .sf-head .sf-small { font-size: 15px; color: var(--dim); }
 .sf-kicker { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .sf-kicker::before, .sf-kicker::after { content: "—"; margin-inline: 6px; }
@@ -1466,18 +1468,20 @@ main .btn { min-height: 46px; box-sizing: border-box; }
   <section id="replaces">
     <div class="sec-head one">
       <div class="sec-copy">
-        <span class="sf-kicker sf-kicker-left">Dans l’application</span>
-        <h2>Six pages. <span>Les mêmes chiffres.</span></h2>
+        <span class="sf-kicker sf-kicker-left">Votre équipe financière</span>
+        <h2>Virtuse est votre CFO. <span>Avec une équipe de six personnes.</span></h2>
+        <p class="sec-sub">Chacune est une page de l’application. Toutes travaillent sur les mêmes chiffres, donc rien ne se perd entre elles.</p>
       </div>
     </div>
     <div class="shelf6 sf-shelf">
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#transactions" style="--c: var(--teal)"><div><h3>Chaque transaction</h3><p>Toutes les transactions et tous les frais, lus dans vos exports.</p></div><div class="meta"><span>Dans l’application</span><b>Transactions</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#dashboard" style="--c: var(--orange)"><div><h3>Patrimoine net</h3><p>Patrimoine net, liquidités et dettes sur une seule page.</p></div><div class="meta"><span>Dans l’application</span><b>Dashboard</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#radar" style="--c: var(--pink)"><div><h3>Vos règles</h3><p>Surveille les règles que vous fixez et vous prévient quand l’une est franchie.</p></div><div class="meta"><span>Dans l’application</span><b>Radar</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#goals" style="--c: var(--green)"><div><h3>Objectifs à long terme</h3><p>Des objectifs à des années d’ici, suivis au regard de vos chiffres.</p></div><div class="meta"><span>Dans l’application</span><b>Goals</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#ask" style="--c: var(--purple)"><div><h3>Réponses</h3><p>Des réponses aux questions sur vos propres chiffres.</p></div><div class="meta"><span>Inclus dans</span><b>Pro, 9&nbsp;€/mois</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#vault" style="--c: var(--yellow)"><div><h3>Profil chiffré</h3><p>Tout votre profil, chiffré sur votre appareil.</p></div><div class="meta"><span>Dans l’application</span><b>Vault</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#transactions" style="--c: var(--teal)"><div><h3>Comptable</h3><p>Enregistre chaque transaction et chaque frais à partir de vos exports.</p></div><div class="meta"><span>Dans l’application</span><b>Transactions</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#dashboard" style="--c: var(--orange)"><div><h3>Contrôleur de gestion</h3><p>Réunit votre patrimoine net, vos liquidités et vos dettes sur une page.</p></div><div class="meta"><span>Dans l’application</span><b>Dashboard</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#radar" style="--c: var(--pink)"><div><h3>Responsable des risques</h3><p>Surveille les règles que vous fixez et vous prévient quand l’une d’elles est franchie.</p></div><div class="meta"><span>Dans l’application</span><b>Radar</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#goals" style="--c: var(--green)"><div><h3>Planificateur</h3><p>Suit des objectifs à plusieurs années d’après vos chiffres réels.</p></div><div class="meta"><span>Dans l’application</span><b>Goals</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#ask" style="--c: var(--purple)"><div><h3>Analyste</h3><p>Répond aux questions sur vos propres chiffres.</p></div><div class="meta"><span>Inclus dans</span><b>Pro, 9&nbsp;€/mois</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#vault" style="--c: var(--yellow)"><div><h3>Archiviste</h3><p>Conserve tout votre profil chiffré sur votre appareil.</p></div><div class="meta"><span>Dans l’application</span><b>Vault</b></div></a>
     </div>
+    <p class="shelf-disclose"><b style="color:var(--text);font-weight:600">Jusqu’ici&nbsp;:</b> un family office emploie une personne pour chacune de ces tâches, et seules les grandes fortunes peuvent se l’offrir. Virtuse CFO fait le même travail pour un seul client, vous, à partir de 0&nbsp;€.</p>
     <p class="shelf-disclose"><b style="color:var(--text);font-weight:600">Ce qu’elle ne fait pas&nbsp;:</b> elle compte, suit et retient. Elle ne donne pas de conseil en investissement ni en fiscalité&nbsp;; pour cela, adressez-vous à un conseiller agréé.</p>
   </section>
 
