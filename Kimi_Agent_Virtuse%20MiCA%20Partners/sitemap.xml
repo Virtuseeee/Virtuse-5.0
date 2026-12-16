@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13212,7 +13212,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-10-25</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -14067,6 +14067,10 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/</loc>
     <lastmod>2026-05-26</lastmod>
   </url>
@@ -14842,6 +14846,10 @@
   <url>
     <loc>https://virtuse.com/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/sec-delays-decisions-on-spot-bitcoin-etfs/</loc>
