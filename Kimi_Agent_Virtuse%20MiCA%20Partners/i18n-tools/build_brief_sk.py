@@ -63,6 +63,7 @@ TEXT = {
     "Bitcoin 200-week moving average": "200-týždňový kĺzavý priemer Bitcoinu",
     "Bitcoin Rainbow Chart": "Dúhový graf Bitcoinu",
     "Bitcoin glossary": "Bitcoin slovník",
+    "Install the Brief": "Nainštalovať Brief",
     "Bitcoin returns 2026 so far": "Výnosy Bitcoinu v roku 2026 (v angličtine)",
     "Bitcoin returns 2025": "Výnosy Bitcoinu v roku 2025 (v angličtine)",
     "The numbers we watch every week": "Čísla, ktoré sledujeme každý týždeň",
@@ -256,6 +257,7 @@ def main():
     s = s.replace("/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe", "/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe")
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text() == s else 1)
+    s = s.replace('<link rel="manifest" href="/news/pwa/manifest-en.json">', '<link rel="manifest" href="/news/pwa/manifest-sk.json">')  # PWA: Slovak Brief app
     OUT.write_text(s)
     print(f"sk/news.html written ({len(TEXT)} texts, {len(ATTR)} attributes)")
 
