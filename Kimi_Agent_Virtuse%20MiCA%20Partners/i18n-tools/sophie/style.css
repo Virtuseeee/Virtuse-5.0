@@ -33,6 +33,8 @@
 .sf-head h2 { font-size: 42px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
 .sf-head h2 span { font-weight: 400; color: var(--muted); }
 .sf-head p { margin: 0; color: var(--muted); font-size: 17px; }
+.sec-copy .sec-sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
+#replaces .shelf6 p { -webkit-line-clamp: unset; display: block; overflow: visible; }
 .sf-head .sf-small { font-size: 15px; color: var(--dim); }
 .sf-kicker { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .sf-kicker::before, .sf-kicker::after { content: "—"; margin-inline: 6px; }

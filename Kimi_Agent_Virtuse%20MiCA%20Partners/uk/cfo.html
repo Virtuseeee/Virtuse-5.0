@@ -1020,7 +1020,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
       "publisher": {
         "@id": "https://virtuse.com/#org"
       },
-      "dateModified": "2026-12-15"
+      "dateModified": "2026-12-16"
     },
     {
       "@type": "FAQPage",
@@ -1121,6 +1121,8 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 .sf-head h2 { font-size: 42px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
 .sf-head h2 span { font-weight: 400; color: var(--muted); }
 .sf-head p { margin: 0; color: var(--muted); font-size: 17px; }
+.sec-copy .sec-sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
+#replaces .shelf6 p { -webkit-line-clamp: unset; display: block; overflow: visible; }
 .sf-head .sf-small { font-size: 15px; color: var(--dim); }
 .sf-kicker { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .sf-kicker::before, .sf-kicker::after { content: "—"; margin-inline: 6px; }
@@ -1465,18 +1467,20 @@ main .btn { min-height: 46px; box-sizing: border-box; }
   <section id="replaces">
     <div class="sec-head one">
       <div class="sec-copy">
-        <span class="sf-kicker sf-kicker-left">У застосунку</span>
-        <h2>Шість сторінок. <span>Одні цифри.</span></h2>
+        <span class="sf-kicker sf-kicker-left">Ваша фінансова команда</span>
+        <h2>Virtuse — ваш CFO. <span>З командою з шести людей.</span></h2>
+        <p class="sec-sub">Кожен із них — це одна сторінка застосунку. Вони працюють з тими самими цифрами, тож між ними нічого не губиться.</p>
       </div>
     </div>
     <div class="shelf6 sf-shelf">
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#transactions" style="--c: var(--teal)"><div><h3>Кожна транзакція</h3><p>Кожна транзакція і комісія, прочитані з ваших експортів.</p></div><div class="meta"><span>У застосунку</span><b>Transactions</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#dashboard" style="--c: var(--orange)"><div><h3>Чисті статки</h3><p>Чисті статки, готівка і борги на одній сторінці.</p></div><div class="meta"><span>У застосунку</span><b>Dashboard</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#radar" style="--c: var(--pink)"><div><h3>Ваші правила</h3><p>Стежить за правилами, які ви задали, і повідомляє, коли одне з них порушено.</p></div><div class="meta"><span>У застосунку</span><b>Radar</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#goals" style="--c: var(--green)"><div><h3>Довгострокові цілі</h3><p>Цілі, до яких ще роки, звірені з вашими цифрами.</p></div><div class="meta"><span>У застосунку</span><b>Goals</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#ask" style="--c: var(--purple)"><div><h3>Відповіді</h3><p>Відповіді на запитання про ваші власні цифри.</p></div><div class="meta"><span>Входить до</span><b>Pro, 9 €/міс.</b></div></a>
-      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#vault" style="--c: var(--yellow)"><div><h3>Зашифрований профіль</h3><p>Увесь ваш профіль, зашифрований на вашому пристрої.</p></div><div class="meta"><span>У застосунку</span><b>Vault</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#transactions" style="--c: var(--teal)"><div><h3>Бухгалтер</h3><p>Записує кожну транзакцію і кожну комісію з ваших експортів.</p></div><div class="meta"><span>У застосунку</span><b>Transactions</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#dashboard" style="--c: var(--orange)"><div><h3>Контролер</h3><p>Показує ваш чистий капітал, готівку і борги на одній сторінці.</p></div><div class="meta"><span>У застосунку</span><b>Dashboard</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#radar" style="--c: var(--pink)"><div><h3>Ризик-менеджер</h3><p>Стежить за правилами, які ви задаєте, і повідомляє, коли одне з них порушено.</p></div><div class="meta"><span>У застосунку</span><b>Radar</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#goals" style="--c: var(--green)"><div><h3>Планувальник</h3><p>Відстежує цілі на роки вперед за вашими реальними цифрами.</p></div><div class="meta"><span>У застосунку</span><b>Goals</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#ask" style="--c: var(--purple)"><div><h3>Аналітик</h3><p>Відповідає на запитання про ваші власні цифри.</p></div><div class="meta"><span>Входить до</span><b>Pro, 9 €/міс.</b></div></a>
+      <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=replaces#vault" style="--c: var(--yellow)"><div><h3>Архіваріус</h3><p>Зберігає весь ваш профіль зашифрованим на вашому пристрої.</p></div><div class="meta"><span>У застосунку</span><b>Vault</b></div></a>
     </div>
+    <p class="shelf-disclose"><b style="color:var(--text);font-weight:600">Досі:</b> сімейний офіс (family office) тримає окрему людину на кожне з цих завдань, і дозволити його собі можуть лише великі статки. Virtuse CFO виконує ту саму роботу для одного клієнта, для вас, від 0 €.</p>
     <p class="shelf-disclose"><b style="color:var(--text);font-weight:600">Чого він не робить:</b> рахує, відстежує й пам’ятає. Інвестиційних чи податкових порад не дає; для цього зверніться до ліцензованого радника.</p>
   </section>
 
