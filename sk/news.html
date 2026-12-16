@@ -25,7 +25,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="alternate" hreflang="x-default" href="https://virtuse.com/news.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/news/pwa/apple-touch-icon.png">
+<link rel="manifest" href="/news/pwa/manifest-sk.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Brief">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Virtuse Brief">
 <meta property="og:title" content="Virtuse Brief: všetko, čo hýbe Bitcoinom. Zadarmo.">
@@ -465,6 +470,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <a href="#issues">Archív</a>
       <a href="/sk/bitcoin-data.html?utm_source=brief&amp;utm_medium=footer">Bitcoin dáta</a>
       <a href="/sk/bitcoin-slovnik/?utm_source=brief&amp;utm_medium=footer">Bitcoin slovník</a>
+      <a href="#" data-brief-install hidden>Nainštalovať Brief</a>
       <a href="/sk/cfo.html?utm_source=brief&amp;utm_medium=footer">Virtuse CFO</a>
       <a href="/sk/index.html">Hub</a>
       <a href="https://www.linkedin.com/company/virtuse-exchange/?utm_source=virtuse&amp;utm_medium=footer&amp;utm_campaign=linkedin_follow" target="_blank" rel="noopener noreferrer">Sledovať Virtuse</a>
@@ -481,6 +487,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/preferred-source.js" defer></script>
 <script src="/consultation-lazy.js?v=6" defer></script>
 <script src="/data-freshness.js?v=1" defer></script>
+<script src="/brief-pwa.js?v=1" defer></script>
 <script src="/news/news.js?v=20261213a" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
 </body>
