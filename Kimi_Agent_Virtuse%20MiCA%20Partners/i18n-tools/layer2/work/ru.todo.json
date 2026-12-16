@@ -1500,8 +1500,12 @@
   "tr": "Оранжевая линия = прогнозируемая стоимость · пунктир = всего инвестировано"
  },
  {
-  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.",
-  "tr": "Планируете более крупную аллокацию? Verdict: проверьте бесплатно, что вы упустили в своём решении. Затем CFO следит за комиссиями и рисками. Verdict бесплатен; аудит комиссий входит в Virtuse CFO. Платные тарифы: {0}/мес. или {1}/год."
+  "en": "See this next to everything else you own: Bitcoin, stocks, property and debts. Free, calculated on your device.",
+  "tr": "Посмотрите на это рядом со всем, что у вас есть: Bitcoin, акции, недвижимость и долги. Бесплатно, рассчитано на вашем устройстве."
+ },
+ {
+  "en": "Open Virtuse CFO",
+  "tr": "Открыть Virtuse CFO"
  },
  {
   "en": "Fee arbitrage",

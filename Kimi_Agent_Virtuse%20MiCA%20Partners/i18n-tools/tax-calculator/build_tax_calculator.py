@@ -73,6 +73,11 @@ CSS = '''<style>
 .tc-notes { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .tc-notes li + li { margin-top: 6px; }
 .tc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.tc-cfo { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px; background: rgba(255,255,255,.02); }
+.tc-cfo p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tc-cfo b { color: var(--text); font-weight: 600; }
+.tc-cfo a { color: var(--text); font-weight: 600; white-space: nowrap; text-decoration: none; }
+@media (max-width: 640px) { .tc-cfo { flex-direction: column; align-items: flex-start; } }
 .tc-meta a { color: var(--text); }
 .tc-rev { display: inline-block; border-radius: 999px; padding: 4px 10px; font: 600 11px/1 var(--sans); white-space: nowrap; }
 .tc-rev.y { color: #3fb950; background: rgba(63,185,80,.12); border: 1px solid rgba(63,185,80,.35); }
@@ -203,6 +208,18 @@ def table(L, t, sources, meta, rules):
     return '<div class="tc-rules" id="tc-table">\n    %s\n    </div>' % '\n    '.join(rows)
 
 
+CFO_CARD = {
+    'en': ("See this next to everything else you own: Bitcoin, stocks, property and debts. Free, calculated on your device.", "Open Virtuse CFO →"),
+    'sk': ("Pozrite si to vedľa všetkého, čo vlastníte: Bitcoin, akcie, nehnuteľnosti aj dlhy. Zadarmo, počítané vo vašom zariadení.", "Otvoriť Virtuse CFO →"),
+}
+
+
+def cfo_card(L):
+    text, link = CFO_CARD[L]
+    href = ('/sophie-cfo.html' if L == 'en' else '/%s/cfo.html' % L) + '?utm_source=tax-calculator&utm_medium=result&utm_campaign=cfo'
+    return '      <div class="tc-cfo"><p><b>Virtuse CFO</b><br>%s</p><a href="%s" data-cta="cfo">%s</a></div>\n' % (text, href, link)
+
+
 def calculator(L, t, names):
     def money(k, w=''):
         return '''<div class="tc-f{w}"><label for="tc-{k}">{lab}</label>
@@ -247,7 +264,7 @@ def calculator(L, t, names):
         <details id="tc-notes-w"><summary>{notes_h}</summary><div class="tc-body"><ul class="tc-notes" id="tc-notes"></ul></div></details>
         <p class="tc-meta"><span class="tc-rev" id="tc-rev"></span><span id="tc-src"></span></p>
       </div>
-
+{cfo_card}
       <div class="tc-cmp-w">
         <span class="tc-k">{cmp_k}</span>
         <h2>{cmp_h}</h2>
@@ -264,7 +281,7 @@ def calculator(L, t, names):
            proceeds=money('proceeds'), cost=money('cost'), bought=t['c_bought'], bought_hint=t['c_bought_hint'],
            invested=money('invested', ' w3'), month=t['c_month'], month_hint=t['c_month_hint'], other=money('other', ' w3'),
            res_tax=t['res_tax'], gain=t['res_gain'], net=t['res_net'], eff=t['res_eff'], work_h=t['work_h'], notes_h=t['notes_h'],
-           cmp_k=t['cmp_k'], cmp_h=t['cmp_h'], cc=t['cmp_col_c'], ct=t['cmp_col_t'], ck=t['cmp_col_k'], fine1=t['fine1'], cmp_note=t['cmp_note'])
+           cmp_k=t['cmp_k'], cmp_h=t['cmp_h'], cc=t['cmp_col_c'], ct=t['cmp_col_t'], ck=t['cmp_col_k'], fine1=t['fine1'], cmp_note=t['cmp_note'], cfo_card=cfo_card(L))
 
 
 def brief_static(L, card):
