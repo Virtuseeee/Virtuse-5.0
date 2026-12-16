@@ -193,6 +193,11 @@
 .tc-notes { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .tc-notes li + li { margin-top: 6px; }
 .tc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.tc-cfo { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px; background: rgba(255,255,255,.02); }
+.tc-cfo p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tc-cfo b { color: var(--text); font-weight: 600; }
+.tc-cfo a { color: var(--text); font-weight: 600; white-space: nowrap; text-decoration: none; }
+@media (max-width: 640px) { .tc-cfo { flex-direction: column; align-items: flex-start; } }
 .tc-meta a { color: var(--text); }
 .tc-rev { display: inline-block; border-radius: 999px; padding: 4px 10px; font: 600 11px/1 var(--sans); white-space: nowrap; }
 .tc-rev.y { color: #3fb950; background: rgba(63,185,80,.12); border: 1px solid rgba(63,185,80,.35); }
@@ -332,6 +337,7 @@
         <details id="tc-notes-w"><summary>Čo výpočet pre túto krajinu nezahŕňa</summary><div class="tc-body"><ul class="tc-notes" id="tc-notes"></ul></div></details>
         <p class="tc-meta"><span class="tc-rev" id="tc-rev"></span><span id="tc-src"></span></p>
       </div>
+      <div class="tc-cfo"><p><b>Virtuse CFO</b><br>Pozrite si to vedľa všetkého, čo vlastníte: Bitcoin, akcie, nehnuteľnosti aj dlhy. Zadarmo, počítané vo vašom zariadení.</p><a href="/sk/cfo.html?utm_source=tax-calculator&utm_medium=result&utm_campaign=cfo" data-cta="cfo">Otvoriť Virtuse CFO →</a></div>
 
       <div class="tc-cmp-w">
         <span class="tc-k">Na porovnanie</span>
