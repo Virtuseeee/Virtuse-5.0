@@ -1337,6 +1337,12 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 main .btn { min-height: 46px; box-sizing: border-box; }
 .plans .plan { border-radius: 16px; }
 @media (min-width: 769px) { section { padding-block: 70px; } }
+.sf-sec-close { margin: 16px 0 0; background: var(--card); border-radius: 16px; padding: 30px 28px; text-align: center; }
+.sf-sec-close h3 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.sf-sec-close h3 span { font-weight: 400; color: var(--muted); }
+.sf-sec-close p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+#track .sf-small { max-width: 760px; margin: 14px auto 0; }
+#track .sf-small b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1416,54 +1422,6 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-steps-cta"><a class="btn btn-ghost" href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=how">Rencontrer votre CFO sur la démo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </section>
 
-  <!-- 3. WHAT MAKES IT DIFFERENT (hub "How Virtuse works" design) -->
-  <section id="expect">
-    <div class="sec-head one">
-      <div class="sec-copy">
-        <span class="sf-kicker sf-kicker-left">Ce qui la distingue</span>
-        <h2>Vos chiffres restent chez vous. <span>C’est tout l’intérêt.</span></h2>
-      </div>
-    </div>
-    <div class="how-log">
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">N°&nbsp;i</span>
-          <h3>Rien ne quitte votre appareil.</h3>
-          <p>Vos exports sont lus dans votre navigateur. Pas de compte, et aucune copie de vos données sur notre serveur. Ouvrez l’onglet Réseau pour le vérifier.</p>
-          <a href="#privacy" class="how-card-cta">Comment vos données sont gardées <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">N°&nbsp;ii</span>
-          <h3>Le Bitcoin d’abord.</h3>
-          <p>Historiques de plateformes et portefeuilles froids, chaque achat et chaque frais, à côté de vos actions, de votre maison et de votre retraite.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#transactions" class="how-card-cta">Voir vos transactions <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">N°&nbsp;iii</span>
-          <h3>Conçue pour l’Europe.</h3>
-          <p>Euros, plateformes et courtiers européens, une estimation d’impôt pour la Slovaquie, dix langues.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#tax" class="how-card-cta">Voir l’estimation d’impôt <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">N°&nbsp;iv</span>
-          <h3>Des faits, jamais de conseils.</h3>
-          <p>Elle compte et surveille. Elle refuse à chaque fois les questions sur l’achat, la vente ou le moment, et vous le voyez.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#ask" class="how-card-cta">Essayer une question <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 4. SIX PAGES OF THE APP (hub shelf design) -->
   <section id="replaces">
     <div class="sec-head one">
@@ -1490,6 +1448,7 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <div class="sf-head sf-center">
       <h2>Du portefeuille froid <span>au crédit immobilier.</span></h2>
       <p>Historiques de plateformes, relevés de courtiers et relevés bancaires en CSV, plus tout ce que vous saisissez&nbsp;: votre maison, votre retraite, de l’or ou un prêt.</p>
+      <p class="sf-small"><b>Le Bitcoin d’abord.</b> Historiques de plateformes et portefeuilles froids, chaque achat et chaque frais, à côté de vos actions, de votre maison et de votre retraite. <b>Conçue pour l’Europe.</b> Euros, plateformes et courtiers européens, une estimation d’impôt pour la Slovaquie, dix langues.</p>
     </div>
     <div class="sf-pills" aria-label="Ce que Virtuse CFO peut suivre">
       <div class="sf-pill-row"><div class="sf-pill-track">
@@ -1555,23 +1514,26 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-note sf-center">Écrans réels de l’application, avec son profil de démonstration. Les réponses de l’IA sont identifiées comme telles et peuvent contenir des erreurs. Virtuse CFO ne recommande pas ce qu’il faut faire. L’application elle-même est en anglais et en slovaque.</p>
     <p class="sf-note">Imports&nbsp;: Kraken, Interactive Brokers, Trading 212, XTB et relevés bancaires en CSV. Tout le reste se saisit à la main. Chiffres d’exemple, et non ceux d’un client réel. <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=track">Ouvrir l’application avec les données de démonstration →</a></p>
   </section>
-
-  <!-- 5b. FAQ -->
-  <section id="faq" class="qa sf-faq">
+  <!-- 6. SECURITY (merged "what makes it different" + "how your data is kept") -->
+  <section id="privacy">
     <div class="sf-head sf-center">
-      <span class="sf-kicker">Questions</span>
-      <h2>Des réponses courtes <span>avant de commencer.</span></h2>
+      <span class="sf-kicker">Sécurité</span>
+      <h2>La sécurité d’abord. <span>Vos chiffres restent chez vous.</span></h2>
+      <p>Votre CFO voit tout ce que vous lui montrez. Personne d’autre n’en a besoin.</p>
     </div>
-    <details open><summary>S’agit-il d’un conseil en investissement ou d’un conseil fiscal&nbsp;?</summary><p>Non. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres. Elle ne dit pas quoi acheter, vendre ou conserver, et elle ne répond pas aux questions sur le bon moment pour le faire. Le montant d’impôt est une estimation approximative, pour un résident fiscal slovaque et pour le Bitcoin uniquement&nbsp;; vérifiez-le avec un conseiller fiscal.</p></details>
-    <details><summary>Ai-je besoin d’un compte&nbsp;?</summary><p>Non. L’application fonctionne sans compte. Après le paiement, vous recevez par e-mail une clé d’abonnement que vous collez dans l’application&nbsp;; c’est ainsi qu’elle sait que l’abonnement est payé.</p></details>
-    <details><summary>Où sont mes données, et que se passe-t-il si je perds ma phrase secrète&nbsp;?</summary><p>Sur votre appareil. Vous pouvez enregistrer votre profil chiffré avec une phrase secrète que personne d’autre que vous ne connaît. Si vous perdez cette phrase, nous ne pouvons pas récupérer les données, car nous ne les détenons jamais.</p></details>
-    <details><summary>De quelles plateformes et de quels courtiers puis-je importer mes données&nbsp;?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB et les relevés bancaires en CSV. Les autres avoirs, comme un bien immobilier ou un prêt, peuvent être saisis à la main.</p></details>
-    <details><summary>Qu’est-ce qui est envoyé à l’IA&nbsp;?</summary><p>Votre question et des totaux arrondis, comme le patrimoine net et la part de chaque classe d’actifs. Aucune transaction, aucun nom, aucune date, aucune adresse ni aucun montant exact. Les réponses de l’IA sont identifiées comme telles et peuvent contenir des erreurs. Les détails figurent dans la <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a>.</p></details>
-    <details><summary>Comment fonctionne la connexion bancaire&nbsp;?</summary><p>Elle passe par Enable Banking, un prestataire de services d’information sur les comptes enregistré, en lecture seule. Vous approuvez l’accès auprès de votre banque. Pour l’instant, la connexion fonctionne en mode test avec des banques de test&nbsp;; les banques réelles suivront dès que le prestataire les aura activées. Vous pouvez à tout moment importer un relevé bancaire à partir d’un fichier CSV.</p></details>
-    <details><summary>Comment résilier l’abonnement&nbsp;?</summary><p>Dans l’application, sous Subscription, Manage. La page de Stripe s’ouvre&nbsp;: vous pouvez y résilier, changer de carte ou télécharger vos factures. L’accès reste ouvert jusqu’à la fin de la période payée. Dans les 14 jours suivant l’achat, vous pouvez aussi vous rétracter à l’aide du <a href="../withdrawal.html">formulaire de rétractation</a>.</p></details>
+    <div class="tiles sf-safe">
+      <article class="tile"><h3>Rien ne quitte votre appareil.</h3><p>Vos exports sont lus dans votre navigateur. Pas de compte, et aucune copie de vos données sur notre serveur. Ouvrez l’onglet Réseau pour le vérifier.</p></article>
+      <article class="tile"><h3>Lecture seule. Toujours.</h3><p>L’application voit vos comptes.<br>Elle ne peut ni déplacer d’argent, ni acheter, ni vendre.</p></article>
+      <article class="tile"><h3>Connexion bancaire agréée.</h3><p>Enable Banking Oy est un prestataire de services d’information sur les comptes (AISP) enregistré, supervisé par l’Autorité finlandaise de surveillance financière (FIN-FSA). L’accès est en lecture seule. Vous l’approuvez auprès de votre propre banque.<small class="sf-src"><a href="https://www.finanssivalvonta.fi/en/registers/supervised-entities/" rel="noopener" target="_blank">Registre de la FIN-FSA</a>, Enable Banking Oy, numéro d’entreprise 2988499-7, vérifié le 4 décembre 2026</small></p></article>
+      <article class="tile"><h3>Verrouillé par votre phrase secrète.</h3><p>Le coffre ne s’ouvre qu’avec votre phrase secrète. Nous ne pouvons ni l’ouvrir ni la récupérer.</p></article>
+      <article class="tile"><h3>L’IA voit des totaux arrondis.</h3><p>Votre question et des totaux arrondis.<br>Aucune transaction, aucun nom, aucune date ni aucun montant exact.</p></article>
+      <article class="tile"><h3>Des faits, jamais de conseils.</h3><p>Elle compte et surveille. Elle refuse à chaque fois les questions sur l’achat, la vente ou le moment, et vous le voyez.</p></article>
+    </div>
+    <div class="sf-sec-close"><h3>Vos données ne sont pas notre produit. <span>C’est tout l’intérêt.</span></h3><p>Aucun profil sur notre serveur, rien de vendu, rien de partagé pour la publicité.</p></div>
+    <p class="sf-note sf-center">Les réponses de l’IA sont rédigées par notre sous-traitant Anthropic (États-Unis) à partir de votre question et de totaux arrondis. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres et ne constitue pas un conseil en investissement ni un conseil fiscal. <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a> · <a href="operator.html">Exploitant</a></p>
   </section>
 
-  <!-- 6. PRICING -->
+  <!-- 7. PRICING -->
   <section id="pricing">
     <div class="sf-head sf-center">
       <span class="sf-kicker">Tarifs</span>
@@ -1621,27 +1583,26 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-note sf-center">Les prix incluent la TVA. Paiement par carte via Stripe, facture par e-mail. Droit de rétractation européen de 14 jours. <a href="terms-and-conditions.html">CGU</a> · <a href="../withdrawal.html">Formulaire de rétractation</a></p>
   </section>
 
-  <!-- 7. SUPERINTELLIGENCE BAND -->
+  <!-- 8. FAQ -->
+  <section id="faq" class="qa sf-faq">
+    <div class="sf-head sf-center">
+      <span class="sf-kicker">Questions</span>
+      <h2>Des réponses courtes <span>avant de commencer.</span></h2>
+    </div>
+    <details open><summary>S’agit-il d’un conseil en investissement ou d’un conseil fiscal&nbsp;?</summary><p>Non. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres. Elle ne dit pas quoi acheter, vendre ou conserver, et elle ne répond pas aux questions sur le bon moment pour le faire. Le montant d’impôt est une estimation approximative, pour un résident fiscal slovaque et pour le Bitcoin uniquement&nbsp;; vérifiez-le avec un conseiller fiscal.</p></details>
+    <details><summary>Ai-je besoin d’un compte&nbsp;?</summary><p>Non. L’application fonctionne sans compte. Après le paiement, vous recevez par e-mail une clé d’abonnement que vous collez dans l’application&nbsp;; c’est ainsi qu’elle sait que l’abonnement est payé.</p></details>
+    <details><summary>Où sont mes données, et que se passe-t-il si je perds ma phrase secrète&nbsp;?</summary><p>Sur votre appareil. Vous pouvez enregistrer votre profil chiffré avec une phrase secrète que personne d’autre que vous ne connaît. Si vous perdez cette phrase, nous ne pouvons pas récupérer les données, car nous ne les détenons jamais.</p></details>
+    <details><summary>De quelles plateformes et de quels courtiers puis-je importer mes données&nbsp;?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB et les relevés bancaires en CSV. Les autres avoirs, comme un bien immobilier ou un prêt, peuvent être saisis à la main.</p></details>
+    <details><summary>Qu’est-ce qui est envoyé à l’IA&nbsp;?</summary><p>Votre question et des totaux arrondis, comme le patrimoine net et la part de chaque classe d’actifs. Aucune transaction, aucun nom, aucune date, aucune adresse ni aucun montant exact. Les réponses de l’IA sont identifiées comme telles et peuvent contenir des erreurs. Les détails figurent dans la <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a>.</p></details>
+    <details><summary>Comment fonctionne la connexion bancaire&nbsp;?</summary><p>Elle passe par Enable Banking, un prestataire de services d’information sur les comptes enregistré, en lecture seule. Vous approuvez l’accès auprès de votre banque. Pour l’instant, la connexion fonctionne en mode test avec des banques de test&nbsp;; les banques réelles suivront dès que le prestataire les aura activées. Vous pouvez à tout moment importer un relevé bancaire à partir d’un fichier CSV.</p></details>
+    <details><summary>Comment résilier l’abonnement&nbsp;?</summary><p>Dans l’application, sous Subscription, Manage. La page de Stripe s’ouvre&nbsp;: vous pouvez y résilier, changer de carte ou télécharger vos factures. L’accès reste ouvert jusqu’à la fin de la période payée. Dans les 14 jours suivant l’achat, vous pouvez aussi vous rétracter à l’aide du <a href="../withdrawal.html">formulaire de rétractation</a>.</p></details>
+  </section>
+
+  <!-- 9. SUPERINTELLIGENCE BAND -->
   <section id="deserves" class="sf-cta">
     <h2>Voyez tout. <span class="grad">Posez vos questions sur vos propres chiffres.</span></h2>
     <p>Les réponses de l’IA sont identifiées comme telles et peuvent contenir des erreurs. Démarrage gratuit, sans compte, sans carte.</p>
     <a class="btn btn-primary" href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=band" data-cta="sophie_open_band">Commencer gratuitement</a>
-  </section>
-
-  <!-- 8. WHAT YOU TELL HER STAYS WITH HER -->
-  <section id="privacy">
-    <div class="sf-head sf-center">
-      <h2>Comment vos données <span>sont conservées.</span></h2>
-    </div>
-    <div class="tiles sf-safe">
-      <article class="tile"><h3>Calculé sur votre appareil</h3><p>Les fichiers que vous chargez et les chiffres que vous saisissez restent dans votre navigateur. Nous ne les stockons pas. Si vous utilisez les réponses de l’IA ou la connexion bancaire, certaines données transitent par notre serveur, comme le décrit la <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a>.</p></article>
-      <article class="tile"><h3>Lecture seule</h3><p>L’application voit vos comptes.<br>Elle ne peut ni déplacer d’argent, ni acheter, ni vendre.</p></article>
-      <article class="tile"><h3>Connexion bancaire via Enable Banking</h3><p>Enable Banking Oy est un prestataire de services d’information sur les comptes (AISP) enregistré, supervisé par l’Autorité finlandaise de surveillance financière (FIN-FSA). L’accès est en lecture seule. Vous l’approuvez auprès de votre propre banque.<small class="sf-src"><a href="https://www.finanssivalvonta.fi/en/registers/supervised-entities/" rel="noopener" target="_blank">Registre de la FIN-FSA</a>, Enable Banking Oy, numéro d’entreprise 2988499-7, vérifié le 4 décembre 2026</small></p></article>
-      <article class="tile"><h3>Verrouillé par votre phrase secrète</h3><p>Le coffre ne s’ouvre qu’avec votre phrase secrète.<br>Si vous la perdez, nous ne pouvons pas la récupérer.</p></article>
-      <article class="tile"><h3>L’IA voit des totaux arrondis</h3><p>Votre question et des totaux arrondis.<br>Aucune transaction, aucun nom, aucune date ni aucun montant exact.</p></article>
-      <article class="tile"><h3>Jamais vendues</h3><p>Aucun compte, aucun profil sur notre serveur.<br>Vos données ne sont pas un produit.</p></article>
-    </div>
-    <p class="sf-note sf-center">Les réponses de l’IA sont rédigées par notre sous-traitant Anthropic (États-Unis) à partir de votre question et de totaux arrondis. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres et ne constitue pas un conseil en investissement ni un conseil fiscal. <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a> · <a href="operator.html">Exploitant</a></p>
   </section>
 
   <footer class="footer-main">

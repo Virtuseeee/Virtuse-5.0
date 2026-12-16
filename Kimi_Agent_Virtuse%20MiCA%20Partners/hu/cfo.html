@@ -1336,6 +1336,12 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 main .btn { min-height: 46px; box-sizing: border-box; }
 .plans .plan { border-radius: 16px; }
 @media (min-width: 769px) { section { padding-block: 70px; } }
+.sf-sec-close { margin: 16px 0 0; background: var(--card); border-radius: 16px; padding: 30px 28px; text-align: center; }
+.sf-sec-close h3 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.sf-sec-close h3 span { font-weight: 400; color: var(--muted); }
+.sf-sec-close p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+#track .sf-small { max-width: 760px; margin: 14px auto 0; }
+#track .sf-small b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1415,54 +1421,6 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-steps-cta"><a class="btn btn-ghost" href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=how">Ismerkedjen a CFO-val a bemutatón <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </section>
 
-  <!-- 3. WHAT MAKES IT DIFFERENT (hub "How Virtuse works" design) -->
-  <section id="expect">
-    <div class="sec-head one">
-      <div class="sec-copy">
-        <span class="sf-kicker sf-kicker-left">Miben más</span>
-        <h2>A számai Önnél maradnak. <span>Ez a lényeg.</span></h2>
-      </div>
-    </div>
-    <div class="how-log">
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">i</span>
-          <h3>Semmi sem hagyja el a készülékét.</h3>
-          <p>Az exportokat a böngészője olvassa be. Nincs fiók, és az adatairól nincs másolat a szerverünkön. Nyissa meg a Hálózat lapot, és ellenőrizze.</p>
-          <a href="#privacy" class="how-card-cta">Hogyan tároljuk az adatokat <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">ii</span>
-          <h3>Elsőként Bitcoin.</h3>
-          <p>Tőzsdei kivonatok és hideg tárcák, minden vétel és minden díj, a részvényei, a háza és a nyugdíja mellett.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#transactions" class="how-card-cta">Tranzakciók megtekintése <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">iii</span>
-          <h3>Európának készült.</h3>
-          <p>Euró, európai tőzsdék és brókerek, adóbecslés Szlovákiára, tíz nyelv.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#tax" class="how-card-cta">Adóbecslés megtekintése <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="how-log-item">
-        <div class="how-log-marker"><span class="how-log-dot"></span></div>
-        <div class="how-log-body">
-          <span class="how-log-num">iv</span>
-          <h3>Tények, soha nem tanácsok.</h3>
-          <p>Számol és figyel. A vételre, eladásra vagy időzítésre vonatkozó kérdéseket mindig elutasítja, és ezt látja is.</p>
-          <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=expect#ask" class="how-card-cta">Kérdés kipróbálása <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 4. SIX PAGES OF THE APP (hub shelf design) -->
   <section id="replaces">
     <div class="sec-head one">
@@ -1489,6 +1447,7 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <div class="sf-head sf-center">
       <h2>A hideg tárcától <span>a jelzáloghitelig.</span></h2>
       <p>Tőzsdei és brókeri kivonatok, banki CSV-k, plusz minden, amit Ön ír be: a háza, a nyugdíja, arany vagy egy hitel.</p>
+      <p class="sf-small"><b>Elsőként Bitcoin.</b> Tőzsdei kivonatok és hideg tárcák, minden vétel és minden díj, a részvényei, a háza és a nyugdíja mellett. <b>Európának készült.</b> Euró, európai tőzsdék és brókerek, adóbecslés Szlovákiára, tíz nyelv.</p>
     </div>
     <div class="sf-pills" aria-label="Amit a Virtuse CFO követni tud">
       <div class="sf-pill-row"><div class="sf-pill-track">
@@ -1554,23 +1513,26 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-note sf-center">Valódi képernyők az alkalmazásból, a demóprofillal. Az AI válaszait megjelöljük, és előfordulhat bennük hiba. A Virtuse CFO nem ad javaslatot arra, hogy mit tegyen. Maga az alkalmazás angol és szlovák nyelvű.</p>
     <p class="sf-note">Importálható: Kraken, Interactive Brokers, Trading 212, XTB és bankszámlakivonatok CSV formátumban. Minden mást kézzel írhat be. Mintaadatok, nem valós ügyfél. <a href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=track">Az alkalmazás megnyitása demóadatokkal →</a></p>
   </section>
-
-  <!-- 5b. FAQ -->
-  <section id="faq" class="qa sf-faq">
+  <!-- 6. SECURITY (merged "what makes it different" + "how your data is kept") -->
+  <section id="privacy">
     <div class="sf-head sf-center">
-      <span class="sf-kicker">Kérdések</span>
-      <h2>Rövid válaszok, <span>mielőtt belevág.</span></h2>
+      <span class="sf-kicker">Biztonság</span>
+      <h2>A biztonság az első. <span>Az Ön számai Önnél maradnak.</span></h2>
+      <p>A CFO mindent lát, amit megmutat neki. Senki másnak nem kell látnia.</p>
     </div>
-    <details open><summary>Ez befektetési vagy adótanácsadás?</summary><p>Nem. A Virtuse CFO a saját számaiból származó tényeket és számításokat mutat. Nem mondja meg, mit vegyen, adjon el vagy tartson, az időzítésre vonatkozó kérdéseket pedig elutasítja. Az adóösszeg hozzávetőleges becslés, amely szlovák adóügyi illetőségű személyre és csak a Bitcoinra vonatkozik; ellenőriztesse adótanácsadóval.</p></details>
-    <details><summary>Szükség van fiókra?</summary><p>Nem. Az alkalmazásban nincsenek fiókok. Fizetés után e-mailben előfizetési kulcsot kap, amelyet beilleszt az alkalmazásba; az alkalmazás ebből tudja, hogy az előfizetés ki van fizetve.</p></details>
-    <details><summary>Hol vannak az adataim, és mi történik, ha elveszítem a jelmondatomat?</summary><p>Az Ön készülékén. A profilját titkosítva mentheti el egy jelmondattal, amelyet csak Ön ismer. Ha a jelmondat elvész, az adatokat nem tudjuk helyreállítani, mert a jelmondat soha nincs nálunk.</p></details>
-    <details><summary>Mely tőzsdékről és brókerektől importálhatok?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB és bankszámlakivonatok CSV formátumban. A többi vagyonelem, például egy ingatlan vagy egy kölcsön, kézzel írható be.</p></details>
-    <details><summary>Mit kap meg az AI?</summary><p>A kérdését és kerekített összesítéseket, például a nettó vagyont és az egyes eszközosztályok arányát. Tranzakciókat, neveket, dátumokat, címeket és pontos összegeket nem. Az AI válaszait megjelöljük, és előfordulhat bennük hiba. A részletek az <a href="privacy-policy.html#verdict-cfo">Adatvédelmi tájékoztatóban</a> olvashatók.</p></details>
-    <details><summary>Hogyan működik a bankkapcsolat?</summary><p>Az Enable Banking szolgáltatón keresztül, amely nyilvántartásba vett számlainformációs szolgáltató, csak olvasási hozzáféréssel. A hozzáférést Ön hagyja jóvá a bankjánál. A kapcsolat egyelőre tesztüzemmódban fut, tesztbankokkal; a valódi bankok akkor következnek, amikor a szolgáltató aktiválja őket. Bankszámlakivonatot CSV-fájlból bármikor importálhat.</p></details>
-    <details><summary>Hogyan mondhatom le az előfizetést?</summary><p>Az alkalmazásban a Subscription, majd a Manage pontnál. Ez megnyitja a Stripe oldalát, ahol lemondhatja az előfizetést, kártyát cserélhet vagy letöltheti a számlákat. A hozzáférés a kifizetett időszak végéig megmarad. A vásárlástól számított 14 napon belül a szerződéstől is elállhat az <a href="../withdrawal.html">elállási űrlappal</a>.</p></details>
+    <div class="tiles sf-safe">
+      <article class="tile"><h3>Semmi sem hagyja el a készülékét.</h3><p>Az exportokat a böngészője olvassa be. Nincs fiók, és az adatairól nincs másolat a szerverünkön. Nyissa meg a Hálózat lapot, és ellenőrizze.</p></article>
+      <article class="tile"><h3>Csak olvasás. Mindig.</h3><p>Látja a számláit.<br>Pénzt mozgatni, venni vagy eladni nem tud.</p></article>
+      <article class="tile"><h3>Engedélyezett banki kapcsolat.</h3><p>Az Enable Banking Oy nyilvántartásba vett számlainformációs szolgáltató (AISP), amelyet a finn pénzügyi felügyeleti hatóság (FIN-FSA) felügyel. A hozzáférés csak olvasásra szól. Ön hagyja jóvá a saját bankjánál.<small class="sf-src"><a href="https://www.finanssivalvonta.fi/en/registers/supervised-entities/" rel="noopener" target="_blank">FIN-FSA nyilvántartás</a>, Enable Banking Oy, cégazonosító: 2988499-7, ellenőrizve: 2026. december 4.</small></p></article>
+      <article class="tile"><h3>A jelmondatával lezárva.</h3><p>A széf csak az Ön jelmondatával nyílik. Mi nem tudjuk kinyitni, és visszaállítani sem.</p></article>
+      <article class="tile"><h3>Az AI kerekített összesítéseket lát.</h3><p>A kérdését és kerekített összesítéseket.<br>Tranzakciókat, neveket, dátumokat és pontos összegeket nem.</p></article>
+      <article class="tile"><h3>Tények, soha nem tanácsok.</h3><p>Számol és figyel. A vételre, eladásra vagy időzítésre vonatkozó kérdéseket mindig elutasítja, és ezt látja is.</p></article>
+    </div>
+    <div class="sf-sec-close"><h3>Az Ön adatai nem a mi termékünk. <span>Erről szól az egész.</span></h3><p>Nincs profil a szerverünkön, semmit nem adunk el, semmit nem osztunk meg hirdetéshez.</p></div>
+    <p class="sf-note sf-center">Az AI válaszait adatfeldolgozónk, az Anthropic (USA) írja a kérdése és a kerekített összesítések alapján. A Virtuse CFO a saját számaiból származó tényeket és számításokat mutat, és nem minősül befektetési vagy adótanácsadásnak. <a href="privacy-policy.html#verdict-cfo">Adatvédelmi tájékoztató</a> · <a href="operator.html">Üzemeltető</a></p>
   </section>
 
-  <!-- 6. PRICING -->
+  <!-- 7. PRICING -->
   <section id="pricing">
     <div class="sf-head sf-center">
       <span class="sf-kicker">Árak</span>
@@ -1620,27 +1582,26 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     <p class="sf-note sf-center">Az árak tartalmazzák az áfát. Kártyás fizetés a Stripe-on keresztül, számla e-mailben. 14 napos uniós elállási jog. <a href="terms-and-conditions.html">Felhasználási feltételek</a> · <a href="../withdrawal.html">Elállási űrlap</a></p>
   </section>
 
-  <!-- 7. SUPERINTELLIGENCE BAND -->
+  <!-- 8. FAQ -->
+  <section id="faq" class="qa sf-faq">
+    <div class="sf-head sf-center">
+      <span class="sf-kicker">Kérdések</span>
+      <h2>Rövid válaszok, <span>mielőtt belevág.</span></h2>
+    </div>
+    <details open><summary>Ez befektetési vagy adótanácsadás?</summary><p>Nem. A Virtuse CFO a saját számaiból származó tényeket és számításokat mutat. Nem mondja meg, mit vegyen, adjon el vagy tartson, az időzítésre vonatkozó kérdéseket pedig elutasítja. Az adóösszeg hozzávetőleges becslés, amely szlovák adóügyi illetőségű személyre és csak a Bitcoinra vonatkozik; ellenőriztesse adótanácsadóval.</p></details>
+    <details><summary>Szükség van fiókra?</summary><p>Nem. Az alkalmazásban nincsenek fiókok. Fizetés után e-mailben előfizetési kulcsot kap, amelyet beilleszt az alkalmazásba; az alkalmazás ebből tudja, hogy az előfizetés ki van fizetve.</p></details>
+    <details><summary>Hol vannak az adataim, és mi történik, ha elveszítem a jelmondatomat?</summary><p>Az Ön készülékén. A profilját titkosítva mentheti el egy jelmondattal, amelyet csak Ön ismer. Ha a jelmondat elvész, az adatokat nem tudjuk helyreállítani, mert a jelmondat soha nincs nálunk.</p></details>
+    <details><summary>Mely tőzsdékről és brókerektől importálhatok?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB és bankszámlakivonatok CSV formátumban. A többi vagyonelem, például egy ingatlan vagy egy kölcsön, kézzel írható be.</p></details>
+    <details><summary>Mit kap meg az AI?</summary><p>A kérdését és kerekített összesítéseket, például a nettó vagyont és az egyes eszközosztályok arányát. Tranzakciókat, neveket, dátumokat, címeket és pontos összegeket nem. Az AI válaszait megjelöljük, és előfordulhat bennük hiba. A részletek az <a href="privacy-policy.html#verdict-cfo">Adatvédelmi tájékoztatóban</a> olvashatók.</p></details>
+    <details><summary>Hogyan működik a bankkapcsolat?</summary><p>Az Enable Banking szolgáltatón keresztül, amely nyilvántartásba vett számlainformációs szolgáltató, csak olvasási hozzáféréssel. A hozzáférést Ön hagyja jóvá a bankjánál. A kapcsolat egyelőre tesztüzemmódban fut, tesztbankokkal; a valódi bankok akkor következnek, amikor a szolgáltató aktiválja őket. Bankszámlakivonatot CSV-fájlból bármikor importálhat.</p></details>
+    <details><summary>Hogyan mondhatom le az előfizetést?</summary><p>Az alkalmazásban a Subscription, majd a Manage pontnál. Ez megnyitja a Stripe oldalát, ahol lemondhatja az előfizetést, kártyát cserélhet vagy letöltheti a számlákat. A hozzáférés a kifizetett időszak végéig megmarad. A vásárlástól számított 14 napon belül a szerződéstől is elállhat az <a href="../withdrawal.html">elállási űrlappal</a>.</p></details>
+  </section>
+
+  <!-- 9. SUPERINTELLIGENCE BAND -->
   <section id="deserves" class="sf-cta">
     <h2>Lásson mindent. <span class="grad">Kérdezzen a saját számairól.</span></h2>
     <p>Az AI válaszait megjelöljük, és előfordulhat bennük hiba. Ingyenesen kezdhető, fiók és bankkártya nélkül.</p>
     <a class="btn btn-primary" href="../cfo/?lang=en&amp;utm_source=sophie&amp;utm_medium=band" data-cta="sophie_open_band">Kezdje el ingyen</a>
-  </section>
-
-  <!-- 8. WHAT YOU TELL HER STAYS WITH HER -->
-  <section id="privacy">
-    <div class="sf-head sf-center">
-      <h2>Hogyan őrizzük <span>az adatait.</span></h2>
-    </div>
-    <div class="tiles sf-safe">
-      <article class="tile"><h3>Az Ön készülékén számolva</h3><p>A betöltött fájlok és a beírt számok a böngészőjében maradnak. Nem tároljuk őket. Ha AI-válaszokat vagy a bankkapcsolatot használja, egyes adatok áthaladnak a szerverünkön, ahogy azt az <a href="privacy-policy.html#verdict-cfo">Adatvédelmi tájékoztató</a> leírja.</p></article>
-      <article class="tile"><h3>Csak olvasás</h3><p>Látja a számláit.<br>Pénzt mozgatni, venni vagy eladni nem tud.</p></article>
-      <article class="tile"><h3>Bankkapcsolat az Enable Bankingen keresztül</h3><p>Az Enable Banking Oy nyilvántartásba vett számlainformációs szolgáltató (AISP), amelyet a finn pénzügyi felügyeleti hatóság (FIN-FSA) felügyel. A hozzáférés csak olvasásra szól. Ön hagyja jóvá a saját bankjánál.<small class="sf-src"><a href="https://www.finanssivalvonta.fi/en/registers/supervised-entities/" rel="noopener" target="_blank">FIN-FSA nyilvántartás</a>, Enable Banking Oy, cégazonosító: 2988499-7, ellenőrizve: 2026. december 4.</small></p></article>
-      <article class="tile"><h3>A jelmondatával lezárva</h3><p>A széf csak az Ön jelmondatával nyílik.<br>Ha elveszíti, nem tudjuk helyreállítani.</p></article>
-      <article class="tile"><h3>Az AI kerekített összesítéseket lát</h3><p>A kérdését és kerekített összesítéseket.<br>Tranzakciókat, neveket, dátumokat és pontos összegeket nem.</p></article>
-      <article class="tile"><h3>Soha nem adjuk el</h3><p>Nincs fiók, nincs profil a szerverünkön.<br>Az Ön adatai nem termék.</p></article>
-    </div>
-    <p class="sf-note sf-center">Az AI válaszait adatfeldolgozónk, az Anthropic (USA) írja a kérdése és a kerekített összesítések alapján. A Virtuse CFO a saját számaiból származó tényeket és számításokat mutat, és nem minősül befektetési vagy adótanácsadásnak. <a href="privacy-policy.html#verdict-cfo">Adatvédelmi tájékoztató</a> · <a href="operator.html">Üzemeltető</a></p>
   </section>
 
   <footer class="footer-main">
