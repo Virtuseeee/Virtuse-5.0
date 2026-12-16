@@ -169,3 +169,10 @@ test('cfo-ask: with a runtime context the cost is booked after the response', wi
   const spend = [...kv.store.entries()].find(([k]) => k.startsWith('cfo:spend:'));
   assert.ok(parseFloat(spend[1]) > 0 && parseFloat(spend[1]) < 0.1, 'the reserve is replaced by the real cost');
 }, [ANSWER]));
+
+test('prefixed Slovak buy verbs are declined, purchase-history questions are not', () => {
+  for (const q of ['Mám si prikúpiť bitcoin?', 'Oplatí sa dokúpiť ETF?', 'Mám nakúpiť viac?', 'Mám dokupovať každý mesiac?'])
+    assert.equal(asksForAdvice(q), true, q);
+  for (const q of ['Koľko som minul na nákupy bitcoinu?', 'Aký bol môj posledný nákup?'])
+    assert.equal(asksForAdvice(q), false, q);
+});

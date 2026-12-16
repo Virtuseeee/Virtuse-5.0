@@ -157,7 +157,7 @@ const FEE_INDEX_PATH: Record<Lang, string> = {
   es: '/es/bitcoin-indice-comisiones/',
 };
 const cfoHref = (lang: Lang) =>
-  `${lang === 'en' ? '/sophie-cfo.html' : `/${lang}/cfo.html`}?utm_source=stacking&utm_medium=cta&utm_campaign=cfo#pricing`;
+  `${lang === 'en' ? '/sophie-cfo.html' : `/${lang}/cfo.html`}?utm_source=stacking&utm_medium=result&utm_campaign=cfo`;
 
 // true on phone widths (the x axis shows fewer year labels there)
 function useNarrow(): boolean {
@@ -279,7 +279,6 @@ export default function Stacking() {
   const xTicks = points
     .filter((pt, i) => pt.period === 0 || i === points.length - 1 || (pt.period % periodsPerYear === 0 && (pt.period / periodsPerYear) % tickStep === 0 && years - pt.period / periodsPerYear >= tickStep / 2))
     .map((pt) => pt.label);
-  const showCfo = initial > 100_000 || contribution * periodsPerYear > 100_000 || final.value >= 1_000_000;
 
   const freqLabel = L(FREQUENCIES.find((f) => f.id === frequency)!.label, lang).toLowerCase();
   const colRoute = t(lang, 'Route', 'Trasa', 'Cesta');
@@ -449,25 +448,24 @@ export default function Stacking() {
         </div>
       </div>
 
-      {/* Virtuse CFO, only for larger plans */}
-      {showCfo && (
-        <div className="l2-panel l2-glow l2-acc-orange mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm leading-relaxed text-ink">
-            {tv(lang,
-              'Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.',
-              'Plánujete väčšiu alokáciu? Verdict: skontrolujte zadarmo, čo ste vo svojej úvahe vynechali. CFO potom sleduje poplatky a riziká. Verdict je zadarmo, audit poplatkov je súčasťou Virtuse CFO. Platené plány: {0}/mesiac alebo {1}/rok.',
-              'Plánujete větší alokaci? Verdict: zkontrolujte zdarma, co jste ve své úvaze vynechali. CFO pak sleduje poplatky a rizika. Verdict je zdarma, audit poplatků je součástí Virtuse CFO. Placené plány: {0}/měsíc nebo {1}/rok.',
-              [fmtEur(9, 0, lang), fmtEur(90, 0, lang)])}
-          </p>
-          <a
-            href={cfoHref(lang)}
-            data-cta="cfo"
-            className="flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-white/30 hover:bg-panel-hover"
-          >
-            {t(lang, 'See pricing', 'Pozrieť ceny', 'Zobrazit ceny')} <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-      )}
+      {/* Virtuse CFO: the whole picture next to this plan */}
+      <div className="l2-panel l2-glow l2-acc-orange mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-relaxed text-ink">
+          <b className="font-semibold">Virtuse CFO</b>
+          <br />
+          {t(lang,
+            'See this next to everything else you own: Bitcoin, stocks, property and debts. Free, calculated on your device.',
+            'Pozrite si to vedľa všetkého, čo vlastníte: Bitcoin, akcie, nehnuteľnosti aj dlhy. Zadarmo, počítané vo vašom zariadení.',
+            'Podívejte se na to vedle všeho, co vlastníte: Bitcoin, akcie, nemovitosti i dluhy. Zdarma, počítáno ve vašem zařízení.')}
+        </p>
+        <a
+          href={cfoHref(lang)}
+          data-cta="cfo"
+          className="flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-white/30 hover:bg-panel-hover"
+        >
+          {t(lang, 'Open Virtuse CFO', 'Otvoriť Virtuse CFO', 'Otevřít Virtuse CFO')} <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
 
       {/* fee comparison */}
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">

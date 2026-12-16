@@ -1500,8 +1500,12 @@
   "tr": "Orange = projizierter Wert · gestrichelt = Ihr investierter Gesamtbetrag"
  },
  {
-  "en": "Planning a larger allocation? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.",
-  "tr": "Planen Sie eine größere Allokation? Verdict: Prüfen Sie kostenlos, was Sie bei Ihrer Entscheidung ausgelassen haben. Danach verfolgt der CFO Gebühren und Risiken. Verdict ist kostenlos; der Gebühren-Audit gehört zu Virtuse CFO. Bezahlte Tarife: {0}/Monat oder {1}/Jahr."
+  "en": "See this next to everything else you own: Bitcoin, stocks, property and debts. Free, calculated on your device.",
+  "tr": "Sehen Sie das neben allem, was Sie besitzen: Bitcoin, Aktien, Immobilien und Schulden. Kostenlos, berechnet auf Ihrem Gerät."
+ },
+ {
+  "en": "Open Virtuse CFO",
+  "tr": "Virtuse CFO öffnen"
  },
  {
   "en": "Fee arbitrage",
