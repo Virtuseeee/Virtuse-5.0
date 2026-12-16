@@ -1,0 +1,36 @@
+{
+  "name": "Virtuse Brief",
+  "short_name": "Brief",
+  "description": "Bitcoin and the macro that moves it. No tokens. No PR.",
+  "lang": "en",
+  "id": "/news.html",
+  "start_url": "/news.html?source=pwa",
+  "scope": "/news",
+  "display": "standalone",
+  "background_color": "#08090a",
+  "theme_color": "#08090a",
+  "categories": [
+    "news",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/news/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/news/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/news/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
