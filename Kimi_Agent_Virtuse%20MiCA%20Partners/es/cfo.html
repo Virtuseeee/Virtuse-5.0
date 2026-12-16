@@ -1027,10 +1027,34 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Es esto asesoramiento de inversión o fiscal?",
+          "name": "¿Qué es un AI CFO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un equipo financiero en una aplicación. Calcula lo que usted tiene y lo que debe, sigue sus objetivos y reglas y responde a preguntas sobre sus propios números. La IA solo redacta las respuestas; los números se calculan en su dispositivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para quién es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para inversores a largo plazo y poseedores de Bitcoin en Europa que quieren todo en un solo lugar: exchanges, brókers, cuentas bancarias, inmuebles, pensión y deudas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es asesoramiento?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Virtuse CFO muestra hechos y cálculos a partir de sus propios números. No dice qué comprar, vender o mantener, y rechaza las preguntas sobre el momento de hacerlo. La cifra de impuestos es una estimación aproximada para un residente fiscal en Eslovaquia y solo para Bitcoin; revísela con un asesor fiscal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué la aplicación es gratuita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque funciona en su dispositivo y casi no nos cuesta nada. Solo paga por lo que funciona en un servidor: las respuestas de IA y la conexión bancaria."
           }
         },
         {
@@ -1043,7 +1067,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "¿Dónde están mis datos y qué pasa si pierdo mi frase de contraseña?",
+          "name": "¿Dónde están mis datos? ¿Y si pierdo mi frase de acceso?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "En su dispositivo. Puede guardar su perfil cifrado con una frase de contraseña que solo usted conoce. Si pierde la frase de contraseña, no podemos recuperar los datos, porque nunca la tenemos."
@@ -1051,7 +1075,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "¿Qué exchanges y brókeres puedo importar?",
+          "name": "¿Qué exchanges y brókers funcionan?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kraken, Interactive Brokers, Trading 212, XTB y extractos bancarios en CSV. Otros bienes y deudas, como un inmueble o un préstamo, se pueden introducir a mano."
@@ -1075,7 +1099,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "¿Cómo cancelo la suscripción?",
+          "name": "¿Cómo cancelo?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "En la aplicación, en Suscripción (Subscription), Gestionar (Manage). Se abre la página de Stripe, donde puede cancelar, cambiar la tarjeta o descargar facturas. El acceso se mantiene hasta el final del periodo pagado. En los 14 días siguientes a la compra también puede desistir del contrato con el formulario de desistimiento."
@@ -1586,15 +1610,18 @@ main .btn { min-height: 46px; box-sizing: border-box; }
   <section id="faq" class="qa sf-faq">
     <div class="sf-head sf-center">
       <span class="sf-kicker">Preguntas</span>
-      <h2>Respuestas breves <span>antes de empezar.</span></h2>
+      <h2>Antes de contratar a su CFO. <span>Respuestas breves.</span></h2>
     </div>
-    <details open><summary>¿Es esto asesoramiento de inversión o fiscal?</summary><p>No. Virtuse CFO muestra hechos y cálculos a partir de sus propios números. No dice qué comprar, vender o mantener, y rechaza las preguntas sobre el momento de hacerlo. La cifra de impuestos es una estimación aproximada para un residente fiscal en Eslovaquia y solo para Bitcoin; revísela con un asesor fiscal.</p></details>
+    <details open><summary>¿Qué es un AI CFO?</summary><p>Un equipo financiero en una aplicación. Calcula lo que usted tiene y lo que debe, sigue sus objetivos y reglas y responde a preguntas sobre sus propios números. La IA solo redacta las respuestas; los números se calculan en su dispositivo.</p></details>
+    <details><summary>¿Para quién es?</summary><p>Para inversores a largo plazo y poseedores de Bitcoin en Europa que quieren todo en un solo lugar: exchanges, brókers, cuentas bancarias, inmuebles, pensión y deudas.</p></details>
+    <details><summary>¿Es asesoramiento?</summary><p>No. Virtuse CFO muestra hechos y cálculos a partir de sus propios números. No dice qué comprar, vender o mantener, y rechaza las preguntas sobre el momento de hacerlo. La cifra de impuestos es una estimación aproximada para un residente fiscal en Eslovaquia y solo para Bitcoin; revísela con un asesor fiscal.</p></details>
+    <details><summary>¿Por qué la aplicación es gratuita?</summary><p>Porque funciona en su dispositivo y casi no nos cuesta nada. Solo paga por lo que funciona en un servidor: las respuestas de IA y la conexión bancaria.</p></details>
     <details><summary>¿Necesito una cuenta?</summary><p>No. La aplicación no tiene cuentas. Después de pagar, recibe por correo electrónico una clave de suscripción y la pega en la aplicación; así sabe la aplicación que la suscripción está pagada.</p></details>
-    <details><summary>¿Dónde están mis datos y qué pasa si pierdo mi frase de contraseña?</summary><p>En su dispositivo. Puede guardar su perfil cifrado con una frase de contraseña que solo usted conoce. Si pierde la frase de contraseña, no podemos recuperar los datos, porque nunca la tenemos.</p></details>
-    <details><summary>¿Qué exchanges y brókeres puedo importar?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB y extractos bancarios en CSV. Otros bienes y deudas, como un inmueble o un préstamo, se pueden introducir a mano.</p></details>
+    <details><summary>¿Dónde están mis datos? ¿Y si pierdo mi frase de acceso?</summary><p>En su dispositivo. Puede guardar su perfil cifrado con una frase de contraseña que solo usted conoce. Si pierde la frase de contraseña, no podemos recuperar los datos, porque nunca la tenemos.</p></details>
+    <details><summary>¿Qué exchanges y brókers funcionan?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB y extractos bancarios en CSV. Otros bienes y deudas, como un inmueble o un préstamo, se pueden introducir a mano.</p></details>
     <details><summary>¿Qué se envía a la IA?</summary><p>Su pregunta y totales redondeados, como el patrimonio neto y el porcentaje de cada clase de activo. Ni transacciones, ni nombres, ni fechas, ni direcciones, ni importes exactos. Las respuestas de la IA van identificadas como tales y pueden contener errores. Los detalles están en la <a href="privacy-policy.html#verdict-cfo">Política de privacidad</a>.</p></details>
     <details><summary>¿Cómo funciona la conexión bancaria?</summary><p>A través de Enable Banking, un proveedor de servicios de información sobre cuentas registrado, en modo de solo lectura. Usted autoriza el acceso en su banco. Por ahora la conexión funciona en modo de prueba con bancos de prueba; los bancos reales llegarán cuando el proveedor los active. Puede importar un extracto bancario desde un archivo CSV en cualquier momento.</p></details>
-    <details><summary>¿Cómo cancelo la suscripción?</summary><p>En la aplicación, en Suscripción (Subscription), Gestionar (Manage). Se abre la página de Stripe, donde puede cancelar, cambiar la tarjeta o descargar facturas. El acceso se mantiene hasta el final del periodo pagado. En los 14 días siguientes a la compra también puede desistir del contrato con el <a href="../withdrawal.html">formulario de desistimiento</a>.</p></details>
+    <details><summary>¿Cómo cancelo?</summary><p>En la aplicación, en Suscripción (Subscription), Gestionar (Manage). Se abre la página de Stripe, donde puede cancelar, cambiar la tarjeta o descargar facturas. El acceso se mantiene hasta el final del periodo pagado. En los 14 días siguientes a la compra también puede desistir del contrato con el <a href="../withdrawal.html">formulario de desistimiento</a>.</p></details>
   </section>
 
   <!-- 9. SUPERINTELLIGENCE BAND -->

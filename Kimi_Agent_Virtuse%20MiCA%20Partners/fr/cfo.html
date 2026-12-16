@@ -1028,10 +1028,34 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "S’agit-il d’un conseil en investissement ou d’un conseil fiscal ?",
+          "name": "Qu’est-ce qu’un AI CFO ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une équipe financière dans une application. Il calcule ce que vous possédez et ce que vous devez, suit vos objectifs et vos règles, et répond aux questions sur vos propres chiffres. L’IA ne fait qu’écrire les réponses ; les chiffres sont calculés sur votre appareil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À qui s’adresse-t-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aux investisseurs de long terme et aux détenteurs de Bitcoin en Europe qui veulent tout réunir au même endroit : plateformes, courtiers, comptes bancaires, immobilier, retraite et dettes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce du conseil ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Non. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres. Elle ne dit pas quoi acheter, vendre ou conserver, et elle ne répond pas aux questions sur le bon moment pour le faire. Le montant d’impôt est une estimation approximative, pour un résident fiscal slovaque et pour le Bitcoin uniquement ; vérifiez-le avec un conseiller fiscal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi l’application est-elle gratuite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce qu’elle tourne sur votre appareil et ne nous coûte presque rien. Vous ne payez que ce qui tourne sur un serveur : les réponses de l’IA et la connexion bancaire."
           }
         },
         {
@@ -1044,7 +1068,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "Où sont mes données, et que se passe-t-il si je perds ma phrase secrète ?",
+          "name": "Où sont mes données ? Et si je perds ma phrase secrète ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sur votre appareil. Vous pouvez enregistrer votre profil chiffré avec une phrase secrète que personne d’autre que vous ne connaît. Si vous perdez cette phrase, nous ne pouvons pas récupérer les données, car nous ne les détenons jamais."
@@ -1052,7 +1076,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "De quelles plateformes et de quels courtiers puis-je importer mes données ?",
+          "name": "Quelles plateformes et quels courtiers fonctionnent ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kraken, Interactive Brokers, Trading 212, XTB et les relevés bancaires en CSV. Les autres avoirs, comme un bien immobilier ou un prêt, peuvent être saisis à la main."
@@ -1076,7 +1100,7 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
         },
         {
           "@type": "Question",
-          "name": "Comment résilier l’abonnement ?",
+          "name": "Comment résilier ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Dans l’application, sous Subscription, Manage. La page de Stripe s’ouvre : vous pouvez y résilier, changer de carte ou télécharger vos factures. L’accès reste ouvert jusqu’à la fin de la période payée. Dans les 14 jours suivant l’achat, vous pouvez aussi vous rétracter à l’aide du formulaire de rétractation."
@@ -1587,15 +1611,18 @@ main .btn { min-height: 46px; box-sizing: border-box; }
   <section id="faq" class="qa sf-faq">
     <div class="sf-head sf-center">
       <span class="sf-kicker">Questions</span>
-      <h2>Des réponses courtes <span>avant de commencer.</span></h2>
+      <h2>Avant d’engager votre CFO. <span>Des réponses courtes.</span></h2>
     </div>
-    <details open><summary>S’agit-il d’un conseil en investissement ou d’un conseil fiscal&nbsp;?</summary><p>Non. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres. Elle ne dit pas quoi acheter, vendre ou conserver, et elle ne répond pas aux questions sur le bon moment pour le faire. Le montant d’impôt est une estimation approximative, pour un résident fiscal slovaque et pour le Bitcoin uniquement&nbsp;; vérifiez-le avec un conseiller fiscal.</p></details>
+    <details open><summary>Qu’est-ce qu’un AI CFO&nbsp;?</summary><p>Une équipe financière dans une application. Il calcule ce que vous possédez et ce que vous devez, suit vos objectifs et vos règles, et répond aux questions sur vos propres chiffres. L’IA ne fait qu’écrire les réponses&nbsp;; les chiffres sont calculés sur votre appareil.</p></details>
+    <details><summary>À qui s’adresse-t-il&nbsp;?</summary><p>Aux investisseurs de long terme et aux détenteurs de Bitcoin en Europe qui veulent tout réunir au même endroit&nbsp;: plateformes, courtiers, comptes bancaires, immobilier, retraite et dettes.</p></details>
+    <details><summary>Est-ce du conseil&nbsp;?</summary><p>Non. Virtuse CFO présente des faits et des calculs tirés de vos propres chiffres. Elle ne dit pas quoi acheter, vendre ou conserver, et elle ne répond pas aux questions sur le bon moment pour le faire. Le montant d’impôt est une estimation approximative, pour un résident fiscal slovaque et pour le Bitcoin uniquement&nbsp;; vérifiez-le avec un conseiller fiscal.</p></details>
+    <details><summary>Pourquoi l’application est-elle gratuite&nbsp;?</summary><p>Parce qu’elle tourne sur votre appareil et ne nous coûte presque rien. Vous ne payez que ce qui tourne sur un serveur&nbsp;: les réponses de l’IA et la connexion bancaire.</p></details>
     <details><summary>Ai-je besoin d’un compte&nbsp;?</summary><p>Non. L’application fonctionne sans compte. Après le paiement, vous recevez par e-mail une clé d’abonnement que vous collez dans l’application&nbsp;; c’est ainsi qu’elle sait que l’abonnement est payé.</p></details>
-    <details><summary>Où sont mes données, et que se passe-t-il si je perds ma phrase secrète&nbsp;?</summary><p>Sur votre appareil. Vous pouvez enregistrer votre profil chiffré avec une phrase secrète que personne d’autre que vous ne connaît. Si vous perdez cette phrase, nous ne pouvons pas récupérer les données, car nous ne les détenons jamais.</p></details>
-    <details><summary>De quelles plateformes et de quels courtiers puis-je importer mes données&nbsp;?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB et les relevés bancaires en CSV. Les autres avoirs, comme un bien immobilier ou un prêt, peuvent être saisis à la main.</p></details>
+    <details><summary>Où sont mes données&nbsp;? Et si je perds ma phrase secrète&nbsp;?</summary><p>Sur votre appareil. Vous pouvez enregistrer votre profil chiffré avec une phrase secrète que personne d’autre que vous ne connaît. Si vous perdez cette phrase, nous ne pouvons pas récupérer les données, car nous ne les détenons jamais.</p></details>
+    <details><summary>Quelles plateformes et quels courtiers fonctionnent&nbsp;?</summary><p>Kraken, Interactive Brokers, Trading 212, XTB et les relevés bancaires en CSV. Les autres avoirs, comme un bien immobilier ou un prêt, peuvent être saisis à la main.</p></details>
     <details><summary>Qu’est-ce qui est envoyé à l’IA&nbsp;?</summary><p>Votre question et des totaux arrondis, comme le patrimoine net et la part de chaque classe d’actifs. Aucune transaction, aucun nom, aucune date, aucune adresse ni aucun montant exact. Les réponses de l’IA sont identifiées comme telles et peuvent contenir des erreurs. Les détails figurent dans la <a href="privacy-policy.html#verdict-cfo">Politique de confidentialité</a>.</p></details>
     <details><summary>Comment fonctionne la connexion bancaire&nbsp;?</summary><p>Elle passe par Enable Banking, un prestataire de services d’information sur les comptes enregistré, en lecture seule. Vous approuvez l’accès auprès de votre banque. Pour l’instant, la connexion fonctionne en mode test avec des banques de test&nbsp;; les banques réelles suivront dès que le prestataire les aura activées. Vous pouvez à tout moment importer un relevé bancaire à partir d’un fichier CSV.</p></details>
-    <details><summary>Comment résilier l’abonnement&nbsp;?</summary><p>Dans l’application, sous Subscription, Manage. La page de Stripe s’ouvre&nbsp;: vous pouvez y résilier, changer de carte ou télécharger vos factures. L’accès reste ouvert jusqu’à la fin de la période payée. Dans les 14 jours suivant l’achat, vous pouvez aussi vous rétracter à l’aide du <a href="../withdrawal.html">formulaire de rétractation</a>.</p></details>
+    <details><summary>Comment résilier&nbsp;?</summary><p>Dans l’application, sous Subscription, Manage. La page de Stripe s’ouvre&nbsp;: vous pouvez y résilier, changer de carte ou télécharger vos factures. L’accès reste ouvert jusqu’à la fin de la période payée. Dans les 14 jours suivant l’achat, vous pouvez aussi vous rétracter à l’aide du <a href="../withdrawal.html">formulaire de rétractation</a>.</p></details>
   </section>
 
   <!-- 9. SUPERINTELLIGENCE BAND -->
