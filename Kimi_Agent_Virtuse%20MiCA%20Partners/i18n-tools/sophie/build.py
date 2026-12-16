@@ -8,8 +8,8 @@ import re, sys, os, json
 site, sp = sys.argv[1], sys.argv[2]
 css = open(sp+'/style.css', encoding='utf-8').read()
 LANGS = ['sk','cs','de','pl','hu','fr','es','uk','ru']
-EN_META = {'title': 'Virtuse CFO: your wealth in one place | Virtuse',
-  'description': 'Virtuse CFO puts your Bitcoin, stocks, property, cash and debts in one picture, calculated on your device. Free to start, no account. AI answers from €9/month.',
+EN_META = {'title': 'Virtuse CFO: your AI CFO for building wealth | Virtuse',
+  'description': 'An AI CFO for long-term investors and Bitcoin holders. Every account, asset and debt in one picture, calculated on your device. Free to start.',
   'nav_desc': 'Your wealth in one place, calculated on your device', 'nav_open': 'Open Virtuse', 'badge_new': 'New', 'app_lang_note': ''}
 TOGGLE = """<script>
 (function () {
