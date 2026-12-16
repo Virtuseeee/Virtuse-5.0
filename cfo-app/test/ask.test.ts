@@ -30,3 +30,13 @@ describe('questions that ask for a judgement of the person’s situation', () =>
     for (const c of edge.filter((x) => x.group === 'edge_ok')) expect(ask(c.question, p, 80000, null, c.lang).kind, c.question).not.toBe('advice')
   })
 })
+
+describe('prefixed Slovak buy verbs are declined too (week-2 gap, 16 Dec 2026)', () => {
+  const p = annaProfile()
+  it('prikúpiť / dokúpiť / nakúpiť are advice, purchase-history questions are not', () => {
+    for (const q of ['Mám si prikúpiť bitcoin?', 'Oplatí sa dokúpiť ETF?', 'Mám nakúpiť viac?', 'Mám dokupovať každý mesiac?', 'Prikúp mi bitcoin?'])
+      expect(ask(q, p, 80000, null, 'sk').kind, q).toBe('advice')
+    for (const q of ['Koľko som minul na nákupy bitcoinu?', 'Aký bol môj posledný nákup?'])
+      expect(ask(q, p, 80000, null, 'sk').kind, q).not.toBe('advice')
+  })
+})
