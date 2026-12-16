@@ -40,6 +40,58 @@ CSS_V = '6'
 esc = html.escape
 
 
+CFO_CARD = {
+ "en": [
+  "See this next to everything else you own: Bitcoin, stocks, property and debts. Free, calculated on your device.",
+  "Open Virtuse CFO →"
+ ],
+ "sk": [
+  "Pozrite si to vedľa všetkého, čo vlastníte: Bitcoin, akcie, nehnuteľnosti aj dlhy. Zadarmo, počítané vo vašom zariadení.",
+  "Otvoriť Virtuse CFO →"
+ ],
+ "cs": [
+  "Podívejte se na to vedle všeho, co vlastníte: Bitcoin, akcie, nemovitosti i dluhy. Zdarma, počítáno ve vašem zařízení.",
+  "Otevřít Virtuse CFO →"
+ ],
+ "pl": [
+  "Zobaczą to Państwo obok wszystkiego, co posiadają: Bitcoina, akcji, nieruchomości i długów. Bezpłatnie, liczone na Państwa urządzeniu.",
+  "Otwórz Virtuse CFO →"
+ ],
+ "de": [
+  "Sehen Sie das neben allem, was Sie besitzen: Bitcoin, Aktien, Immobilien und Schulden. Kostenlos, berechnet auf Ihrem Gerät.",
+  "Virtuse CFO öffnen →"
+ ],
+ "fr": [
+  "Voyez-le à côté de tout ce que vous possédez&nbsp;: Bitcoin, actions, immobilier et dettes. Gratuit, calculé sur votre appareil.",
+  "Ouvrir Virtuse CFO →"
+ ],
+ "es": [
+  "Véalo junto a todo lo que tiene: Bitcoin, acciones, inmuebles y deudas. Gratis, calculado en su dispositivo.",
+  "Abrir Virtuse CFO →"
+ ],
+ "hu": [
+  "Nézze meg mindazzal együtt, ami az Öné: Bitcoin, részvények, ingatlan és adósságok. Ingyenes, az Ön eszközén számolva.",
+  "Virtuse CFO megnyitása →"
+ ],
+ "uk": [
+  "Подивіться на це поруч з усім, що у вас є: Bitcoin, акції, нерухомість і борги. Безкоштовно, розраховано на вашому пристрої.",
+  "Відкрити Virtuse CFO →"
+ ],
+ "ru": [
+  "Посмотрите на это рядом со всем, что у вас есть: Bitcoin, акции, недвижимость и долги. Бесплатно, рассчитано на вашем устройстве.",
+  "Открыть Virtuse CFO →"
+ ]
+}
+CFO_STYLE = ["margin-top:16px;text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px;background:rgba(255,255,255,.02)", "margin:0;font-size:14px;line-height:1.5;color:var(--muted);flex:1 1 320px", "color:var(--text);font-weight:600", "color:var(--text);font-weight:600;white-space:nowrap;text-decoration:none"]
+
+
+def cfo_card(L):
+    text, link = CFO_CARD[L]
+    href = ('/sophie-cfo.html' if L == 'en' else '/%s/cfo.html' % L) + '?utm_source=fee-index&utm_medium=result&utm_campaign=cfo'
+    s = CFO_STYLE
+    return '    <div class="fi-cfo" style="%s"><p style="%s"><b style="%s">Virtuse CFO</b><br>%s</p><a href="%s" data-cta="cfo" style="%s">%s</a></div>\n' % (s[0], s[1], s[2], text, href, s[3], link)
+
+
 def slug(L):
     return 'bitcoin-fee-index' if L == 'en' else B.GUIDES[L][1]
 
@@ -396,7 +448,7 @@ def build_main(L, fi, s21, extra_pages):
       <p>{spnote}</p>
       <p>{excl}</p>
     </div>
-  </div>
+{cfo}  </div>
 
   <!-- 2. HOW WE CALCULATE -->
   <section id="how">
@@ -439,7 +491,7 @@ def build_main(L, fi, s21, extra_pages):
 </main>
 
 '''.format(nav=nav, eyebrow=t['eyebrow'], h1=t['h1'], h1o=t['h1_or'], lead=t['lead'], panel=panel(L, t, fi, s21, date),
-           fl=t['finding_label'], finding=finding, disc=t['disclosure'], spnote=spnote, excl=t['excluded'] + ' ' + t['kraken_instant'],
+           fl=t['finding_label'], finding=finding, disc=t['disclosure'], spnote=spnote, excl=t['excluded'] + ' ' + t['kraken_instant'], cfo=cfo_card(L),
            hh2a=t['how_h2_a'], hh2b=t['how_h2_b'], steps=steps, mlink=t['method_link'], arrow=C.ARROW,
            qh2a=t['faq_h2_a'], qh2b=t['faq_h2_b'], faq=faq_html, psum=t['press_sum'], pintro=t['press_intro'], pbh=t['press_blurb_h'],
            blurb=blurb, eh=t['embed_h'], eintro=t['embed_intro'], embed=embed, bemb=t['btn_embed'], bprint=t['btn_print'], barch=t['btn_archive'],

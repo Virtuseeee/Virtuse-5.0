@@ -18,7 +18,7 @@ import build_fee_index as F
 import related_hubs
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = ['en', 'sk', 'cs', 'uk', 'ru', 'de', 'fr', 'es', 'pl', 'hu']   # hreflang order as before
-JS_V = '4'   # 4: saving-years chart colour from the page accent (--c), 2026-11-05
+JS_V = '5'   # 5: CFO card always shown under the result, 2026-12-16
 FALLBACK_PRICE = 74649          # BTC/EUR, 13 Oct 2026 (CoinGecko); the JS replaces it with the live price
 
 # "How much Bitcoin do I need to retire?" (handover 2026-11-16). The table is not typed in: answer_numbers()
@@ -379,7 +379,7 @@ def calculator(L, t, links):
         <div class="rc-box glow"><p>{r_sp}</p><strong id="rc-r-sp">&hellip;</strong><small id="rc-r-sp-s"></small></div>
         <div class="rc-box glow"><p id="rc-r-need-l">{r_need}</p><strong class="o" id="rc-r-need">&hellip;</strong><small id="rc-r-need-s"></small></div>
       </div>
-      <div class="rc-cfo" id="rc-cfo" hidden>
+      <div class="rc-cfo" id="rc-cfo">
         <p><b>{cfo_lbl}</b><br>{cfo_text}</p>
         <a class="rc-link" href="{cfo_href}" data-cta="cfo">{cfo_link}</a>
       </div>
@@ -450,7 +450,7 @@ def build(L):
     dca = '/bitcoin-dca-calculator/' if L == 'en' else '/%s/%s/' % (L, B.GUIDES[L][2])
     links = {
         'tax': tax,
-        'cfo': page_url('cfo.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=cfo#pricing',
+        'cfo': ('/sophie-cfo.html' if L == 'en' else '/%s/cfo.html' % L) + '?utm_source=retirement&utm_medium=result&utm_campaign=cfo',
         'pf': page_url('concierge.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=start-stacking',
         'verdict': page_url('verdict.html') + '?utm_source=retirement&utm_medium=cta&utm_campaign=verdict',
         'dca': dca, 'secure': page_url('secure.html'), 'returns': page_url('btc-monthly-returns.html'), 'plan': '#plan',

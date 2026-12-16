@@ -1,6 +1,39 @@
 {
   "issues": [
     {
+      "date": "2026-12-14",
+      "title": "Bitcoinom strašia všetci. Dôchodky za bilióny medzitým na týždeň zmizli v tme",
+      "excerpt": "Bitcoin je vraj znova mŕtvy pre hrozbu, ktorú nikto nepredviedol. V tom istom týždni americký správca dôchodkov s 1,84 bilióna dolárov odstrihol klientov od účtov.",
+      "slug": "bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme",
+      "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-dead-again-pensions-dark-cover.jpg",
+      "read_min": 3,
+      "author": "Ras Vasilisin",
+      "alt_url": "/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/",
+      "en_slug": "bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Päť grafov, ktoré dokazujú, že sme v zóne historického dna",
+      "excerpt": "Bitcoin klesol na 41 300 dolárov, 67 % pod rekordom, a potom sa odrazil. Strach, volatilita aj straty ETF vyzerajú ako každé doterajšie dno. Tu je to, čo hovoria dáta.",
+      "slug": "pat-grafov-toto-vyzera-ako-kazde-dno",
+      "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/five-charts-say-this-looks-like-every-bitcoin-bottom-cover.jpg",
+      "read_min": 3,
+      "author": "Ras Vasilisin",
+      "alt_url": "/stories/five-charts-say-this-looks-like-every-bitcoin-bottom/",
+      "en_slug": "five-charts-say-this-looks-like-every-bitcoin-bottom"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Veľryby nakupujú v zľave, zatiaľ čo z ETF odtekajú miliardy",
+      "excerpt": "Analytici banky JPMorgan tvrdia, že výpredaj bitcoinu už dosiahol bod kapitulácie, no toky v ETF fondoch ukazujú, že investori z nich naďalej sťahujú peniaze. Trh sa tak ocitol medzi dvoma protichodnými signálmi.",
+      "slug": "velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy",
+      "image": "https://blog.virtuse.com/wp-content/uploads/2026/11/whales-buy-the-discount-hero.jpg",
+      "read_min": 2,
+      "author": "Ras Vasilisin",
+      "alt_url": "/stories/whales-buy-the-discount-while-etfs-bleed-billions/",
+      "en_slug": "whales-buy-the-discount-while-etfs-bleed-billions"
+    },
+    {
       "date": "2026-11-23",
       "title": "Bitcoin práve našiel dno (shorty sú zničené)",
       "excerpt": "Bitcoin zletel okolo 55-tisíc, najnižšie od septembra 2024, a do víkendu sa vrátil k 60k. Prečo najplytší prepad v histórii a volebný cyklus ukazujú na dno.",

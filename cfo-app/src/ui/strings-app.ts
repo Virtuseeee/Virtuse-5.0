@@ -5,7 +5,7 @@ import type { RadarItem } from '../core/radar'
 export type Page = 'dashboard' | 'ask' | 'research' | 'radar' | 'portfolio' | 'vault' | 'transactions' | 'tax' | 'goals' | 'data'
 
 const SK = {
-  nav: { dashboard: 'Prehľad', ask: 'Opýtajte sa Sophie', research: 'Analýzy', radar: 'Radar', portfolio: 'Portfólio', vault: 'Trezor', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
+  nav: { dashboard: 'Prehľad', ask: 'Opýtajte sa CFO', research: 'Analýzy', radar: 'Radar', portfolio: 'Portfólio', vault: 'Trezor', transactions: 'Transakcie', tax: 'Dane', goals: 'Ciele', data: 'Údaje a súkromie' } as Record<Page, string>,
   hello: (name: string) => (name ? `Dobrý deň, ${name}` : 'Váš prehľad'),
   titles: { dashboard: '', ask: 'Opýtajte sa na svoje čísla.', research: '', radar: 'Čo sa deje s vaším majetkom.', portfolio: 'Všetko, čo vlastníte, v dnešných cenách.', vault: '', transactions: 'Každý pohyb vášho Bitcoinu.', tax: 'Čo ste predali a čo z toho plynie pre dane.', goals: 'Kam smerujete a kde ste dnes.', data: 'Vaše údaje zostávajú vo vašom zariadení.' } as Record<Page, string>,
   helloSub: 'Tu je váš majetok dnes.',
@@ -24,14 +24,14 @@ const SK = {
   movers: 'Dnešné pohyby',
   moversEmpty: 'Žiadne pozície s dennou cenou.',
   pricesAsOf: (d: string) => `Posledný obchodný deň, ceny k ${d}.`,
-  askTitle: 'Opýtajte sa Sophie',
+  askTitle: 'Opýtajte sa svojho CFO',
   askPlaceholder: 'Napíšte otázku o svojich číslach…',
   askSend: 'Opýtať sa',
   radarTitle: 'Radar',
   radarAll: 'Celý Radar →',
   radarEmpty: 'Nič nové. Radar sleduje pohyby, poplatky, záväzky a chýbajúce údaje.',
   emptyTitle: 'Zatiaľ tu nič nie je',
-  emptyLead: 'Načítajte export z búrzy alebo brokera, prípadne pridajte majetok ručne.',
+  emptyLead: 'Načítajte export z burzy alebo brokera, prípadne pridajte majetok ručne.',
   emptyCta: 'Pridať údaje',
   demoReadOnly: 'V ukážke sa údaje nedajú meniť. Prepnite na „Vlastné údaje“.',
   // Ask
@@ -41,13 +41,13 @@ const SK = {
   untitled: 'Nový rozhovor',
   askLead: 'Odpovede počíta aplikácia z vašich údajov priamo v tomto zariadení.',
   sources: 'Zdroje',
-  aiThinking: 'Sophie pracuje so súhrnnými číslami…',
+  aiThinking: 'CFO pracuje so zaokrúhlenými súčtami…',
   aiLabel: 'Odpoveď AI',
   aiLabelLong: 'Text napísal AI model zo zaokrúhlených súčtov. Overte si ho v číslach na stránkach Prehľad a Portfólio.',
   aiOff: 'Odpovede umelej inteligencie sú teraz vypnuté.',
-  aiLimit: 'Sophie dnes dosiahla limit otázok. Skúste to zajtra.',
-  aiError: 'Sophie teraz neodpovedá. Skúste to o chvíľu.',
-  aiLeavesTitle: 'Keď sa spýtate Sophie',
+  aiLimit: 'Dnešný limit otázok je vyčerpaný. Skúste to zajtra.',
+  aiError: 'Odpoveď teraz neprišla. Skúste to o chvíľu.',
+  aiLeavesTitle: 'Keď sa spýtate CFO',
   bankTitle: 'Pripojiť banku',
   bankLead: 'Účet sa načíta priamo z banky cez Enable Banking (PSD2, len na čítanie). Virtuse server iba podpisuje požiadavky a nič neukladá. Zostatok a transakcie sa uložia len vo vašom zariadení, zašifrované s profilom.',
   bankSandbox: 'Skúšobný režim: zatiaľ len testovacie banky (sandbox), nie skutočné účty.',
@@ -82,7 +82,7 @@ const SK = {
   aiLeavesLead: 'Iba pri otázke, na ktorú nevie odpovedať zariadenie, odíde na server Virtuse otázka a tieto zaokrúhlené súčty. Žiadne názvy pozícií, jednotlivé transakcie, ich dátumy ani presné sumy.',
   aiSources: { net_worth: 'Čistý majetok', allocation: 'Rozdelenie majetku', bitcoin: 'Bitcoin', brokers: 'Brokeri', day_move: 'Dnešné pohyby', cash_flow: 'Príjmy a výdavky', tax: 'Daň', goals: 'Ciele', debts: 'Záväzky', general: 'Všeobecné vysvetlenie' } as Record<string, string>,
   adviceTag: 'Mimo rozsahu',
-  askNote: 'Sophie CFO ukazuje fakty o vašich číslach. Nehovorí, čo kúpiť, predať alebo držať.',
+  askNote: 'Virtuse CFO ukazuje fakty o vašich číslach. Nehovorí, čo kúpiť, predať alebo držať.',
   chatsNotSaved: 'Rozhovory sa neukladajú. Po zatvorení okna zmiznú.',
   // Research
   researchLead: 'Nástroje, ktoré držíte, s údajmi z cenníka Virtuse, a príručky Virtuse k nim.',
@@ -146,7 +146,7 @@ const SK = {
   radarPh: 'Napríklad: Dajte vedieť, keď sa BTC pohne o viac ako 5 %',
   ruleAdded: (t: string) => `Pravidlo pridané do Radaru: „${t}“. Radar ho kontroluje pri každom otvorení aplikácie.`,
   ruleNotUnderstood: 'Tomuto pravidlu nerozumiem. Skúste: pohyb o X %, podiel nad X %, čistý majetok pod X €, hotovosť pod X €, poplatky nad X % alebo výdavok nad X €.',
-  disclaimer: 'Sophie CFO ukazuje fakty o vašich údajoch. Nie je to investičné, daňové ani právne poradenstvo.',
+  disclaimer: 'Virtuse CFO ukazuje fakty o vašich údajoch. Nie je to investičné, daňové ani právne poradenstvo.',
   history: 'História',
   search: 'Hľadať',
   noHistory: 'Zatiaľ žiadne rozhovory.',
@@ -185,7 +185,7 @@ const SK = {
     ['Nehnuteľnosti', 'Byt, dom, pozemok'],
     ['Hotovosť a úspory', 'Bežný a sporiaci účet, termínovaný vklad'],
     ['Dôchodok', '2. a 3. pilier'],
-    ['Bitcoin mimo búrzy', 'Množstvo vo vlastnej peňaženke'],
+    ['Bitcoin mimo burzy', 'Množstvo vo vlastnej peňaženke'],
     ['Iné', 'Auto, zlato, podiel vo firme'],
   ] as [string, string][],
   noManual: 'Žiadny ručne zadaný majetok.',
@@ -199,7 +199,7 @@ const SK = {
   goalOf: 'z',
   setupTitle: (p: number) => `Nastavenie je na ${p} %`,
   setupLead: 'Tieto kroky ukážu aplikáciu naplno.',
-  setupSteps: ['Načítať export z búrzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa Sophie', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
+  setupSteps: ['Načítať export z burzy alebo brokera', 'Pridať ďalší majetok alebo dlh', 'Opýtať sa CFO', 'Nastaviť pravidlo v Radare', 'Nastaviť prvý cieľ', 'Uložiť údaje zašifrovane'],
   chartTitle: 'Vývoj Bitcoinu',
   chartValue: 'Hodnota',
   chartInvested: 'Vložené',
@@ -255,7 +255,7 @@ const SK = {
 type S = typeof SK
 
 const EN: S = {
-  nav: { dashboard: 'Overview', ask: 'Ask Sophie', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', vault: 'Vault', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
+  nav: { dashboard: 'Overview', ask: 'Ask your CFO', research: 'Analyses', radar: 'Radar', portfolio: 'Portfolio', vault: 'Vault', transactions: 'Transactions', tax: 'Tax', goals: 'Goals', data: 'Data and privacy' },
   hello: (name: string) => (name ? `Good day, ${name}` : 'Your overview'),
   titles: { dashboard: '', ask: 'Ask about your own numbers.', research: '', radar: 'What is happening to your money.', portfolio: 'Everything you own, at today’s prices.', vault: '', transactions: 'Every move of your Bitcoin.', tax: 'What you sold and what it means for tax.', goals: 'Where you are heading, and where you are today.', data: 'Your data stays on your device.' },
   helloSub: 'Here is what you own today.',
@@ -274,7 +274,7 @@ const EN: S = {
   movers: 'Today’s moves',
   moversEmpty: 'No holdings with a daily price.',
   pricesAsOf: (d: string) => `Last trading day, prices as of ${d}.`,
-  askTitle: 'Ask Sophie',
+  askTitle: 'Ask your CFO',
   askPlaceholder: 'Ask about your numbers…',
   askSend: 'Ask',
   radarTitle: 'Radar',
@@ -290,13 +290,13 @@ const EN: S = {
   untitled: 'New chat',
   askLead: 'Answers are worked out from your data on this device.',
   sources: 'Sources',
-  aiThinking: 'Sophie is working from your rounded totals…',
+  aiThinking: 'Working from your rounded totals…',
   aiLabel: 'AI answer',
   aiLabelLong: 'Written by an AI model from rounded totals. Check it against the numbers on Overview and Portfolio.',
   aiOff: 'AI answers are switched off right now.',
-  aiLimit: 'Sophie has reached today’s question limit. Try again tomorrow.',
-  aiError: 'Sophie is not answering right now. Try again in a moment.',
-  aiLeavesTitle: 'When you ask Sophie',
+  aiLimit: 'Today’s question limit is reached. Try again tomorrow.',
+  aiError: 'No answer came back right now. Try again in a moment.',
+  aiLeavesTitle: 'When you ask your CFO',
   bankTitle: 'Connect a bank',
   bankLead: 'The account is read straight from the bank through Enable Banking (PSD2, read-only). The Virtuse server only signs the requests and stores nothing. Balance and transactions are kept only on your device, encrypted with the profile.',
   bankSandbox: 'Test mode: sandbox banks only for now, not real accounts.',
@@ -331,7 +331,7 @@ const EN: S = {
   aiLeavesLead: 'Only for a question the device cannot answer, the question and these rounded totals go to the Virtuse server. No holding names, single transactions, their dates or exact amounts.',
   aiSources: { net_worth: 'Net worth', allocation: 'Allocation', bitcoin: 'Bitcoin', brokers: 'Brokers', day_move: 'Today’s moves', cash_flow: 'Income and spending', tax: 'Tax', goals: 'Goals', debts: 'Liabilities', general: 'General explanation' } as Record<string, string>,
   adviceTag: 'Out of scope',
-  askNote: 'Sophie CFO shows facts about your numbers. It does not say what to buy, sell or hold.',
+  askNote: 'Virtuse CFO shows facts about your numbers. It does not say what to buy, sell or hold.',
   chatsNotSaved: 'Chats are not saved. They disappear when you close the window.',
   researchLead: 'The instruments you hold, with data from the Virtuse price file, and Virtuse guides.',
   yourInstruments: 'Your instruments',
@@ -390,7 +390,7 @@ const EN: S = {
   radarPh: 'E.g. tell me when BTC moves more than 5%',
   ruleAdded: (t: string) => `Rule added to Radar: “${t}”. Radar checks it every time you open the app.`,
   ruleNotUnderstood: 'I do not understand this rule. Try: a move of X%, a share above X%, net worth below X €, cash below X €, fees above X% or an expense above X €.',
-  disclaimer: 'Sophie CFO shows facts about your data. It is not investment, tax or legal advice.',
+  disclaimer: 'Virtuse CFO shows facts about your data. It is not investment, tax or legal advice.',
   history: 'History',
   search: 'Search',
   noHistory: 'No chats yet.',
@@ -443,7 +443,7 @@ const EN: S = {
   goalOf: 'of',
   setupTitle: (p: number) => `Setup is ${p}% complete`,
   setupLead: 'These steps show the app at its best.',
-  setupSteps: ['Load an exchange or broker export', 'Add another asset or liability', 'Ask Sophie', 'Set a Radar rule', 'Set your first goal', 'Save your data encrypted'],
+  setupSteps: ['Load an exchange or broker export', 'Add another asset or liability', 'Ask your CFO', 'Set a Radar rule', 'Set your first goal', 'Save your data encrypted'],
   chartTitle: 'Your Bitcoin over time',
   chartValue: 'Value',
   chartInvested: 'Put in',
@@ -528,7 +528,7 @@ export function radarText(item: RadarItem, lang: Lang): { title: string; why: st
     case 'cash_share':
       return { title: sk ? `Hotovosť ${eur(v.eur)} tvorí ${pct(v.pct, 1)} majetku.` : `Cash of ${eur(v.eur)} is ${pct(v.pct, 1)} of your assets.`, why: sk ? `Prah, ktorý ste nastavili: ${pct(v.th ?? 0)}.` : `The threshold you set: ${pct(v.th ?? 0)}.` }
     case 'own_wallet':
-      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z búrzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
+      return { title: sk ? `Bitcoin ste ${v.n}-krát vybrali z burzy do vlastnej peňaženky.` : `You withdrew Bitcoin from the exchange to your own wallet ${v.n} times.`, why: sk ? 'Coiny vo vlastnej úschove počítame ako vaše, odpočítame len poplatok siete.' : 'Coins in your own custody count as yours; only the network fee is deducted.' }
     case 'subscriptions':
       return { title: sk ? `Predplatné za ${v.month}: ${eur(v.eur, 2)}.` : `Subscriptions in ${v.month}: ${eur(v.eur, 2)}.`, why: sk ? 'Súčet platieb, ktoré aplikácia zaradila ako predplatné, z bankového výpisu.' : 'Payments the app sorted as subscriptions, from your bank statement.' }
     case 'spent_more':

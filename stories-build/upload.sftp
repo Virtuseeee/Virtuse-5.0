@@ -48,6 +48,7 @@
 -mkdir public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin
 -mkdir public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade
 -mkdir public_html/stories/bitcoin-is-an-antidote-against-cbdcs
+-mkdir public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark
 -mkdir public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag
 -mkdir public_html/stories/bitcoin-is-now-the-largest-financial-service-company
 -mkdir public_html/stories/bitcoin-just-bottomed
@@ -139,6 +140,7 @@
 -mkdir public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard
 -mkdir public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin
 -mkdir public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm
+-mkdir public_html/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss
 -mkdir public_html/stories/sec-delays-decisions-on-spot-bitcoin-etfs
 -mkdir public_html/stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci
 -mkdir public_html/stories/simple-investing-strategy-for-the-global-recession
@@ -284,6 +286,7 @@
 -mkdir public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu
 -mkdir public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne
 -mkdir public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne
+-mkdir public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme
 -mkdir public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju
 -mkdir public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov
 -mkdir public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete
@@ -408,6 +411,7 @@
 -mkdir public_html/sk/stories/russell-brand-trest-za-otvorene-usta
 -mkdir public_html/sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou
 -mkdir public_html/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic
+-mkdir public_html/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate
 -mkdir public_html/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia
 -mkdir public_html/sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam
 -mkdir public_html/sk/stories/sedem-dovodov-preco-bankovnictvo-konci
@@ -532,6 +536,7 @@ put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_ht
 put sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html
 put sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html
 put sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html
+put sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html
 put sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html
 put sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html public_html/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/index.html
 put sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html
@@ -656,6 +661,7 @@ put sk/stories/rusko-vyuziva-krypto-na-obchadzanie-sankcii/index.html public_htm
 put sk/stories/russell-brand-trest-za-otvorene-usta/index.html public_html/sk/stories/russell-brand-trest-za-otvorene-usta/index.html
 put sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou/index.html public_html/sk/stories/sankcie-proti-rusku-su-pre-bitcoin-najlepsou-marketingovou-kampanou/index.html
 put sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/index.html public_html/sk/stories/saylor-neexistujuci-brifing-falosny-poziarny-hlasic/index.html
+put sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/index.html public_html/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/index.html
 put sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/index.html public_html/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/index.html
 put sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam/index.html public_html/sk/stories/schopenhauerov-recept-na-dusevne-zdravie-prestante-hadzat-perly-sviniam/index.html
 put sk/stories/sedem-dovodov-preco-bankovnictvo-konci/index.html public_html/sk/stories/sedem-dovodov-preco-bankovnictvo-konci/index.html
@@ -754,6 +760,7 @@ put stories/bitcoin-in-gold-not-dollars/index.html public_html/stories/bitcoin-i
 put stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html
 put stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html
 put stories/bitcoin-is-an-antidote-against-cbdcs/index.html public_html/stories/bitcoin-is-an-antidote-against-cbdcs/index.html
+put stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html
 put stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html
 put stories/bitcoin-is-now-the-largest-financial-service-company/index.html public_html/stories/bitcoin-is-now-the-largest-financial-service-company/index.html
 put stories/bitcoin-just-bottomed/index.html public_html/stories/bitcoin-just-bottomed/index.html
@@ -845,6 +852,7 @@ put stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-
 put stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html
 put stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html
 put stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html
+put stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/index.html public_html/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/index.html
 put stories/sec-delays-decisions-on-spot-bitcoin-etfs/index.html public_html/stories/sec-delays-decisions-on-spot-bitcoin-etfs/index.html
 put stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci/index.html public_html/stories/sedem-dovodov-preco-sucasne-bankovnictvo-konci/index.html
 put stories/simple-investing-strategy-for-the-global-recession/index.html public_html/stories/simple-investing-strategy-for-the-global-recession/index.html

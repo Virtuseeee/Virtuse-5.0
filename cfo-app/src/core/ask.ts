@@ -23,7 +23,7 @@ export interface Answer {
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-const ADVICE = /\b(kupit|kup|predat|predaj|mal by som|mala by som|oplati|investovat do|odporuc|poradi|kedy kupit|kam pojde|predpoved|bude rast|bude klesat|should i|(i|to|we) (buy|sell)|buy (more|now|some)|sell (my|now|some|all)|worth it|recommend|forecast|will .* (go|rise|fall)|good time|hold or|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|stoji za to|klesne|stupne|pravdepodobnost|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/
+const ADVICE = /\b(kupit|kup|prikupit|dokupit|nakupit|prikupovat|dokupovat|nakupovat|prikup|dokup|predat|predaj|mal by som|mala by som|oplati|investovat do|odporuc|poradi|kedy kupit|kam pojde|predpoved|bude rast|bude klesat|should i|(i|to|we) (buy|sell)|buy (more|now|some)|sell (my|now|some|all)|worth it|recommend|forecast|will .* (go|rise|fall)|good time|hold or|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|stoji za to|klesne|stupne|pravdepodobnost|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/
 
 // Questions that ask the app to judge the person's situation (too much, enough, suits me):
 // declined like advice. The Worker keeps the same pattern (cfo-ask/domain.js).
@@ -58,7 +58,7 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
   if (!has(q, ADVICE) && has(q, EVALUATE)) {
     return {
       kind: 'advice',
-      lines: sk ? ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+      lines: sk ? ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'] : ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
       sources: [],
     }
   }
@@ -66,8 +66,8 @@ function answerOf(question: string, profile: Profile, priceEur: number, book: Pr
     return {
       kind: 'advice',
       lines: sk
-        ? ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
-        : ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
+        ? ['Na toto vám neodpoviem: Virtuse CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach: rozdelenie majetku, poplatky, pozície alebo dnešné pohyby.']
+        : ['I will not answer that: Virtuse CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers: how your assets split, fees, holdings or today’s moves.'],
       sources: [],
     }
   }

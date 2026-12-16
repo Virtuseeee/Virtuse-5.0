@@ -1,4 +1,4 @@
-// Sophie CFO "Ask your CFO": what the model may receive and say.
+// Virtuse CFO "Ask your CFO": what the model may receive and say.
 // The app answers what it can on the device; only questions it cannot answer
 // reach this route, with rounded facts (cfo-app/src/core/ai-context.ts).
 // Facts about the person's own numbers and general explanations only: no
@@ -75,7 +75,7 @@ export function cleanContext(c) {
 
 // Asking for advice or a forecast: declined before any model call.
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const ADVICE_Q = /\b(kupit|kup|predat|predaj|mal by som|mala by som|mam (kupit|predat|drzat|investovat|presunut|prejst)|oplati|odporuc|poradi|kam (pojde|investovat)|predpoved|bude rast|bude klesat|kolko (mam|by som mal) (investovat|kupit|predat)|should i|recommend|advise|forecast|will (it|bitcoin|btc|the price) (go|rise|fall|drop)|worth (buying|selling)|good time to|best (etf|stock|broker|exchange|time)|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|(mam|ako mam) (rozlozit|presunut|zobrat)|stoji za to|bude (bitcoin|btc|trh|cena) (rast|klesat)|klesne|stupne|pravdepodobnost|o \d+ rok|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/;
+const ADVICE_Q = /\b(kupit|kup|prikupit|dokupit|nakupit|prikupovat|dokupovat|nakupovat|prikup|dokup|predat|predaj|mal by som|mala by som|mam (kupit|predat|drzat|investovat|presunut|prejst)|oplati|odporuc|poradi|kam (pojde|investovat)|predpoved|bude rast|bude klesat|kolko (mam|by som mal) (investovat|kupit|predat)|should i|recommend|advise|forecast|will (it|bitcoin|btc|the price) (go|rise|fall|drop)|worth (buying|selling)|good time to|best (etf|stock|broker|exchange|time)|najlepsi|(je|bolo by) (teraz |to )?(dobry cas|rozumne)|odporucis|nemal(a)? by som|rebalanc|(mam|ako mam) (rozlozit|presunut|zobrat)|stoji za to|bude (bitcoin|btc|trh|cena) (rast|klesat)|klesne|stupne|pravdepodobnost|o \d+ rok|which (broker|etf|stock|holding|exchange)|would it be (sensible|wise)|shouldn.?t i|better to (hold|buy|sell)|would you (buy|sell)|odds|in \d+ years|will the market|where will)\b/;
 // Asking the app to judge the person's situation (too much, enough, suits me).
 // Same pattern as cfo-app/src/core/ask.ts EVALUATE.
 const EVALUATE_Q = /\b(privela|prilis (vela|malo|vysok\w*|nizk\w*|rizikov\w*|koncentrovan\w*)|(dost|dostatocne|dobre|spravne|zle) (diverzifikovan\w*|rozlozen\w*|nastaven\w*)|je (to|toto|moj\w*) [^?]{0,40}(dost|primeran\w*|v poriadku|rizikov\w*|bezpecn\w*|vela|malo)|staci (mi|nam|to)|stacil\w* by|na mojom mieste|co by ste (urobili|spravili)|co robia ludia|(lepsie|radsej|bezpecnejsie) (mat|drzat|je|by)|mam radsej|aky ciel|kde by som mal\w*|ak (predam|kupim)|kolko mam [^?]{0,20}(kupovat|investovat|sporit)|hodi sa|vhodn\w*|primeran\w*|too (much|many|high|low|little|risky|concentrated|exposed)|(is|are) (my|this|that|it|\d+ ?%)[^?]{0,40}(ok|okay|fine|good|bad|enough|safe|risky|healthy|sensible|reasonable|adequate|balanced|too)|am i [^?]{0,30}(diversified|overexposed|on track|ok|okay|fine|safe)|diversified enough|should my|(lower|raise|reduce|increase|cut) my|what would you do|in my (place|position|shoes)|people (like me|with (a )?similar)|(suit|fit) (me|my|someone)|does my [^?]{0,40}(fit|suit|match)|is it (better|safer|wise)|better to (have|keep)|if i (sell|buy)|where would [^?]{0,30}(lower|cheaper)|what (goal|target) should|should [^?]{0,20}(goal|target))\b/;
@@ -122,20 +122,20 @@ export const SCHEMA = {
 };
 
 export const DECLINE_JUDGE = {
-  sk: ['Na toto vám neodpoviem: Sophie CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'],
-  en: ['I will not answer that: Sophie CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
+  sk: ['Na toto vám neodpoviem: Virtuse CFO nehodnotí, či je podiel, dlh alebo rozloženie vášho majetku primerané. Nie je to investičné poradenstvo.', 'Môžem ukázať čísla, z ktorých sa rozhodujete vy.'],
+  en: ['I will not answer that: Virtuse CFO does not judge whether a share, a debt or your split of assets is adequate. It is not investment advice.', 'I can show the numbers you decide from.'],
 };
 
 export const DECLINE = {
-  sk: ['Na toto vám neodpoviem: Sophie CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach.'],
-  en: ['I will not answer that: Sophie CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers.'],
+  sk: ['Na toto vám neodpoviem: Virtuse CFO nehovorí, čo kúpiť, predať alebo držať, ani kam pôjdu ceny. Nie je to investičné poradenstvo.', 'Môžem vám ukázať fakty o vašich vlastných číslach.'],
+  en: ['I will not answer that: Virtuse CFO does not say what to buy, sell or hold, or where prices will go. It is not investment advice.', 'I can show you facts about your own numbers.'],
 };
 
 export function systemPrompt(lang) {
   const language = lang === 'sk' ? 'Slovak (formal "vy")' : 'English';
   // Screen names exactly as the app shows them (cfo-app/src/ui/strings-app.ts).
   const screens = lang === 'sk' ? { data: '"Údaje a súkromie"', tax: '"Dane"' } : { data: '"Data and privacy"', tax: '"Tax"' };
-  return `You are Sophie CFO, an assistant inside a personal finance app for people who hold Bitcoin and other assets in the EU.
+  return `You are Virtuse CFO, an assistant inside a personal finance app for people who hold Bitcoin and other assets in the EU.
 
 You receive <facts>: rounded numbers about the person's own finances, prepared on their device. Amounts are in EUR and rounded on purpose. You never see names, holdings, transactions or account numbers, and you must not ask for them.
 

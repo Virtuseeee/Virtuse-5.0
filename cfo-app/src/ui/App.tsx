@@ -68,7 +68,8 @@ const fromHash = (): { page: Page; section: string } => {
 }
 const pageFromHash = (): Page => fromHash().page
 
-// Language: ?lang= in the address (sk or en; any other code means English), then the saved choice, then Slovak.
+// Language: ?lang= in the address (sk or en; any other code means English), then the saved choice,
+// then the browser language (Slovak or Czech -> Slovak, anything else -> English).
 const LANG_KEY = 'vcfo-lang'
 function startLang(): Lang {
   const q = new URLSearchParams(location.search).get('lang')
@@ -77,7 +78,8 @@ function startLang(): Lang {
     const v = localStorage.getItem(LANG_KEY)
     if (v === 'sk' || v === 'en') return v
   } catch { /* storage blocked */ }
-  return 'sk'
+  const nav = (typeof navigator !== 'undefined' && (navigator.languages?.[0] || navigator.language)) || ''
+  return /^(sk|cs)\b/i.test(nav) ? 'sk' : 'en'
 }
 
 // First step: the visitor picks the demo or own data once; the choice is kept on this device.
@@ -93,13 +95,13 @@ function readStart(): Mode | null {
 /** Sections a demo visitor cannot use: going there switches to own data. */
 const OWN_SECTIONS = ['bank-connect', 'import']
 
-/** The Virtuse mark from the site, linking back to the Sophie CFO page in the chosen language. */
+/** The Virtuse mark from the site, linking back to the Virtuse CFO page in the chosen language. */
 function Brand({ lang, id }: { lang: Lang; id: string }) {
   const s = start(lang)
   return (
-    <a className="brand" href={s.backUrl} aria-label={`Sophie CFO – ${s.back}`}>
+    <a className="brand" href={s.backUrl} aria-label={`Virtuse CFO – ${s.back}`}>
       <svg className="vmark" viewBox="0 0 760 483" aria-hidden="true"><defs><linearGradient id={`vA${id}`} x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stopColor="#A5E0FB" /><stop offset="1" stopColor="#5FAEDE" /></linearGradient><linearGradient id={`vB${id}`} x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#4D94EC" /><stop offset="1" stopColor="#2B62C0" /></linearGradient></defs><path fill={`url(#vA${id})`} d="M30 0h220l250 483H280Z" /><path fill={`url(#vB${id})`} d="M510 0h245L645 205H400Z" /></svg>
-      <span className="logo">Sophie</span> <span className="muted">CFO</span>
+      <span className="logo">Virtuse</span> <span className="muted">CFO</span>
     </a>
   )
 }
@@ -422,7 +424,8 @@ export function App() {
         {scope !== 'all' && (
           <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
         )}
-        {page === 'dashboard' && <DashboardPage {...ctx} onAsk={askWith} setup={mode === 'demo' ? { vault: false, docs: false, research: false, wrote: false } : { vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
+        {/* first visit: only the start choice, not Anna's dashboard under it (review 16 Dec 2026) */}
+        {page === 'dashboard' && started && <DashboardPage {...ctx} onAsk={askWith} setup={mode === 'demo' ? { vault: false, docs: false, research: false, wrote: false } : { vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
         {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} vault={docVault} openAdd={() => openAdd({ side: 'asset' })} importers={importers} />}
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} openAdd={() => openAdd({ side: 'asset' })} />}
         {page === 'radar' && <RadarPage {...ctx} prefs={prefs} setPrefs={setPrefs} onCreate={(q) => askWith(q, 'radar')} />}

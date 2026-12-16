@@ -407,7 +407,6 @@
       $('rc-v-title').textContent = tr('c_bad_title', r.depletedAt);
       $('rc-v-sub').textContent = tr('c_bad_sub', p.life);
     }
-    $('rc-cfo').hidden = !(p.stack >= 5 || p.spend >= 100000);
     drawChart(r.series, p.retAge);
     writeUrl();
   }
