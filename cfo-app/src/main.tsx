@@ -44,3 +44,10 @@ Promise.allSettled([loadPrices(), loadFlags()]).finally(() => {
     </StrictMode>,
   )
 })
+
+// Installable app (PWA): the service worker keeps the app's own files for offline use. Production builds only.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => { /* not supported or blocked: the app works without it */ })
+  })
+}
