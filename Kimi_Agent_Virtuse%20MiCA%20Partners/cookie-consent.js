@@ -211,7 +211,12 @@
     'body .vb-cc h2{font-size:14px;margin:0 0 4px}body .vb-cc p{font-size:12.5px;line-height:1.4}' +
     'body .vb-cc:not(:has(.vb-cc-cats)) .vb-cc-row{flex-wrap:nowrap;gap:6px;margin-top:10px}' +
     'body .vb-cc:not(:has(.vb-cc-cats)) .vb-cc-row button{flex:1 1 0;min-width:0;padding:8px 6px;font-size:12.5px;white-space:normal;line-height:1.2}' +
-    'body .vb-cc:has(.vb-cc-cats) .vb-cc-row button{flex:1 1 100%}}' +
+    'body .vb-cc:has(.vb-cc-cats) .vb-cc-row button{flex:1 1 100%}' +
+    // review 16 Dec 2026: the first banner covered the hero button on 360 px phones. Without the settings
+    // list the heading is hidden (still the dialog's label) and the text shows 2 lines; a tap opens it.
+    'body .vb-cc:not(:has(.vb-cc-cats)) h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    'body .vb-cc:not(:has(.vb-cc-cats)):not(.vb-cc-more) p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}' +
+    'body .vb-cc:not(:has(.vb-cc-cats)) .vb-cc-row{margin-top:8px}}' +
     // desktop: a compact card in the bottom-left corner, so it never covers centered page content
     '@media (min-width:1024px){.vb-cc{left:16px;right:auto;bottom:16px;width:calc(100% - 32px);max-width:420px;margin:0;' +
     'padding:16px 18px;max-height:calc(100vh - 32px);overflow-y:auto}' +
@@ -282,7 +287,11 @@
     box.innerHTML = html;
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-vb]') : null;
-      if (!b) return;
+      if (!b) {
+        // phones: a tap on the shortened text shows all of it (links inside it still work)
+        if (e.target.tagName === 'P' && box) box.classList.add('vb-cc-more');
+        return;
+      }
       var act = b.getAttribute('data-vb');
       if (act === 'accept') save(true, true);
       else if (act === 'reject') save(false, false);

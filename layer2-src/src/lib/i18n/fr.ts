@@ -358,7 +358,7 @@ const fr: Record<string, string> = {
   "Open {0}": "Ouvrir {0}",
   "Compare loan partners": "Comparer les partenaires de prêt",
   "Check your country's tax rules": "Vérifier les règles fiscales de votre pays",
-  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. The CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Vous gérez une position Bitcoin plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Le CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais est inclus dans Virtuse CFO. Offres payantes : {0}/mois ou {1}/an.",
+  "Managing a larger Bitcoin position? Verdict: check for free what you left out of your decision. Virtuse CFO then tracks fees and risks. Verdict is free; the fee audit comes with Virtuse CFO. Paid plans: {0}/month or {1}/year.": "Vous gérez une position Bitcoin plus importante ? Verdict : vérifiez gratuitement ce que vous avez omis dans votre décision. Virtuse CFO suit ensuite les frais et les risques. Verdict est gratuit ; l'audit des frais est inclus dans Virtuse CFO. Offres payantes : {0}/mois ou {1}/an.",
   "See pricing": "Voir les tarifs",
   "Route": "Option",
   "Fee / purchase": "Frais / achat",
