@@ -28,20 +28,6 @@ SCREEN = {
                tabs=['Prehľad', 'Opýtať sa', 'Portfólio', 'Ciele', 'Menu']),
 }
 
-# (label, question, answer with <b>, radar label, radar text with <b>)
-CARDS = {
-    'en': ('Ask your CFO', 'How much have I paid in fees?', 'Bitcoin fees at Kraken: <b>€300.81</b> since January 2024.', 'Radar · Liabilities', 'Liabilities equal <b>35.5%</b> of your assets.'),
-    'sk': ('Opýtajte sa CFO', 'Koľko som zaplatil na poplatkoch?', 'Poplatky za Bitcoin na Krakene: <b>300,81&nbsp;€</b> od januára 2024.', 'Radar · Záväzky', 'Záväzky zodpovedajú <b>35,5&nbsp;%</b> vášho majetku.'),
-    'cs': ('Zeptejte se CFO', 'Kolik jsem zaplatil na poplatcích?', 'Poplatky za Bitcoin na Krakenu: <b>300,81&nbsp;€</b> od ledna 2024.', 'Radar · Závazky', 'Závazky odpovídají <b>35,5&nbsp;%</b> vašeho majetku.'),
-    'de': ('Fragen Sie Ihren CFO', 'Wie viel habe ich an Gebühren bezahlt?', 'Bitcoin-Gebühren bei Kraken: <b>300,81&nbsp;€</b> seit Januar 2024.', 'Radar · Verbindlichkeiten', 'Verbindlichkeiten entsprechen <b>35,5&nbsp;%</b> Ihres Vermögens.'),
-    'fr': ('Demandez à votre CFO', 'Combien ai-je payé en frais&nbsp;?', 'Frais Bitcoin chez Kraken&nbsp;: <b>300,81&nbsp;€</b> depuis janvier 2024.', 'Radar · Dettes', 'Vos dettes représentent <b>35,5&nbsp;%</b> de vos actifs.'),
-    'es': ('Pregunte a su CFO', '¿Cuánto he pagado en comisiones?', 'Comisiones de Bitcoin en Kraken: <b>300,81&nbsp;€</b> desde enero de 2024.', 'Radar · Pasivos', 'Sus pasivos equivalen al <b>35,5&nbsp;%</b> de sus activos.'),
-    'pl': ('Zapytaj swojego CFO', 'Ile zapłaciłem w opłatach?', 'Opłaty za Bitcoin w Krakenie: <b>300,81&nbsp;€</b> od stycznia 2024.', 'Radar · Zobowiązania', 'Zobowiązania stanowią <b>35,5%</b> majątku.'),
-    'hu': ('Kérdezze meg a CFO-t', 'Mennyit fizettem díjakra?', 'Bitcoin-díjak a Krakenen: <b>300,81&nbsp;€</b> 2024 januárja óta.', 'Radar · Kötelezettségek', 'A kötelezettségek a vagyon <b>35,5%-át</b> teszik ki.'),
-    'uk': ('Запитайте свого CFO', 'Скільки я заплатив комісій?', 'Комісії за Біткоїн на Kraken: <b>300,81&nbsp;€</b> з січня 2024 року.', 'Радар · Зобов’язання', 'Зобов’язання становлять <b>35,5%</b> ваших активів.'),
-    'ru': ('Спросите своего CFO', 'Сколько я заплатил комиссий?', 'Комиссии за Биткоин на Kraken: <b>300,81&nbsp;€</b> с января 2024 года.', 'Радар · Обязательства', 'Обязательства составляют <b>35,5%</b> ваших активов.'),
-}
-
 LINE = 'M2 64 L28 74 L55 86 L82 77 L108 64 L135 64 L162 83 L188 74 L215 30 L242 18 L268 25 L295 62 L320 92'
 
 
@@ -51,7 +37,6 @@ def svg(d, size, color='currentColor'):
 
 def phone_html(lang):
     s = SCREEN['sk' if lang == 'sk' else 'en']
-    c = CARDS[lang]
     chips = ''.join('<span%s>%s</span>' % (' class="on"' if i == 4 else '', x) for i, x in enumerate(s['chips']))
     stats = ''.join('<div><span>%s</span><b>%s</b></div>' % x for x in s['st'])
     bar = '<span style="width:77.6%;background:#5faede"></span><span style="width:8.6%;background:#2dd4bf"></span><span style="width:5.4%;background:#a78bfa"></span><span style="width:4.9%;background:#f2c94c"></span><span style="width:3.6%;background:#f7931a"></span>'
@@ -74,6 +59,4 @@ def phone_html(lang):
         {rows}
         <div class="hp-tabs">{tabs}</div>
       </div></div>
-      <div class="hp-card hp-ask"><p class="hp-label">{c[0]}</p><p class="hp-q">{c[1]}</p><p class="hp-a">{c[2]}</p></div>
-      <div class="hp-card hp-radar"><p class="hp-label">{c[3]}</p><p class="hp-a">{c[4]}</p></div>
     </div>'''
