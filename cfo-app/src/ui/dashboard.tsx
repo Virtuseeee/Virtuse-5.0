@@ -26,6 +26,7 @@ import { ux } from './strings-ux'
 import { changeOver, monthEnd, type Period } from '../core/periods'
 import { SETUP_STEPS, setupDone } from '../core/setup'
 import { useEscape } from './hooks'
+import { MobileHero } from './mobile-hero'
 export type WidgetId = 'setup' | 'radar' | 'ask' | 'assets' | 'debts' | 'tax' | 'movers' | 'market' | 'news' | 'recent' | 'upcoming' | 'runway' | 'spending' | 'watchlist' | 'history' | 'bitcoin'
 const ALL: WidgetId[] = ['setup', 'radar', 'ask', 'assets', 'debts', 'tax', 'movers', 'market', 'news', 'recent', 'upcoming', 'runway', 'spending', 'watchlist', 'history', 'bitcoin']
 const WIDE: WidgetId[] = ['setup', 'radar', 'history']
@@ -56,7 +57,8 @@ export type DashCtx = Ctx & {
 export function DashboardPage(props: DashCtx) {
   const { lang, profile, price, o, mode, go, openAdd } = props
   const u = ux(lang)
-  const [period, setPeriod] = useState<Period>('1d')
+  // phones open on a year (the large line); desktop keeps the day change of the tiles
+  const [period, setPeriod] = useState<Period>(() => (typeof matchMedia === 'function' && matchMedia('(max-width: 860px)').matches ? '1y' : '1d'))
   const [layout, setLayoutState] = useState<Layout>(readLayout)
   const [custom, setCustom] = useState(false)
   const setLayout = (l: Layout) => { setLayoutState(l); saveLayout(l) }
@@ -99,7 +101,7 @@ export function DashboardPage(props: DashCtx) {
       <header className="dash-bar">
         <h1 className="welcome">{u.welcome(mode === 'demo' ? 'Anna' : '')}</h1>
         <div className="dash-actions">
-          <label className="sel">
+          <label className="sel dash-period">
             <select aria-label={u.periodLabel} value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
               {u.periods.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
@@ -111,6 +113,18 @@ export function DashboardPage(props: DashCtx) {
       </header>
 
       <div>
+        {hasData && (
+          <MobileHero
+            lang={lang}
+            net={o.netWorthEur} assets={o.assetsEur} cash={cash} debts={o.liabilitiesEur}
+            change={change('net')}
+            series={series.map((s) => ({ date: s.date, value: s.net }))} today={today}
+            period={period} setPeriod={setPeriod}
+            cats={cats}
+            debtRows={debtCategories(profile).map((c) => ({ key: c.key, label: u.debtTypes[c.key][0], valueEur: c.valueEur }))}
+            openPortfolio={props.openPortfolio}
+          />
+        )}
         {hasData ? (
           <section className="tiles4">
             <HeadTile lang={lang} acc="orange" label={u.tiles.net} of={u.pctOf.net} value={o.netWorthEur} change={change('net')} spark={series.map((s) => s.net)} onClick={() => props.openPortfolio(0)} />
@@ -131,7 +145,7 @@ export function DashboardPage(props: DashCtx) {
 
       <section className="dash2">
         {visible.map((w) => {
-          return <div key={w} className={`w ${full.has(w) ? 'wide' : ''} ${full.has(w) ? 'auto' : ''} acc-${ACC[w]}`}><Widget id={w} {...props} rows={rows} cats={cats} cash={cash} /></div>
+          return <div key={w} className={`w w-${w} ${full.has(w) ? 'wide' : ''} ${full.has(w) ? 'auto' : ''} acc-${ACC[w]}`}><Widget id={w} {...props} rows={rows} cats={cats} cash={cash} /></div>
         })}
       </section>
       <footer className="foot">{strings(lang).foot}</footer>

@@ -457,6 +457,19 @@ export function App() {
           />
         )}
       </main>
+      {/* phone tab bar: the four most used pages; Menu opens the full side menu */}
+      <nav className="tabbar" aria-label={a.menu}>
+        {(['dashboard', 'ask', 'portfolio', 'goals'] as Page[]).map((p) => (
+          <a key={p} href={`#${p}`} className={p === page ? 'on' : ''} aria-current={p === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(p) }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[p]} /></svg>
+            <span>{p === 'ask' ? (lang === 'sk' ? 'Opýtať sa' : 'Ask') : a.nav[p]}</span>
+          </a>
+        ))}
+        <button onClick={() => setMenuOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <span>{a.menu}</span>
+        </button>
+      </nav>
       {addTarget && (
         <AddDialog
           key={`${addTarget.side}${addTarget.type ?? ''}${addTarget.editId ?? ''}`}
