@@ -75,7 +75,7 @@ export function nickProfile(): Profile {
     manualAssets: [
       { id: 'a1', name: 'Sporiaci účet', assetClass: 'cash', valueEur: 72_000 },
       { id: 'a3', name: 'Byt v Bratislave', assetClass: 'real_estate', valueEur: 840_000 },
-      { id: 'a4', name: 'Dôchodkové sporenie (3. pilier)', assetClass: 'pension', valueEur: 58_000 },
+      { id: 'a4', name: 'Dôchodkové sporenie (tretí pilier)', assetClass: 'pension', valueEur: 58_000 },
     ],
     liabilities: [{ id: 'l1', name: 'Hypotéka', kind: 'mortgage', balanceEur: 384_000 }],
     // His ETF account at XTB, from the two synthetic sample exports.

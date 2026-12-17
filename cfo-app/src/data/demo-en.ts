@@ -8,7 +8,7 @@ import type { Profile } from '../core/model'
 const WORDS: Record<string, string> = {
   'Sporiaci účet': 'Savings account',
   'Byt v Bratislave': 'Flat in Bratislava',
-  'Dôchodkové sporenie (3. pilier)': 'Pension savings (third pillar)',
+  'Dôchodkové sporenie (tretí pilier)': 'Pension savings (third pillar)',
   'Hypotéka': 'Mortgage',
   'Bežný účet': 'Current account',
   'Rezerva na 6 mesiacov': 'Six-month reserve',

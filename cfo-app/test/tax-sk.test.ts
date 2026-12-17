@@ -63,7 +63,7 @@ describe('tax in ask and radar (Nick sold 0.06 BTC in Sept 2026)', () => {
     const a = ask('Koľko zaplatím daň?', nick, 80000, null, 'sk')
     expect(a.kind).toBe('answer')
     expect(a.lines[0]).toMatch(/^Rok 2026: predaje/)
-    expect(a.lines.join(' ')).toMatch(/31\. marca 2027/)
+    expect(a.lines.join(' ')).toMatch(/31 marca 2027/)
   })
   it('puts the filing reminder on the Radar until the deadline', () => {
     const codes = (today: string) => radarItems(nick, 80000, null, { ...DEFAULT_RADAR, today }).map((i) => i.code)

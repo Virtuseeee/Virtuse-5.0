@@ -59,7 +59,7 @@ export function btcPriceNote(price: number, src: PriceSrc, lang: Lang): string {
   return s.priceCloseNote(e, btcDate(lang))
 }
 
-/** "7. decembra 2026 a 8. decembra 2026": the distinct dates, oldest first. */
+/** "7 decembra 2026 a 8 decembra 2026": the distinct dates, oldest first. */
 export function joinDates(dates: (string | undefined)[], lang: Lang): string {
   const ds = [...new Set(dates.filter((d): d is string => !!d))].sort().map((d) => F.date(d, lang))
   const and = lang === 'sk' ? ' a ' : ' and '

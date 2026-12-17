@@ -35,7 +35,7 @@ describe('months in words', () => {
     expect(F.months(21.3, 'en')).toBe('21.3 months')
   })
   it('names the month in Slovak dates', () => {
-    expect(F.date('2026-12-01', 'sk')).toBe('1. decembra 2026')
+    expect(F.date('2026-12-01', 'sk')).toBe('1 decembra 2026')
     expect(F.date('2026-12-01', 'en')).toBe('1 Dec 2026')
   })
 })
