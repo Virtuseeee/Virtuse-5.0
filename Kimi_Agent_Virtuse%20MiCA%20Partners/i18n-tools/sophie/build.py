@@ -51,12 +51,6 @@ TABS = """<script>
 })();
 </script>
 """
-CUBE = [
-  ("color: 0x26272c, metalness: 0.9, roughness: 0.4", "color: 0x3e4c5c, metalness: 0.88, roughness: 0.38"),
-  ("color: 0x26272d, metalness: 0.75, roughness: 0.5", "color: 0x282a30, metalness: 0.75, roughness: 0.5"),
-  ("color: 0x1a1b20, roughness: 0.55", "color: 0x1b1d22, roughness: 0.55"),
-  ("new THREE.DirectionalLight(0xffffff, 0.48)", "new THREE.DirectionalLight(0xa9d2f0, 0.75)"),
-]
 STUB = """<!DOCTYPE html>
 <html lang="%(l)s">
 <head>
@@ -74,6 +68,9 @@ LOCAL_PAGES = ['privacy-policy.html', 'terms-and-conditions.html', 'withdrawal.h
 def esc(v): return v.replace('&', '&amp;').replace('"', '&quot;')
 
 import html as _html, datetime as _dt
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from phone import phone_html
 def _text(x): return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
 
 def ld(lang, meta, body, url):
@@ -137,6 +134,8 @@ def build(lang):
             if not os.path.exists('%s/%s/%s' % (site, lang, pg)): body = body.replace('href="%s' % pg, 'href="../%s' % pg)
         body = body.replace('data-consultation-lang="en"', 'data-consultation-lang="%s"' % lang)
     if lang == 'sk': body = re.sub(r'(img/sophie/app-[a-z]+)(-m)?\.webp', r'\1-sk\2.webp', body)
+    assert body.count('<!--PHONE-->') == 1, lang
+    body = body.replace('<!--PHONE-->', phone_html(lang))
     note = meta.get('app_lang_note', '')
     assert body.count('<!--APPLANG-->') == 1, lang
     body = body.replace('<!--APPLANG-->', (' ' + note) if note else '')
@@ -147,14 +146,11 @@ def build(lang):
     h = re.sub(r'// CFO waitlist form in the CFO section.*?\n\}\)\(\);\n', '', h, flags=re.S)
     h = re.sub(r'// CFO panel clicks \(audit stage only\)\n.*?\n\}\);\n', '', h, flags=re.S)
     assert 'waitForm' not in h, lang
-    # the 3D cube starts on the visitor's first movement; until then the page shows the poster of the same cube
-    a1 = "  const idle = () => (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 300));\n  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });\n"
-    assert h.count(a1) == 1, lang
-    h = h.replace(a1, "  const evs = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'];\n  const start = () => { evs.forEach((e) => window.removeEventListener(e, start)); (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 100)); };\n  evs.forEach((e) => window.addEventListener(e, start, { passive: true }));\n")
     h = h.replace(' aria-current="page"', '')
-    h = h.replace('<script type="importmap">', TOGGLE + PAUSE + TABS + '<script type="importmap">', 1)
-    for x, y in CUBE:
-        assert h.count(x) == 1, (lang, x); h = h.replace(x, y)
+    # no cube on this page (the phone replaced it): drop three.js and the cube script, keep the page's own scripts
+    m = re.search(r'<script type="importmap">.*?</script>\n<script type="module">\n// The WebGL cube.*?</script>\n', h, re.S); assert m, lang
+    h = h[:m.start()] + TOGGLE + PAUSE + TABS + h[m.end():]
+    assert 'three.module' not in h and 'cubeHost' not in h, lang
     # nav: Sophie item first in Tools; the nav button opens the app
     a = '<div class="nav-drop" id="nd-tools">'; assert h.count(a) == 1
     h = re.sub(r'<a href="[^"]*" id="nav(?:Cfo|Sophie)"[^>]*>.*?</a>', '', h, flags=re.S)
