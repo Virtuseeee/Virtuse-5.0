@@ -25,7 +25,7 @@ const MONTH_PRICES = [
 export const DEMO_SCALE = 4
 
 /** Kraken ledgers.csv for Nick: €2,000 on the 5th of every month, 0.4 % fee. */
-export function annaKrakenCsv(): string {
+export function nickKrakenCsv(): string {
   const lines = ['"txid","refid","time","type","subtype","aclass","asset","wallet","amount","fee","balance"']
   let eurBal = 0
   let btcBal = 0
@@ -64,8 +64,8 @@ export function annaKrakenCsv(): string {
   return lines.join('\n') + '\n'
 }
 
-export function annaProfile(): Profile {
-  const { txs } = importKrakenLedgers(parseCsv(annaKrakenCsv()))
+export function nickProfile(): Profile {
+  const { txs } = importKrakenLedgers(parseCsv(nickKrakenCsv()))
   return {
     version: 1,
     label: 'Nick (demo)',

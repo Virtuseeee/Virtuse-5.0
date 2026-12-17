@@ -55,18 +55,18 @@ describe('skTaxYears', () => {
 
 import { ask } from '../src/core/ask'
 import { DEFAULT_RADAR, radarItems } from '../src/core/radar'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 
 describe('tax in ask and radar (Nick sold 0.06 BTC in Sept 2026)', () => {
-  const anna = annaProfile()
+  const nick = nickProfile()
   it('answers a tax question with the 2026 figures and the deadline', () => {
-    const a = ask('Koľko zaplatím daň?', anna, 80000, null, 'sk')
+    const a = ask('Koľko zaplatím daň?', nick, 80000, null, 'sk')
     expect(a.kind).toBe('answer')
     expect(a.lines[0]).toMatch(/^Rok 2026: predaje/)
     expect(a.lines.join(' ')).toMatch(/31\. marca 2027/)
   })
   it('puts the filing reminder on the Radar until the deadline', () => {
-    const codes = (today: string) => radarItems(anna, 80000, null, { ...DEFAULT_RADAR, today }).map((i) => i.code)
+    const codes = (today: string) => radarItems(nick, 80000, null, { ...DEFAULT_RADAR, today }).map((i) => i.code)
     expect(codes('2026-11-26')).toContain('tax_due')
     expect(codes('2027-04-01')).not.toContain('tax_due')
   })

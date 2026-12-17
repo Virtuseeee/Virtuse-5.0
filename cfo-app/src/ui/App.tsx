@@ -6,7 +6,7 @@ import { overview } from '../core/portfolio'
 import { FLAGS } from '../core/flags'
 import { DEFAULT_RADAR, radarItems } from '../core/radar'
 import { upsertSnapshot } from '../core/history'
-import { annaProfile } from '../data/demo'
+import { nickProfile } from '../data/demo'
 import { demoInEnglish } from '../data/demo-en'
 import type { BankAccount } from '../core/bank'
 import { claimKey, readSubReturn, saveSub, subEndpoint } from '../core/subscription'
@@ -156,7 +156,7 @@ export function App() {
   const [prefs, setPrefsState] = useState(readPrefs)
   const [pendingQuestion, setPendingQuestion] = useState('')
   const [pendingMode, setPendingMode] = useState<'chat' | 'radar'>('chat')
-  const [demo, setDemo] = useState<Profile>(() => annaProfile())
+  const [demo, setDemo] = useState<Profile>(() => nickProfile())
   const [topics, setTopics] = useState<string[]>([])
   const [vaultSaved, setVaultSaved] = useState(false)
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null)

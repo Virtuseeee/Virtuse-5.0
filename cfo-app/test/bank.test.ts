@@ -3,7 +3,7 @@ import { bankDate, cashFlow, categorize } from '../src/core/bank'
 import { importCsv } from '../src/core/importers'
 import { ForeignCurrencyError } from '../src/core/importers/bank'
 import { overview } from '../src/core/portfolio'
-import { annaProfile, DEMO_SCALE } from '../src/data/demo'
+import { nickProfile, DEMO_SCALE } from '../src/data/demo'
 import { SAMPLES } from '../src/data/samples'
 
 const bank = (text: string) => {
@@ -58,9 +58,9 @@ describe('categories and cash flow', () => {
   })
 
   it('adds the bank balance to cash in the overview', () => {
-    const anna = annaProfile()
-    const withBank = overview(anna, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
-    const without = overview({ ...anna, banks: [] }, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
+    const nick = nickProfile()
+    const withBank = overview(nick, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
+    const without = overview({ ...nick, banks: [] }, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
     expect(withBank - without).toBeCloseTo(4401.01 * DEMO_SCALE, 2)
   })
 })
@@ -71,24 +71,24 @@ import { open, seal } from '../src/core/vault'
 import { DEFAULT_RADAR, radarItems } from '../src/core/radar'
 
 describe('bank in ask, rules, radar and the vault', () => {
-  const anna = annaProfile()
+  const nick = nickProfile()
   it('answers a spending question from the latest month', () => {
-    const a = ask('Koľko som minul?', anna, 80000, null, 'sk')
+    const a = ask('Koľko som minul?', nick, 80000, null, 'sk')
     expect(a.lines[0]).toMatch(/^2026-11: príjmy/)
     expect(a.sources[0]).toMatch(/Bankový výpis/)
   })
   it('fires an expense rule on a big payment in the last 31 days, not on investing', () => {
     const rule = parseRule('Daj vedieť pri výdavku nad 500 €', [])!
     expect(rule.kind).toBe('expense_above')
-    const hits = checkRules([rule], anna, 80000, null, '2026-11-26')
+    const hits = checkRules([rule], nick, 80000, null, '2026-11-26')
     expect(hits.map((h) => h.actual)).toEqual([640 * DEMO_SCALE])
   })
   it('lists subscriptions of the last full month on the Radar', () => {
-    const codes = radarItems(anna, 80000, null, { ...DEFAULT_RADAR, today: '2026-11-26' }).map((i) => i.code)
+    const codes = radarItems(nick, 80000, null, { ...DEFAULT_RADAR, today: '2026-11-26' }).map((i) => i.code)
     expect(codes).toContain('subscriptions')
   })
   it('keeps chats in the encrypted profile', async () => {
-    const p = { ...anna, chats: [{ id: 'c1', title: 'Test', msgs: [{ role: 'user' as const, text: 'Ahoj' }] }] }
+    const p = { ...nick, chats: [{ id: 'c1', title: 'Test', msgs: [{ role: 'user' as const, text: 'Ahoj' }] }] }
     expect((await open(await seal(p, 'correct horse battery'), 'correct horse battery')).chats).toEqual(p.chats)
   })
 })

@@ -1,30 +1,36 @@
 # Hero visual of the Virtuse CFO landing (17 Dec 2026, variant A of the canvas "Virtuse CFO: hero
-# Prehľadu v PWA"): the app's phone overview with Nick's demo numbers and two floating cards.
-# The screen is Slovak on the Slovak page and English elsewhere (the app speaks SK and EN);
-# the two cards are in the page's language. Decorative: the whole block is aria-hidden.
+# Prehľadu v PWA"): the app's phone overview with Nick's demo numbers.
+# The screen is Slovak on the Slovak page and English elsewhere (the app speaks SK and EN).
+# Decorative: the whole block is aria-hidden.
+# Numbers read from the app's phone overview (period 1Y) with Bitcoin at the last close of the
+# Virtuse price file, 41,927 EUR (17 Dec 2026, CoinGecko blocked). The landing screenshots in
+# img/sophie/app-*.webp were taken at the same price. Re-read both together if one changes.
 
 ICONS = {
     'home': 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6',
     'cash': 'M3 7h18v10H3zM12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
     'pension': 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',
+    'public': 'M4 19h16M6 16l4-5 3 3 5-7',
     'btc': 'M9 5v14M9 7h5a3 3 0 0 1 0 6H9h6a3 3 0 0 1 0 6H9M11 3v2M11 19v2',
 }
 TABS_ICONS = ['M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z', 'M4 5h16v11H8l-4 4z', 'M3 7h18v13H3zM8 7V4h8v3',
               'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', 'M4 7h16M4 12h16M4 17h16']
-COLORS = {'home': '#5faede', 'cash': '#2dd4bf', 'pension': '#a78bfa', 'btc': '#f7931a'}
+COLORS = {'home': '#5faede', 'cash': '#2dd4bf', 'pension': '#a78bfa', 'public': '#f2c94c', 'btc': '#f7931a'}
 
 SCREEN = {
-    'en': dict(chip='DEMO: NICK', k='NET WORTH', v='€699,106', s='−€12,926 (−1.8%)', w='in a year', a0='31 Dec 2025', a1='today',
-               chips=['1D', '1W', '1M', '6M', '1Y', 'All'], st=[('Assets', '€1,083,106'), ('Cash', '€93,405'), ('Liabilities', '−€384,000')],
+    'en': dict(chip='DEMO: NICK', k='NET WORTH', v='€698,599', s='−€12,926 (−1.8%)', w='in a year', a0='31 Dec 2025', a1='today',
+               chips=['1D', '1W', '1M', '6M', '1Y', 'All'], st=[('Assets', '€1,082,599'), ('Cash', '€93,405'), ('Liabilities', '−€384,000')],
                h='Assets', all='All 7 →',
                rows=[('home', 'Real estate', '1 item', '€840,000', '77.6%'), ('cash', 'Cash', '3 items', '€93,405', '8.6%'),
-                     ('pension', 'Pension savings', '1 item', '€58,000', '5.4%'), ('btc', 'Bitcoin', '1 item', '€38,851', '3.6%')],
+                     ('pension', 'Pension savings', '1 item', '€58,000', '5.4%'),
+                     ('public', 'Public holdings', '1 item', '€52,850', '4.9%'), ('btc', 'Bitcoin', '1 item', '€38,344', '3.5%')],
                tabs=['Overview', 'Ask', 'Portfolio', 'Goals', 'Menu']),
-    'sk': dict(chip='UKÁŽKA: NICK', k='ČISTÝ MAJETOK', v='699 106 €', s='−12 926 € (−1,8 %)', w='za rok', a0='31. decembra 2025', a1='dnes',
-               chips=['1D', '1T', '1M', '6M', '1R', 'Všetko'], st=[('Majetok', '1 083 106 €'), ('Hotovosť', '93 405 €'), ('Záväzky', '−384 000 €')],
+    'sk': dict(chip='UKÁŽKA: NICK', k='ČISTÝ MAJETOK', v='698 599 €', s='−12 926 € (−1,8 %)', w='za rok', a0='31 decembra 2025', a1='dnes',
+               chips=['1D', '1T', '1M', '6M', '1R', 'Všetko'], st=[('Majetok', '1 082 599 €'), ('Hotovosť', '93 405 €'), ('Záväzky', '−384 000 €')],
                h='Majetok', all='Všetkých 7 →',
                rows=[('home', 'Nehnuteľnosti', '1 položka', '840 000 €', '77,6 %'), ('cash', 'Hotovosť', '3 položky', '93 405 €', '8,6 %'),
-                     ('pension', 'Dôchodkové sporenie', '1 položka', '58 000 €', '5,4 %'), ('btc', 'Bitcoin', '1 položka', '38 851 €', '3,6 %')],
+                     ('pension', 'Dôchodkové sporenie', '1 položka', '58 000 €', '5,4 %'),
+                     ('public', 'Verejne obchodované', '1 položka', '52 850 €', '4,9 %'), ('btc', 'Bitcoin', '1 položka', '38 344 €', '3,5 %')],
                tabs=['Prehľad', 'Opýtať sa', 'Portfólio', 'Ciele', 'Menu']),
 }
 
@@ -39,7 +45,7 @@ def phone_html(lang):
     s = SCREEN['sk' if lang == 'sk' else 'en']
     chips = ''.join('<span%s>%s</span>' % (' class="on"' if i == 4 else '', x) for i, x in enumerate(s['chips']))
     stats = ''.join('<div><span>%s</span><b>%s</b></div>' % x for x in s['st'])
-    bar = '<span style="width:77.6%;background:#5faede"></span><span style="width:8.6%;background:#2dd4bf"></span><span style="width:5.4%;background:#a78bfa"></span><span style="width:4.9%;background:#f2c94c"></span><span style="width:3.6%;background:#f7931a"></span>'
+    bar = '<span style="width:77.6%;background:#5faede"></span><span style="width:8.6%;background:#2dd4bf"></span><span style="width:5.4%;background:#a78bfa"></span><span style="width:4.9%;background:#f2c94c"></span><span style="width:3.5%;background:#f7931a"></span>'
     rows = ''.join(
         '<div class="hp-row"><i style="color:%s;background:%s24">%s</i><span class="n"><b>%s</b><small>%s</small></span><span class="r"><b>%s</b><small>%s</small></span></div>'
         % (COLORS[k], COLORS[k], svg(ICONS[k], 16), name, sub, val, share) for k, name, sub, val, share in s['rows'])

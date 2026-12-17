@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { activity, summarize } from '../src/core/activity'
 import * as F from '../src/core/format'
 import { overview } from '../src/core/portfolio'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 import { demoInEnglish } from '../src/data/demo-en'
 
 describe('demo persona in English', () => {
-  const sk = annaProfile()
+  const sk = nickProfile()
   const en = demoInEnglish(sk)
   it('leaves no Slovak label behind', () => {
     const texts = [...en.manualAssets.map((a) => a.name), ...en.liabilities.map((l) => l.name), ...(en.goals ?? []).map((g) => g.name), ...(en.rules ?? []).map((r) => r.text), ...(en.banks ?? []).flatMap((b) => [b.name, ...b.txs.map((t) => t.description)])]

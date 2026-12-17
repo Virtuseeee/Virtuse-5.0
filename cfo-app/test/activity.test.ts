@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { activity, filterActivity, periodStart, summarize } from '../src/core/activity'
 import { cashFlow } from '../src/core/bank'
 import { emptyProfile, type Profile } from '../src/core/model'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 
 const p: Profile = {
   ...emptyProfile(),
@@ -35,7 +35,7 @@ describe('activity', () => {
     expect(s.months.map((m) => m.month)).toEqual(['2026-10', '2026-11'])
   })
   it('agrees with cashFlow on the demo profile', () => {
-    const demo = annaProfile()
+    const demo = nickProfile()
     const s = summarize(activity(demo))
     const cf = cashFlow(demo.banks ?? [])
     expect(Math.round(s.spendingEur)).toBe(Math.round(cf.reduce((x, m) => x + m.spendingEur, 0)))
