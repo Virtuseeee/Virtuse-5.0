@@ -419,7 +419,7 @@ export function App() {
         {scope !== 'all' && (
           <p className="scope-note"><span>{u.pf.viewing(pfName(pfs.find((x) => x.id === scope)!, lang))}{scope !== MAIN && profile.manualAssets.length + profile.liabilities.length + profile.brokers.length + (profile.banks ?? []).length === 0 ? ` ${u.pf.emptyScope}` : ''}</span><button className="link" onClick={() => setScope('all')}>{u.pf.showAll}</button></p>
         )}
-        {/* first visit: only the start choice, not Anna's dashboard under it (review 16 Dec 2026) */}
+        {/* first visit: only the start choice, not Nick's dashboard under it (review 16 Dec 2026) */}
         {page === 'dashboard' && started && <DashboardPage {...ctx} onAsk={askWith} setup={mode === 'demo' ? { vault: false, docs: false, research: false, wrote: false } : { vault: vaultSaved, docs: hasDocs, research: topics.length > 0, wrote }} openAdd={openAdd} openPortfolio={openPortfolio} openSupport={openSupport} />}
         {page === 'ask' && <AskPage {...ctx} pending={pendingQuestion} pendingMode={pendingMode} clearPending={() => setPendingQuestion('')} vault={docVault} openAdd={() => openAdd({ side: 'asset' })} importers={importers} />}
         {page === 'research' && <ResearchPage {...ctx} topics={topics} setTopics={setTopics} openAdd={() => openAdd({ side: 'asset' })} />}
@@ -457,6 +457,19 @@ export function App() {
           />
         )}
       </main>
+      {/* phone tab bar: the four most used pages; Menu opens the full side menu */}
+      <nav className="tabbar" aria-label={a.menu}>
+        {(['dashboard', 'ask', 'portfolio', 'goals'] as Page[]).map((p) => (
+          <a key={p} href={`#${p}`} className={p === page ? 'on' : ''} aria-current={p === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(p) }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[p]} /></svg>
+            <span>{p === 'ask' ? (lang === 'sk' ? 'Opýtať sa' : 'Ask') : a.nav[p]}</span>
+          </a>
+        ))}
+        <button onClick={() => setMenuOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <span>{a.menu}</span>
+        </button>
+      </nav>
       {addTarget && (
         <AddDialog
           key={`${addTarget.side}${addTarget.type ?? ''}${addTarget.editId ?? ''}`}

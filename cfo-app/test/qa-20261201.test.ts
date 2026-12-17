@@ -10,13 +10,13 @@ import { annaProfile } from '../src/data/demo'
 const anna = annaProfile()
 const PRICE = 56117
 
-describe('one story across pages (Anna)', () => {
+describe('one story across pages (Nick)', () => {
   it('fees: exact totals on screen, rounded to tens only in the summary', () => {
     const o = overview(anna, PRICE, null)
     const s = buildSummary(anna, PRICE, null)
-    expect(o.bitcoin.feesEur).toBeCloseTo(77.31, 2)
-    expect(o.brokers.feesEur).toBeCloseTo(0.1, 2)
-    expect(s.fees_paid_eur).toBe(80)
+    expect(o.bitcoin.feesEur).toBeCloseTo(300.81, 2)
+    expect(o.brokers.feesEur).toBeCloseTo(0.4, 2)
+    expect(s.fees_paid_eur).toBe(300)
     expect(s.broker_fees_eur).toBe(0)
   })
   it('real estate share is the same figure in Radar and in the allocation', () => {
@@ -27,7 +27,7 @@ describe('one story across pages (Anna)', () => {
   })
   it('tax: the 2026 figures reconcile to the cent', () => {
     const y = skTaxYears(anna.txs).find((x) => x.year === 2026)!
-    expect(y.baseEur).toBeCloseTo(532.59, 2)
+    expect(y.baseEur).toBeCloseTo(2131.57, 2)
     expect(y.incomeTaxEur).toBeCloseTo(Math.round(y.baseEur * 0.19 * 100) / 100, 2)
     expect(y.healthEur).toBeCloseTo(Math.round(y.baseEur * 0.16 * 100) / 100, 2)
   })

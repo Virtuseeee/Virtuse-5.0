@@ -6,7 +6,7 @@ import { overview } from '../src/core/portfolio'
 import type { PriceBook } from '../src/core/prices'
 import { DEFAULT_RADAR, radarItems } from '../src/core/radar'
 import { radarText } from '../src/ui/strings-app'
-import { annaProfile } from '../src/data/demo'
+import { annaProfile, DEMO_SCALE } from '../src/data/demo'
 
 const book = JSON.parse(readFileSync(new URL('./fixtures/prices.json', import.meta.url), 'utf8')) as PriceBook
 book.prices.instruments.find((i) => i.id === 'VWCE')!.changePct = -3
@@ -21,7 +21,7 @@ describe('portfolio rows', () => {
     expect(rows.map((r) => r.symbol)).toContain('VWCE.DE')
     for (let i = 1; i < rows.length; i++) expect(rows[i - 1].valueEur).toBeGreaterThanOrEqual(rows[i].valueEur)
     const vw = rows.find((r) => r.symbol === 'VWCE.DE')!
-    expect(vw.sharePct).toBeCloseTo((9000 / o.assetsEur) * 100, 6)
+    expect(vw.sharePct).toBeCloseTo((9000 * DEMO_SCALE / o.assetsEur) * 100, 6)
   })
 })
 

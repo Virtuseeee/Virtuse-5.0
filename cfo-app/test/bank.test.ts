@@ -3,7 +3,7 @@ import { bankDate, cashFlow, categorize } from '../src/core/bank'
 import { importCsv } from '../src/core/importers'
 import { ForeignCurrencyError } from '../src/core/importers/bank'
 import { overview } from '../src/core/portfolio'
-import { annaProfile } from '../src/data/demo'
+import { annaProfile, DEMO_SCALE } from '../src/data/demo'
 import { SAMPLES } from '../src/data/samples'
 
 const bank = (text: string) => {
@@ -61,7 +61,7 @@ describe('categories and cash flow', () => {
     const anna = annaProfile()
     const withBank = overview(anna, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
     const without = overview({ ...anna, banks: [] }, 80000).allocation.find((s) => s.assetClass === 'cash')!.valueEur
-    expect(withBank - without).toBeCloseTo(4401.01, 2)
+    expect(withBank - without).toBeCloseTo(4401.01 * DEMO_SCALE, 2)
   })
 })
 
@@ -81,7 +81,7 @@ describe('bank in ask, rules, radar and the vault', () => {
     const rule = parseRule('Daj vedieť pri výdavku nad 500 €', [])!
     expect(rule.kind).toBe('expense_above')
     const hits = checkRules([rule], anna, 80000, null, '2026-11-26')
-    expect(hits.map((h) => h.actual)).toEqual([640])
+    expect(hits.map((h) => h.actual)).toEqual([640 * DEMO_SCALE])
   })
   it('lists subscriptions of the last full month on the Radar', () => {
     const codes = radarItems(anna, 80000, null, { ...DEFAULT_RADAR, today: '2026-11-26' }).map((i) => i.code)
