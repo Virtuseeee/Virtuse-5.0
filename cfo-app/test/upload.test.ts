@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { buildSummary, UPLOAD_KEYS } from '../src/core/upload'
-import { annaProfile, DEMO_PRICE_EUR } from '../src/data/demo'
+import { nickProfile, DEMO_PRICE_EUR } from '../src/data/demo'
 
 describe('buildSummary (what may leave the device)', () => {
-  const profile = annaProfile()
+  const profile = nickProfile()
   const s = buildSummary(profile, DEMO_PRICE_EUR)
   const json = JSON.stringify(s)
 

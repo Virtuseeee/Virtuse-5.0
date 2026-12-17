@@ -3,7 +3,7 @@ import { emptyProfile, type Profile } from '../src/core/model'
 import { overview } from '../src/core/portfolio'
 import { bandTax } from '../src/core/tax-sk'
 import { unrealized } from '../src/core/unrealized'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 
 const PRICE = 60000
 
@@ -36,7 +36,7 @@ describe('unrealized', () => {
     expect(u.adjustedNetWorthEur).toBeCloseTo(236000 - u.taxEur, 6)
   })
   it('rows of the demo profile add up', () => {
-    const p = annaProfile()
+    const p = nickProfile()
     const o = overview(p, PRICE, null)
     const u = unrealized(p, PRICE, null, o)
     const btc = u.rows.filter((r) => r.kind === 'bitcoin')

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ASSET_CLASSES } from '../src/core/model'
 import { buildAiContext } from '../src/core/ai-context'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 
 const worker = readFileSync(new URL('../../cloudflare-worker/src/features/cfo-ask/domain.js', import.meta.url), 'utf8')
 const list = (name: string) => JSON.parse(worker.match(new RegExp(`const ${name} = (\\[[^\\]]*\\]);`))![1].replace(/'/g, '"')) as string[]
@@ -20,7 +20,7 @@ describe('AI context contract with the Worker', () => {
     expect(list('DEBTS').sort()).toEqual(['btc_loan', 'loan', 'mortgage'])
   })
   it('the demo context has only keys the Worker reads', () => {
-    const c = buildAiContext(annaProfile(), 60000, null, '2026-11-26')
+    const c = buildAiContext(nickProfile(), 60000, null, '2026-11-26')
     expect(Object.keys(c).sort()).toEqual(['assets_eur', 'brokers', 'btc', 'cash_flow', 'class_pct', 'country', 'day_move_eur', 'debt_kinds', 'debts_eur', 'goals', 'net_worth_eur', 'tax', 'v'])
   })
 })

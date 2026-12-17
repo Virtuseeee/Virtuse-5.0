@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { importCsv } from '../src/core/importers'
 import { emptyProfile } from '../src/core/model'
 import { bitcoinFacts, overview } from '../src/core/portfolio'
-import { annaProfile, DEMO_SCALE, DEMO_PRICE_EUR } from '../src/data/demo'
+import { nickProfile, DEMO_SCALE, DEMO_PRICE_EUR } from '../src/data/demo'
 
 const csv = readFileSync(new URL('./fixtures/kraken-ledgers.csv', import.meta.url), 'utf8')
 
@@ -32,7 +32,7 @@ describe('bitcoinFacts', () => {
 
 describe('overview', () => {
   it('splits Nick’s assets by class and subtracts the mortgage', () => {
-    const o = overview(annaProfile(), DEMO_PRICE_EUR)
+    const o = overview(nickProfile(), DEMO_PRICE_EUR)
     expect(o.bitcoin.buys).toBe(35)
     expect(o.liabilitiesEur).toBe(96_000 * DEMO_SCALE)
     expect(o.netWorthEur).toBeCloseTo(o.assetsEur - 96_000 * DEMO_SCALE, 6)

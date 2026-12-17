@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { buildAiContext, roundEur } from '../src/core/ai-context'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 
 describe('AI context (what the AI CFO may see)', () => {
-  const anna = annaProfile()
-  const ctx = buildAiContext(anna, 80000, null, '2026-11-26')
+  const nick = nickProfile()
+  const ctx = buildAiContext(nick, 80000, null, '2026-11-26')
   const json = JSON.stringify(ctx)
 
   it('rounds sums coarsely', () => {
@@ -15,18 +15,18 @@ describe('AI context (what the AI CFO may see)', () => {
   })
 
   it('carries no names, symbols, ids, account numbers or single payments', () => {
-    for (const tx of anna.txs) expect(json).not.toContain(tx.id)
-    for (const a of anna.manualAssets) expect(json).not.toContain(a.name)
-    for (const l of anna.liabilities) expect(json).not.toContain(l.name)
-    for (const b of anna.brokers) for (const h of b.holdings) expect(json).not.toContain(h.symbol)
-    for (const b of anna.banks ?? []) {
+    for (const tx of nick.txs) expect(json).not.toContain(tx.id)
+    for (const a of nick.manualAssets) expect(json).not.toContain(a.name)
+    for (const l of nick.liabilities) expect(json).not.toContain(l.name)
+    for (const b of nick.brokers) for (const h of b.holdings) expect(json).not.toContain(h.symbol)
+    for (const b of nick.banks ?? []) {
       expect(json).not.toContain(b.name)
       for (const t of b.txs) {
         expect(json).not.toContain(t.description.split(' · ')[0])
         expect(json).not.toContain(t.date)
       }
     }
-    for (const g of anna.goals ?? []) expect(json).not.toContain(g.name)
+    for (const g of nick.goals ?? []) expect(json).not.toContain(g.name)
     expect(json).not.toMatch(/SK\d{2}/)
   })
 

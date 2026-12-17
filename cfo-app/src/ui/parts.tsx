@@ -8,7 +8,7 @@ import { ForeignCurrencyError } from '../core/importers/bank'
 import type { BankAccount } from '../core/bank'
 import { type AssetClass, type Liability, type ManualAsset, type Profile } from '../core/model'
 import { forgetSealed, loadSealed, open, saveSealed, seal } from '../core/vault'
-import { annaKrakenCsv, DEMO_PRICE_EUR } from '../data/demo'
+import { nickKrakenCsv, DEMO_PRICE_EUR } from '../data/demo'
 import priceData from '../data/prices.json'
 import { btcPriceEur, revalue, type PriceBook } from '../core/prices'
 import { SAMPLES } from '../data/samples'
@@ -59,7 +59,7 @@ export function btcPriceNote(price: number, src: PriceSrc, lang: Lang): string {
   return s.priceCloseNote(e, btcDate(lang))
 }
 
-/** "7. decembra 2026 a 8. decembra 2026": the distinct dates, oldest first. */
+/** "7 decembra 2026 a 8 decembra 2026": the distinct dates, oldest first. */
 export function joinDates(dates: (string | undefined)[], lang: Lang): string {
   const ds = [...new Set(dates.filter((d): d is string => !!d))].sort().map((d) => F.date(d, lang))
   const and = lang === 'sk' ? ' a ' : ' and '
@@ -182,7 +182,7 @@ export function ImportBox({ lang, onTxs, onBroker, onBank, onNote }: ImportHandl
   const input = useRef<HTMLInputElement>(null)
   const handle = (texts: string[]) => onNote(importTexts(texts, lang, { onTxs, onBroker, onBank }))
   const samples: [string, string[]][] = [
-    ['Kraken', [annaKrakenCsv()]],
+    ['Kraken', [nickKrakenCsv()]],
     ['XTB', [SAMPLES.xtbPositions, SAMPLES.xtbCash]],
     [lang === 'sk' ? 'Interactive Brokers' : 'IBKR', [SAMPLES.ibkr]],
     ['Trading 212', [SAMPLES.t212]],

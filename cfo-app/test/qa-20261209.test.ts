@@ -15,7 +15,7 @@ import { mustPay, saveSub, subActive } from '../src/core/subscription'
 import { ask } from '../src/core/ask'
 import { parseRule } from '../src/core/rules'
 import { withBtcChange, type PriceBook } from '../src/core/prices'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 import { app } from '../src/ui/strings-app'
 import priceData from '../src/data/prices.json'
 
@@ -91,7 +91,7 @@ describe('P1-5 and P2-7: one Bitcoin price and daily change', () => {
     expect(other).toEqual(BOOK.prices.instruments.find((i) => i.id === other.id))
   })
   it('an answer names the Bitcoin price it used next to the price file', () => {
-    const a = ask('Aký je môj čistý majetok?', annaProfile(), 45469, BOOK, 'sk', 'Cena Bitcoinu 45 469 €: živá cena CoinGecko o 14:05')
+    const a = ask('Aký je môj čistý majetok?', nickProfile(), 45469, BOOK, 'sk', 'Cena Bitcoinu 45 469 €: živá cena CoinGecko o 14:05')
     const at = a.sources.indexOf('Cena Bitcoinu 45 469 €: živá cena CoinGecko o 14:05')
     expect(at).toBeGreaterThanOrEqual(0)
     expect(a.sources[at + 1]).toMatch(/^Cenník Virtuse/)

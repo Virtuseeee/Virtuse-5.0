@@ -15,9 +15,9 @@ describe('P2-3: cents as typed', () => {
 
 describe('P2-4: close dates say which prices they belong to', () => {
   it('one date, or several in order, with the group named', () => {
-    expect(joinDates(['2026-12-08', '2026-12-07', '2026-12-07'], 'sk')).toBe('7. decembra 2026 a 8. decembra 2026')
-    expect(closeNote(['2026-12-07'], 'sk')).toBe('Akcie a fondy: posledná uzávierka 7. decembra 2026, cenník Virtuse.')
-    expect(closeNote(['2026-12-07', '2026-12-08'], 'sk')).toBe('Akcie a fondy: posledné uzávierky 7. decembra 2026 a 8. decembra 2026, cenník Virtuse.')
+    expect(joinDates(['2026-12-08', '2026-12-07', '2026-12-07'], 'sk')).toBe('7 decembra 2026 a 8 decembra 2026')
+    expect(closeNote(['2026-12-07'], 'sk')).toBe('Akcie a fondy: posledná uzávierka 7 decembra 2026, cenník Virtuse.')
+    expect(closeNote(['2026-12-07', '2026-12-08'], 'sk')).toBe('Akcie a fondy: posledné uzávierky 7 decembra 2026 a 8 decembra 2026, cenník Virtuse.')
     expect(closeNote([undefined], 'sk')).toBe('')
   })
 })

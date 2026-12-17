@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { basePoint, changeOver, monthEnd, periodStart, type Point } from '../src/core/periods'
 import { setupDone, setupPct } from '../src/core/setup'
-import { annaProfile } from '../src/data/demo'
+import { nickProfile } from '../src/data/demo'
 import { btcHistory } from '../src/core/history'
 import priceData from '../src/data/prices.json'
 
@@ -38,8 +38,8 @@ describe('periods', () => {
     expect(basePoint(daily, '7d', TODAY)?.date).toBe('2026-11-24')
   })
   it('the demo profile: 30 days and one year both have a month-end to compare with', () => {
-    const anna = annaProfile()
-    const pts = btcHistory(anna.txs, (priceData as { btcMonthlyEur?: Record<string, number> }).btcMonthlyEur, TODAY).map((p) => ({ date: monthEnd(p.month, TODAY), value: p.valueEur }))
+    const nick = nickProfile()
+    const pts = btcHistory(nick.txs, (priceData as { btcMonthlyEur?: Record<string, number> }).btcMonthlyEur, TODAY).map((p) => ({ date: monthEnd(p.month, TODAY), value: p.valueEur }))
     expect(basePoint(pts, '30d', TODAY)?.date).toBe('2026-10-31')
     expect(basePoint(pts, '1y', TODAY)?.date).toBe('2025-11-30')
   })
@@ -48,9 +48,9 @@ describe('periods', () => {
 describe('setup checklist', () => {
   it('depends on the data only', () => {
     const flags = { docs: false, research: false, vault: false, wrote: false }
-    const done = setupDone(annaProfile(), flags)
+    const done = setupDone(nickProfile(), flags)
     expect(done).toEqual({ account: true, chat: false, radar: true, goal: true, document: false, analysis: false, saved: false, wrote: false })
     expect(setupPct(done)).toBe(38)
-    expect(setupPct(setupDone(annaProfile(), { ...flags, research: true }))).toBe(50)
+    expect(setupPct(setupDone(nickProfile(), { ...flags, research: true }))).toBe(50)
   })
 })

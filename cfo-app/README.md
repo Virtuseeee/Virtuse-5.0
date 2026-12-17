@@ -41,7 +41,7 @@ Sidebar app with nine screens plus Support and Roadmap under a separator, laid o
 
 ## What it does
 
-- **Demo: Anna** – synthetic person (SK, €500/month into Bitcoin, savings, ETFs, flat, pension, mortgage). Illustrative prices.
+- **Demo: Nick** – synthetic person (SK, €2,000/month into Bitcoin, savings, ETFs, flat, pension, mortgage). Illustrative prices.
 - **My data** – exports read in the browser (several files at once), manual assets and debts, BTC not covered by the import.
 - Supported exports (all EUR accounts only for now):
   - Kraken: Ledgers CSV → Bitcoin buys, sells, fees, withdrawals.
@@ -102,7 +102,7 @@ must say so before real accounts are connected (lawyer).
 ## Layout
 
 - `src/core/` – trust layer, no network: model, CSV parser, importers, portfolio math, upload summary, vault. Planned to be published under AGPL.
-- `src/data/demo.ts` – Anna's synthetic Kraken file and profile.
+- `src/data/demo.ts` – Nick's synthetic Kraken file and profile.
 - `src/ui/` – React screens, SK/EN strings.
 
 ## Rules

@@ -37,14 +37,16 @@ export function pct(n: number, lang: Lang, digits = 1): string {
   return lang === 'sk' ? `${s} %` : `${s}%`
 }
 
-/** "30. novembra 2026" / "30 Nov 2026": Slovak dates name the month in full. */
+/** "30 novembra 2026" / "30 Nov 2026": Slovak dates name the month in full and, as on
+ * virtuse.com, carry no dot after the day (Intl writes "30. novembra 2026"). */
 export function date(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  const s = new Intl.DateTimeFormat(LOCALE[lang], {
     day: 'numeric',
     month: lang === 'sk' ? 'long' : 'short',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(iso))
+  return lang === 'sk' ? s.replace(/^(\d{1,2})\.\s/, '$1 ') : s
 }
 
 export function money(n: number, currency: string, lang: Lang): string {
