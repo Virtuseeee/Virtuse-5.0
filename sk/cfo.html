@@ -1360,9 +1360,9 @@ main .btn { min-height: 46px; box-sizing: border-box; }
 #track .sf-small { max-width: 760px; margin: 14px auto 0; }
 #track .sf-small b { color: var(--text); font-weight: 600; }
 
-/* hero: the app on a phone with two floating cards (replaced the cube, 17 Dec 2026) */
-.hero-phone { position: relative; height: 740px; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; }
-.hp-glow { position: absolute; inset: 4% -6% 4% 20%; pointer-events: none; background: radial-gradient(closest-side, rgba(247,147,26,0.20), rgba(58,120,214,0.10) 55%, transparent 100%); }
+/* hero: the app on a phone (replaced the cube, 17 Dec 2026) */
+.hero-phone { position: relative; height: 740px; display: flex; align-items: center; justify-content: center; }
+.hp-glow { position: absolute; inset: 4% -6%; pointer-events: none; background: radial-gradient(closest-side, rgba(247,147,26,0.20), rgba(58,120,214,0.10) 55%, transparent 100%); }
 .hp-device { position: relative; width: 340px; height: 710px; box-sizing: border-box; padding: 10px; border-radius: 54px; background: linear-gradient(160deg, #3a3d44 0%, #17181b 30%, #0d0e10 70%, #2b2e34 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 40px 90px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.06); }
 .hp-screen { position: relative; height: 100%; box-sizing: border-box; border-radius: 44px; overflow: hidden; background: #08090a; display: flex; flex-direction: column; padding: 52px 18px 0; color: var(--text); text-align: left; }
 .hp-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 18px; background: #000; }
@@ -1396,27 +1396,13 @@ main .btn { min-height: 46px; box-sizing: border-box; }
 .hp-tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
 .hp-tabs em { font-style: normal; font-size: 9px; }
 .hp-tabs .on { color: var(--text); }
-.hp-card { position: absolute; z-index: 2; box-sizing: border-box; border-radius: 18px; background: rgba(20,20,20,.92); border: 1px solid rgba(255,255,255,.10); box-shadow: 0 24px 60px -20px rgba(0,0,0,.85); backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 9px; text-align: left; }
-.hp-card p { margin: 0; }
-.hp-label { font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.hp-ask { width: 240px; padding: 15px; right: 346px; top: 24%; }
-.hp-ask .hp-label { color: #a78bfa; }
-.hp-q { align-self: flex-end; max-width: 210px; font-size: 13px; line-height: 1.4; background: var(--text); color: #08090a; border-radius: 13px 13px 4px 13px; padding: 7px 11px; }
-.hp-a { font-size: 13px; line-height: 1.45; color: #c9d1d9; }
-.hp-a b { color: var(--text); font-weight: 600; }
-.hp-radar { width: 215px; padding: 13px 15px; right: 352px; bottom: 16%; }
-.hp-radar .hp-label { color: #f472b6; }
 @media (max-width: 960px) {
-  .hero-phone { height: 640px; margin-top: 8px; justify-content: center; padding-right: 0; }
-  .hp-glow { inset: 4% -6%; }
-  .hp-ask { right: auto; left: calc(50% - 360px); }
-  .hp-radar { right: calc(50% - 330px); }
+  .hero-phone { height: 640px; margin-top: 8px; }
   .hp-device { transform: scale(.86); }
 }
 @media (max-width: 640px) {
   .hero-phone { height: 600px; }
   .hp-device { transform: scale(.8); }
-  .hp-card { display: none; }
 }
 </style>
 </head>
@@ -1484,8 +1470,6 @@ main .btn { min-height: 46px; box-sizing: border-box; }
         <div class="hp-row"><i style="color:#5faede;background:#5faede24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></i><span class="n"><b>Nehnuteľnosti</b><small>1 položka</small></span><span class="r"><b>840 000 €</b><small>77,6 %</small></span></div><div class="hp-row"><i style="color:#2dd4bf;background:#2dd4bf24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></i><span class="n"><b>Hotovosť</b><small>3 položky</small></span><span class="r"><b>93 405 €</b><small>8,6 %</small></span></div><div class="hp-row"><i style="color:#a78bfa;background:#a78bfa24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></i><span class="n"><b>Dôchodkové sporenie</b><small>1 položka</small></span><span class="r"><b>58 000 €</b><small>5,4 %</small></span></div><div class="hp-row"><i style="color:#f7931a;background:#f7931a24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M9 7h5a3 3 0 0 1 0 6H9h6a3 3 0 0 1 0 6H9M11 3v2M11 19v2"/></svg></i><span class="n"><b>Bitcoin</b><small>1 položka</small></span><span class="r"><b>38 851 €</b><small>3,6 %</small></span></div>
         <div class="hp-tabs"><span class="on"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z"/></svg><em>Prehľad</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg><em>Opýtať sa</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><em>Portfólio</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg><em>Ciele</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><em>Menu</em></span></div>
       </div></div>
-      <div class="hp-card hp-ask"><p class="hp-label">Opýtajte sa CFO</p><p class="hp-q">Koľko som zaplatil na poplatkoch?</p><p class="hp-a">Poplatky za Bitcoin na Krakene: <b>300,81&nbsp;€</b> od januára 2024.</p></div>
-      <div class="hp-card hp-radar"><p class="hp-label">Radar · Záväzky</p><p class="hp-a">Záväzky zodpovedajú <b>35,5&nbsp;%</b> vášho majetku.</p></div>
     </div>
   </div>
 
