@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13212,7 +13212,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-26</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13260,7 +13260,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/4/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/5/</loc>
@@ -13608,6 +13608,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/buffet-otocil-strategiu-o-180-stupnov-vie-nieco-viac/</loc>
     <lastmod>2020-09-17</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/byt-investicnym-skeptikom-sa-neoplati/</loc>
@@ -14606,6 +14610,10 @@
   <url>
     <loc>https://virtuse.com/stories/everything-but-bitcoin/</loc>
     <lastmod>2026-10-12</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/fear-is-real/</loc>

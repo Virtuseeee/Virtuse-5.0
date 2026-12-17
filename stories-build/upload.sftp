@@ -83,6 +83,7 @@
 -mkdir public_html/stories/embrace-the-fear
 -mkdir public_html/stories/every-hnwi-should-buy-bitcoin
 -mkdir public_html/stories/everything-but-bitcoin
+-mkdir public_html/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses
 -mkdir public_html/stories/fear-is-real
 -mkdir public_html/stories/five-charts-say-this-looks-like-every-bitcoin-bottom
 -mkdir public_html/stories/five-percent-yields-and-an-empty-bid-for-paper
@@ -292,6 +293,7 @@
 -mkdir public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete
 -mkdir public_html/sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu
 -mkdir public_html/sk/stories/buffet-otocil-strategiu-o-180-stupnov-vie-nieco-viac
+-mkdir public_html/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko
 -mkdir public_html/sk/stories/byt-investicnym-skeptikom-sa-neoplati
 -mkdir public_html/sk/stories/camusova-otazka-ak-je-vsetko-relativne-preco-pokracovat
 -mkdir public_html/sk/stories/cantillonov-efekt-mechanizmus-ktory-dorucuje-cerstve-peniaze-bohatym-a-inflaciu-vsetkym-ostatnym
@@ -542,6 +544,7 @@ put sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator
 put sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html public_html/sk/stories/blackrock-investuje-staty-hromadia-bitcoin-no-slovak-ma-jasno-je-to-pyramida-a-vy-vsetci-si-este-zaplacete/index.html
 put sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu/index.html public_html/sk/stories/blockfi-je-dalsou-obetou-ftx-kolapsu/index.html
 put sk/stories/buffet-otocil-strategiu-o-180-stupnov-vie-nieco-viac/index.html public_html/sk/stories/buffet-otocil-strategiu-o-180-stupnov-vie-nieco-viac/index.html
+put sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/index.html public_html/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/index.html
 put sk/stories/byt-investicnym-skeptikom-sa-neoplati/index.html public_html/sk/stories/byt-investicnym-skeptikom-sa-neoplati/index.html
 put sk/stories/camusova-otazka-ak-je-vsetko-relativne-preco-pokracovat/index.html public_html/sk/stories/camusova-otazka-ak-je-vsetko-relativne-preco-pokracovat/index.html
 put sk/stories/cantillonov-efekt-mechanizmus-ktory-dorucuje-cerstve-peniaze-bohatym-a-inflaciu-vsetkym-ostatnym/index.html public_html/sk/stories/cantillonov-efekt-mechanizmus-ktory-dorucuje-cerstve-peniaze-bohatym-a-inflaciu-vsetkym-ostatnym/index.html
@@ -795,6 +798,7 @@ put stories/elons-check-or-bitcoin/index.html public_html/stories/elons-check-or
 put stories/embrace-the-fear/index.html public_html/stories/embrace-the-fear/index.html
 put stories/every-hnwi-should-buy-bitcoin/index.html public_html/stories/every-hnwi-should-buy-bitcoin/index.html
 put stories/everything-but-bitcoin/index.html public_html/stories/everything-but-bitcoin/index.html
+put stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/index.html public_html/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/index.html
 put stories/fear-is-real/index.html public_html/stories/fear-is-real/index.html
 put stories/five-charts-say-this-looks-like-every-bitcoin-bottom/index.html public_html/stories/five-charts-say-this-looks-like-every-bitcoin-bottom/index.html
 put stories/five-percent-yields-and-an-empty-bid-for-paper/index.html public_html/stories/five-percent-yields-and-an-empty-bid-for-paper/index.html
