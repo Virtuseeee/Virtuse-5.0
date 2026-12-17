@@ -1134,7 +1134,6 @@ body:not(.stage-wait) .nav-badge, body:not(.stage-wait) .cfo-foot-badge { color:
 .hero-note span::before { content: "✓"; color: var(--orange); font-size: 12px; }
 .hero-note a { color: var(--text); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
-/* the Sophie cube is the hub graphite with a soft light-blue touch, so it does not look like the hub's graphite one; the poster image is tinted to match */
 
 .sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .sf-trust span { display: inline-flex; align-items: center; }
@@ -1366,6 +1365,65 @@ main .btn { min-height: 46px; box-sizing: border-box; }
 .sf-sec-close p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
 #track .sf-small { max-width: 760px; margin: 14px auto 0; }
 #track .sf-small b { color: var(--text); font-weight: 600; }
+
+/* hero: the app on a phone with two floating cards (replaced the cube, 17 Dec 2026) */
+.hero-phone { position: relative; height: 740px; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; }
+.hp-glow { position: absolute; inset: 4% -6% 4% 20%; pointer-events: none; background: radial-gradient(closest-side, rgba(247,147,26,0.20), rgba(58,120,214,0.10) 55%, transparent 100%); }
+.hp-device { position: relative; width: 340px; height: 710px; box-sizing: border-box; padding: 10px; border-radius: 54px; background: linear-gradient(160deg, #3a3d44 0%, #17181b 30%, #0d0e10 70%, #2b2e34 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 40px 90px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.06); }
+.hp-screen { position: relative; height: 100%; box-sizing: border-box; border-radius: 44px; overflow: hidden; background: #08090a; display: flex; flex-direction: column; padding: 52px 18px 0; color: var(--text); text-align: left; }
+.hp-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 18px; background: #000; }
+.hp-top { display: flex; align-items: center; justify-content: space-between; }
+.hp-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+.hp-brand em { font-style: normal; color: var(--muted); font-weight: 500; }
+.hp-tag { font: 500 9px var(--mono); letter-spacing: .08em; color: var(--muted); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 8px; }
+.hp-k { margin: 16px 0 0; font: 500 10px var(--mono); letter-spacing: .1em; color: #f7a440; }
+.hp-v { margin: 5px 0 3px; font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.hp-s { margin: 0; font-size: 12px; font-weight: 500; color: #f85149; }
+.hp-s span { color: var(--muted); font-weight: 400; }
+.hp-chart { display: block; width: 100%; height: 112px; margin-top: 12px; overflow: visible; }
+.hp-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--muted); }
+.hp-chips { display: flex; justify-content: space-between; margin: 6px -6px 0; font-size: 11px; font-weight: 500; color: var(--muted); }
+.hp-chips span { padding: 6px 9px; border-radius: 999px; }
+.hp-chips .on { background: #1c1c1c; color: var(--text); }
+.hp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.hp-stats div { background: #141414; border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 4px; }
+.hp-stats span { font-size: 10px; color: var(--muted); }
+.hp-stats b { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.hp-head { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 7px; font-size: 11px; color: var(--muted); }
+.hp-head b { font-size: 15px; font-weight: 600; color: var(--text); }
+.hp-bar { display: flex; gap: 2px; height: 5px; border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
+.hp-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.hp-row i { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; }
+.hp-row .n { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hp-row .r { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.hp-row b { font-size: 12px; font-weight: 500; } .hp-row .r b { font-weight: 600; }
+.hp-row small { font-size: 10px; color: var(--muted); }
+.hp-tabs { margin: auto -18px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 7px 16px 20px; border-top: 1px solid rgba(255,255,255,.08); }
+.hp-tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+.hp-tabs em { font-style: normal; font-size: 9px; }
+.hp-tabs .on { color: var(--text); }
+.hp-card { position: absolute; z-index: 2; box-sizing: border-box; border-radius: 18px; background: rgba(20,20,20,.92); border: 1px solid rgba(255,255,255,.10); box-shadow: 0 24px 60px -20px rgba(0,0,0,.85); backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 9px; text-align: left; }
+.hp-card p { margin: 0; }
+.hp-label { font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.hp-ask { width: 240px; padding: 15px; right: 346px; top: 24%; }
+.hp-ask .hp-label { color: #a78bfa; }
+.hp-q { align-self: flex-end; max-width: 210px; font-size: 13px; line-height: 1.4; background: var(--text); color: #08090a; border-radius: 13px 13px 4px 13px; padding: 7px 11px; }
+.hp-a { font-size: 13px; line-height: 1.45; color: #c9d1d9; }
+.hp-a b { color: var(--text); font-weight: 600; }
+.hp-radar { width: 215px; padding: 13px 15px; right: 352px; bottom: 16%; }
+.hp-radar .hp-label { color: #f472b6; }
+@media (max-width: 960px) {
+  .hero-phone { height: 640px; margin-top: 8px; justify-content: center; padding-right: 0; }
+  .hp-glow { inset: 4% -6%; }
+  .hp-ask { right: auto; left: calc(50% - 360px); }
+  .hp-radar { right: calc(50% - 330px); }
+  .hp-device { transform: scale(.86); }
+}
+@media (max-width: 640px) {
+  .hero-phone { height: 600px; }
+  .hp-device { transform: scale(.8); }
+  .hp-card { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1406,7 +1464,7 @@ main .btn { min-height: 46px; box-sizing: border-box; }
 
 <main class="wrap" id="top">
 
-  <!-- 1. HERO: claims left, the hub cube right -->
+  <!-- 1. HERO: claims left, the app on a phone right -->
   <div class="hero3 hero">
     <div>
       <div class="eyebrow"><i></i>AI CFO · para inversores a largo plazo y poseedores de Bitcoin</div>
@@ -1418,10 +1476,23 @@ main .btn { min-height: 46px; box-sizing: border-box; }
       </div>
       <p class="hero-note"><span>Uso gratuito</span><span>Sin tarjeta</span><span>Calculado en su dispositivo</span> <a href="#privacy">Cómo se guardan sus datos →</a></p>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <img class="hero-cube-img" src="../img/sophie-cube.webp" alt="" width="1168" height="960" decoding="async" fetchpriority="high">
-      <canvas id="cube"></canvas>
-      <div class="hero-poster"><div class="cube-stage var-purpose"><div class="cube-scene"><div class="cube"><div class="cube-face front"></div><div class="cube-face back"></div><div class="cube-face right"></div><div class="cube-face left"></div><div class="cube-face top"></div><div class="cube-face bottom"></div></div></div></div></div>
+    <div class="hero-phone" aria-hidden="true">
+      <div class="hp-glow"></div>
+      <div class="hp-device"><div class="hp-screen">
+        <div class="hp-notch"></div>
+        <div class="hp-top"><span class="hp-brand"><svg width="24" height="16" viewBox="0 0 760 483"><path fill="#7ec8ef" d="M30 0h220l250 483H280Z"/><path fill="#3a78d6" d="M510 0h245L645 205H400Z"/></svg>Virtuse <em>CFO</em></span><span class="hp-tag">DEMO: NICK</span></div>
+        <p class="hp-k">NET WORTH</p><p class="hp-v">€699,106</p><p class="hp-s">−€12,926 (−1.8%) <span>in a year</span></p>
+        <svg class="hp-chart" viewBox="0 0 322 132" preserveAspectRatio="none"><defs><linearGradient id="hpFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".32"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path d="M2 64 L28 74 L55 86 L82 77 L108 64 L135 64 L162 83 L188 74 L215 30 L242 18 L268 25 L295 62 L320 92 L320 132 L2 132 Z" fill="url(#hpFill)"/><path d="M2 64 L28 74 L55 86 L82 77 L108 64 L135 64 L162 83 L188 74 L215 30 L242 18 L268 25 L295 62 L320 92" fill="none" stroke="#f7931a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="320" cy="92" r="3.5" fill="#f7931a"/></svg>
+        <div class="hp-axis"><span>31 Dec 2025</span><span>today</span></div>
+        <div class="hp-chips"><span>1D</span><span>1W</span><span>1M</span><span>6M</span><span class="on">1Y</span><span>All</span></div>
+        <div class="hp-stats"><div><span>Assets</span><b>€1,083,106</b></div><div><span>Cash</span><b>€93,405</b></div><div><span>Liabilities</span><b>−€384,000</b></div></div>
+        <div class="hp-head"><b>Assets</b><span>All 7 →</span></div>
+        <div class="hp-bar"><span style="width:77.6%;background:#5faede"></span><span style="width:8.6%;background:#2dd4bf"></span><span style="width:5.4%;background:#a78bfa"></span><span style="width:4.9%;background:#f2c94c"></span><span style="width:3.6%;background:#f7931a"></span></div>
+        <div class="hp-row"><i style="color:#5faede;background:#5faede24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></i><span class="n"><b>Real estate</b><small>1 item</small></span><span class="r"><b>€840,000</b><small>77.6%</small></span></div><div class="hp-row"><i style="color:#2dd4bf;background:#2dd4bf24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3zM12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></i><span class="n"><b>Cash</b><small>3 items</small></span><span class="r"><b>€93,405</b><small>8.6%</small></span></div><div class="hp-row"><i style="color:#a78bfa;background:#a78bfa24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></i><span class="n"><b>Pension savings</b><small>1 item</small></span><span class="r"><b>€58,000</b><small>5.4%</small></span></div><div class="hp-row"><i style="color:#f7931a;background:#f7931a24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M9 7h5a3 3 0 0 1 0 6H9h6a3 3 0 0 1 0 6H9M11 3v2M11 19v2"/></svg></i><span class="n"><b>Bitcoin</b><small>1 item</small></span><span class="r"><b>€38,851</b><small>3.6%</small></span></div>
+        <div class="hp-tabs"><span class="on"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v4h-7zM14 10h7v11h-7zM3 13h7v8H3z"/></svg><em>Overview</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg><em>Ask</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><em>Portfolio</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg><em>Goals</em></span><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><em>Menu</em></span></div>
+      </div></div>
+      <div class="hp-card hp-ask"><p class="hp-label">Pregunte a su CFO</p><p class="hp-q">¿Cuánto he pagado en comisiones?</p><p class="hp-a">Comisiones de Bitcoin en Kraken: <b>300,81&nbsp;€</b> desde enero de 2024.</p></div>
+      <div class="hp-card hp-radar"><p class="hp-label">Radar · Pasivos</p><p class="hp-a">Sus pasivos equivalen al <b>35,5&nbsp;%</b> de sus activos.</p></div>
     </div>
   </div>
 
@@ -1691,245 +1762,6 @@ main .btn { min-height: 46px; box-sizing: border-box; }
     });
   });
 })();
-</script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "/vendor/three-0.160.0/build/three.module.min.js",
-    "three/addons/": "/vendor/three-0.160.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-// The WebGL cube (self-hosted three.js) loads only on screens >= 768px without reduced motion,
-// after the page has loaded and the browser is idle. Phones and reduced-motion visitors keep the
-// static poster (img/hero-cube.webp), which has the same size, so nothing moves.
-const cubeHost = document.getElementById('cube');
-if (cubeHost && window.matchMedia('(min-width: 768px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const go = () => Promise.all([
-    import('three'),
-    import('three/addons/geometries/RoundedBoxGeometry.js'),
-    import('three/addons/environments/RoomEnvironment.js')
-  ]).then(([THREE, geo, env]) => initCube(THREE, geo.RoundedBoxGeometry, env.RoomEnvironment)).catch(() => {});
-  const evs = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'];
-  const start = () => { evs.forEach((e) => window.removeEventListener(e, start)); (window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 100)); };
-  evs.forEach((e) => window.addEventListener(e, start, { passive: true }));
-}
-
-function initCube(THREE, RoundedBoxGeometry, RoomEnvironment) {
-  const host = cubeHost;
-
-  const CUBIE_SIZE = 0.84;
-  const SPACING = 1.0;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: host, antialias: true, alpha: true });
-  } catch (e) {
-    host.parentElement.classList.add('no-webgl'); // CSS cube instead
-    return;
-  }
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.4;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
-  camera.position.set(0.15, 0.2, 10.6);
-  camera.lookAt(0, 0, 0);
-
-  // Soft studio reflections (Resend-style): metallic faces need something to
-  // reflect, otherwise they render near-black whatever the lights do.
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(room, 0.04).texture;
-  pmrem.dispose();
-  room.dispose(); // the baked env map is all we keep; free the room's geometry/materials
-
-  scene.add(new THREE.AmbientLight(0x1a1c22, 0.5));
-  const key = new THREE.DirectionalLight(0xf3f6ff, 3.2);
-  key.position.set(-3.2, 4.2, 6.4);
-  scene.add(key);
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
-  fillLight.position.set(4, 1, 3);
-  scene.add(fillLight);
-  const rimLight = new THREE.DirectionalLight(0xa9d2f0, 0.75);
-  rimLight.position.set(0, -4, -5);
-  scene.add(rimLight);
-  // Soft frontal sheen so camera-facing faces read as grey, not pure black.
-  const frontLight = new THREE.DirectionalLight(0xffffff, 0.9);
-  frontLight.position.set(1.2, 0.8, 8);
-  scene.add(frontLight);
-
-  // Dotted-canvas texture for the third ("dotted") material.
-  function makeDotTexture() {
-    const size = 128;
-    const c = document.createElement('canvas');
-    c.width = c.height = size;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#121214';
-    ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = '#2a2b30';
-    for (let y = 5; y < size; y += 10) {
-      for (let x = 5; x < size; x += 10) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 2);
-    return tex;
-  }
-
-  const materials = [
-    new THREE.MeshPhysicalMaterial({ color: 0x3e4c5c, metalness: 0.88, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.35 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x282a30, metalness: 0.75, roughness: 0.5, envMapIntensity: 1.15 }),
-    new THREE.MeshPhysicalMaterial({ color: 0x1b1d22, roughness: 0.55, map: makeDotTexture(), envMapIntensity: 0.7 })
-  ];
-
-  const geometry = new RoundedBoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE, 3, 0.07);
-
-  const root = new THREE.Group();
-  root.rotation.set(0.36, -0.58, 0.08);
-  scene.add(root);
-
-  const cubies = [];
-  for (let ix = 0; ix < 3; ix++) {
-    for (let iy = 0; iy < 3; iy++) {
-      for (let iz = 0; iz < 3; iz++) {
-        const matIndex = (ix + iy + iz) % 3;
-        const mesh = new THREE.Mesh(geometry, materials[matIndex]);
-        mesh.position.set((ix - 1) * SPACING, (iy - 1) * SPACING, (iz - 1) * SPACING);
-        root.add(mesh);
-        cubies.push(mesh);
-      }
-    }
-  }
-
-  function resize() {
-    const w = host.clientWidth || (host.parentElement ? host.parentElement.clientWidth : 0);
-    const h = host.clientHeight || (host.parentElement ? host.parentElement.clientHeight : 0);
-    if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-  }
-  // ResizeObserver fires at most once per frame and also catches layout changes
-  // that are not window resizes (fonts, panel width).
-  new ResizeObserver(resize).observe(host);
-  resize();
-
-  // ----- Layer twist: pick a random outer layer, rotate it 90 deg with
-  // ease-in-out, then snap positions/rotations back to the integer grid. -----
-  const HALF_PI = Math.PI / 2;
-  function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-
-  let twisting = false;
-
-  function twistLayer() {
-    if (twisting || reduced) return;
-    const axes = ['x', 'y', 'z'];
-    const axis = axes[Math.floor(Math.random() * 3)];
-    const layer = Math.random() < 0.5 ? -1 : 1;
-    const selected = cubies.filter((m) => Math.round(m.position[axis] / SPACING) === layer);
-    if (!selected.length) return;
-
-    const pivot = new THREE.Group();
-    root.add(pivot);
-    selected.forEach((m) => pivot.attach(m));
-
-    const dir = Math.random() < 0.5 ? 1 : -1;
-    const targetAngle = dir * HALF_PI;
-    const duration = 980;
-    const start = performance.now();
-    twisting = true;
-
-    function step(now) {
-      const t = Math.min((now - start) / duration, 1);
-      pivot.rotation[axis] = targetAngle * easeInOutQuad(t);
-      if (t < 1) {
-        requestAnimationFrame(step);
-        return;
-      }
-      selected.forEach((m) => {
-        root.attach(m);
-        m.position.set(
-          Math.round(m.position.x / SPACING) * SPACING,
-          Math.round(m.position.y / SPACING) * SPACING,
-          Math.round(m.position.z / SPACING) * SPACING
-        );
-        m.rotation.set(
-          Math.round(m.rotation.x / HALF_PI) * HALF_PI,
-          Math.round(m.rotation.y / HALF_PI) * HALF_PI,
-          Math.round(m.rotation.z / HALF_PI) * HALF_PI
-        );
-      });
-      root.remove(pivot);
-      twisting = false;
-    }
-    requestAnimationFrame(step);
-  }
-
-
-  // Goal buttons turn the cube to a fixed pose and trigger a layer twist.
-  const TWO_PI = Math.PI * 2;
-  const POSES = [[0.36,-0.58],[-0.42,0.62],[0.5,1.9],[-0.3,-2.2],[0.7,2.9],[-0.6,-1.1],[0.2,-3.0],[0.9,0.2]];
-  let target = null;
-  window.vbCube = {
-    focus(i) { target = POSES[i % POSES.length]; twistLayer(); },
-    release() { target = null; }
-  };
-
-  // Render only while the cube is on screen and the tab is visible. Before this the
-  // loop ran every frame for the whole visit (27 clear-coated meshes at up to 2x DPR),
-  // keeping the GPU busy while visitors read the rest of the page.
-  let raf = 0, twistTimer = 0, last = 0, onScreen = true, shown = false;
-  const running = () => onScreen && !document.hidden;
-  function start() {
-    if (raf || !running()) return;
-    last = performance.now();
-    raf = requestAnimationFrame(render);
-    if (!reduced && !twistTimer) twistTimer = setInterval(twistLayer, 2300);
-  }
-  function stop() {
-    cancelAnimationFrame(raf); raf = 0;
-    clearInterval(twistTimer); twistTimer = 0;
-  }
-  const sync = () => (running() ? start() : stop());
-
-  function render(now) {
-    raf = requestAnimationFrame(render);
-    // Steps are tuned for 60 fps; scale by elapsed time so 120 Hz screens don't spin twice as fast.
-    const f = Math.min((now - last) / 16.667, 4);
-    last = now;
-    if (target) {
-      const ty = target[1] + Math.round((root.rotation.y - target[1]) / TWO_PI) * TWO_PI;
-      const tx = target[0] + Math.round((root.rotation.x - target[0]) / TWO_PI) * TWO_PI;
-      const k = reduced ? 1 : 1 - Math.pow(1 - 0.07, f);
-      root.rotation.y += (ty - root.rotation.y) * k;
-      root.rotation.x += (tx - root.rotation.x) * k;
-    } else if (!reduced) {
-      root.rotation.y += 0.0026 * f;
-      root.rotation.x += 0.0006 * f;
-    }
-    renderer.render(scene, camera);
-    if (!shown) { shown = true; host.parentElement.classList.add('live'); }
-  }
-
-  const begin = () => {
-    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(host);
-    document.addEventListener('visibilitychange', sync);
-    sync();
-  };
-  // Compile the three physical-material shaders off the main thread where the GPU driver
-  // supports it (KHR_parallel_shader_compile); otherwise this resolves at once.
-  renderer.compileAsync(scene, camera).then(begin, begin);
-}
 </script>
 <script>
 /* MOTION v1 (see CSS). Reveals, word-by-word headline, count-ups, bar growth, spotlight. */
