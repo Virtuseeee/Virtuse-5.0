@@ -57,7 +57,7 @@ import { ask } from '../src/core/ask'
 import { DEFAULT_RADAR, radarItems } from '../src/core/radar'
 import { annaProfile } from '../src/data/demo'
 
-describe('tax in ask and radar (Anna sold 0.015 BTC in Sept 2026)', () => {
+describe('tax in ask and radar (Nick sold 0.06 BTC in Sept 2026)', () => {
   const anna = annaProfile()
   it('answers a tax question with the 2026 figures and the deadline', () => {
     const a = ask('Koľko zaplatím daň?', anna, 80000, null, 'sk')

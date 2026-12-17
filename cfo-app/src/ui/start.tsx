@@ -1,4 +1,4 @@
-// The top of every page: on the first visit the choice between Anna's demo and
+// The top of every page: on the first visit the choice between Nick's demo and
 // own data; afterwards a slim line saying the demo is a demo; and, with own data,
 // the offer to open the encrypted profile saved on this device.
 

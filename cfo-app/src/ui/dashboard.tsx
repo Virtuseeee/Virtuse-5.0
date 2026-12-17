@@ -99,7 +99,7 @@ export function DashboardPage(props: DashCtx) {
   return (
     <>
       <header className="dash-bar">
-        <h1 className="welcome">{u.welcome(mode === 'demo' ? 'Anna' : '')}</h1>
+        <h1 className="welcome">{u.welcome(mode === 'demo' ? 'Nick' : '')}</h1>
         <div className="dash-actions">
           <label className="sel dash-period">
             <select aria-label={u.periodLabel} value={period} onChange={(e) => setPeriod(e.target.value as Period)}>

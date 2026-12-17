@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { goalProgress } from '../src/core/goals'
 import type { PriceBook } from '../src/core/prices'
 import { checkRules, parseRule } from '../src/core/rules'
-import { annaProfile } from '../src/data/demo'
+import { annaProfile, DEMO_SCALE } from '../src/data/demo'
 
 const book = JSON.parse(readFileSync(new URL('./fixtures/prices.json', import.meta.url), 'utf8')) as PriceBook
 book.prices.instruments.find((i) => i.id === 'VWCE')!.changePct = -3
@@ -41,10 +41,10 @@ describe('goalProgress', () => {
   it('measures BTC, cash and debt payoff', () => {
     const [btc, cash, debt] = goalProgress(anna.goals!, anna, 80000, book)
     expect(btc.current).toBeCloseTo(anna.txs.length ? btc.current : 0)
-    expect(btc.pct).toBeCloseTo(btc.current * 100, 6)
-    expect(cash.target).toBe(24000)
+    expect(btc.pct).toBeCloseTo((btc.current / 4) * 100, 6) // goal: 4 BTC
+    expect(cash.target).toBe(24000 * DEMO_SCALE)
     expect(cash.done).toBe(false)
-    expect(debt.pct).toBeCloseTo((24000 / 120000) * 100, 6)
+    expect(debt.pct).toBeCloseTo((24000 / 120000) * 100, 6) // same share: both amounts scaled
     expect(debt.done).toBe(false)
   })
 })
