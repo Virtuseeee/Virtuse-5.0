@@ -22,7 +22,6 @@
 .hero-note span::before { content: "✓"; color: var(--orange); font-size: 12px; }
 .hero-note a { color: var(--text); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
-/* the Sophie cube is the hub graphite with a soft light-blue touch, so it does not look like the hub's graphite one; the poster image is tinted to match */
 
 .sf-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .sf-trust span { display: inline-flex; align-items: center; }
@@ -254,4 +253,49 @@ main .btn { min-height: 46px; box-sizing: border-box; }
 .sf-sec-close p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
 #track .sf-small { max-width: 760px; margin: 14px auto 0; }
 #track .sf-small b { color: var(--text); font-weight: 600; }
+
+/* hero: the app on a phone (replaced the cube, 17 Dec 2026) */
+.hero-phone { position: relative; height: 740px; display: flex; align-items: center; justify-content: center; }
+.hp-glow { position: absolute; inset: 4% -6%; pointer-events: none; background: radial-gradient(closest-side, rgba(247,147,26,0.20), rgba(58,120,214,0.10) 55%, transparent 100%); }
+.hp-device { position: relative; width: 340px; height: 710px; box-sizing: border-box; padding: 10px; border-radius: 54px; background: linear-gradient(160deg, #3a3d44 0%, #17181b 30%, #0d0e10 70%, #2b2e34 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 40px 90px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.06); }
+.hp-screen { position: relative; height: 100%; box-sizing: border-box; border-radius: 44px; overflow: hidden; background: #08090a; display: flex; flex-direction: column; padding: 52px 18px 0; color: var(--text); text-align: left; }
+.hp-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 18px; background: #000; }
+.hp-top { display: flex; align-items: center; justify-content: space-between; }
+.hp-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+.hp-brand em { font-style: normal; color: var(--muted); font-weight: 500; }
+.hp-tag { font: 500 9px var(--mono); letter-spacing: .08em; color: var(--muted); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 8px; }
+.hp-k { margin: 16px 0 0; font: 500 10px var(--mono); letter-spacing: .1em; color: #f7a440; }
+.hp-v { margin: 5px 0 3px; font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.hp-s { margin: 0; font-size: 12px; font-weight: 500; color: #f85149; }
+.hp-s span { color: var(--muted); font-weight: 400; }
+.hp-chart { display: block; width: 100%; height: 112px; margin-top: 12px; overflow: visible; }
+.hp-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--muted); }
+.hp-chips { display: flex; justify-content: space-between; margin: 6px -6px 0; font-size: 11px; font-weight: 500; color: var(--muted); }
+.hp-chips span { padding: 6px 9px; border-radius: 999px; }
+.hp-chips .on { background: #1c1c1c; color: var(--text); }
+.hp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.hp-stats div { background: #141414; border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 4px; }
+.hp-stats span { font-size: 10px; color: var(--muted); }
+.hp-stats b { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.hp-head { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 7px; font-size: 11px; color: var(--muted); }
+.hp-head b { font-size: 15px; font-weight: 600; color: var(--text); }
+.hp-bar { display: flex; gap: 2px; height: 5px; border-radius: 999px; overflow: hidden; margin-bottom: 4px; }
+.hp-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.hp-row i { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; }
+.hp-row .n { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hp-row .r { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.hp-row b { font-size: 12px; font-weight: 500; } .hp-row .r b { font-weight: 600; }
+.hp-row small { font-size: 10px; color: var(--muted); }
+.hp-tabs { margin: auto -18px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 7px 16px 20px; border-top: 1px solid rgba(255,255,255,.08); }
+.hp-tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+.hp-tabs em { font-style: normal; font-size: 9px; }
+.hp-tabs .on { color: var(--text); }
+@media (max-width: 960px) {
+  .hero-phone { height: 640px; margin-top: 8px; }
+  .hp-device { transform: scale(.86); }
+}
+@media (max-width: 640px) {
+  .hero-phone { height: 600px; }
+  .hp-device { transform: scale(.8); }
+}
 </style>
