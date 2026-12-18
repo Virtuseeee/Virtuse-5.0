@@ -432,6 +432,32 @@ never through chat:
 `npx wrangler secret put EB_PRIVATE_KEY --env staging < /path/to/key.pem`.
 Production has none of this set.
 
+### Provider Igdrasil (`CFO_BANK_PROVIDER = "igdrasil"`)
+
+Igdrasil Connect (connect.igdrasil.se) is a partner layer on top of Enable
+Banking: Igdrasil holds the licence relationship and the bank consent, we call
+its API. Code: `src/infra/igdrasil.js` (OAuth client_credentials, token kept in
+memory per isolate), `src/features/cfo-bank/igdrasil-handler.js` (routes),
+`igdrasil-domain.js` (mapping to the same shapes as above). Tests run on real
+sandbox answers in `test/fixtures/igdrasil/`.
+
+| Route | Body | Answer |
+|---|---|---|
+| `banks` | – | `{ banks: [], hosted: true }`: Igdrasil shows its own bank picker |
+| `start` | `{ key, aspsp? }` | `{ url, connection_id }`; personal link to the fixed return URL |
+| `session` | `{ key, connection_id }` | as above; `409` while the bank step is not connected, `410` unknown |
+| `data` | `{ key, account, date_from? }` | `{ balance, txs, pending, more, date_from }`; `410` when the feed is revoked or expired |
+| `end` | `{ key, session_id, erase? }` | revokes the bank consent; `erase: true` deletes the customer at Igdrasil with all fetched data |
+
+Every call needs a subscription key with a valid signature (402 without),
+also when `CFO_PAID` is off: each subscriber is one Igdrasil "company" whose
+`external_ref` is `vcfo-` + HMAC(`CFO_KEY_SECRET`, subscription id), so the same
+subscription reaches the same customer on every device and only its own
+accounts. No name, email or key is sent. Unlike the Enable Banking path,
+Igdrasil keeps the fetched accounts and transactions until `erase`.
+Needs `IGD_CLIENT_ID` (var), `IGD_CLIENT_SECRET` (secret) and `CFO_KEY_SECRET`,
+else 503. The return URL must be registered on the app in the partner portal.
+
 ## POST /cfo/ask (Virtuse CFO, AI answers, staging pilot)
 
 `{ question, lang: 'sk'|'en', facts, hp }` → `{ kind: 'answer'|'decline', lines, sources, ai_generated }`
