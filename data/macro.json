@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T01:31:08.961Z",
+ "generated": "2026-12-19T16:17:15.582Z",
  "quotes": {
   "us10y": {
    "value": 4.979,
@@ -9,18 +9,18 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
   },
-  "brent": {
-   "value": 88.23,
-   "prev": 89.66,
-   "change_pct": -1.59,
-   "date": "2026-12-18",
+  "eurusd": {
+   "value": 1.0669,
+   "prev": 1.0731,
+   "change_pct": -0.58,
+   "date": "2026-12-19",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "gold": {
-   "value": 3675.1,
+   "value": 3677.9,
    "prev": 3734.6,
-   "change_pct": -1.59,
+   "change_pct": -1.52,
    "date": "2026-12-18",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
@@ -33,13 +33,13 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
-  "eurusd": {
-   "value": 1.0731,
-   "prev": 1.0672,
-   "change_pct": 0.55,
+  "brent": {
+   "value": 90.02,
+   "prev": 89.66,
+   "change_pct": 0.4,
    "date": "2026-12-18",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   }
  },
  "inflation": {
@@ -121,7 +121,7 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 70,
+    "prob": 71,
     "meeting": "2027-02-04",
     "as_of": "2026-12-19",
     "source": "Kalshi prediction market",
@@ -151,7 +151,7 @@
    "rate": "2.50%",
    "low": 2.5,
    "high": 2.5,
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -167,7 +167,7 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 90,
+    "prob": 91,
     "meeting": "2027-02-04",
     "as_of": "2026-12-19",
     "source": "Kalshi prediction market",
