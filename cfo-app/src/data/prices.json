@@ -146,9 +146,9 @@
   "2026-09": 73765,
   "2026-10": 69141,
   "2026-11": 54706,
-  "2026-12": 44171
+  "2026-12": 44231
  },
- "builtAt": "2026-12-19T01:40Z",
+ "builtAt": "2026-12-19T17:08Z",
  "fx": {
   "source": "ECB euro reference rates",
   "date": "2026-12-18",
@@ -285,11 +285,11 @@
      "EQQQ.L",
      "EQQQ.UK"
     ],
-    "price": 620.6,
-    "prevClose": 591.8,
-    "changePct": 4.87,
+    "price": 669.5423,
+    "prevClose": 620.6,
+    "changePct": 7.89,
     "currency": "EUR",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "XDWD",
@@ -330,11 +330,11 @@
      "AAPL",
      "AAPL.US"
     ],
-    "price": 328.73,
-    "prevClose": 326.57,
-    "changePct": 0.66,
+    "price": 337.76,
+    "prevClose": 328.73,
+    "changePct": 2.75,
     "currency": "USD",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "MSFT",
@@ -344,11 +344,11 @@
      "MSFT",
      "MSFT.US"
     ],
-    "price": 439.2,
-    "prevClose": 422.29,
-    "changePct": 4,
+    "price": 452.15,
+    "prevClose": 439.2,
+    "changePct": 2.95,
     "currency": "USD",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "NVDA",
@@ -358,11 +358,11 @@
      "NVDA",
      "NVDA.US"
     ],
-    "price": 137.77,
-    "prevClose": 123.28,
-    "changePct": 11.75,
+    "price": 141.22,
+    "prevClose": 137.77,
+    "changePct": 2.5,
     "currency": "USD",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "MSTR",
@@ -372,11 +372,11 @@
      "MSTR",
      "MSTR.US"
     ],
-    "price": 58.8,
-    "prevClose": 53.63,
-    "changePct": 9.64,
+    "price": 59.15,
+    "prevClose": 58.8,
+    "changePct": 0.6,
     "currency": "USD",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "ASML",
@@ -387,11 +387,11 @@
      "ASML.NL",
      "ASML.AS"
     ],
-    "price": 1299,
-    "prevClose": 1226,
-    "changePct": 5.95,
+    "price": 1322.6,
+    "prevClose": 1299,
+    "changePct": 1.82,
     "currency": "EUR",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "id": "BTC",
@@ -400,9 +400,9 @@
      "BTC",
      "XBT"
     ],
-    "price": 44170.6211,
-    "prevClose": 41725.6719,
-    "changePct": 5.86,
+    "price": 44231.2891,
+    "prevClose": 42818.9805,
+    "changePct": 3.3,
     "currency": "EUR",
     "date": "2026-12-19"
    }
