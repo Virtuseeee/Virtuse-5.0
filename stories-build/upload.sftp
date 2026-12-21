@@ -44,6 +44,7 @@
 -mkdir public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin
 -mkdir public_html/stories/bitcoin-etfs-record-november-outflows
 -mkdir public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms
+-mkdir public_html/stories/bitcoin-hits-47000-wall-etf-bleeding-stops
 -mkdir public_html/stories/bitcoin-in-gold-not-dollars
 -mkdir public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin
 -mkdir public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade
@@ -138,6 +139,7 @@
 -mkdir public_html/stories/online-gambling-machine-vs-bitcoin
 -mkdir public_html/stories/preco-sa-mmf-boji-kryptoizacie
 -mkdir public_html/stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system
+-mkdir public_html/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale
 -mkdir public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard
 -mkdir public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin
 -mkdir public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm
@@ -273,6 +275,7 @@
 -mkdir public_html/sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete
 -mkdir public_html/sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole
 -mkdir public_html/sk/stories/bitcoin-mal-najlepsi-januar-za-poslednych-10-rokov-2
+-mkdir public_html/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat
 -mkdir public_html/sk/stories/bitcoin-nekotroluje-par-jednotlivcov-ako-media-tvrdia-ras-vasilisin
 -mkdir public_html/sk/stories/bitcoin-nie-je-len-investicia-ale-aj-utek-z-financneho-gulagu
 -mkdir public_html/sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje
@@ -445,6 +448,7 @@
 -mkdir public_html/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine
 -mkdir public_html/sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal
 -mkdir public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien
+-mkdir public_html/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave
 -mkdir public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas
 -mkdir public_html/sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka
 -mkdir public_html/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy
@@ -524,6 +528,7 @@ put sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog
 put sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete/index.html public_html/sk/stories/bitcoin-je-najvacsou-poistovnou-na-svete/index.html
 put sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole/index.html public_html/sk/stories/bitcoin-klesol-spat-pod-80000-pred-vystupenim-warsha-v-jackson-hole/index.html
 put sk/stories/bitcoin-mal-najlepsi-januar-za-poslednych-10-rokov-2/index.html public_html/sk/stories/bitcoin-mal-najlepsi-januar-za-poslednych-10-rokov-2/index.html
+put sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/index.html public_html/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/index.html
 put sk/stories/bitcoin-nekotroluje-par-jednotlivcov-ako-media-tvrdia-ras-vasilisin/index.html public_html/sk/stories/bitcoin-nekotroluje-par-jednotlivcov-ako-media-tvrdia-ras-vasilisin/index.html
 put sk/stories/bitcoin-nie-je-len-investicia-ale-aj-utek-z-financneho-gulagu/index.html public_html/sk/stories/bitcoin-nie-je-len-investicia-ale-aj-utek-z-financneho-gulagu/index.html
 put sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje/index.html public_html/sk/stories/bitcoin-nie-je-mrtvy-to-len-vas-stary-matrix-kolabuje/index.html
@@ -696,6 +701,7 @@ put sk/stories/trump-kritizuje-fed-za-dvihanie-sadzieb/index.html public_html/sk
 put sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/index.html public_html/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/index.html
 put sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal/index.html public_html/sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal/index.html
 put sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html public_html/sk/stories/tu-je-dovod-preco-by-ste-mali-prehodnotit-investovanie-do-kryptomien/index.html
+put sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/index.html public_html/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/index.html
 put sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html public_html/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/index.html
 put sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka/index.html public_html/sk/stories/velka-noc-seizmicky-posun-ktory-nam-dal-hodnotu-cloveka/index.html
 put sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/index.html public_html/sk/stories/velryby-nakupuju-v-zlave-zatial-co-z-etf-odtekaju-miliardy/index.html
@@ -759,6 +765,7 @@ put stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.
 put stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html
 put stories/bitcoin-etfs-record-november-outflows/index.html public_html/stories/bitcoin-etfs-record-november-outflows/index.html
 put stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html
+put stories/bitcoin-hits-47000-wall-etf-bleeding-stops/index.html public_html/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/index.html
 put stories/bitcoin-in-gold-not-dollars/index.html public_html/stories/bitcoin-in-gold-not-dollars/index.html
 put stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html public_html/stories/bitcoin-investors-refuse-to-sell-their-bitcoin/index.html
 put stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html public_html/stories/bitcoin-is-a-paradigm-shift-of-a-decade/index.html
@@ -853,6 +860,7 @@ put stories/old-financial-model-is-about-to-be-disrupted/index.html public_html/
 put stories/online-gambling-machine-vs-bitcoin/index.html public_html/stories/online-gambling-machine-vs-bitcoin/index.html
 put stories/preco-sa-mmf-boji-kryptoizacie/index.html public_html/stories/preco-sa-mmf-boji-kryptoizacie/index.html
 put stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system/index.html public_html/stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system/index.html
+put stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/index.html public_html/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/index.html
 put stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html public_html/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/index.html
 put stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html public_html/stories/sanctions-against-russia-are-a-marketing-campaign-for-bitcoin/index.html
 put stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html public_html/stories/saylor-on-bitcoins-crash-a-briefing-that-never-happened-and-a-false-fire-alarm/index.html
