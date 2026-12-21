@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13212,7 +13212,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-02</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13526,6 +13526,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-mal-najlepsi-januar-za-poslednych-10-rokov-2/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-nekotroluje-par-jednotlivcov-ako-media-tvrdia-ras-vasilisin/</loc>
@@ -14186,6 +14190,13 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/v-afganistane-konci-aj-western-union-pre-trpiace-obyvatelstvo-je-to-dalsi-uder-pod-pas/</loc>
     <lastmod>2021-08-24</lastmod>
   </url>
@@ -14442,6 +14453,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/</loc>
     <lastmod>2026-09-14</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-in-gold-not-dollars/</loc>
@@ -14842,6 +14857,13 @@
   <url>
     <loc>https://virtuse.com/stories/r-vasilisin-bitcoin-appreciation-is-inevitable-as-is-the-disruption-of-the-current-financial-system/</loc>
     <lastmod>2019-09-03</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/rome-wokeism-and-the-rise-of-the-bitcoin-standard/</loc>
