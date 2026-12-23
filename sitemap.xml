@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13244,7 +13244,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13585,6 +13585,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/</loc>
     <lastmod>2026-10-05</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/</loc>
@@ -14191,7 +14195,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
@@ -14491,6 +14495,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-is-now-the-largest-financial-service-company/</loc>
     <lastmod>2021-01-08</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-just-bottomed/</loc>
@@ -14860,7 +14868,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
