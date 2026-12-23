@@ -2,9 +2,9 @@
 // It stores only the app's own files (page, scripts, icons, price and switch files), never what the user
 // enters or imports: that stays in the browser's storage as before. Requests to other sites (prices,
 // AI answers, the bank connection, payments) are not touched.
-// scripts/publish-site.mjs replaces df9d3684470b with the build id, so every release gets a new cache and
+// scripts/publish-site.mjs replaces b9bf9d032e63 with the build id, so every release gets a new cache and
 // the old one is removed.
-const CACHE = 'vcfo-df9d3684470b'
+const CACHE = 'vcfo-b9bf9d032e63'
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png', './prices.json', './flags.json']
 
 self.addEventListener('install', (e) => {
