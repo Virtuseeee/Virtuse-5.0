@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22T03:27:34.874Z",
- "asOf": "2026-12-22",
+ "generated": "2026-12-23T02:46:19.375Z",
+ "asOf": "2026-12-23",
  "years": [
   2016,
   2017,
@@ -27,9 +27,9 @@
   "2023": 1.10682,
   "2024": 1.04062,
   "2025": 1.17473,
-  "2026": 1.06918
+  "2026": 1.0694
  },
- "yearsElapsed": 10.976,
+ "yearsElapsed": 10.9788,
  "source": "Yahoo Finance adjusted close (total return, dividends reinvested), in USD. EUR-listed ETFs converted with EUR/USD; the page converts every row to EUR on request.",
  "rows": [
   {
@@ -46,10 +46,10 @@
     1.5542,
     1.2105,
     -0.0634,
-    -0.4793
+    -0.462
    ],
-   "cumulative": 104.8354,
-   "annualized": 0.5292
+   "cumulative": 108.3376,
+   "annualized": 0.5336
   },
   {
    "ticker": "DBC",
