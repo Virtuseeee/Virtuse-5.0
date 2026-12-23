@@ -52,6 +52,7 @@
 -mkdir public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark
 -mkdir public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag
 -mkdir public_html/stories/bitcoin-is-now-the-largest-financial-service-company
+-mkdir public_html/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits
 -mkdir public_html/stories/bitcoin-just-bottomed
 -mkdir public_html/stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain
 -mkdir public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts
@@ -289,6 +290,7 @@
 -mkdir public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu
 -mkdir public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu
 -mkdir public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne
+-mkdir public_html/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza
 -mkdir public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne
 -mkdir public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme
 -mkdir public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju
@@ -542,6 +544,7 @@ put sk/stories/bitcoin-sa-stal-najvacsou-financnou-spolocnostou-na-svete-2/index
 put sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html public_html/sk/stories/bitcoin-stratil-10000-dolarov-kvoli-brifingu/index.html
 put sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html public_html/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/index.html
 put sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html public_html/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/index.html
+put sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/index.html public_html/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/index.html
 put sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html public_html/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/index.html
 put sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html public_html/sk/stories/bitcoinom-strasia-vsetci-dochodky-za-biliony-zmizli-v-tme/index.html
 put sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html public_html/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/index.html
@@ -773,6 +776,7 @@ put stories/bitcoin-is-an-antidote-against-cbdcs/index.html public_html/stories/
 put stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html public_html/stories/bitcoin-is-dead-again-1-8-trillion-in-pensions-went-dark/index.html
 put stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html public_html/stories/bitcoin-is-not-just-an-investment-its-an-escape-hatch-from-the-financial-gulag/index.html
 put stories/bitcoin-is-now-the-largest-financial-service-company/index.html public_html/stories/bitcoin-is-now-the-largest-financial-service-company/index.html
+put stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/index.html public_html/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/index.html
 put stories/bitcoin-just-bottomed/index.html public_html/stories/bitcoin-just-bottomed/index.html
 put stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/index.html public_html/stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/index.html
 put stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html
