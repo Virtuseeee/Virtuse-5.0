@@ -9,7 +9,7 @@ import type { Profile } from './model'
 import type { Overview } from './portfolio'
 import { revalue, type PriceBook } from './prices'
 import { BROKER_NAMES } from './brokers'
-import { bandTax, SK_HEALTH_RATE } from './tax-sk'
+import { bandTax, SK_BANDS_2026, SK_HEALTH_RATE, skBands } from './tax-sk'
 
 export type GainKind = 'bitcoin' | 'security' | 'other'
 export interface GainRow {
@@ -56,7 +56,7 @@ export function unrealized(profile: Profile, priceEur: number, book: PriceBook |
 
   const btcRows = rows.filter((r) => r.kind === 'bitcoin')
   const btcGainEur = Math.max(0, btcRows.reduce((s, r) => s + r.gainEur, 0))
-  const taxEur = btcGainEur > 0 ? bandTax(btcGainEur) + btcGainEur * (SK_HEALTH_RATE[year] ?? 0.16) : 0
+  const taxEur = btcGainEur > 0 ? bandTax(btcGainEur, skBands(year) ?? SK_BANDS_2026) + btcGainEur * (SK_HEALTH_RATE[year] ?? 0.16) : 0
   // The tax is shared among the Bitcoin rows that are in profit, by their gain.
   const positive = btcRows.reduce((s, r) => s + Math.max(0, r.gainEur), 0)
   for (const r of btcRows) r.taxEur = positive > 0 ? (taxEur * Math.max(0, r.gainEur)) / positive : 0

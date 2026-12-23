@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Tx } from '../src/core/model'
-import { bandTax, skTaxYears } from '../src/core/tax-sk'
+import { bandTax, SK_BANDS_2026, skBands, skTaxYears } from '../src/core/tax-sk'
 
 const tx = (time: string, kind: Tx['kind'], btc: number, eur: number, feeEur = 0, feeBtc = 0): Tx =>
   ({ id: time, source: 'kraken', time, kind, btc, eur, feeEur, feeBtc })
@@ -12,6 +12,21 @@ describe('bandTax (2026 bands for § 8 income)', () => {
     expect(bandTax(50_000)).toBeCloseTo(43_983.32 * 0.19 + (50_000 - 43_983.32) * 0.25, 2)
     expect(bandTax(100_000)).toBeCloseTo(43_983.32 * 0.19 + (60_349.21 - 43_983.32) * 0.25 + (75_010.32 - 60_349.21) * 0.3 + (100_000 - 75_010.32) * 0.35, 1)
     expect(bandTax(0)).toBe(0)
+  })
+})
+
+describe('skBands (limits follow the subsistence minimum of the tax year)', () => {
+  it('reproduces the 2026 limits published by the tax office', () => {
+    expect(SK_BANDS_2026.map((b) => b[0])).toEqual([43_983.32, 60_349.21, 75_010.32, Infinity])
+    expect(skBands(2026)).toEqual(SK_BANDS_2026)
+  })
+  it('uses the 2027 subsistence minimum of 295.22 € for 2027', () => {
+    expect(skBands(2027)!.map((b) => b[0])).toEqual([45_700.06, 62_704.73, 77_938.08, Infinity])
+    expect(bandTax(50_000, skBands(2027)!)).toBe(9758)
+  })
+  it('has no bands for years without a checked subsistence minimum', () => {
+    expect(skBands(2025)).toBeNull()
+    expect(skBands(2028)).toBeNull()
   })
 })
 
@@ -32,6 +47,25 @@ describe('skTaxYears', () => {
     expect(y.incomeTaxEur).toBeCloseTo(4955 * 0.19, 2)
     expect(y.healthEur).toBeCloseTo(4955 * 0.16, 2)
     expect(y.dueDate).toBe('2027-03-31')
+  })
+
+  it('taxes a 2027 sale with the 2027 bands and flags them as computed', () => {
+    const years = skTaxYears([
+      tx('2026-01-10T10:00:00Z', 'buy', 1, 30_000),
+      tx('2026-05-01T10:00:00Z', 'sell', 0.2, 16_000),
+      tx('2027-02-01T10:00:00Z', 'sell', 0.8, 74_000),
+    ])
+    const y27 = years.find((y) => y.year === 2027)!
+    const y26 = years.find((y) => y.year === 2026)!
+    // 2027: gain 74,000 - 24,000 = 50,000; 45,700.06 at 19 % and the rest at 25 %
+    expect(y27.baseEur).toBe(50_000)
+    expect(y27.incomeTaxEur).toBe(9758)
+    expect(y27.incomeTaxEur).not.toBe(bandTax(50_000, SK_BANDS_2026))
+    expect(y27.bandsComputed).toBe(true)
+    expect(y27.healthEur).toBe(8000)
+    expect(y27.dueDate).toBe('2028-03-31')
+    expect(y26.bandsComputed).toBe(false)
+    expect(y26.incomeTaxEur).toBe(1900)
   })
 
   it('counts a losing year as zero and leaves earlier years without bands', () => {

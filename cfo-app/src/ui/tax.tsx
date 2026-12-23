@@ -130,7 +130,7 @@ function SalesTab({ lang, profile, go }: Ctx) {
                   <div className="lrow"><span>{a.taxIncome}</span><b>{eur2(y.incomeTaxEur)}</b></div>
                   {y.healthEur !== null && <div className="lrow"><span>{a.taxHealth(F.pct((y.healthRate ?? 0) * 100, lang, 0))}</span><b>{eur2(y.healthEur)}</b></div>}
                   <div className="lrow strong total"><span>{a.taxTotal}</span><b>{eur2(y.incomeTaxEur + (y.healthEur ?? 0))}</b></div>
-                  <p className="muted small">{a.taxBandsNote}</p>
+                  <p className="muted small">{a.taxBandsNote(y.year, y.bandsComputed)}</p>
                 </>
               ) : (
                 <>
