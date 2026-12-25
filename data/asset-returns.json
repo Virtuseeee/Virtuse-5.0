@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T02:52:44.099Z",
- "asOf": "2026-12-24",
+ "generated": "2026-12-25T02:43:12.751Z",
+ "asOf": "2026-12-25",
  "years": [
   2016,
   2017,
@@ -27,9 +27,9 @@
   "2023": 1.10682,
   "2024": 1.04062,
   "2025": 1.17473,
-  "2026": 1.06895
+  "2026": 1.07032
  },
- "yearsElapsed": 10.9815,
+ "yearsElapsed": 10.9843,
  "source": "Yahoo Finance adjusted close (total return, dividends reinvested), in USD. EUR-listed ETFs converted with EUR/USD; the page converts every row to EUR on request.",
  "rows": [
   {
@@ -46,10 +46,10 @@
     1.5542,
     1.2105,
     -0.0634,
-    -0.4612
+    -0.4345
    ],
-   "cumulative": 108.5125,
-   "annualized": 0.5336
+   "cumulative": 113.9226,
+   "annualized": 0.5402
   },
   {
    "ticker": "DBC",
@@ -65,10 +65,10 @@
     -0.0619,
     0.0218,
     0.081,
-    0.2719
+    0.2657
    ],
-   "cumulative": 1.5179,
-   "annualized": 0.0877
+   "cumulative": 1.5055,
+   "annualized": 0.0872
   },
   {
    "ticker": "QQQ",
@@ -84,10 +84,10 @@
     0.5486,
     0.2558,
     0.2077,
-    0.1082
+    0.114
    ],
-   "cumulative": 5.5431,
-   "annualized": 0.1866
+   "cumulative": 5.5777,
+   "annualized": 0.1871
   },
   {
    "ticker": "IWD",
@@ -103,10 +103,10 @@
     0.1134,
     0.1417,
     0.1568,
-    0.2263
+    0.2369
    ],
-   "cumulative": 2.2797,
-   "annualized": 0.1142
+   "cumulative": 2.3083,
+   "annualized": 0.1151
   },
   {
    "ticker": "CWB",
@@ -122,10 +122,10 @@
     0.145,
     0.1006,
     0.1661,
-    0.0516
+    0.0549
    ],
-   "cumulative": 1.9474,
-   "annualized": 0.1035
+   "cumulative": 1.9567,
+   "annualized": 0.1037
   },
   {
    "ticker": "IWM",
@@ -141,10 +141,10 @@
     0.1683,
     0.1138,
     0.1266,
-    0.0955
+    0.1008
    ],
-   "cumulative": 1.7259,
-   "annualized": 0.0956
+   "cumulative": 1.7392,
+   "annualized": 0.0961
   },
   {
    "ticker": "SPY",
@@ -160,10 +160,10 @@
     0.2618,
     0.2489,
     0.1772,
-    0.089
+    0.0976
    ],
-   "cumulative": 3.2977,
-   "annualized": 0.142
+   "cumulative": 3.3316,
+   "annualized": 0.1428
   },
   {
    "ticker": "MDY",
@@ -179,10 +179,10 @@
     0.1607,
     0.1364,
     0.0719,
-    0.0954
+    0.1011
    ],
-   "cumulative": 1.9503,
-   "annualized": 0.1035
+   "cumulative": 1.9658,
+   "annualized": 0.104
   },
   {
    "ticker": "VWO",
@@ -198,10 +198,10 @@
     0.0926,
     0.1059,
     0.2561,
-    -0.023
+    -0.0199
    ],
-   "cumulative": 1.1531,
-   "annualized": 0.0723
+   "cumulative": 1.1601,
+   "annualized": 0.0726
   },
   {
    "ticker": "EFA",
@@ -217,10 +217,10 @@
     0.1836,
     0.0349,
     0.3155,
-    0.0617
+    0.071
    ],
-   "cumulative": 1.3421,
-   "annualized": 0.0806
+   "cumulative": 1.3625,
+   "annualized": 0.0814
   },
   {
    "ticker": "IWF",
@@ -236,10 +236,10 @@
     0.4259,
     0.3312,
     0.1833,
-    -0.0372
+    -0.031
    ],
-   "cumulative": 4.0036,
-   "annualized": 0.1579
+   "cumulative": 4.0358,
+   "annualized": 0.1586
   },
   {
    "ticker": "VNQ",
@@ -255,10 +255,10 @@
     0.1185,
     0.0481,
     0.0325,
-    0.1359
+    0.149
    ],
-   "cumulative": 0.8755,
-   "annualized": 0.0589
+   "cumulative": 0.897,
+   "annualized": 0.06
   },
   {
    "ticker": "BIL",
@@ -274,10 +274,10 @@
     0.0494,
     0.0519,
     0.0415,
-    0.0359
+    0.0364
    ],
-   "cumulative": 0.2675,
-   "annualized": 0.0218
+   "cumulative": 0.2681,
+   "annualized": 0.0219
   },
   {
    "ticker": "HYG",
@@ -293,10 +293,10 @@
     0.1154,
     0.0797,
     0.0859,
-    0.0038
+    0.006
    ],
-   "cumulative": 0.7032,
-   "annualized": 0.0497
+   "cumulative": 0.707,
+   "annualized": 0.0499
   },
   {
    "ticker": "PFF",
@@ -312,10 +312,10 @@
     0.0922,
     0.0724,
     0.0487,
-    -0.0552
+    -0.0511
    ],
-   "cumulative": 0.3284,
-   "annualized": 0.0262
+   "cumulative": 0.3341,
+   "annualized": 0.0266
   },
   {
    "ticker": "TIP",
@@ -331,10 +331,10 @@
     0.038,
     0.0165,
     0.0676,
-    -0.0107
+    -0.0118
    ],
-   "cumulative": 0.318,
-   "annualized": 0.0255
+   "cumulative": 0.3165,
+   "annualized": 0.0254
   },
   {
    "ticker": "EMB",
@@ -350,10 +350,10 @@
     0.1062,
     0.0554,
     0.1386,
-    -0.0141
+    -0.0138
    ],
-   "cumulative": 0.4458,
-   "annualized": 0.0341
+   "cumulative": 0.4463,
+   "annualized": 0.0342
   },
   {
    "ticker": "BND",
@@ -369,9 +369,9 @@
     0.0565,
     0.0138,
     0.0708,
-    -0.0084
+    -0.0082
    ],
-   "cumulative": 0.2137,
+   "cumulative": 0.2139,
    "annualized": 0.0178
   },
   {
@@ -388,10 +388,10 @@
     0.1269,
     0.2666,
     0.6368,
-    -0.164
+    -0.1612
    ],
-   "cumulative": 2.2654,
-   "annualized": 0.1138
+   "cumulative": 2.2766,
+   "annualized": 0.1141
   },
   {
    "ticker": "FEZ",
@@ -408,10 +408,10 @@
     0.2716,
     0.0358,
     0.3781,
-    0.0066
+    0.0169
    ],
-   "cumulative": 1.5127,
-   "annualized": 0.0875
+   "cumulative": 1.5385,
+   "annualized": 0.0885
   },
   {
    "ticker": "VGK",
@@ -428,10 +428,10 @@
     0.2019,
     0.0187,
     0.3584,
-    0.0335
+    0.0453
    ],
-   "cumulative": 1.4067,
-   "annualized": 0.0833
+   "cumulative": 1.4343,
+   "annualized": 0.0844
   },
   {
    "ticker": "EUNH",
@@ -448,10 +448,10 @@
     0.1092,
     -0.0434,
     0.1379,
-    -0.1001
+    -0.1012
    ],
-   "cumulative": -0.0273,
-   "annualized": -0.0025
+   "cumulative": -0.0285,
+   "annualized": -0.0026
   },
   {
    "ticker": "EUN5",
@@ -468,10 +468,10 @@
     0.116,
     -0.0164,
     0.1629,
-    -0.0865
+    -0.0871
    ],
-   "cumulative": 0.1198,
-   "annualized": 0.0104
+   "cumulative": 0.119,
+   "annualized": 0.0103
   }
  ]
 }

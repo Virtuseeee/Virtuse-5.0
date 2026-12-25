@@ -1,45 +1,45 @@
 {
- "generated": "2026-12-24T02:52:48.901Z",
+ "generated": "2026-12-25T02:43:18.657Z",
  "quotes": {
-  "spx": {
-   "value": 7378.44,
-   "prev": 7318.07,
-   "change_pct": 0.82,
-   "date": "2026-12-23",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
-  },
-  "gold": {
-   "value": 3640.5,
-   "prev": 3618.6,
-   "change_pct": 0.61,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "eurusd": {
-   "value": 1.0689,
-   "prev": 1.0703,
-   "change_pct": -0.13,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
-  "us10y": {
-   "value": 5.028,
-   "prev": 5.011,
-   "change_pct": 0.34,
-   "date": "2026-12-23",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
   "brent": {
-   "value": 88.26,
+   "value": 88.22,
    "prev": 90.65,
-   "change_pct": -2.64,
+   "change_pct": -2.68,
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+  },
+  "spx": {
+   "value": 7430.93,
+   "prev": 7378.44,
+   "change_pct": 0.71,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
+  },
+  "us10y": {
+   "value": 5.028,
+   "prev": 5.028,
+   "change_pct": 0,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "eurusd": {
+   "value": 1.0703,
+   "prev": 1.0675,
+   "change_pct": 0.27,
+   "date": "2026-12-25",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "gold": {
+   "value": 3646.7,
+   "prev": 3618.6,
+   "change_pct": 0.78,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
   }
  },
  "inflation": {
@@ -78,7 +78,7 @@
    "rate": "4.00–4.25%",
    "low": 4,
    "high": 4.25,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -96,35 +96,16 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 88,
     "meeting": "2027-01-27",
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
-  },
-  "boj": {
-   "rate": "1.50%",
-   "low": 1.5,
-   "high": 1.5,
-   "date": "2026-12-22",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-12-21",
-    "effective": true,
-    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
-   },
-   "label": "Policy rate (overnight call rate target)",
-   "source": "Bank of Japan",
-   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
-   "next_meeting": null,
-   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "expects": null
   },
   "boe": {
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -140,18 +121,37 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 76,
+    "prob": 75,
     "meeting": "2027-02-04",
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
+  },
+  "boj": {
+   "rate": "1.50%",
+   "low": 1.5,
+   "high": 1.5,
+   "date": "2026-12-23",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-12-21",
+    "effective": true,
+    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+   },
+   "label": "Policy rate (overnight call rate target)",
+   "source": "Bank of Japan",
+   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
+   "next_meeting": null,
+   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "expects": null
   },
   "ecb": {
    "rate": "2.75%",
    "low": 2.75,
    "high": 2.75,
-   "date": "2026-12-23",
+   "date": "2026-12-25",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -167,9 +167,9 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 94,
+    "prob": 96,
     "meeting": "2027-02-04",
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
@@ -250,24 +250,6 @@
   }
  ],
  "recent_events": [
-  {
-   "date": "2026-12-17",
-   "time": "2026-12-17T12:00:00Z",
-   "kind": "boe",
-   "impact": "high",
-   "title": "Bank of England rate decision",
-   "title_sk": "Rozhodnutie Bank of England",
-   "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "2026-12-17T13:15:00Z",
-   "kind": "ecb",
-   "impact": "high",
-   "title": "ECB rate decision",
-   "title_sk": "Rozhodnutie ECB",
-   "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
-  },
   {
    "date": "2026-12-18",
    "time": "2026-12-18T03:00:00Z",
