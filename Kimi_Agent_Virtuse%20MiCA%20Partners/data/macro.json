@@ -1,22 +1,6 @@
 {
- "generated": "2026-12-25T02:43:18.657Z",
+ "generated": "2026-12-26T02:32:25.144Z",
  "quotes": {
-  "brent": {
-   "value": 88.22,
-   "prev": 90.65,
-   "change_pct": -2.68,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
-  },
-  "spx": {
-   "value": 7430.93,
-   "prev": 7378.44,
-   "change_pct": 0.71,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
-  },
   "us10y": {
    "value": 5.028,
    "prev": 5.028,
@@ -25,13 +9,13 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
   },
-  "eurusd": {
-   "value": 1.0703,
-   "prev": 1.0675,
-   "change_pct": 0.27,
-   "date": "2026-12-25",
+  "brent": {
+   "value": 90.8,
+   "prev": 90.65,
+   "change_pct": 0.17,
+   "date": "2026-12-24",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
   "gold": {
    "value": 3646.7,
@@ -40,6 +24,22 @@
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
+  "eurusd": {
+   "value": 1.0675,
+   "prev": 1.0703,
+   "change_pct": -0.26,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "spx": {
+   "value": 7430.93,
+   "prev": 7378.44,
+   "change_pct": 0.71,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   }
  },
  "inflation": {
@@ -96,7 +96,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 88,
     "meeting": "2027-01-27",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -121,9 +121,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 75,
+    "prob": 77,
     "meeting": "2027-02-04",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
@@ -151,7 +151,7 @@
    "rate": "2.75%",
    "low": 2.75,
    "high": 2.75,
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -167,9 +167,9 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 96,
+    "prob": 95,
     "meeting": "2027-02-04",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
@@ -249,17 +249,7 @@
    "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
   }
  ],
- "recent_events": [
-  {
-   "date": "2026-12-18",
-   "time": "2026-12-18T03:00:00Z",
-   "kind": "boj",
-   "impact": "high",
-   "title": "Bank of Japan rate decision",
-   "title_sk": "Rozhodnutie Bank of Japan",
-   "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
-  }
- ],
+ "recent_events": [],
  "europe": {
   "_note": "Manual rows of the Brief's Europe card. Every row needs as_of + source_url. Automatic rows (ECB rate, Slovak HICP, BTC in EUR) come from macro.json and the live price.",
   "rows": [
