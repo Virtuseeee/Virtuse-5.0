@@ -18,7 +18,7 @@ import { subText } from './strings-sub'
 import { start } from './strings-start'
 import { openConsent, thirdPartyOk } from './consent'
 import { mustPay } from '../core/subscription'
-import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, toBankAccount, type BankInfo } from '../core/bank-link'
+import { accountData, bankEndpoint, endSession, listBanks, newState, savePending, startAuth, startHosted, toBankAccount, type BankInfo } from '../core/bank-link'
 
 export type Mode = 'demo' | 'own'
 export const CLASS_COLOR: Record<AssetClass, string> = {
@@ -384,9 +384,18 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove, go }: { lan
     if (!base || unpaid()) return
     setBusy(true); setMsg(''); setBanks(null)
     const r = await listBanks(base, country)
+    if (r.ok && r.value.hosted) return hosted()
     setBusy(false)
     if (r.ok) setBanks(r.value.banks)
     else fail(r)
+  }
+  // Igdrasil shows its own bank picker; we only keep the connection id for the return.
+  async function hosted() {
+    setBusy(true); setMsg(`${a.bankHosted} ${a.bankLeaving}`)
+    const r = await startHosted(base!, lang)
+    if (!r.ok) { setBusy(false); return fail(r) }
+    savePending({ state: r.value.connection_id.toLowerCase(), bank: '', country: '', at: Date.now() })
+    location.assign(r.value.url)
   }
   async function connect(bank: BankInfo) {
     if (!base || unpaid()) return
@@ -405,14 +414,18 @@ export function BankConnectBox({ lang, accounts, onUpdate, onRemove, go }: { lan
     setBusy(false)
     if (!r.ok) return fail(r)
     const session = { session_id: acc.link.sessionId, valid_until: acc.link.validUntil, aspsp: { name: acc.link.bank, country: acc.link.country }, accounts: [] }
-    const next = toBankAccount(session, { uid: acc.link.accountUid, key: acc.id.replace(/^eb:/, ''), name: acc.name.split(' · ').slice(1).join(' · '), iban_tail: null, currency: 'EUR' }, r.value, acc)
+    const next = toBankAccount(session, { uid: acc.link.accountUid, key: acc.id.replace(/^(eb|ig):/, ''), name: acc.name.split(' · ').slice(1).join(' · '), iban_tail: null, currency: 'EUR' }, r.value, acc)
     onUpdate(next)
     setMsg(a.bankRefreshDone)
   }
   async function disconnect(sessionId: string) {
-    if (base) await endSession(base, sessionId)
+    // Igdrasil keeps fetched data: removing the last connected bank erases it there too.
+    const ig = linked.some((x) => x.link!.sessionId === sessionId && x.link!.provider === 'igdrasil')
+    const last = ig && !linked.some((x) => x.link!.provider === 'igdrasil' && x.link!.sessionId !== sessionId)
+    const r = base ? await endSession(base, sessionId, fetch, last) : null
     onRemove(sessionId)
-    setMsg(a.bankDisconnected)
+    // Erase asked but Igdrasil did not confirm it: say so instead of a plain "done".
+    setMsg(last && r && (!r.ok || r.value.ok === false) ? a.bankEraseFail : a.bankDisconnected)
   }
 
   const shown = (banks ?? []).filter((b) => b.name.toLowerCase().includes(find.trim().toLowerCase()))
