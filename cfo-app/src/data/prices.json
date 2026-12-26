@@ -146,9 +146,9 @@
   "2026-09": 73765,
   "2026-10": 69141,
   "2026-11": 54706,
-  "2026-12": 46272
+  "2026-12": 46768
  },
- "builtAt": "2026-12-25T02:46Z",
+ "builtAt": "2026-12-26T02:38Z",
  "fx": {
   "source": "ECB euro reference rates",
   "date": "2026-12-24",
@@ -216,11 +216,11 @@
      "VGWL.DE",
      "VWRL.NL"
     ],
-    "price": 163.94,
-    "prevClose": 162.9,
-    "changePct": 0.64,
+    "price": 164.98,
+    "prevClose": 163.94,
+    "changePct": 0.63,
     "currency": "EUR",
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    {
     "id": "IWDA",
@@ -269,11 +269,11 @@
      "VUSA.L",
      "VUSA.DE"
     ],
-    "price": 130.066,
-    "prevClose": 129.207,
-    "changePct": 0.66,
+    "price": 130.983,
+    "prevClose": 130.066,
+    "changePct": 0.71,
     "currency": "EUR",
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    {
     "id": "EQQQ",
@@ -387,11 +387,11 @@
      "ASML.NL",
      "ASML.AS"
     ],
-    "price": 1262.2,
-    "prevClose": 1254,
-    "changePct": 0.65,
+    "price": 1271.8,
+    "prevClose": 1262.2,
+    "changePct": 0.76,
     "currency": "EUR",
-    "date": "2026-12-23"
+    "date": "2026-12-24"
    },
    {
     "id": "BTC",
@@ -400,11 +400,11 @@
      "BTC",
      "XBT"
     ],
-    "price": 46271.6016,
-    "prevClose": 44034.9023,
-    "changePct": 5.08,
+    "price": 46768.25,
+    "prevClose": 45925.9727,
+    "changePct": 1.83,
     "currency": "EUR",
-    "date": "2026-12-25"
+    "date": "2026-12-26"
    }
   ]
  }
