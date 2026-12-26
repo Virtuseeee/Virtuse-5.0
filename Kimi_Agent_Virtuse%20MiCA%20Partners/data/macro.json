@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T02:32:25.144Z",
+ "generated": "2026-12-26T17:09:58.592Z",
  "quotes": {
   "us10y": {
    "value": 5.028,
@@ -8,6 +8,14 @@
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "eurusd": {
+   "value": 1.0675,
+   "prev": 1.0703,
+   "change_pct": -0.26,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "brent": {
    "value": 90.8,
@@ -24,14 +32,6 @@
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "eurusd": {
-   "value": 1.0675,
-   "prev": 1.0703,
-   "change_pct": -0.26,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
   "spx": {
    "value": 7430.93,
@@ -128,25 +128,6 @@
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
   },
-  "boj": {
-   "rate": "1.50%",
-   "low": 1.5,
-   "high": 1.5,
-   "date": "2026-12-23",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-12-21",
-    "effective": true,
-    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
-   },
-   "label": "Policy rate (overnight call rate target)",
-   "source": "Bank of Japan",
-   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
-   "next_meeting": null,
-   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "expects": null
-  },
   "ecb": {
    "rate": "2.75%",
    "low": 2.75,
@@ -167,12 +148,31 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 95,
+    "prob": 94,
     "meeting": "2027-02-04",
     "as_of": "2026-12-26",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
+  },
+  "boj": {
+   "rate": "1.50%",
+   "low": 1.5,
+   "high": 1.5,
+   "date": "2026-12-23",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-12-21",
+    "effective": true,
+    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"
+   },
+   "label": "Policy rate (overnight call rate target)",
+   "source": "Bank of Japan",
+   "source_url": "https://www.boj.or.jp/en/mopo/index.htm",
+   "next_meeting": null,
+   "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "expects": null
   }
  },
  "calendar": [
