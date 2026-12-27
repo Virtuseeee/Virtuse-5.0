@@ -186,6 +186,14 @@
     macro: ['fedu', 'fedom', 'fede', 'inflác*', 'inflačn*', 'sadzb*', 'sadzieb', 'dlh', 'dlhu', 'dlhy', 'dlhov', 'dlhopis*', 'dolár', 'doláru', 'dolárov* index*', 'zlato', 'zlata', 'zlatu', 'zlate', 'zlatom', 'tlačen*', 'tlačiar*', 'výnos', 'výnosy', 'výnosu', 'výnosov', 'výnosom', 'recesi*', 'centráln* bank*'],
     markets: ['cena', 'ceny', 'cenu', 'cene', 'cenou', 'odliv*', 'prílev*', 'likvidáci*', 'výpredaj*']
   };
+  // Stories the word count gets wrong: WordPress post ID -> desk.
+  var FIXED = {
+    15769: 'treasury', 15770: 'treasury', // Saylor keeps buying (EN, SK)
+    15742: 'treasury', 15738: 'treasury', // Saylor on Bitcoin's crash (EN, SK)
+    15735: 'treasury',                    // Bitcoin treasury firms split (SK)
+    15148: 'treasury', 14841: 'treasury', // Saylor's STRC (EN, SK)
+    15402: 'policy'                       // Russell Brand (SK)
+  };
   function strip(s) {
     var d = new DOMParser().parseFromString(s || '', 'text/html');
     return (d.body.textContent || '');
@@ -200,6 +208,8 @@
   window.VB_DESKS = DESKS;
   // post: a WP REST post object; uses title + content if present, else excerpt.
   window.VB_inferDesk = function (post) {
+    var fixed = FIXED[post.id];
+    if (fixed) return DESKS.filter(function (d) { return d.id === fixed; })[0];
     var t = strip(post.title && post.title.rendered);
     var body = strip((post.content && post.content.rendered) || (post.excerpt && post.excerpt.rendered));
     var text = (t + ' ' + t + ' ' + body).toLowerCase();
