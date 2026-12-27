@@ -1,34 +1,10 @@
 {
- "generated": "2026-12-26T17:09:58.592Z",
+ "generated": "2026-12-27T17:39:03.703Z",
  "quotes": {
-  "us10y": {
-   "value": 5.028,
-   "prev": 5.028,
-   "change_pct": 0,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
-  "eurusd": {
-   "value": 1.0675,
-   "prev": 1.0703,
-   "change_pct": -0.26,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
-  "brent": {
-   "value": 90.8,
-   "prev": 90.65,
-   "change_pct": 0.17,
-   "date": "2026-12-24",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
-  },
   "gold": {
-   "value": 3646.7,
+   "value": 3651.5,
    "prev": 3618.6,
-   "change_pct": 0.78,
+   "change_pct": 0.91,
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/GC%3DF"
@@ -40,6 +16,30 @@
    "date": "2026-12-24",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
+  },
+  "eurusd": {
+   "value": 1.0675,
+   "prev": 1.0703,
+   "change_pct": -0.26,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "us10y": {
+   "value": 5.028,
+   "prev": 5.028,
+   "change_pct": 0,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "brent": {
+   "value": 87.94,
+   "prev": 90.65,
+   "change_pct": -2.99,
+   "date": "2026-12-24",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   }
  },
  "inflation": {
@@ -94,9 +94,9 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 88,
+    "prob": 89,
     "meeting": "2027-01-27",
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -121,38 +121,11 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 77,
+    "prob": 72,
     "meeting": "2027-02-04",
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
-   }
-  },
-  "ecb": {
-   "rate": "2.75%",
-   "low": 2.75,
-   "high": 2.75,
-   "date": "2026-12-26",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-12-23",
-    "effective": true,
-    "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
-   },
-   "label": "Deposit facility rate",
-   "source": "European Central Bank",
-   "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
-   "next_meeting": "2027-02-04",
-   "calendar_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-   "expects": {
-    "scenario": "Hold",
-    "scenario_sk": "Bez zmeny",
-    "prob": 94,
-    "meeting": "2027-02-04",
-    "as_of": "2026-12-26",
-    "source": "Kalshi prediction market",
-    "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
   },
   "boj": {
@@ -173,6 +146,33 @@
    "next_meeting": null,
    "calendar_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
    "expects": null
+  },
+  "ecb": {
+   "rate": "2.75%",
+   "low": 2.75,
+   "high": 2.75,
+   "date": "2026-12-27",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-12-23",
+    "effective": true,
+    "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+   },
+   "label": "Deposit facility rate",
+   "source": "European Central Bank",
+   "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+   "next_meeting": "2027-02-04",
+   "calendar_url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "expects": {
+    "scenario": "Hold",
+    "scenario_sk": "Bez zmeny",
+    "prob": 91,
+    "meeting": "2027-02-04",
+    "as_of": "2026-12-27",
+    "source": "Kalshi prediction market",
+    "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
+   }
   }
  },
  "calendar": [
