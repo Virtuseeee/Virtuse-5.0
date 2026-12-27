@@ -163,9 +163,10 @@
 
 /* Desks: WordPress posts carry no desk field, so the desk is inferred from
    the story text (title counts double). Whole-word matching, so "ban" does
-   not hit "bank". Each desk maps to the matching hub service page. Keywords
-   are English; translated stories fall back to Markets more often until a
-   real WP desk tag exists. */
+   not hit "bank". Each desk maps to the matching hub service page. DESKS
+   holds the English keywords, SK the Slovak ones (word stems, "*" = any
+   ending, because Slovak declines them). Other languages fall back to
+   Markets more often until a real WP desk tag exists. */
 (function () {
   var DESKS = [
     { id: 'mining',   href: 'mining.html',      words: ['mining', 'miner', 'miners', 'hashrate', 'hash rate', 'difficulty', 'asic', 'asics', 'halving'] },
@@ -175,12 +176,26 @@
     { id: 'macro',    href: 'lending.html',     words: ['fed', 'warsh', 'powell', 'inflation', 'interest rates', 'rate hike', 'debt', 'dollar', 'gold', 'money printing', 'yield', 'yields', 'recession', 'dedollarization', 'de-dollarization'] },
     { id: 'markets',  href: 'buy-bitcoin.html', words: ['etf', 'etfs', 'ibit', 'blackrock', 'price', 'rally', 'sell-off', 'liquidations', 'support', 'resistance', 'flows', 'bull', 'bear'] }
   ];
+  // Left out on purpose: "dolárov" (a price unit), "ťažký", "zákazník",
+  // "zákonite", "dlhodobo", which only look like desk words.
+  var SK = {
+    mining: ['ťažb*', 'ťažiar*', 'halvingu', 'halvingom', 'halvingy', 'halvingoch', 'hashratu', 'hashratom'],
+    treasury: ['saylora', 'saylorom', 'saylorov*', 'súvah*', 'bitcoinov* firm*', 'firemn* pokladnic*'],
+    custody: ['úschov*', 'peňažen*', 'vlastn* kľúč*', 'súkromn* kľúč*', 'dedič*', 'kvantov*', 'postkvantov*', 'kryptografi*'],
+    policy: ['regulác*', 'regulátor*', 'zákon', 'zákony', 'zákona', 'zákonov', 'zákonom', 'zákone', 'zákaz', 'zákazy', 'zákazu', 'zákaze', 'daň', 'dane', 'daní', 'daniach', 'daňou', 'daňov*', 'vlád', 'vláda', 'vlády', 'vláde', 'vládu', 'vládou', 'vládam', 'digitáln* eur*', 'cenzúr*', 'dohľad', 'dohľadu', 'dohľadom'],
+    macro: ['fedu', 'fedom', 'fede', 'inflác*', 'inflačn*', 'sadzb*', 'sadzieb', 'dlh', 'dlhu', 'dlhy', 'dlhov', 'dlhopis*', 'dolár', 'doláru', 'dolárov* index*', 'zlato', 'zlata', 'zlatu', 'zlate', 'zlatom', 'tlačen*', 'tlačiar*', 'výnos', 'výnosy', 'výnosu', 'výnosov', 'výnosom', 'recesi*', 'centráln* bank*'],
+    markets: ['cena', 'ceny', 'cenu', 'cene', 'cenou', 'odliv*', 'prílev*', 'likvidáci*', 'výpredaj*']
+  };
   function strip(s) {
     var d = new DOMParser().parseFromString(s || '', 'text/html');
     return (d.body.textContent || '');
   }
   var RX = DESKS.map(function (d) {
     return new RegExp('(^|[^a-z0-9-])(' + d.words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=[^a-z0-9-]|$)', 'g');
+  });
+  // \b and a-z know no Slovak letters, hence \p{L}.
+  var RX_SK = DESKS.map(function (d) {
+    return new RegExp('(^|[^\\p{L}\\p{N}-])(' + SK[d.id].map(function (w) { return w.replace(/\*/g, '\\p{L}*'); }).join('|') + ')(?=[^\\p{L}\\p{N}-]|$)', 'gu');
   });
   window.VB_DESKS = DESKS;
   // post: a WP REST post object; uses title + content if present, else excerpt.
@@ -190,7 +205,7 @@
     var text = (t + ' ' + t + ' ' + body).toLowerCase();
     var best = DESKS[DESKS.length - 1], bestScore = 0;
     RX.forEach(function (rx, i) {
-      var m = text.match(rx), score = m ? m.length : 0;
+      var m = text.match(rx), sk = text.match(RX_SK[i]), score = (m ? m.length : 0) + (sk ? sk.length : 0);
       if (score > bestScore) { best = DESKS[i]; bestScore = score; }
     });
     return best;
