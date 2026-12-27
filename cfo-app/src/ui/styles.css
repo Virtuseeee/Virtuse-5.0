@@ -323,7 +323,9 @@ tbody tr:hover td { background: rgba(255,255,255,.02); }
   .main { padding: 16px 16px 56px; }
   .dash-grid, .ask-layout2, .research, .radar-layout, .how3, .tmpl-grid, .type-grid, .setup ul { grid-template-columns: 1fr; }
   .dash-grid .span2 { grid-column: auto; }
-  .kpi .v { font-size: 22px; }
+  /* The amount scales with the tile so a six-digit sum with cents stays inside it on a 320 px phone. */
+  .kpi { container-type: inline-size; }
+  .kpi .v { font-size: 22px; font-size: clamp(14px, 16cqi, 22px); }
   /* minmax(0, …): a long line inside must not widen the column past the screen. */
   .ask-layout2, .ask-layout2.no-hist { min-height: 0; grid-template-columns: minmax(0, 1fr); }
   .history { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -1063,4 +1065,7 @@ input[type=search] { min-height: 44px; }
   .tabbar span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .main { padding-bottom: calc(96px + env(safe-area-inset-bottom) + var(--cc-h)); }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom) + var(--cc-h)); }
+}
+@media (max-width: 420px) {
+  .kpi { padding: 14px; }
 }
