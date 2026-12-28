@@ -258,7 +258,7 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Precio y precio realizado. <span>USD, escala logarítmica.</span></h2></div></div>
-    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 año</button><button type="button" class="seg-btn" data-r="4">4 años</button><button type="button" class="seg-btn on" data-r="0">Todo</button></span>
+    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 año</button><button type="button" class="seg-btn on" data-r="4">4 años</button><button type="button" class="seg-btn" data-r="0">Todo</button></span>
       <div class="rp-key"><span><i style="--c:#f7931a"></i>Precio</span><span><i style="--c:#3987e5"></i>Precio realizado</span><span><i class="zone"></i>Por debajo del precio realizado</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Gráfico: precio de Bitcoin y precio realizado en USD desde 2010, escala logarítmica"></svg><div class="rp-tip" id="rpTip"></div></div>
     <p class="rp-note">Valores diarios. Las zonas sombreadas marcan los periodos en que el precio cerró por debajo del precio realizado. En una escala logarítmica, distancias iguales equivalen a variaciones porcentuales iguales.</p>
@@ -352,7 +352,7 @@
 <script type="application/json" id="rp-i18n">{"c_asof": "Datos a {d}", "c_unavailable": "Datos no disponibles temporalmente. Las cifras muestran la última compilación.", "c_t_price": "Precio de Bitcoin", "c_t_realized": "Precio realizado", "c_t_mvrv": "Ratio MVRV", "c_t_mvrv_sub": "Precio ÷ precio realizado", "c_t_gap": "Precio vs precio realizado", "c_above": "por encima", "c_below": "por debajo", "c_r_1y": "1 año", "c_r_4y": "4 años", "c_r_all": "Todo", "c_s_price": "Precio", "c_s_realized": "Precio realizado", "c_s_mvrv": "MVRV", "c_chart_aria": "Gráfico: precio de Bitcoin y precio realizado en USD desde 2010, escala logarítmica", "c_col_from": "Desde", "c_col_to": "Hasta", "c_col_days": "Días", "c_col_low": "MVRV mínimo", "c_ongoing": "en curso", "below_lead": "El precio ha cerrado por debajo del precio realizado en el {p} de los días desde julio de 2010. La tabla recoge los periodos de al menos 14 días; las interrupciones de hasta 30 días se unen en un solo periodo."}</script>
 <script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "es", "locale": "es-ES", "pctSpace": true, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/realized-price.js?v=1" defer></script>
+<script src="/realized-price.js?v=2" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
