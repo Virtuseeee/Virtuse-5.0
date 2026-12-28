@@ -13204,7 +13204,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13212,7 +13212,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/2/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/page/3/</loc>
@@ -13243,8 +13243,12 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/stories/page/10/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13252,7 +13256,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/2/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-18</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/page/3/</loc>
@@ -13486,6 +13490,13 @@
   <url>
     <loc>https://virtuse.com/sk/stories/binance-prisla-o-63-mld-bitcoin-vydrzal/</loc>
     <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-2026-10-lekcii-pre-rok-2027/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/2026-was-brutal-10-lessons-for-2027/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-2026-10-lekcii-pre-rok-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/2026-was-brutal-10-lessons-for-2027/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-44500-po-rekordnej-kapitulacii/</loc>
@@ -14326,6 +14337,13 @@
   <url>
     <loc>https://virtuse.com/stories/18-hard-truths-about-corona-recession/</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/2026-was-brutal-10-lessons-for-2027/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/2026-was-brutal-10-lessons-for-2027/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-2026-10-lekcii-pre-rok-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/2026-was-brutal-10-lessons-for-2027/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/3-reasons-not-to-worry-about-a-bitcoin-crash/</loc>
