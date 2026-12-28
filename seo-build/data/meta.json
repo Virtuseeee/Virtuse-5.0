@@ -526,9 +526,10 @@
       "healthLevyShort": "16 % zdravotné odvody",
       "exemption": "Bez oslobodenia podľa doby držby; každý predaj aj výmena krypto za krypto sa zdaňuje",
       "filing": "Daňové priznanie fyzickej osoby typu B, do 31. marca",
+      "filingPage": "Daňové priznanie fyzickej osoby typu B za rok 2026, do 31. marca 2027",
       "note": "Sadzbu 7 % a oslobodenie po 1 roku zrušili skôr, než nadobudli účinnosť. Celková strata z kryptomien neznižuje iné príjmy.",
-      "titleHook": "sadzby a odvody",
-      "seoDescription": "Ako sa zdaňuje Bitcoin na Slovensku v roku 2026: 19 až 35 % daň z príjmov, 16 % zdravotné odvody, bez oslobodenia. Nejde o daňové poradenstvo."
+      "seoTitle": "Daň z Bitcoinu na Slovensku 2026: priznanie v roku 2027",
+      "seoDescription": "Ako sa zdaňuje Bitcoin na Slovensku za rok 2026: 19 až 35 % daň z príjmov, 16 % zdravotné odvody, bez oslobodenia, priznanie typu B do 31. marca 2027."
     },
     "pl": {
       "gainTax": "19 % jednotná daň z kapitálových výnosov",
