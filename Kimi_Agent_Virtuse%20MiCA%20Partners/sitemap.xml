@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://virtuse.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/"/>
@@ -3530,7 +3530,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/btc-monthly-returns.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/btc-monthly-returns.html"/>
@@ -4661,7 +4661,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/bitcoin-returns/december/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4757,7 +4757,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/bitcoin-returns/2026/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
@@ -9743,7 +9743,7 @@
 <!-- SEO-BUILD:START -->
   <url>
     <loc>https://virtuse.com/bitcoin-tax/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/bitcoin-tax/"/>
@@ -10521,7 +10521,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/bitcoin-dane/slovensko/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/bitcoin-tax/slovakia/"/>

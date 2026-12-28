@@ -40,11 +40,11 @@ jobs:
     env:
       SITE: Kimi_Agent_Virtuse%20MiCA%20Partners
       FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json data/realized-price.json data/btc-m2-equities.json data/btc-mvrv.json data/btc-etf.json
-      # written by i18n-tools/btc-returns/build_returns.py (EN + SK heatmap).
+      # written by i18n-tools/btc-returns/build_returns.py (EN + SK heatmap, DE title: its year range changes in January).
       # PUBLISH = the part that goes to gh-pages. The SK source must be staged too:
       # an unstaged edit blocks `git pull --rebase` and the data commit never lands.
-      PAGES: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html sitemap.xml i18n-tools/legacy/src/en/btc-monthly-returns.html i18n-tools/legacy/src/sk/btc-monthly-returns.html i18n-tools/btc-returns/state.json
-      PUBLISH: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html sitemap.xml
+      PAGES: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html de/btc-monthly-returns.html sitemap.xml i18n-tools/legacy/src/en/btc-monthly-returns.html i18n-tools/legacy/src/sk/btc-monthly-returns.html i18n-tools/legacy/src/de/btc-monthly-returns.html i18n-tools/btc-returns/state.json
+      PUBLISH: bitcoin-returns btc-monthly-returns.html sk/btc-monthly-returns.html de/btc-monthly-returns.html sitemap.xml
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:

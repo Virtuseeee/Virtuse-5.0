@@ -2,7 +2,8 @@
 """Bitcoin returns by month and by year (EN, design v2), from the heatmap's own data.
 
 usage: python3 build_returns.py            build everything
-       python3 build_returns.py --monthly  only when a month has closed since the last build
+       python3 build_returns.py --monthly  only when a month has closed since the last build, or a
+                                           new year has its first daily close
                                            (the daily GitHub Action; between builds btc-returns.js
                                            keeps the numbers current in the browser)
 
@@ -20,8 +21,9 @@ Writes
 
 Data: data/btc-monthly-returns.json (btc-monthly-build/build.mjs, daily). Every number and every
 data sentence comes from /btc-returns.js, run here in Node and again in the browser, so the pages
-and the heatmap use one set of return rules. A page with fewer than 3 complete data points is
-noindex and left out of the sitemap.
+and the heatmap use one set of return rules. A month counts as complete only when the data holds its
+last daily close. A page with fewer than 3 complete data points is noindex and left out of the sitemap;
+the running year is indexable as soon as it has a year-to-date value.
 """
 import calendar, datetime, html, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +34,7 @@ import build_fee_index as F
 import build_legacy
 C, SITE, ORIGIN = F.C, F.SITE, F.ORIGIN
 REPO = os.path.dirname(SITE)
-JS_V = '3'
+JS_V = '4'
 DATA_FILE = os.path.join(SITE, 'data', 'btc-monthly-returns.json')
 HUB = 'btc-monthly-returns.html'
 HUB_SRC = os.path.join(TOOLS, 'legacy', 'src', 'en', HUB)
@@ -144,7 +146,7 @@ def render():
 const R = require(process.argv[1]), d = require(process.argv[2]);
 const now = process.env.VBR_NOW ? new Date(process.env.VBR_NOW) : new Date();
 const M = R.model(d, now);
-const out = { asOf: d.asOf, cy: M.cy, cm: M.cm, fy: M.fy, lastY: M.lastY, lastM: M.lastM, firstMonth: d.firstClose.month,
+const out = { asOf: d.asOf, cy: M.dataY, cm: M.dataM, fy: M.fy, lastY: M.lastY, lastM: M.lastM, firstMonth: d.firstClose.month,
   months: [1,2,3,4,5,6,7,8,9,10,11,12].map(m => R.renderMonth(M, m)),
   years: M.yearList.map(y => R.renderYear(M, y)), hub: R.renderHub(M) };
 // raw month facts for the Slovak FAQ (same model as the English tiles and FAQ)
@@ -290,25 +292,35 @@ def build_stub():
 
 
 # ---------------------------------------------------------------- hub (heatmap page)
+BACK = re.compile(r'<!-- BD-BACK:START -->.*?<!-- BD-BACK:END -->\n', re.S)
+
+
+def build_legacy_hub(L):
+    """build_legacy.build, keeping the "Back to Bitcoin Data" link: it was added to the built page only,
+    so a plain rebuild (the monthly Action) would drop it."""
+    path = os.path.join(SITE, '' if L == 'en' else L, HUB)
+    back = BACK.search(open(path, encoding='utf-8').read())
+    build_legacy.build(L, HUB)
+    s = open(path, encoding='utf-8').read()
+    if back and not BACK.search(s):
+        s, n = re.subn(r'(\n[ \t]*<div class="buy-hero2)', lambda m: '\n' + back.group(0).rstrip('\n') + m.group(1), s, count=1)
+        assert n == 1, 'hero in ' + path
+        open(path, 'w', encoding='utf-8').write(s)
+
+
 def build_hub(R):
     s = open(HUB_SRC).read()
     H = R['hub']
-    title = 'Bitcoin Monthly Returns (BTC) by Month %s–%d | Virtuse' % (R['firstMonth'][:4], R['cy'])
+    title = H['title']   # title and description come from btc-returns.js, which also refreshes them in the browser
     assert len(title) <= 60, title
     s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(title, False), s, count=1)
     for prop in ('og:title', 'twitter:title'):
         attr = 'property' if prop.startswith('og') else 'name'
         s = re.sub(r'(<meta %s="%s" content=")[^"]*' % (attr, prop), lambda m: m.group(1) + esc(title), s, count=1)
-    # meta description with the month facts people search for; same numbers as the tiles and FAQ.
-    # The heatmap shows the running month at the latest price, so the data runs through it (cy, cm).
-    Mt = H['meta']
     bw = best_worst(H)
-    thru = '%s %d' % (MONTHS_EN[R['cm'] - 1], R['cy'])
-    desc = ('Bitcoin monthly returns since %s in one heatmap, in USD or EUR, with data through %s. %s leads by median (%s). '
-            'Updated daily.' % (R['firstMonth'][:4], thru, Mt['name'], Mt['med']))
-    if not 140 <= len(desc) <= 160:
-        desc = 'Bitcoin monthly returns for every month since %s as a heatmap, in USD or EUR, with data through %s. Updated daily.' % (R['firstMonth'][:4], thru)
-    assert 120 <= len(desc) <= 160, desc
+    thru = H['dataThru']
+    desc = H['desc']
+    assert 120 <= len(desc) <= 155, desc
     # the lead under the H1 answers the query directly: what, since when, which currency, best and worst month
     lead = ("Bitcoin's monthly returns since August 2010 in one heatmap: each month's return from the last close of the month "
             "before, in US dollars or euros, with the average and median for every month. By median, "
@@ -369,7 +381,7 @@ def build_hub(R):
     i = s.index('<!-- ===== NEWSLETTER ===== -->')
     s = s[:i] + slot + '\n' + s[i:]
     open(HUB_SRC, 'w').write(s)
-    build_legacy.build('en', HUB)
+    build_legacy_hub('en')
     out = open(os.path.join(SITE, HUB)).read()
     part = out[out.index('<section id="by-month"'):out.index('<section id="brief">')]
     vis = re.sub(r'<[^>]+>', ' ', re.sub(r'<script\b.*?</script>|<style\b.*?</style>', '', part, flags=re.S))
@@ -552,7 +564,7 @@ def build_hub_sk(R, bw):
     s, n = re.subn(r'<section id="related">.*?</section>', lambda m: related_sk(HUB_RELATED_SK), s, count=1, flags=re.S)
     assert n == 1, 'sk related'
     open(HUB_SRC_SK, 'w', encoding='utf-8').write(s)
-    build_legacy.build('sk', HUB)
+    build_legacy_hub('sk')
     print('%-48s (sk) title, meta, lead and FAQ' % ('sk/' + HUB))
 
 
@@ -614,7 +626,9 @@ def sitemap(urls):
 def main():
     R = render()
     thru = '%d-%02d' % (R['lastY'], R['lastM'])
-    if '--monthly' in sys.argv and os.path.exists(STATE) and json.load(open(STATE)).get('thru') == thru:
+    # A new year gets its page with its first daily close, a day or more after December closed.
+    new_year = [Y['y'] for Y in R['years'] if not os.path.exists(os.path.join(SITE, 'bitcoin-returns', str(Y['y']), 'index.html'))]
+    if '--monthly' in sys.argv and not new_year and os.path.exists(STATE) and json.load(open(STATE)).get('thru') == thru:
         print('no month closed since the last build (%s): nothing to do' % thru)
         return
     urls = []

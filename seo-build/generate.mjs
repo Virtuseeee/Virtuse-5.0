@@ -69,7 +69,7 @@ function hasSources(id) {
 
 const ORIGIN = resolveSiteOrigin(meta.site.origin);
 const AS_OF = seoData.asOf;
-// Year for the 2026-style search titles (titleHook in seo-data.json / meta.taxSk); tax figures stay "as of" AS_OF.
+// Year for the 2026-style search titles (titleHook in seo-data.json / meta.taxSk; seoTitle there = the whole title); tax figures stay "as of" AS_OF.
 const AS_OF_YEAR = String(AS_OF).slice(0, 4);
 const LASTMOD = seoData.lastmod;
 const CTAS = seoData.moduleCtas;
@@ -1227,10 +1227,15 @@ function dac8Box(id, lang, relFile) {
 {
   const relFile = 'bitcoin-tax/index.html';
   const deFile = 'de/bitcoin-steuern/index.html';
+  const dac8Link = (c) => {
+    const d = DAC8.countries.find((x) => x.id === c.id);
+    return d && d.paths.en ? `<a href="${esc(toRoot(relFile, d.paths.en.replace(/index\.html$/, '')))}">DAC8 in ${esc(theEn(c))}</a>` : '–';
+  };
   const rows = COUNTRIES.map((c) => [
     `${c.flag} <a href="${esc(toRoot(relFile, `bitcoin-tax/${slugEn(c.id)}/`))}">${esc(c.name)}</a>`,
     esc(gainFull(c)),
-    esc(c.exemption)
+    esc(c.exemption),
+    dac8Link(c)
   ]);
   const faqs = [
     { q: 'Which EU countries does this Bitcoin tax overview cover?', a: `${N} EU countries: ${COUNTRIES.map((c) => theEn(c)).join(', ').replace(/, ([^,]+)$/, ' and $1')}. ${guideText('en', 'hubFaq')}` },
@@ -1246,8 +1251,8 @@ function dac8Box(id, lang, relFile) {
   ], 'en', 'guide');
   pushPage({
     relFile, lang: 'en', guide: true,
-    title: assertTitle(`Bitcoin tax in ${N} EU countries (2026)`),
-    description: assertDescription(descParts(`Compare Bitcoin tax rates, holding exemptions and filing notes for ${N} EU countries as of ${asOfEn}.`, checkedSentence('en'), 'Not tax advice.')),
+    title: assertTitle(`Bitcoin tax in ${N} EU countries: 2026 rules, 2027 filing`),
+    description: assertDescription(descParts(`Bitcoin tax in ${N} EU countries for 2026 income: rates, holding exemptions and filing deadlines in 2027.`, checkedSentence('en'), 'Not tax advice.')),
     h1: `Bitcoin tax in ${N} EU countries`,
     answerHtml: esc(answer),
     breadcrumbs: [
@@ -1265,7 +1270,7 @@ function dac8Box(id, lang, relFile) {
     bodyHtml: `
 <p>Each country page gives the tax on gains, any holding-period exemption and the filing requirements as of ${esc(asOfEn)}. The live Tax & Inheritance Agent uses the same data and adds an inheritance readiness score.</p>
 <h2>Country comparison</h2>
-${tableHtml(['Country', 'Tax on gains', 'Exemption'], rows)}
+${tableHtml(['Country', 'Tax on gains', 'Exemption', 'DAC8 reporting'], rows)}
 ${faqHtml(faqs, 'FAQ')}
 `
   });
@@ -2428,24 +2433,26 @@ for (const c of COUNTRIES) {
   const enRel = `bitcoin-tax/${slugEn(c.id)}/index.html`;
   const deRel = `de/bitcoin-steuern/${slugDe(c.id)}/index.html`;
   const t = meta.taxSk[c.id];
+  // filingPage = the filing line with the income year, for this page only; the tools and the Worker keep the yearless filing.
+  const filing = t.filingPage || t.filing;
   const inN = inSk(c.id);
   const nbs = neighborsOf(c.id);
   const faqs = [
     { q: `Aká je daň z Bitcoinu ${inN}?`, a: `Stav ${asOfSk}: ${lcSk(gainFull(t))}. ${checkedSentence('sk')} ${GUIDE.sk.notAdvice}.` },
     { q: `Existuje ${inN} oslobodenie podľa doby držby?`, a: `${t.exemption}. Pred podaním priznania si pravidlá pre aktuálny rok overte u miestneho daňového poradcu.` },
-    { q: `Ako sa ${inN} podáva daňové priznanie?`, a: `${t.filing}. ${t.note}` },
+    { q: `Ako sa ${inN} podáva daňové priznanie?`, a: `${filing}. ${t.note}` },
     { q: 'Drží Virtuse môj Bitcoin alebo podáva moje daňové priznanie?', a: `Nie. Virtuse nikdy nedrží vaše kľúče. KYC a registrácia prebiehajú u partnera. V Tax Agentovi porovnáte prehľad ${N} krajín; daňové priznanie podajte s kvalifikovaným daňovým poradcom.` }
   ];
   const answer = finalizeAnswer([
     `Dane z Bitcoinu ${inN}, stav ${asOfSk}: ${lcSk(gainFull(t))}.`,
     /^(Bez |Oslobodenie)/.test(t.exemption) ? `${t.exemption}.` : `Oslobodenie: ${lcSk(t.exemption)}.`,
-    `Priznanie: ${lcSk(t.filing)}.`,
+    `Priznanie: ${lcSk(filing)}.`,
     t.note,
     guideLine('sk')
   ], 'sk', 'guide');
   pushPage({
     relFile, lang: 'sk', guide: true,
-    title: assertTitle(t.titleHook ? `Daň z Bitcoinu ${inN} ${AS_OF_YEAR}: ${t.titleHook} | Virtuse` : `Dane z Bitcoinu ${inN} (${asOfSk})`),
+    title: assertTitle(t.seoTitle || (t.titleHook ? `Daň z Bitcoinu ${inN} ${AS_OF_YEAR}: ${t.titleHook} | Virtuse` : `Dane z Bitcoinu ${inN} (${asOfSk})`)),
     description: assertDescription(t.seoDescription || `Dane z Bitcoinu ${inN} (${asOfSk}): ${lcSk(gainFull(t))}. Nejde o daňové poradenstvo.`),
     h1: `Dane z Bitcoinu ${inN}`,
     answerHtml: esc(answer),
@@ -2470,7 +2477,7 @@ ${tableHtml(['Údaj', 'Stav ' + asOfSk], [
   ['Daň zo ziskov', esc(t.gainTax) + srcTag(c.id, 'gainTax', 'sk')],
   ...healthRows(c.id, t, 'sk'),
   ['Oslobodenie', esc(t.exemption) + srcTag(c.id, 'exemption', 'sk')],
-  ['Daňové priznanie', esc(t.filing) + srcTag(c.id, 'filing', 'sk')],
+  ['Daňové priznanie', esc(filing) + srcTag(c.id, 'filing', 'sk')],
   ['Poznámka', esc(t.note)]
 ])}
 ${dac8Box(c.id, 'sk', relFile)}<h2>Kedy zvyčajne vzniká daň?</h2>
