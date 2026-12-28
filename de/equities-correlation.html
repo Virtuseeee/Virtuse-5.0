@@ -268,9 +268,9 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Rollierende 90-Tage-Korrelation. <span>S&amp;P 500 und Nasdaq 100.</span></h2></div></div>
-    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 Jahr</button><button type="button" class="seg-btn" data-r="4">4 Jahre</button><button type="button" class="seg-btn on" data-r="0">Alle</button></span><div class="bc-key" id="bcKey"></div></div>
-    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Chart: die rollierende 90-Tage-Korrelation von Bitcoin mit dem S&amp;P 500 und dem Nasdaq 100 seit 2010"></svg><div class="bc-tip" id="bcTip"></div></div>
-    <p class="bc-note">Jeder Punkt ist die Korrelation der Renditen über die letzten 90 US-Handelstage. Die Korrelation misst die Richtung, nicht das Ausmaß: Zwei Anlagen können stark korreliert sein, während sich die eine um ein Mehrfaches stärker bewegt als die andere.</p>
+    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 Jahr</button><button type="button" class="seg-btn on" data-r="4">4 Jahre</button><button type="button" class="seg-btn" data-r="0">Alle</button></span><div class="bc-key" id="bcKey"></div></div>
+    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Chart: die rollierende 90-Tage-Korrelation von Bitcoin mit dem S&amp;P 500 und dem Nasdaq 100 seit 2010, mit dem Bitcoin-Preis"></svg><div class="bc-tip" id="bcTip"></div></div>
+    <p class="bc-note">Jeder Punkt ist die Korrelation der Renditen über die letzten 90 US-Handelstage. Die Korrelation misst die Richtung, nicht das Ausmaß: Zwei Anlagen können stark korreliert sein, während sich die eine um ein Mehrfaches stärker bewegt als die andere. Die orange Linie ist der Bitcoin-Preis in US-Dollar, auf der rechten Achse.</p>
   </section>
 
   <!-- 3. TABLE -->
@@ -356,10 +356,10 @@
   </footer>
 </main>
 
-<script type="application/json" id="bc-i18n">{"c_asof": "Datenstand: {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den Stand der letzten Seitenerstellung.", "c_ongoing": "läuft noch", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alle", "c_s_price": "Preis", "c_days": "Tage", "c_tip_day": "Tag {n}", "c_w_90": "letzte 90 Handelstage", "c_all_days": "alle Tage seit 2010", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_chart_aria": "Chart: die rollierende 90-Tage-Korrelation von Bitcoin mit dem S&P 500 und dem Nasdaq 100 seit 2010"}</script>
+<script type="application/json" id="bc-i18n">{"c_asof": "Datenstand: {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den Stand der letzten Seitenerstellung.", "c_ongoing": "läuft noch", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alle", "c_s_price": "Preis", "c_days": "Tage", "c_tip_day": "Tag {n}", "c_w_90": "letzte 90 Handelstage", "c_all_days": "alle Tage seit 2010", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_s_btc": "Bitcoin-Preis", "c_chart_aria": "Chart: die rollierende 90-Tage-Korrelation von Bitcoin mit dem S&P 500 und dem Nasdaq 100 seit 2010, mit dem Bitcoin-Preis"}</script>
 <script type="application/json" id="bc-cfg">{"chart": "corr", "lang": "de", "locale": "de-DE", "pctSpace": true, "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "asOf": "2026-12-08", "raw2": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/btc-m2-equities.json", "local2": "/data/btc-m2-equities.json"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/btc-charts.js?v=5" defer></script>
+<script src="/btc-charts.js?v=6" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

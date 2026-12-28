@@ -124,6 +124,7 @@
     q('#rpAsOf').textContent = I.c_asof.replace('{d}', dateStr(data.asOf));
     if (window.VBFresh) VBFresh.show(q('#rpAsOf').parentNode, data.asOf);
   }
+  var on0 = q('#rpRange .seg-btn.on'); if (on0) range = +on0.getAttribute('data-r');   // the default range is the button marked .on in the HTML
   qa('#rpRange .seg-btn').forEach(function (b) { b.addEventListener('click', function () {
     range = +b.getAttribute('data-r'); qa('#rpRange .seg-btn').forEach(function (x) { x.classList.toggle('on', x === b); }); if (data) draw();
   }); });

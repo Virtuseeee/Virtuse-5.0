@@ -291,8 +291,7 @@
         asOf: dayIso(data, n),
         tiles: [[f2(a[n]), esc(I.c_w_90)], [f2(b[n]), esc(I.c_w_90)], [f2(sum / cnt), esc(I.c_all_days)], [f2(a[hi]), dateStr(dayIso(data, hi))]],
         rows: rows,
-        def: { time: true, zero: true, last: n, lines: [{ label: I.c_s_ndx, color: COL.purple, vals: b, fmt: f2 }, { label: I.c_s_spx, color: COL.teal, vals: a, fmt: f2 }],
-          extra: function (i) { return [[I.c_s_price, money(P[i])]]; } }
+        def: { time: true, zero: true, last: n, lines: [{ label: I.c_s_btc, color: COL.price, vals: P, fmt: money, right: true, rlog: true }, { label: I.c_s_ndx, color: COL.purple, vals: b, fmt: f2 }, { label: I.c_s_spx, color: COL.teal, vals: a, fmt: f2 }] }
       };
     },
     mvrv: function (data) {
@@ -356,7 +355,7 @@
   LOC = CFG.locale;
   var q = function (s, r) { return (r || document).querySelector(s); };
   var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var data = null, view = null, range = 0;
+  var data = null, view = null, on0 = q('#bcRange .seg-btn.on'), range = on0 ? +on0.getAttribute('data-r') : 0;   // the default range is the button marked .on in the HTML
 
   function fmtAxis(y, def) {
     if (def.log) return y < 1 ? new Intl.NumberFormat(LOC, { maximumSignificantDigits: 1 }).format(y) : nf(y, 0);   // full numbers: no "10 tis." style abbreviations
@@ -375,6 +374,7 @@
     return t;
   }
 
+  // def line {right: true} has its own axis on the right; with rlog it turns logarithmic when the visible range spans more than 10x
   function draw() {
     var def = view.def, svg = q('#bcChart'), tip = q('#bcTip'); if (!def || !svg) return;
     var N = def.last != null ? def.last + 1 : Math.max.apply(null, def.lines.map(function (l) { return l.vals.length; })), base = def.first || 0, from = base;
@@ -383,10 +383,10 @@
     var span = Math.max(1, N - 1 - from), step = Math.max(1, Math.floor(span / Math.min(1400, (W - Pd.l - Pd.r) * 2))), idx = [];
     for (var i = from; i < N; i += step) idx.push(i);
     if (idx[idx.length - 1] !== N - 1) idx.push(N - 1);
-    var lo = Infinity, hi = -Infinity, rlo = Infinity, rhi = -Infinity;
+    var lo = Infinity, hi = -Infinity, rlo = Infinity, rhi = -Infinity, rlog = false;
     def.lines.forEach(function (l) { idx.forEach(function (k) {
       var y = l.vals[k]; if (y == null) return;
-      if (l.right) { rlo = Math.min(rlo, y); rhi = Math.max(rhi, y); return; }   // right axis: its own linear scale
+      if (l.right) { rlo = Math.min(rlo, y); rhi = Math.max(rhi, y); if (l.rlog) rlog = true; return; }   // right axis: its own scale
       if (def.log && !(y > 0)) return; lo = Math.min(lo, y); hi = Math.max(hi, y);
     }); });
     if (def.yMin != null) lo = def.yMin; if (def.yMax != null) hi = def.yMax;
@@ -396,22 +396,24 @@
     var ticks = def.ticks || (def.log ? logTicks(Math.pow(10, y0), Math.pow(10, y1)) : linTicks(y0, y1));
     // left margin fits the longest y label (11 px mono, ~6.7 px a character)
     Pd.l = Math.max(40, Math.ceil(12 + 6.7 * Math.max.apply(null, ticks.map(function (y) { return fmtAxis(y, def).length; }))));
-    var rticks = [], r0 = 0, r1 = 1, rdec = 0;
+    rlog = rlog && rlo > 0 && rhi / rlo > 10;
+    var rticks = [], r0 = 0, r1 = 1, rdec = 0, RT = function (y) { return rlog ? Math.log10(y) : y; };
+    var rfmt = function (y) { return rlog ? fmtAxis(y, { log: true }) : nf(y, rdec); };
     if (rhi > -Infinity) {
-      var rpad = (rhi - rlo) * 0.04 || 1; r0 = rlo - rpad; r1 = rhi + rpad; rticks = linTicks(r0, r1);
+      var rpad = (RT(rhi) - RT(rlo)) * 0.04 || 1; r0 = RT(rlo) - rpad; r1 = RT(rhi) + rpad; rticks = rlog ? logTicks(Math.pow(10, r0), Math.pow(10, r1)) : linTicks(r0, r1);
       rdec = rticks.length > 1 && rticks[1] - rticks[0] < 1 ? 1 : 0;
-      Pd.r = Math.ceil(14 + 6.7 * Math.max.apply(null, rticks.map(function (y) { return nf(y, rdec).length; })));
+      Pd.r = Math.ceil(14 + 6.7 * Math.max.apply(null, rticks.map(function (y) { return rfmt(y).length; })));
     }
     var X = function (k) { return Pd.l + (W - Pd.l - Pd.r) * (k - from) / span; };
     var Y = function (y) { return Pd.t + (H - Pd.t - Pd.b) * (1 - (T(y) - y0) / (y1 - y0)); };
-    var YR = function (y) { return Pd.t + (H - Pd.t - Pd.b) * (1 - (y - r0) / (r1 - r0)); };
+    var YR = function (y) { return Pd.t + (H - Pd.t - Pd.b) * (1 - (RT(y) - r0) / (r1 - r0)); };
     var ok = function (l, y) { return y != null && (l.right || !def.log || y > 0); };
     var h = '';
     (def.bands || []).forEach(function (b) { h += '<rect class="zone" x="' + Pd.l + '" y="' + Y(b[1]).toFixed(1) + '" width="' + (W - Pd.l - Pd.r) + '" height="' + (Y(b[0]) - Y(b[1])).toFixed(1) + '"/>'; });
     ticks.forEach(function (y) {
       h += '<line class="grid' + (def.zero && y === 0 ? ' zero' : '') + '" x1="' + Pd.l + '" x2="' + (W - Pd.r) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '"/><text class="ax" x="' + (Pd.l - 8) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end">' + fmtAxis(y, def) + '</text>';
     });
-    rticks.forEach(function (y) { h += '<text class="ax" x="' + (W - Pd.r + 8) + '" y="' + (YR(y) + 4).toFixed(1) + '">' + nf(y, rdec) + '</text>'; });
+    rticks.forEach(function (y) { h += '<text class="ax" x="' + (W - Pd.r + 8) + '" y="' + (YR(y) + 4).toFixed(1) + '">' + rfmt(y) + '</text>'; });
     // x labels ~56 px apart: years (or months for the 1-year view) on time charts, day counts otherwise
     var lab = [], maxL = Math.max(2, Math.floor((W - Pd.l - Pd.r) / 56));
     if (def.time) {

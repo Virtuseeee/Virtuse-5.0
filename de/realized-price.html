@@ -258,7 +258,7 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Preis und Realized Price. <span>USD, logarithmische Skala.</span></h2></div></div>
-    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 Jahr</button><button type="button" class="seg-btn" data-r="4">4 Jahre</button><button type="button" class="seg-btn on" data-r="0">Alles</button></span>
+    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">1 Jahr</button><button type="button" class="seg-btn on" data-r="4">4 Jahre</button><button type="button" class="seg-btn" data-r="0">Alles</button></span>
       <div class="rp-key"><span><i style="--c:#f7931a"></i>Preis</span><span><i style="--c:#3987e5"></i>Realized Price</span><span><i class="zone"></i>Unter dem Realized Price</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala"></svg><div class="rp-tip" id="rpTip"></div></div>
     <p class="rp-note">Tageswerte. Die schattierten Bereiche markieren die Zeiträume, in denen der Preis unter dem Realized Price schloss. Auf einer logarithmischen Skala bedeuten gleiche Abstände gleiche prozentuale Bewegungen.</p>
@@ -352,7 +352,7 @@
 <script type="application/json" id="rp-i18n">{"c_asof": "Daten vom {d}", "c_unavailable": "Daten vorübergehend nicht verfügbar. Die Zahlen zeigen den letzten Build.", "c_t_price": "Bitcoin-Preis", "c_t_realized": "Realized Price", "c_t_mvrv": "MVRV-Verhältnis", "c_t_mvrv_sub": "Preis ÷ Realized Price", "c_t_gap": "Preis vs. Realized Price", "c_above": "darüber", "c_below": "darunter", "c_r_1y": "1 Jahr", "c_r_4y": "4 Jahre", "c_r_all": "Alles", "c_s_price": "Preis", "c_s_realized": "Realized Price", "c_s_mvrv": "MVRV", "c_chart_aria": "Diagramm: Bitcoin-Preis und Realized Price in USD seit 2010, logarithmische Skala", "c_col_from": "Von", "c_col_to": "Bis", "c_col_days": "Tage", "c_col_low": "Tiefstes MVRV", "c_ongoing": "laufend", "below_lead": "Der Preis schloss an {p} aller Tage seit Juli 2010 unter dem Realized Price. Die Tabelle listet die Phasen, die mindestens 14 Tage dauerten; Unterbrechungen von bis zu 30 Tagen werden zu einer Phase zusammengefasst."}</script>
 <script type="application/json" id="rp-cfg">{"raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "lang": "de", "locale": "de-DE", "pctSpace": true, "colors": {"price": "#f7931a", "realized": "#3987e5"}, "minDays": 14, "mergeGap": 30, "asOf": "2026-12-07"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/realized-price.js?v=1" defer></script>
+<script src="/realized-price.js?v=2" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>
