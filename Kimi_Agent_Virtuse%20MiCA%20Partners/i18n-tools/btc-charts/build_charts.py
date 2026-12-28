@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = F.LANGS   # en, de, sk, cs, pl, hu, uk, ru, fr, es (hreflang order)
-JS_V = '5'
+JS_V = '6'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
 # charts that load a second data file -> (file in data/, what the Dataset measures besides the Bitcoin price)
@@ -200,7 +200,7 @@ def build(L, ch, t, pre):
     head2 = lambda a, b: '<div class="sec-head one"><div class="sec-copy"><h2>%s <span>%s</span></h2></div></div>' % (a, b)
     if has_chart:
         rng = ('<span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">%s</button>'
-               '<button type="button" class="seg-btn" data-r="4">%s</button><button type="button" class="seg-btn on" data-r="0">%s</button></span>' % (
+               '<button type="button" class="seg-btn on" data-r="4">%s</button><button type="button" class="seg-btn" data-r="0">%s</button></span>' % (
                    t['c_r_1y'], t['c_r_4y'], t['c_r_all'])) if has_range else ''
         chart = '''<div class="bc-ctrl">%s<div class="bc-key" id="bcKey"></div></div>
     <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="%s"></svg><div class="bc-tip" id="bcTip"></div></div>''' % (rng, esc(t['c_chart_aria']))

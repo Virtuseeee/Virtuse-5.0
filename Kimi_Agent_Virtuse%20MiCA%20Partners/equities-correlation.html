@@ -267,9 +267,9 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Rolling 90-day correlation. <span>S&amp;P 500 and Nasdaq 100.</span></h2></div></div>
-    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 year</button><button type="button" class="seg-btn" data-r="4">4 years</button><button type="button" class="seg-btn on" data-r="0">All</button></span><div class="bc-key" id="bcKey"></div></div>
-    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Chart: Bitcoin&#x27;s rolling 90-day correlation with the S&amp;P 500 and the Nasdaq 100 since 2010"></svg><div class="bc-tip" id="bcTip"></div></div>
-    <p class="bc-note">Each point is the correlation of the returns over the last 90 US trading days. Correlation measures direction, not size: two assets can be highly correlated while one moves several times more than the other.</p>
+    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 year</button><button type="button" class="seg-btn on" data-r="4">4 years</button><button type="button" class="seg-btn" data-r="0">All</button></span><div class="bc-key" id="bcKey"></div></div>
+    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Chart: Bitcoin&#x27;s rolling 90-day correlation with the S&amp;P 500 and the Nasdaq 100 since 2010, with the Bitcoin price"></svg><div class="bc-tip" id="bcTip"></div></div>
+    <p class="bc-note">Each point is the correlation of the returns over the last 90 US trading days. Correlation measures direction, not size: two assets can be highly correlated while one moves several times more than the other. The orange line is the Bitcoin price in US dollars, on the right axis.</p>
   </section>
 
   <!-- 3. TABLE -->
@@ -362,10 +362,10 @@
   </footer>
 </main>
 
-<script type="application/json" id="bc-i18n">{"c_asof": "Data as of {d}", "c_unavailable": "Data temporarily unavailable. The numbers show the latest build.", "c_ongoing": "ongoing", "c_r_1y": "1 year", "c_r_4y": "4 years", "c_r_all": "All", "c_s_price": "Price", "c_days": "days", "c_tip_day": "Day {n}", "c_w_90": "last 90 trading days", "c_all_days": "all days since 2010", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_chart_aria": "Chart: Bitcoin's rolling 90-day correlation with the S&P 500 and the Nasdaq 100 since 2010"}</script>
+<script type="application/json" id="bc-i18n">{"c_asof": "Data as of {d}", "c_unavailable": "Data temporarily unavailable. The numbers show the latest build.", "c_ongoing": "ongoing", "c_r_1y": "1 year", "c_r_4y": "4 years", "c_r_all": "All", "c_s_price": "Price", "c_days": "days", "c_tip_day": "Day {n}", "c_w_90": "last 90 trading days", "c_all_days": "all days since 2010", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_s_btc": "Bitcoin price", "c_chart_aria": "Chart: Bitcoin's rolling 90-day correlation with the S&P 500 and the Nasdaq 100 since 2010, with the Bitcoin price"}</script>
 <script type="application/json" id="bc-cfg">{"chart": "corr", "lang": "en", "locale": "en-US", "pctSpace": false, "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "asOf": "2026-12-08", "raw2": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/btc-m2-equities.json", "local2": "/data/btc-m2-equities.json"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/btc-charts.js?v=5" defer></script>
+<script src="/btc-charts.js?v=6" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

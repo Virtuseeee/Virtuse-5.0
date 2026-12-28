@@ -268,9 +268,9 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Скользящая 90-дневная корреляция. <span>S&amp;P 500 и Nasdaq 100.</span></h2></div></div>
-    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 год</button><button type="button" class="seg-btn" data-r="4">4 года</button><button type="button" class="seg-btn on" data-r="0">Всё</button></span><div class="bc-key" id="bcKey"></div></div>
-    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="График: скользящая 90-дневная корреляция Биткоина с S&amp;P 500 и Nasdaq 100 с 2010 года"></svg><div class="bc-tip" id="bcTip"></div></div>
-    <p class="bc-note">Каждая точка показывает корреляцию доходностей за последние 90 торговых дней в США. Корреляция измеряет направление, а не величину: два актива могут быть сильно коррелированы, даже если один движется в несколько раз сильнее другого.</p>
+    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 год</button><button type="button" class="seg-btn on" data-r="4">4 года</button><button type="button" class="seg-btn" data-r="0">Всё</button></span><div class="bc-key" id="bcKey"></div></div>
+    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="График: скользящая 90-дневная корреляция Биткоина с S&amp;P 500 и Nasdaq 100 с 2010 года, вместе с ценой Биткоина"></svg><div class="bc-tip" id="bcTip"></div></div>
+    <p class="bc-note">Каждая точка показывает корреляцию доходностей за последние 90 торговых дней в США. Корреляция измеряет направление, а не величину: два актива могут быть сильно коррелированы, даже если один движется в несколько раз сильнее другого. Оранжевая линия показывает цену Биткоина в долларах США на правой оси.</p>
   </section>
 
   <!-- 3. TABLE -->
@@ -356,10 +356,10 @@
   </footer>
 </main>
 
-<script type="application/json" id="bc-i18n">{"c_asof": "Данные на {d}", "c_unavailable": "Данные временно недоступны. Показаны цифры последней сборки.", "c_ongoing": "продолжается", "c_r_1y": "1 год", "c_r_4y": "4 года", "c_r_all": "Всё", "c_s_price": "Цена", "c_days": "дн.", "c_tip_day": "День {n}", "c_w_90": "последние 90 торговых дней", "c_all_days": "все дни с 2010 года", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_chart_aria": "График: скользящая 90-дневная корреляция Биткоина с S&P 500 и Nasdaq 100 с 2010 года"}</script>
+<script type="application/json" id="bc-i18n">{"c_asof": "Данные на {d}", "c_unavailable": "Данные временно недоступны. Показаны цифры последней сборки.", "c_ongoing": "продолжается", "c_r_1y": "1 год", "c_r_4y": "4 года", "c_r_all": "Всё", "c_s_price": "Цена", "c_days": "дн.", "c_tip_day": "День {n}", "c_w_90": "последние 90 торговых дней", "c_all_days": "все дни с 2010 года", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_s_btc": "Цена Биткоина", "c_chart_aria": "График: скользящая 90-дневная корреляция Биткоина с S&P 500 и Nasdaq 100 с 2010 года, вместе с ценой Биткоина"}</script>
 <script type="application/json" id="bc-cfg">{"chart": "corr", "lang": "ru", "locale": "ru-RU", "pctSpace": false, "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "asOf": "2026-12-08", "raw2": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/btc-m2-equities.json", "local2": "/data/btc-m2-equities.json"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/btc-charts.js?v=5" defer></script>
+<script src="/btc-charts.js?v=6" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

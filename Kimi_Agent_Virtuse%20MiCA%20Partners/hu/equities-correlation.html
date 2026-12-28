@@ -268,9 +268,9 @@
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>Gördülő 90 napos korreláció. <span>S&amp;P 500 és Nasdaq 100.</span></h2></div></div>
-    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 év</button><button type="button" class="seg-btn" data-r="4">4 év</button><button type="button" class="seg-btn on" data-r="0">Összes</button></span><div class="bc-key" id="bcKey"></div></div>
-    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Grafikon: a Bitcoin gördülő 90 napos korrelációja az S&amp;P 500 és a Nasdaq 100 indexszel 2010 óta"></svg><div class="bc-tip" id="bcTip"></div></div>
-    <p class="bc-note">Minden pont az utolsó 90 amerikai kereskedési nap hozamainak korrelációja. A korreláció az irányt méri, nem a nagyságot: két eszköz akkor is erősen korrelálhat, ha az egyik többszörösen nagyobbat mozdul, mint a másik.</p>
+    <div class="bc-ctrl"><span class="seg" role="group" id="bcRange"><button type="button" class="seg-btn" data-r="1">1 év</button><button type="button" class="seg-btn on" data-r="4">4 év</button><button type="button" class="seg-btn" data-r="0">Összes</button></span><div class="bc-key" id="bcKey"></div></div>
+    <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Grafikon: a Bitcoin gördülő 90 napos korrelációja az S&amp;P 500 és a Nasdaq 100 indexszel 2010 óta, a Bitcoin árával együtt"></svg><div class="bc-tip" id="bcTip"></div></div>
+    <p class="bc-note">Minden pont az utolsó 90 amerikai kereskedési nap hozamainak korrelációja. A korreláció az irányt méri, nem a nagyságot: két eszköz akkor is erősen korrelálhat, ha az egyik többszörösen nagyobbat mozdul, mint a másik. A narancssárga vonal a Bitcoin ára amerikai dollárban, a jobb oldali tengelyen.</p>
   </section>
 
   <!-- 3. TABLE -->
@@ -356,10 +356,10 @@
   </footer>
 </main>
 
-<script type="application/json" id="bc-i18n">{"c_asof": "Adatok állapota: {d}", "c_unavailable": "Az adatok átmenetileg nem érhetők el. A számok a legutóbbi frissítés állapotát mutatják.", "c_ongoing": "folyamatban", "c_r_1y": "1 év", "c_r_4y": "4 év", "c_r_all": "Összes", "c_s_price": "Ár", "c_days": "nap", "c_tip_day": "{n}. nap", "c_w_90": "az utolsó 90 kereskedési nap", "c_all_days": "minden nap 2010 óta", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_chart_aria": "Grafikon: a Bitcoin gördülő 90 napos korrelációja az S&P 500 és a Nasdaq 100 indexszel 2010 óta"}</script>
+<script type="application/json" id="bc-i18n">{"c_asof": "Adatok állapota: {d}", "c_unavailable": "Az adatok átmenetileg nem érhetők el. A számok a legutóbbi frissítés állapotát mutatják.", "c_ongoing": "folyamatban", "c_r_1y": "1 év", "c_r_4y": "4 év", "c_r_all": "Összes", "c_s_price": "Ár", "c_days": "nap", "c_tip_day": "{n}. nap", "c_w_90": "az utolsó 90 kereskedési nap", "c_all_days": "minden nap 2010 óta", "c_s_spx": "S&P 500", "c_s_ndx": "Nasdaq 100", "c_s_btc": "A Bitcoin ára", "c_chart_aria": "Grafikon: a Bitcoin gördülő 90 napos korrelációja az S&P 500 és a Nasdaq 100 indexszel 2010 óta, a Bitcoin árával együtt"}</script>
 <script type="application/json" id="bc-cfg">{"chart": "corr", "lang": "hu", "locale": "hu-HU", "pctSpace": false, "raw": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json", "local": "/data/realized-price.json", "asOf": "2026-12-08", "raw2": "https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/btc-m2-equities.json", "local2": "/data/btc-m2-equities.json"}</script>
 <script src="/data-freshness.js?v=1" defer></script>
-<script src="/btc-charts.js?v=5" defer></script>
+<script src="/btc-charts.js?v=6" defer></script>
 <script src="/site-v2.js?v=20" defer></script>
 <script src="/concierge-launcher.js" defer></script>
 <!-- Cloudflare Web Analytics --><script>(function(d){if(location.hostname!=='staging.virtuse.com'){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "2ea6557e098f45879d87102065701564"}');d.body.appendChild(s);}})(document);</script>

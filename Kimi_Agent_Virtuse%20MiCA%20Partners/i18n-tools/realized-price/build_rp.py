@@ -22,7 +22,7 @@ LANGS = ['en', 'de', 'sk', 'cs', 'pl', 'hu', 'uk', 'ru', 'fr', 'es']   # hreflan
 DCA = {'en': '/bitcoin-dca-calculator/', 'de': '/de/bitcoin-dca-rechner/', 'sk': '/sk/bitcoin-dca-kalkulacka/', 'cs': '/cs/bitcoin-dca-kalkulacka/', 'pl': '/pl/bitcoin-kalkulator-dca/',
        'hu': '/hu/bitcoin-dca-kalkulator/', 'uk': '/uk/bitcoin-kalkuliator-dca/', 'ru': '/ru/bitcoin-kalkulyator-dca/', 'fr': '/fr/bitcoin-calculateur-dca/', 'es': '/es/bitcoin-calculadora-dca/'}
 PAGE = 'realized-price.html'
-JS_V = '1'
+JS_V = '2'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
 # Bitcoin orange for the price (brand), blue for the realized price (same pair as bitcoin-vs-gold's btc/silver)
@@ -197,7 +197,7 @@ def build(L):
   <!-- 2. CHART -->
   <section id="chart">
     <div class="sec-head one"><div class="sec-copy"><h2>{ch2a} <span>{ch2b}</span></h2></div></div>
-    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">{r1}</button><button type="button" class="seg-btn" data-r="4">{r4}</button><button type="button" class="seg-btn on" data-r="0">{rall}</button></span>
+    <div class="rp-ctrl"><span class="seg" role="group" id="rpRange"><button type="button" class="seg-btn" data-r="1">{r1}</button><button type="button" class="seg-btn on" data-r="4">{r4}</button><button type="button" class="seg-btn" data-r="0">{rall}</button></span>
       <div class="rp-key"><span><i style="--c:{cp}"></i>{sp}</span><span><i style="--c:{cr}"></i>{sr}</span><span><i class="zone"></i>{szone}</span></div></div>
     <div class="rp-chartbox"><svg class="rp-chart" id="rpChart" role="img" aria-label="{aria}"></svg><div class="rp-tip" id="rpTip"></div></div>
     <p class="rp-note">{cnote}</p>
