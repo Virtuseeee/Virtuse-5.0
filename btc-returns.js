@@ -12,6 +12,8 @@
  * and is left out of averages, medians, positive shares and ranks; a year runs from the
  * previous December close; 2010 starts with August. Highs, lows and max drawdowns come
  * from the daily closes (data.years, written by btc-monthly-build/build.mjs).
+ * A month counts as complete only when the data holds its last daily close, whatever the
+ * clock says; a new year appears with its first daily close.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -69,10 +71,16 @@
   function ordinal(n) { return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
   function monthUrl(m) { return BASE + SLUGS[m - 1] + '/'; }
   function yearUrl(y) { return BASE + y + '/'; }
+  // Link to a year page, or plain text while that page is not built yet (M.linkMax, set in the browser).
+  function yearLink(M, y, text) { return y > M.linkMax ? String(text) : '<a href="' + yearUrl(y) + '">' + text + '</a>'; }
 
   // ------------------------------------------------------------------ model
   function model(data, now) {
     now = now || new Date();
+    // The running month: by the clock, but never past the day after the latest close, so a month
+    // (or a year) is not closed on, say, a 30 December price.
+    var next = new Date(Date.parse(data.asOf + 'T00:00:00Z') + 864e5);
+    if (next < now) now = next;
     var cy = now.getUTCFullYear(), cm = now.getUTCMonth() + 1;
     var f = data.firstClose.month.split('-'), fy = +f[0];
     function close(y, m) { var v = data.closes[key(y, m)]; return v == null ? null : v; }
@@ -80,7 +88,7 @@
       var a = m === 1 ? close(y - 1, 12) : close(y, m - 1), b = close(y, m);
       return a == null || b == null ? null : b / a - 1;
     }
-    var M = { cy: cy, cm: cm, fy: fy, asOf: data.asOf, close: close, fx: data.eurusd || {}, months: [], years: {}, yearList: [] };
+    var M = { cy: cy, cm: cm, fy: fy, asOf: data.asOf, close: close, fx: data.eurusd || {}, linkMax: Infinity, months: [], years: {}, yearList: [] };
 
     var allN = 0, allPos = 0;
     for (var m = 1; m <= 12; m++) {
@@ -102,6 +110,8 @@
         first: list.length ? list[0].y : null, last: list.length ? list[list.length - 1].y : null });
     }
     M.allN = allN; M.allPos = allPos;
+    // The month of the latest close (on the first days of a month: the month before).
+    M.dataY = +data.asOf.slice(0, 4); M.dataM = +data.asOf.slice(5, 7);
     function rankBy(k) {
       M.months.slice().filter(function (x) { return x[k] != null; })
         .sort(function (a, b) { return b[k] - a[k]; })
@@ -115,6 +125,7 @@
     M.lastY = cm === 1 ? cy - 1 : cy; M.lastM = cm === 1 ? 12 : cm - 1;
 
     for (y = fy + 1; y <= cy; y++) {
+      if (y === cy && close(y, cm) == null) continue;   // a new year without its first close
       var ytd = y === cy, endM = ytd ? cm : 12, mo = [], done = [];
       for (m = 1; m <= 12; m++) {
         if (ytd && m > cm) { mo.push({ m: m, v: null, future: true }); continue; }
@@ -211,9 +222,9 @@
 
     // Year by year, newest first.
     var rows = '';
-    if (X.cur) rows += '<tr class="vbr-cur"><td class="vbr-a"><a href="' + yearUrl(X.cur.y) + '">' + X.cur.y + '</a> <span>so far</span></td>' + td(X.cur.v) + '<td>' + usd(X.cur.close) + '</td><td>–</td></tr>';
+    if (X.cur) rows += '<tr class="vbr-cur"><td class="vbr-a">' + yearLink(M, X.cur.y, X.cur.y) + ' <span>so far</span></td>' + td(X.cur.v) + '<td>' + usd(X.cur.close) + '</td><td>–</td></tr>';
     X.list.slice().reverse().forEach(function (r) {
-      var lab = r.y > M.fy ? '<a href="' + yearUrl(r.y) + '">' + r.y + '</a>' : r.y;
+      var lab = r.y > M.fy ? yearLink(M, r.y, r.y) : r.y;
       rows += '<tr><td class="vbr-a">' + lab + '</td>' + td(r.v) + '<td>' + usd(r.close) + '</td><td>' + r.rank + '</td></tr>';
     });
     html += '<h2 class="vbr-h">' + name + ' <span>year by year</span></h2>' +
@@ -251,7 +262,7 @@
       tile(Y.ytd ? 'Return so far' : 'Return ' + y, pct(Y.ret)) +
       tile('End of ' + (y - 1), usd(Y.start)) + tile(endLabel, usd(Y.end)) +
       tile('Max drawdown', D ? pct(D.dd) : '–', D && D.ddT ? 'to ' + day(D.ddT) : '') +
-      tile('Months higher', Y.pos + '/' + Y.n, Y.ytd ? 'complete months' : '') + '</div>';
+      tile('Months higher', Y.n ? Y.pos + '/' + Y.n : '–', Y.ytd ? 'complete months' : '') + '</div>';
 
     var obs = [];
     if (Y.ytd) obs.push('So far in ' + y + ' (to ' + day(M.asOf) + '), Bitcoin is ' + (Y.ret >= 0 ? 'up ' : 'down ') + pctAbs(Y.ret) + ', from ' + usd(Y.start) + ' at the end of ' + (y - 1) + ' to ' + usd(Y.end) + '.');
@@ -288,15 +299,17 @@
       (D ? 'Lowest close in ' + y + ': ' + usd(D.lo) + ' on ' + day(D.loD) + '. Max drawdown uses daily closes.' : '') + '</p>';
 
     var pn = '<p class="vbr-pn">' + (M.years[y - 1] ? '<a href="' + yearUrl(y - 1) + '">← ' + (y - 1) + '</a>' : '<span></span>') +
-      '<a href="' + HUB + '">All years (heatmap)</a>' + (M.years[y + 1] ? '<a href="' + yearUrl(y + 1) + '">' + (y + 1) + (M.years[y + 1].ytd ? ' YTD' : '') + ' →</a>' : '<span></span>') + '</p>';
+      '<a href="' + HUB + '">All years (heatmap)</a>' + (M.years[y + 1] && y + 1 <= M.linkMax ? '<a href="' + yearUrl(y + 1) + '">' + (y + 1) + (M.years[y + 1].ytd ? ' YTD' : '') + ' →</a>' : '<span></span>') + '</p>';
     html += pn;
 
     var title = Y.ytd ? 'Bitcoin Returns ' + y + ' YTD: Month-by-Month | Virtuse' : 'Bitcoin Returns ' + y + ': Month-by-Month Performance | Virtuse';
     var desc = (Y.ytd ? 'Bitcoin ' + y + ' so far: ' : 'Bitcoin in ' + y + ': ') + pct(Y.ret) + ', from ' + usd(Y.start) + ' to ' + usd(Y.end) + '. ' +
-      Y.pos + ' of ' + Y.n + ' months higher' + (Y.best ? ', best ' + MONTHS[Y.best.m - 1] + ' (' + pct(Y.best.v) + ')' : '') +
-      (D ? ', max drawdown ' + pct(D.dd) : '') + '.';
+      (Y.n ? Y.pos + ' of ' + Y.n + ' months higher' : 'Monthly returns, updated daily') + (Y.best ? ', best ' + MONTHS[Y.best.m - 1] + ' (' + pct(Y.best.v) + ')' : '') +
+      (D && Y.n ? ', max drawdown ' + pct(D.dd) : '') + '.';
     if (desc.length > 155) desc = desc.replace(/, max drawdown [^.]*\./, '.');
-    return { html: html, title: title, desc: desc, label: label, n: Y.n, indexable: Y.n >= MIN_POINTS, ytd: Y.ytd, y: y };
+    return { html: html, title: title, desc: desc, label: label, n: Y.n,
+      // The running year is indexable as soon as it has a year-to-date value; past years need MIN_POINTS months.
+      indexable: Y.ytd ? Y.ret != null : Y.n >= MIN_POINTS, ytd: Y.ytd, y: y };
   }
 
   // ------------------------------------------------------------------ hub block
@@ -325,7 +338,7 @@
       return '<a class="vbr-card" href="' + monthUrl(o.m) + '"><b>' + o.name + '</b><span>Median ' + pct(o.med) + ' · higher ' + o.pos + '/' + o.n + '</span></a>';
     }).join('');
     html += '<h3 class="vbr-h3">Bitcoin returns by month</h3><div class="vbr-cards">' + cards + '</div>';
-    var ys = M.yearList.slice().reverse().map(function (y) {
+    var ys = M.yearList.filter(function (y) { return y <= M.linkMax; }).reverse().map(function (y) {
       var Y = M.years[y];
       return '<a class="vbr-card vbr-yc" href="' + yearUrl(y) + '"><b>' + y + (Y.ytd ? ' YTD' : '') + '</b><span' + (Y.ret >= 0 ? ' class="pos"' : ' class="neg"') + '>' + pct(Y.ret) + '</span></a>';
     }).join('');
@@ -369,12 +382,27 @@
       ['Is November historically good for Bitcoin?', season(nov) + ' Past returns do not predict future returns.'],
       ['What is the difference between the median and the average monthly return?', medAvg],
       ['Are the returns different in euros than in US dollars?', usdEur]);
-    // Meta description facts (build_returns.py): the strongest month by median, the robust measure.
-    var meta = { name: bm.name, med: pct(bm.med), pos: bm.pos, n: bm.n };
-    return { html: html, faq: faq, thru: thru, meta: meta };
+    // Title and meta description. The heatmap shows the running month at the latest price, so the data
+    // runs through the month of the latest close. The strongest month is by median, the robust measure.
+    var dataThru = MONTHS[M.dataM - 1] + ' ' + M.dataY;
+    var title = 'Bitcoin Monthly Returns (BTC) by Month ' + M.fy + '–' + M.dataY + ' | Virtuse';
+    var desc = 'Bitcoin monthly returns since ' + M.fy + ' in one heatmap, in USD or EUR, with data through ' + dataThru + '. ' +
+      bm.name + ' leads by median (' + pct(bm.med) + '). Updated daily.';
+    if (desc.length > 155) desc = 'Bitcoin monthly returns for every month since ' + M.fy + ' as a heatmap, in USD or EUR, with data through ' + dataThru + '. Updated daily.';
+    return { html: html, faq: faq, thru: thru, dataThru: dataThru, title: title, desc: desc };
   }
 
   // ------------------------------------------------------------------ browser refresh
+  // Title and description of a year page or the hub, from the same data as the numbers in the body.
+  function setHead(out) {
+    if (!out.title || !out.desc || out.title.length > 60 || out.desc.length > 155) return;
+    document.title = out.title;
+    [['meta[name="description"]', out.desc], ['meta[property="og:title"]', out.title], ['meta[property="og:description"]', out.desc],
+      ['meta[name="twitter:title"]', out.title], ['meta[name="twitter:description"]', out.desc]].forEach(function (p) {
+      var el = document.querySelector(p[0]);
+      if (el) el.setAttribute('content', p[1]);
+    });
+  }
   function auto() {
     var els = [].slice.call(document.querySelectorAll('[data-vbr]'));
     if (!els.length || !window.fetch) return;
@@ -386,10 +414,17 @@
           if (!d || !d.closes || !d.years) throw new Error('old data');   // before build.mjs wrote years: try the next source
           var M = model(d);
           els.forEach(function (el) {
-            if (d.asOf < (el.getAttribute('data-asof') || '')) return;    // older than the page itself
+            var built = el.getAttribute('data-asof') || '';
+            if (d.asOf < built) return;    // older than the page itself
+            // Year pages exist up to the year of the data this page was built from; a newer one would be a 404.
+            M.linkMax = +built.slice(0, 4) || M.dataY;
             var s = el.getAttribute('data-vbr').split(':');
             var out = s[0] === 'month' ? renderMonth(M, +s[1]) : s[0] === 'year' ? renderYear(M, +s[1]) : renderHub(M);
-            if (out.html) { el.innerHTML = out.html; el.setAttribute('data-asof', d.asOf); }
+            if (!out.html) return;
+            el.innerHTML = out.html;
+            var line = document.querySelector('.vbr-asof');
+            if (line) line.textContent = line.textContent.replace(/^Data as of \d+ \w+ \d+/, 'Data as of ' + day(d.asOf));
+            if (s[0] !== 'month') setHead(out);
           });
         })
         .catch(function () { next(i + 1); });
