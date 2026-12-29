@@ -76,7 +76,7 @@
     styled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.vb-fresh{display:block;box-sizing:border-box;max-width:100%;margin:0 0 14px;padding:10px 14px;' +
+      '.vb-fresh{display:block;box-sizing:border-box;max-width:100%;margin:10px 0 14px;padding:10px 14px;' +
       'border:1px solid rgba(247,147,26,.55);border-radius:8px;background:rgba(247,147,26,.10);' +
       'color:inherit;font-size:14px;line-height:1.45;font-weight:500;text-align:left}' +
       'span.vb-fresh{display:inline;margin:0 0 0 6px;padding:1px 6px;border-radius:4px;font-size:inherit;line-height:inherit;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}';
