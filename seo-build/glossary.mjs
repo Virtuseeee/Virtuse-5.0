@@ -29,9 +29,12 @@ const ALL_LANGS = ['en', 'sk', 'cs', 'de', 'pl', 'hu', 'fr', 'es', 'uk', 'ru'];
 const OG_LOCALE = { en: 'en_US', sk: 'sk_SK' };
 const MONTHS = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-  // Nominative month, no ordinal dot form ("26. november 2026"), as the SK house rules ask.
-  sk: ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december']
+  // Genitive, after an ordinal written in words ("dvadsiateho deviateho decembra 2026"): no dotted ordinals in Slovak.
+  sk: ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra']
 };
+const SK_ORD = ['', 'prvého', 'druhého', 'tretieho', 'štvrtého', 'piateho', 'šiesteho', 'siedmeho', 'ôsmeho', 'deviateho', 'desiateho',
+  'jedenásteho', 'dvanásteho', 'trinásteho', 'štrnásteho', 'pätnásteho', 'šestnásteho', 'sedemnásteho', 'osemnásteho', 'devätnásteho'];
+const skDay = (d) => (d < 20 ? SK_ORD[d] : [d < 30 ? 'dvadsiateho' : 'tridsiateho', SK_ORD[d % 10]].filter(Boolean).join(' '));
 const EN = JSON.parse(fs.readFileSync(path.join(STR_DIR, 'en.json'), 'utf8'));
 const LANGS = ALL_LANGS.filter((l) => fs.existsSync(path.join(STR_DIR, `${l}.json`)));
 for (const l of LANGS) if (!DATA.paths[l]) throw new Error(`glossary: strings for ${l} but no path in glossary.json`);
@@ -98,7 +101,7 @@ const REVIEWED = TERMS.map((t) => t.checked).filter(Boolean).sort().pop();
 const pathOf = (l) => '/' + DATA.paths[l].replace(/index\.html$/, '');
 const absOf = (l) => ORIGIN + pathOf(l);
 const fill = (s) => s.replace(/\{n\}/g, String(N));
-const fmtDate = (iso, l) => { const [y, m, d] = iso.split('-').map(Number); return l === 'en' ? `${d} ${MONTHS.en[m - 1]} ${y}` : `${d}. ${MONTHS[l][m - 1]} ${y}`; };
+const fmtDate = (iso, l) => { const [y, m, d] = iso.split('-').map(Number); return l === 'en' ? `${d} ${MONTHS.en[m - 1]} ${y}` : `${skDay(d)} ${MONTHS.sk[m - 1]} ${y}`; };
 // Letter for the A–Z bar: first character without diacritics; digits group under "#".
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const letterOf = (name) => { const c = fold(name).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
