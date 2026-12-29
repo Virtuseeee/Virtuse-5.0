@@ -112,7 +112,7 @@
     "us-10y": { "name": "Výnos desaťročných amerických dlhopisov", "alt": ["10Y", "dlhopisy USA", "10-ročné dlhopisy"], "def": "Výnos dlhopisov vlády Spojených štátov so splatnosťou 10 rokov. Americké ministerstvo financií ho zverejňuje každý pracovný deň.", "linkLabels": ["Virtuse Brief"] },
     "real-yield": { "name": "Reálny výnos", "alt": ["TIPS"], "def": "Výnos dlhopisov chránených pred infláciou, približne výnos dlhopisu mínus očakávaná inflácia. Keď reálne výnosy rastú, držanie aktív bez úroku, ako je zlato alebo bitcoin, je drahšie.", "linkLabels": ["Bitcoin a zlato"] },
     "dxy": { "name": "DXY (index amerického dolára)", "alt": ["dolárový index", "USDX"], "def": "Hodnota dolára voči šiestim hlavným menám. Najväčšiu váhu má euro.", "linkLabels": ["Virtuse Brief"] },
-    "m2": { "name": "Peňažná zásoba M2", "alt": ["peňažná zásoba", "likvidita"], "def": "Hotovosť, vklady a iné likvidné peniaze v ekonomike. Údaj za Spojené štáty zverejňuje americká centrálna banka.", "linkLabels": ["Virtuse Brief", "Bitcoin a peňažná zásoba M2 v USA"] },
+    "m2": { "name": "Peňažná zásoba M2", "alt": ["peňažná zásoba", "likvidita"], "def": "Hotovosť, vklady a iné likvidné peniaze v ekonomike. Údaj za Spojené štáty zverejňuje americká centrálna banka.", "linkLabels": ["Virtuse Brief", "Bitcoin a peňažná zásoba M2 v Spojených štátoch"] },
     "qe-qt": { "name": "QE / QT (kvantitatívne uvoľňovanie a sprísňovanie)", "alt": ["kvantitatívne uvoľňovanie", "kvantitatívne sprísňovanie"], "def": "Kvantitatívne uvoľňovanie, keď centrálna banka kupuje dlhopisy a pridáva peniaze do systému, a kvantitatívne sprísňovanie, jeho opak.", "linkLabels": ["Virtuse Brief"] }
   }
 }
