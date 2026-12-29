@@ -252,11 +252,13 @@
     parts.forEach(function (x) { if (x.type === 'weekday') wd = x.value; if (x.type === 'hour') hr = parseInt(x.value, 10); });
     return !/Sat|Sun/.test(wd) && hr >= 7 && hr < 23;
   }
-  function applyPulseStale(iso) {
+  /* Live Pulse: the note only in desk hours (nothing is late at night or on a weekend).
+     Saved copy (Worker down): the note at any hour once the copy is old or has no date. */
+  function applyPulseStale(iso, saved) {
     var el = $('pulseStale');
     if (!el) return;
     var hrs = pulseAgeH(iso);
-    var stale = hrs != null && hrs > STALE_H && deskHoursNow();
+    var stale = saved ? (hrs == null || hrs > STALE_H) : (hrs != null && hrs > STALE_H && deskHoursNow());
     el.textContent = stale ? tr('deskUpdating') : '';
     el.hidden = !stale;
   }
@@ -342,7 +344,7 @@
   var pulseStamp;
   function applyPulseMeta(data) {
     pulseStamp = data && data.updated;
-    applyPulseStale(pulseStamp);
+    applyPulseStale(pulseStamp, !!(data && data.savedCopy));
     applyDeskLine(pulseStamp);
     renderArchive(data && data.archive);
     applyFearGreed(data && data.fear_greed);
@@ -993,7 +995,22 @@
     if (m < 48 * 60) return Math.floor(m / 60) + '\u00a0' + tr('hAgo');
     return Math.floor(m / 1440) + '\u00a0' + tr('dAgo');
   }
-  var PULSE_LOCAL = '/news/news-pulse.json?v=20261110';
+  /* Saved copies for when the Worker does not answer: the one on GitHub is refreshed daily by
+     the Asset returns Action, the one on this server at each deploy. The newer one is shown. */
+  var PULSE_LOCAL = '/news/news-pulse.json?v=20261229';
+  var PULSE_RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/news/news-pulse.json';
+  function savedPulse() {
+    var get = function (u) {
+      return j(u, 3000).then(function (d) { return d && Array.isArray(d.items) && d.items.length ? d : null; }).catch(function () { return null; });
+    };
+    var time = function (d) { return Date.parse(d.updated) || 0; };
+    return Promise.all([get(PULSE_LOCAL), get(PULSE_RAW)]).then(function (c) {
+      var d = c[0] && c[1] ? (time(c[1]) > time(c[0]) ? c[1] : c[0]) : c[0] || c[1];
+      if (!d) throw new Error('no saved pulse');
+      d.savedCopy = true;
+      return d;
+    });
+  }
   /* Worker GET /pulse.json, 3 s limit (the local copy is the fallback). */
   function fetchPulseRemote() {
     return vbApi().then(function (api) {
@@ -1016,9 +1033,7 @@
   function loadPulseData() {
     var fx = pulseFixture();
     if (fx) return j(fx);
-    return fetchPulseRemote().catch(function () {
-      return j(PULSE_LOCAL);
-    });
+    return fetchPulseRemote().catch(savedPulse);
   }
   function loadPulse() {
     loadPulseData().then(function (data) {

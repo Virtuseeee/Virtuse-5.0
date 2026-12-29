@@ -369,7 +369,7 @@ def build(L):
            i18n=json.dumps(strings, ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(cfg).replace('</', '<\\/'))
     # Bitcoin Data v3 accent system (handover 2026-10-25): accent = this page's card on the hub; newer site-v2 css/js
     sc = C.scripts('/')   # css/js cache-busters: one sitewide value, set in C.finalize (speed.py)
-    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=1" defer></script>\n<script src="/bitcoin-vs-gold.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
+    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=2" defer></script>\n<script src="/bitcoin-vs-gold.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
     F.check_text(out, L)
     open(shell, 'w').write(C.finalize(out, shell))
     print('%-34s %6d bytes' % (page, len(out)))
@@ -439,7 +439,7 @@ a {{ color: #f7931a; }}
   <div class="tw"><table><thead><tr><th class="a">{asset}</th>{head}</tr></thead><tbody id="rows">{rows}</tbody></table></div>
   <p>Source: <a href="{origin}/bitcoin-vs-gold.html{utm}" target="_blank" rel="noopener">Virtuse, Bitcoin vs gold, silver and oil</a>. Updated daily. Past performance does not guarantee future results. Not investment advice.</p>
 </div>
-<script src="/data-freshness.js?v=1"></script>
+<script src="/data-freshness.js?v=2"></script>
 <script>
 (function () {{
   var C = {cfg};

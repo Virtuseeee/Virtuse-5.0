@@ -9,6 +9,9 @@ leaving English on the Slovak page.
 
   python3 i18n-tools/build_brief_sk.py          # write sk/news.html
   python3 i18n-tools/build_brief_sk.py --check  # exit 1 if sk/news.html is stale
+
+The hero and the "Latest issue" card of news.html come from i18n-tools/build_brief_static.py,
+which also runs this script. Here each block gets the Slovak version of its own story.
 """
 import html, json, pathlib, re, sys
 
@@ -200,11 +203,11 @@ def main():
     feat = next(i for i in sk if not i.get("lang") and not i.get("essay"))
     en_slug = feat["en_slug"]
     MONTHS = "januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra".split()
-    DAYS = "pondelok utorok streda štvrtok piatok sobota nedeľa".split()
-    def sk_date(ymd, weekday=False):
-        import datetime
-        d = datetime.date.fromisoformat(ymd)
-        return (DAYS[d.weekday()] + " " if weekday else "") + f"{d.day}. {MONTHS[d.month - 1]} {d.year}"
+    ORD = " prvého druhého tretieho štvrtého piateho šiesteho siedmeho ôsmeho deviateho desiateho jedenásteho dvanásteho trinásteho štrnásteho pätnásteho šestnásteho sedemnásteho osemnásteho devätnásteho".split(" ")
+    def sk_date(ymd):  # dates in words, no dotted ordinals (house rule)
+        y, m, d = (int(x) for x in ymd.split("-"))
+        day = ORD[d] if d < 20 else " ".join(x for x in ("dvadsiateho" if d < 30 else "tridsiateho", ORD[d % 10]) if x)
+        return f"{day} {MONTHS[m - 1]} {y}"
     s = s.replace(f"/stories/{en_slug}/", f"/sk/stories/{feat['slug']}/")
     s = s.replace(f'data-issue-slug="{en_slug}"', f'data-issue-slug="{feat["slug"]}"')
     s, n = re.subn(r'(<h3 class="pt-card-title"><a [^>]*>)[^<]*(</a>)', lambda m: m.group(1) + html.escape(feat["title"]) + m.group(2), s, count=1)
@@ -217,16 +220,32 @@ def main():
     # A dated <time> copied in by hand (Brief desk) is emptied again, so no build brings a fixed date back.
     s, n = re.subn(r'<time id="todayDate"[^>]*>[^<]*</time>', '<time id="todayDate" hidden></time>', s)
     assert n == 1, "dateline"
-    # Hero lead (static fallback before news.js paints it): the newest Slovak issue too.
+    # Hero lead (static fallback before news.js paints it): the Slovak version of the same
+    # Magazine story, read from its pre-rendered page. A weekly issue in the hero is handled above.
     m = re.search(r'<article class="pt-lead" id="heroLead">.*?</article>', s, re.S)
     assert m, "hero lead"
     lead = m.group(0)
-    lead, n = re.subn(r'(<h2 class="pt-lead-title"><a [^>]*>)[^<]*(</a>)', lambda x: x.group(1) + html.escape(feat["title"]) + x.group(2), lead)
+    lead_en = re.search(r'href="/stories/([^"/]+)/"', lead)
+    if lead_en:
+        en_page = (SITE / "stories" / lead_en.group(1) / "index.html").read_text()
+        lead_sk = re.search(r'hreflang="sk" href="https://virtuse\.com/sk/stories/([^/"]+)/"', en_page)
+        assert lead_sk, f"hero story {lead_en.group(1)} has no Slovak version"
+        sk_page = (SITE / "sk/stories" / lead_sk.group(1) / "index.html").read_text()
+        def og(name): return re.search(r'<meta property="og:%s" content="([^"]*)"' % name, sk_page).group(1)
+        title, dek, slug = og("title"), og("description"), lead_sk.group(1)
+        lead = lead.replace(f"/stories/{lead_en.group(1)}/", f"/sk/stories/{slug}/").replace(f'data-issue-slug="{lead_en.group(1)}"', f'data-issue-slug="{slug}"')
+    else:
+        title, dek = html.escape(feat["title"]), html.escape(feat["excerpt"])
+    lead, n = re.subn(r'(<h2 class="pt-lead-title"><a [^>]*>)[^<]*(</a>)', lambda x: x.group(1) + title + x.group(2), lead)
     if n:  # an empty hero (JS-only) is left alone
-        lead, k = re.subn(r'(<p class="pt-dek">)[^<]*(</p>)', lambda x: x.group(1) + html.escape(feat["excerpt"]) + x.group(2), lead)
+        lead, k = re.subn(r'(<p class="pt-dek">)[^<]*(</p>)', lambda x: x.group(1) + dek + x.group(2), lead)
         assert k == 1, "hero lead deck"
         lead = re.sub(r'(<time datetime="(\d{4}-\d\d-\d\d)">)[^<]*(</time>)', lambda x: x.group(1) + sk_date(x.group(2)) + x.group(3), lead)
         s = s[:m.start()] + lead + s[m.end():]
+    # Share texts: the Slovak version of the issue whose picture is in og:image, so text and picture match.
+    shared = re.search(r'<meta property="og:image" content="[^"]*/brief-(\d{4})(\d\d)(\d\d)\.', s)
+    if shared:
+        feat = next((i for i in sk if i["date"] == "-".join(shared.groups()) and not i.get("lang") and not i.get("essay")), feat)
     s = s.replace('<meta property="og:description" content="', '<meta property="og:description" content="' + html.escape(feat["excerpt"]) + '" data-en="', 1)
     s = re.sub(r' data-en="[^"]*"', "", s, count=1)
     s = re.sub(r'(<meta name="twitter:description" content=")[^"]*"', lambda m: m.group(1) + html.escape(feat["excerpt"]) + '"', s)
@@ -243,6 +262,8 @@ def main():
             return m.group(0)
         path = url.lstrip("/")
         page = path.split("?")[0].split("#")[0]
+        if page == "sophie-cfo.html":  # Virtuse CFO landing page, Slovak version
+            return f'{attr}="/sk/cfo.html{path[len(page):]}"'
         if page in SK_PAGES:
             return f'{attr}="/sk/{path}"'
         if page == "bitcoin-glossary/":  # Slovak glossary (seo-build/glossary.mjs)
@@ -255,9 +276,9 @@ def main():
     s = re.sub(r'(href|src)="([^"]*)"', link_sub, s)
     s = s.replace('<link rel="alternate" hreflang="en" href="/news.html">', '<link rel="alternate" hreflang="en" href="https://virtuse.com/news.html">')
     s = s.replace("/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe", "/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe")
+    s = s.replace('<link rel="manifest" href="/news/pwa/manifest-en.json">', '<link rel="manifest" href="/news/pwa/manifest-sk.json">')  # PWA: Slovak Brief app
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text() == s else 1)
-    s = s.replace('<link rel="manifest" href="/news/pwa/manifest-en.json">', '<link rel="manifest" href="/news/pwa/manifest-sk.json">')  # PWA: Slovak Brief app
     OUT.write_text(s)
     print(f"sk/news.html written ({len(TEXT)} texts, {len(ATTR)} attributes)")
 

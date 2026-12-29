@@ -3,11 +3,11 @@ name: Data freshness
 # Read-only daily check, deploys nothing, writes nothing, sends nothing itself.
 # Runs cloudflare-worker/src/features/data-freshness/checks.js (the same function the
 # Worker cron uses) against the live sites and fails (red run) when a daily data file
-# on GitHub main is too old or the Pulse did not arrive. Notes (Pulse fallback age,
-# funds-vs-bitcoin age) are printed but never fail the run.
+# on GitHub main or funds-vs-bitcoin.json is too old, or the Pulse did not arrive (limits:
+# DAILY_FILES in checks.js). Notes (Pulse fallback age, production copies) never fail the run.
 # GitHub emails a red run according to each account's own notification settings, so
 # this is a second signal only; the alert email comes from the Worker (DATA_ALERT_TO).
-# See audits/data-freshness-2026-11-26.md.
+# See audits/data-freshness-2026-12-29.md.
 
 on:
   schedule:

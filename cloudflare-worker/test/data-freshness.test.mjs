@@ -2,8 +2,9 @@
 // that an alert goes to vasilisin@virtuse.com only. No network.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createWorker } from '../src/app.js';
-import { dataFreshnessProblems, bratislavaDay, DAILY_FILES } from '../src/features/data-freshness/checks.js';
+import { dataFreshnessProblems, bratislavaDay, DAILY_FILES, NOT_DAILY } from '../src/features/data-freshness/checks.js';
 import { runDataFreshness, ALERT_TO } from '../src/features/data-freshness/handler.js';
 import { createResendClient } from '../src/infra/resend.js';
 const createServices = (e, f) => ({ resend: createResendClient(e.RESEND_API_KEY, f) });
@@ -12,12 +13,13 @@ const NOW = Date.parse('2026-11-26T06:40:00Z'); // 07:40 in Bratislava
 const PULSE_OK = JSON.stringify({ updated: '2026-11-26T05:51:21Z', items: [{ title: 'a', excerpt: 'b', title_sk: 'a', excerpt_sk: 'b' }] });
 
 // One fake site. `src` / `prod` = data date per file on GitHub main / virtuse.com.
-function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE_OK, pulseStatus = 200, fallback = '2026-11-10T05:32:50Z', funds = '2026-11-06' } = {}) {
+function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE_OK, pulseStatus = 200, fallback = '2026-11-10T05:32:50Z', funds = '2026-11-13', liveFunds = funds, generated = {}, m2 = '2026-10-01', today = '2026-11-26' } = {}) {
   const calls = [];
   const doc = (file, day) => {
     if (file === 'macro.json') return { generated: `${day}T04:17:57Z` };
     if (file === 'btc-treasuries.json') return { as_of: day, generated: `${day}T04:18:00Z` };
-    return { asOf: day, generated: `${day}T04:17:53Z` };
+    const at = file in generated ? generated[file] : `${day}T04:17:53Z`;
+    return { asOf: day, ...(at ? { generated: at } : {}), ...(file === 'btc-m2-equities.json' ? { m2: m2 ? { asOf: m2 } : {} } : {}) };
   };
   const fetchImpl = async (url, init) => {
     const u = String(url);
@@ -29,8 +31,8 @@ function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE
     const isRaw = u.includes('raw.githubusercontent.com');
     if (httpError.includes(file) && isRaw) return new Response('x', { status: 503 });
     if (missing.includes(file) && isRaw) return new Response('{}', { status: 200 });
-    if (file === 'funds-vs-bitcoin.json') return new Response(JSON.stringify({ asOf: funds }), { status: 200 });
-    const day = (isRaw ? src : prod)[file] || (isRaw ? '2026-11-26' : '2026-11-26');
+    if (file === 'funds-vs-bitcoin.json') return new Response(JSON.stringify({ asOf: isRaw ? funds : liveFunds }), { status: 200 });
+    const day = (isRaw ? src : prod)[file] || today;
     return new Response(JSON.stringify(doc(file, day)), { status: 200 });
   };
   return { fetchImpl, calls };
@@ -47,7 +49,7 @@ test('fresh data: no problems (a file one day behind, as by design, is fine)', a
   const r = await dataFreshnessProblems({ fetchImpl, now: NOW });
   assert.deepEqual(r.problems, []);
   assert.ok(r.notes.some((n) => /news-pulse\.json is from 2026-11-10 \(16 days old\)/.test(n)));
-  assert.ok(r.notes.some((n) => /funds-vs-bitcoin\.json data as of 2026-11-06 \(20 days old\)/.test(n)));
+  assert.ok(r.notes.some((n) => /funds-vs-bitcoin\.json on GitHub main has data as of 2026-11-13 \(13 days old, limit 14\)/.test(n)));
 });
 
 test('an old asOf on GitHub is a problem', async () => {
@@ -69,9 +71,9 @@ test('production copy 10 days behind: a note by default (option C), a problem wi
   const { fetchImpl } = site({ prod: TEN_DAYS_OLD });
   const off = await dataFreshnessProblems({ fetchImpl, now: NOW });
   assert.deepEqual(off.problems, []);
-  assert.ok(off.notes.some((n) => /^Production copies .*asset-returns\.json 10 days, bitcoin-vs-commodities\.json 10 days, .*macro\.json 10 days behind GitHub main\.$/.test(n)));
+  assert.ok(off.notes.some((n) => /^Production copies .*asset-returns\.json 10 days, bitcoin-vs-commodities\.json 10 days, .*macro\.json 10 days, .*btc-etf\.json 10 days behind GitHub main\.$/.test(n)));
   const on = await dataFreshnessProblems({ fetchImpl, now: NOW, checkProdCopy: true });
-  assert.equal(on.problems.length, 5);
+  assert.equal(on.problems.length, DAILY_FILES.length);
   assert.ok(on.problems.every((p) => /^Production copy: .* is from 2026-11-16, 10 days behind GitHub main \(2026-11-26\)/.test(p)));
 });
 
@@ -136,8 +138,8 @@ test('CHECK_PROD_COPY="0" keeps the production copy out; "1" turns it on', async
   const off = await runWith(env({ DATA_ALERT_TO: ALERT_TO, CHECK_PROD_COPY: '0' }), { prod: TEN_DAYS_OLD });
   assert.equal(off.result.ok, true);
   const on = await runWith(env({ DATA_ALERT_TO: ALERT_TO, CHECK_PROD_COPY: '1' }), { prod: TEN_DAYS_OLD });
-  assert.equal(on.result.problems.length, 5);
-  assert.match(mails(on.calls)[0].body.subject, /5 problems/);
+  assert.equal(on.result.problems.length, DAILY_FILES.length);
+  assert.ok(mails(on.calls)[0].body.subject.endsWith(`: ${DAILY_FILES.length} problems`));
 });
 
 test('the cron runs both checks and still returns the Brief check result', async () => {
@@ -149,4 +151,87 @@ test('the cron runs both checks and still returns the Brief check result', async
   const data = mails(s.calls).filter((m) => /Virtuse data check/.test(m.body.subject));
   assert.equal(data.length, 1);
   assert.deepEqual(data[0].body.to, ['vasilisin@virtuse.com']);
+});
+
+// ---- limits per file (audits/data-freshness-2026-12-29.md)
+const at = (day) => Date.parse(`${day}T06:40:00Z`);
+const pulseOn = (day) => JSON.stringify({ updated: `${day}T05:51:21Z`, items: [{ title: 'a', title_sk: 'a' }] });
+const check = async (day, opts) => dataFreshnessProblems({ fetchImpl: site({ today: day, pulse: pulseOn(day), funds: day, m2: `${day.slice(0, 7)}-01`, ...opts }).fetchImpl, now: at(day) });
+const minus = (day, n) => new Date(Date.parse(day) - n * 864e5).toISOString().slice(0, 10);
+
+for (const [file, max] of [['asset-returns.json', 2], ['btc-monthly-returns.json', 2], ['btc-treasuries.json', 2], ['macro.json', 2], ['realized-price.json', 2], ['btc-mvrv.json', 2], ['btc-m2-equities.json', 5], ['btc-etf.json', 5]]) {
+  test(`${file}: ${max} days are fine, ${max + 1} alert, a missing date or a failed request alerts`, async () => {
+    const D = '2026-11-26';
+    assert.deepEqual((await check(D, { src: { [file]: minus(D, max) } })).problems, []);
+    const old = (await check(D, { src: { [file]: minus(D, max + 1) } })).problems;
+    assert.equal(old.length, 1);
+    assert.ok(old[0].includes(`${file} on GitHub main is from ${minus(D, max + 1)} (${max + 1} days old, limit ${max})`), old[0]);
+    assert.match((await check(D, { missing: [file] })).problems[0], /has no readable/);
+    assert.match((await check(D, { httpError: [file] })).problems[0], /could not be read \(HTTP 503\)/);
+  });
+}
+
+test('the ETF file of 14 December alerts on 29 December', async () => {
+  const { problems } = await check('2026-12-29', { src: { 'btc-etf.json': '2026-12-14' } });
+  assert.deepEqual(problems, ['Source: btc-etf.json on GitHub main is from 2026-12-14 (15 days old, limit 5); the daily data Action is not updating it.']);
+});
+
+test('old data in a file written today: the message does not blame the Action', async () => {
+  const { problems } = await check('2026-12-29', { src: { 'asset-returns.json': '2026-12-25' }, generated: { 'asset-returns.json': '2026-12-29T04:21:16Z' } });
+  assert.deepEqual(problems, ['Source: asset-returns.json on GitHub main is from 2026-12-25 (4 days old, limit 2); the file was written on 2026-12-29, but its source has no newer data.']);
+});
+
+test('US M2 inside btc-m2-equities.json alerts on its own date, but not between two monthly releases', async () => {
+  const D = '2027-09-28'; // release day: the newest value is still July
+  assert.deepEqual((await check(D, { m2: '2027-07-01' })).problems, []);
+  const late = (await check('2027-10-02', { m2: '2027-07-01' })).problems;
+  assert.deepEqual(late, ['Source: US M2 in btc-m2-equities.json on GitHub main is from 2027-07-01 (93 days old, limit 92); the monthly update did not arrive.']);
+  assert.match((await check(D, { m2: null })).problems[0], /US M2 in btc-m2-equities\.json on GitHub main has no readable "m2\.asOf" date/);
+});
+
+const GOLD = 'bitcoin-vs-commodities.json';
+for (const [day, asOf, age] of [['2026-12-21', '2026-12-18', 3], ['2026-12-27', '2026-12-24', 3], ['2026-12-28', '2026-12-24', 4]]) {
+  test(`commodities on ${day}: markets closed since ${asOf}, a note and no alert`, async () => {
+    const r = await check(day, { src: { [GOLD]: asOf }, generated: { [GOLD]: `${day}T03:07:06Z` } });
+    assert.deepEqual(r.problems, []);
+    assert.ok(r.notes.some((n) => n.startsWith(`Source: ${GOLD} was written on ${day} with market data from ${asOf} (${age} days old)`)), r.notes.join('\n'));
+  });
+}
+
+test('commodities: an old or missing "generated", or data older than 5 days, alerts', async () => {
+  const D = '2026-12-28';
+  const p = async (asOf, gen) => (await check(D, { src: { [GOLD]: asOf }, generated: { [GOLD]: gen } })).problems;
+  assert.deepEqual(await p('2026-12-24', '2026-12-26T03:15:00Z'), []);
+  assert.match((await p('2026-12-24', '2026-12-25T03:18:00Z'))[0], /was last written on 2026-12-25 \(3 days ago, limit 2\); the daily data Action is not updating it/);
+  assert.match((await p('2026-12-27', null))[0], /has no readable "generated" date/);
+  assert.deepEqual(await p('2026-12-23', `${D}T03:07:06Z`), []);
+  assert.match((await p('2026-12-22', `${D}T03:07:06Z`))[0], /is from 2026-12-22 \(6 days old, limit 5\); the file was written on 2026-12-28/);
+  assert.equal((await check(D, { missing: [GOLD] })).problems.length, 1);
+});
+
+test('funds: a note up to 14 days, an alert above, with no date or when it cannot be read; a server copy behind main is a note', async () => {
+  const D = '2026-12-29';
+  const ok = await check(D, { funds: '2026-12-15', liveFunds: '2026-11-06' });
+  assert.deepEqual(ok.problems, []);
+  assert.ok(ok.notes.some((n) => /still from 2026-11-06; the newer file on GitHub main is waiting for a deploy/.test(n)));
+  assert.match((await check(D, { funds: '2026-12-14' })).problems[0], /data as of 2026-12-14 \(15 days old, limit 14\); rebuild it by hand/);
+  assert.match((await check(D, { funds: null })).problems[0], /^Funds: .* has no readable "asOf" date/);
+  assert.match((await check(D, { httpError: ['funds-vs-bitcoin.json'] })).problems[0], /^Funds: .*HTTP 503/);
+});
+
+test('stale ETF and funds data: one email, to vasilisin@virtuse.com only', async () => {
+  const { result, calls } = await runWith(env({ DATA_ALERT_TO: ALERT_TO, BRIEF_ALERT_TO: 'info@virtuse.com' }), { src: { 'btc-etf.json': '2026-11-12' }, funds: '2026-11-06' });
+  assert.equal(result.problems.length, 2);
+  assert.equal(mails(calls).length, 1);
+  assert.deepEqual(mails(calls)[0].body.to, ['vasilisin@virtuse.com']);
+});
+
+test('every data file a daily workflow publishes is monitored or listed in NOT_DAILY', () => {
+  const known = new Set([...DAILY_FILES.map((f) => f.file), ...Object.keys(NOT_DAILY)]);
+  for (const wf of ['asset-returns.yml', 'commodities.yml']) {
+    const yml = readFileSync(new URL(`../../.github/workflows/${wf}`, import.meta.url), 'utf8').replace(/^\s*#.*$/gm, '');
+    const files = [...new Set([...yml.matchAll(/\bdata\/([\w-]+\.json)\b/g)].map((m) => m[1]))];
+    assert.ok(files.length, `${wf}: no data files found`);
+    assert.deepEqual(files.filter((f) => !known.has(f)), [], `${wf} publishes a file without an age limit: add it to DAILY_FILES in checks.js`);
+  }
 });

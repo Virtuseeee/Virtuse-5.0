@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SITE = os.path.join(ROOT, 'Kimi_Agent_Virtuse%20MiCA%20Partners')
 OUT = os.path.join(SITE, 'data', 'funds-vs-bitcoin.json')
 UA = {'User-Agent': 'Mozilla/5.0 (Virtuse data build)'}
-DEFAULT_REPORT = '26_11_06'
+DEFAULT_REPORT = '26_12_18'
 
 ADSS_PAGE = 'https://www.adss.sk/zhodnotenie-vo-fondoch'
 NBS_PAGE = ('https://nbs.sk/dohlad-nad-financnym-trhom-prakticke-informacie/publikacie-a-vybrane-udaje/vybrane-udaje/'
@@ -64,7 +64,7 @@ def obj(value, unit, source, label, as_of, **kw):
 
 
 def na(reason, source, as_of, **kw):
-    d = {'value': None, 'status': 'n/a', 'reason': reason, 'source': source, 'asOf': as_of}
+    d = {'value': None, 'status': 'n/a', 'reason': words(reason), 'source': source, 'asOf': as_of}
     d.update(kw)
     return d
 
@@ -80,10 +80,25 @@ def end(iso):
     return '%d %s %d' % (d, EN_M[m - 1], y)
 
 
+SK_DAY = ['', 'prvého', 'druhého', 'tretieho', 'štvrtého', 'piateho', 'šiesteho', 'siedmeho', 'ôsmeho', 'deviateho', 'desiateho',
+          'jedenásteho', 'dvanásteho', 'trinásteho', 'štrnásteho', 'pätnásteho', 'šestnásteho', 'sedemnásteho', 'osemnásteho', 'devätnásteho']
+
+
+def sk_day(d):
+    """6 -> 'šiesteho', 24 -> 'dvadsiateho štvrtého'"""
+    return SK_DAY[d] if d < 20 else ' '.join(x for x in ('dvadsiateho' if d < 30 else 'tridsiateho', SK_DAY[d % 10]) if x)
+
+
+def words(text):
+    """'vznikol 14 septembra 2022' -> 'vznikol štrnásteho septembra 2022' in the reasons of phase2-input.json"""
+    months = 'januára|februára|marca|apríla|mája|júna|júla|augusta|septembra|októbra|novembra|decembra'
+    return re.sub(r'\b(\d{1,2}) (%s) (\d{4})' % months, lambda m: '%s %s %s' % (sk_day(int(m.group(1))), m.group(2), m.group(3)), text)
+
+
 def skd(iso):
-    """'2025-08-26' -> '26 augusta 2025' (house rule: no dotted ordinals)"""
+    """'2025-08-26' -> 'dvadsiateho šiesteho augusta 2025' (house rule: no dotted ordinals, dates in words)"""
     y, m, d = (int(x) for x in iso.split('-'))
-    return '%d %s %d' % (d, SK_GEN[m - 1], y)
+    return '%s %s %d' % (sk_day(d), SK_GEN[m - 1], y)
 
 
 def pnum(s):
@@ -261,7 +276,7 @@ def phase2(btc, infl, infl_pa_for, real_for):
     for s in src['funds']:
         fs, kid = s['factsheet'], s['kid']
         a = fs['asOf']; dates.add(a)
-        fl = 'Správa správcu k %s' % skd(a)
+        fl = 'Správa správcu zo dňa %s' % skd(a)
         kl = 'Kľúčový informačný dokument (PRIIPs KID), %s' % skd(kid['date'])
         f = {'id': s['id'], 'name': s['name'], 'isin': s['isin'], 'company': s['manager'], 'type': s['type'],
              'domicile': s['domicile'], 'currency': 'EUR', 'asOf': a,
@@ -378,14 +393,14 @@ def main():
         code = code[0]; s = ser[code]; keys = sorted(s)
         f = {'id': code, 'name': r['name'], 'company': r['company'], 'type': fund_type(r['name'], r['section']),
              'guaranteed': r['section'] == 'guaranteed', 'founded': r['born'],
-             'unitValue': obj(r['unit'], 'EUR', adss_url, 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch k %s' % skd(as_of), as_of),
-             'nav': obj(r['nav'], 'EUR', adss_url, 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch k %s' % skd(as_of), as_of)}
+             'unitValue': obj(r['unit'], 'EUR', adss_url, 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch zo dňa %s' % skd(as_of), as_of),
+             'nav': obj(r['nav'], 'EUR', adss_url, 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch zo dňa %s' % skd(as_of), as_of)}
         if code in PRED:
-            f['history'] = 'Do 31 októbra 2019 hodnoty fondu %s (AEGON INDEX), zlúčeného do tohto fondu podľa Národnej banky Slovenska (dsw_subject_union.csv).' % PRED[code]
+            f['history'] = 'Do tridsiateho prvého októbra 2019 hodnoty fondu %s (AEGON INDEX), zlúčeného do tohto fondu podľa Národnej banky Slovenska (dsw_subject_union.csv).' % PRED[code]
         st = STATUTE.get(r['name'])
         if st and st.get('managementFeePa') is not None:
             eff = st.get('docEffective')
-            lab = '%s, účinný od %s' % (st['docTitle'], skd(eff)) if eff else '%s, aktuálne znenie na webe správcu k %s' % (st['docTitle'], skd(st['checked']))
+            lab = '%s, účinný od %s' % (st['docTitle'], skd(eff)) if eff else '%s, aktuálne znenie na webe správcu zo dňa %s' % (st['docTitle'], skd(st['checked']))
             lab_en = ('%s, in force from %s' % (st['docTitleEn'], end(eff)) if eff else
                       "%s, current version on the manager's website as of %s" % (st['docTitleEn'], end(st['checked'])))
             f['managementFee'] = obj(round(st['managementFeePa'] / 100, 8), 'fraction p.a.', st['docUrl'], lab, eff or st['checked'],
@@ -395,11 +410,11 @@ def main():
             r_en = (st or {}).get('nullReasonEn') or "We have not checked the actual rate in the fund's statute in this round. The page shows the legal cap of 0.4% a year, not the fund's own fee."
             f['managementFee'] = na(r_sk, (st or {}).get('docUrl') or adss_url, as_of, reasonEn=r_en)
         f['managementFeeCap'] = obj(0.004, 'fraction p.a.', LAW,
-                                    'zákon č. 43/2004 Z. z., § 63a ods. 3, znenie účinné od 1 augusta 2026; asociácia: najviac 0,4 % v roku 2026', '2026-08-01')
+                                    'zákon č. 43/2004 Z. z., § 63a ods. 3, znenie účinné od prvého augusta 2026; asociácia: najviac 0,4 % v roku 2026', '2026-08-01')
         f['performanceFee'] = obj(0.0, 'fraction', LAW,
-                                  'zákon č. 43/2004 Z. z., § 63 ods. 1, znenie účinné od 1 augusta 2026: správca má právo len na odplatu za správu; odplatu za zhodnotenie zákon neobsahuje', '2026-08-01',
+                                  'zákon č. 43/2004 Z. z., § 63 ods. 1, znenie účinné od prvého augusta 2026: správca má právo len na odplatu za správu; odplatu za zhodnotenie zákon neobsahuje', '2026-08-01',
                                   note='Nie je to odhad nuly: zákon odplatu za zhodnotenie vôbec nepozná.')
-        lab = 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch k %s' % skd(as_of)
+        lab = 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch zo dňa %s' % skd(as_of)
         for y, k in ((1, 'y1'), (5, 'y5'), (10, 'y10')):
             v = r[k]
             key = 'return%dy' % y
@@ -475,11 +490,11 @@ def main():
         'sources': [
             {'id': 'adss_page', 'label': 'Asociácia dôchodkových správcovských spoločností, Zhodnotenie vo fondoch (zoznam fondov, výnosy)',
              'labelEn': 'Slovak Association of Pension Fund Management Companies, fund returns page (list of funds, returns)', 'url': ADSS_PAGE, 'asOf': as_of},
-            {'id': 'adss_pdf', 'label': 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch k %s (PDF)' % skd(as_of),
+            {'id': 'adss_pdf', 'label': 'Asociácia dôchodkových správcovských spoločností, Údaje o dôchodkových fondoch zo dňa %s (PDF)' % skd(as_of),
              'labelEn': 'Slovak Association of Pension Fund Management Companies, pension fund data as of %s (PDF)' % end(as_of), 'url': adss_url, 'asOf': as_of},
             {'id': 'nbs', 'label': 'Národná banka Slovenska, vývoj aktuálnej hodnoty dôchodkovej jednotky (denné údaje, ZIP)',
              'labelEn': 'National Bank of Slovakia, current pension unit value (daily data, ZIP)', 'url': NBS_PAGE, 'asOf': as_of},
-            {'id': 'law', 'label': 'Zákon č. 43/2004 Z. z., znenie účinné od 1 augusta 2026 (Slov-Lex)',
+            {'id': 'law', 'label': 'Zákon č. 43/2004 Z. z., znenie účinné od prvého augusta 2026 (Slov-Lex)',
              'labelEn': 'Act No. 43/2004 Coll., version in force from 1 August 2026 (Slov-Lex)', 'url': LAW, 'asOf': '2026-08-01'},
             {'id': 'hicp', 'label': 'Eurostat, harmonizovaný index spotrebiteľských cien, Slovensko (prc_hicp_minr)',
              'labelEn': 'Eurostat, harmonised index of consumer prices, Slovakia (prc_hicp_minr)', 'url': HICP_PAGE, 'asOf': i_end},

@@ -10,6 +10,9 @@ name: Asset returns
 # (in between, btc-returns.js updates their numbers in the browser). The page reads the file from GitHub
 # (raw.githubusercontent.com), so production shows fresh numbers without an
 # upload; the page's own copy on the server is only the fallback.
+# Also refreshes news/news-pulse.json, the saved copy of the Brief Pulse.
+# A failing source does not stop the others: what was built is saved and published, then the
+# run ends red with the failed builds in its summary.
 
 on:
   schedule:
@@ -39,7 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE: Kimi_Agent_Virtuse%20MiCA%20Partners
-      FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json data/realized-price.json data/btc-m2-equities.json data/btc-mvrv.json data/btc-etf.json
+      # Every data/*.json here needs an age limit in cloudflare-worker/src/features/data-freshness/checks.js (tested).
+      FILES: data/asset-returns.json data/btc-monthly-returns.json data/macro.json data/btc-treasuries.json data/realized-price.json data/btc-m2-equities.json data/btc-mvrv.json data/btc-etf.json news/news-pulse.json
       # written by i18n-tools/btc-returns/build_returns.py (EN + SK heatmap, DE title: its year range changes in January).
       # PUBLISH = the part that goes to gh-pages. The SK source must be staged too:
       # an unstaged edit blocks `git pull --rebase` and the data commit never lands.
@@ -55,13 +59,18 @@ jobs:
         with:
           node-version: 20
 
+      # Every build step continues on error, so one failing source never stops the others from
+      # being saved. The last step ("Report partial failures") then turns the run red.
       - name: Build asset returns
+        id: asset_returns
         working-directory: main
+        continue-on-error: true
         run: node asset-returns-build/build.mjs
 
       # BTC monthly heatmap data (btc-monthly-returns.html). Separate source
       # (CoinMetrics); a failure here must not block the asset returns update.
       - name: Build BTC monthly returns
+        id: btc_monthly
         working-directory: main
         continue-on-error: true
         run: node btc-monthly-build/build.mjs
@@ -70,6 +79,7 @@ jobs:
       # central bank rates, meeting calendar) and the public-company Bitcoin
       # treasury list for bitcoin-data.html. Separate sources; must not block.
       - name: Build macro and treasury data
+        id: macro
         working-directory: main
         continue-on-error: true
         run: node macro-build/build.mjs
@@ -80,20 +90,31 @@ jobs:
       # for mvrv-z-score.html; ETF trading volume (Yahoo Finance) for us-etf-average-price.html.
       # Must not block.
       - name: Build realized price data
+        id: realized
         working-directory: main
         continue-on-error: true
         run: node realized-build/build.mjs
 
       - name: Build M2, equities, market cap and ETF data
+        id: charts
         working-directory: main
         continue-on-error: true
         run: node btc-charts-build/build.mjs
 
       # Month and year pages: only when a month has closed since the last build.
       - name: Build Bitcoin returns pages
+        id: returns_pages
         working-directory: main
         continue-on-error: true
         run: python3 "$SITE/i18n-tools/btc-returns/build_returns.py" --monthly
+
+      # Saved copy of the Brief Pulse (used by news.js when the Worker does not answer).
+      # Keeps the saved copy when the Worker fails or its document is invalid or older.
+      - name: Refresh the saved Pulse
+        id: pulse
+        working-directory: main
+        continue-on-error: true
+        run: node cloudflare-worker/scripts/pulse-fallback.mjs
 
       - name: Commit to main
         id: commit
@@ -117,8 +138,7 @@ jobs:
       - name: Publish to staging (gh-pages)
         if: steps.commit.outputs.changed == 'true'
         run: |
-          mkdir -p pages/data
-          for f in $FILES; do cp "main/$SITE/$f" "pages/$f"; done
+          for f in $FILES; do mkdir -p "pages/$(dirname "$f")"; cp "main/$SITE/$f" "pages/$f"; done
           # A nested path (sk/btc-monthly-returns.html) must keep its directory.
           # `cp file pages/` would save it as pages/btc-monthly-returns.html and replace the English page.
           for f in $PUBLISH; do
@@ -144,3 +164,22 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep $((i * 10))
           done
+
+      # After publishing, so the good files are already saved and on staging.
+      - name: Report partial failures
+        if: ${{ !cancelled() }}
+        env:
+          OUTCOMES: |
+            Asset returns (asset-returns.json): ${{ steps.asset_returns.outcome }}
+            Bitcoin monthly returns (btc-monthly-returns.json): ${{ steps.btc_monthly.outcome }}
+            Macro and treasuries (macro.json, btc-treasuries.json): ${{ steps.macro.outcome }}
+            Realized price (realized-price.json): ${{ steps.realized.outcome }}
+            Charts (btc-m2-equities.json, btc-mvrv.json, btc-etf.json): ${{ steps.charts.outcome }}
+            Bitcoin returns pages: ${{ steps.returns_pages.outcome }}
+            Saved Pulse (news-pulse.json): ${{ steps.pulse.outcome }}
+        run: |
+          { echo "## Data builds"; echo; printf '%s' "$OUTCOMES" | sed '/^$/d; s/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          failed=$(printf '%s\n' "$OUTCOMES" | grep -v '^$' | grep -v ': success$' || true)
+          if [ -z "$failed" ]; then echo "All builds succeeded."; exit 0; fi
+          printf '%s\n' "$failed" | while IFS= read -r line; do echo "::error title=Data build::$line (the last good file stays in place; see the log of that step)"; done
+          exit 1

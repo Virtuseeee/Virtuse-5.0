@@ -1,4 +1,5 @@
-// Daily data freshness check (audits/data-freshness-2026-11-26.md, bod 3).
+// Daily data freshness check (audits/data-freshness-2026-11-26.md, bod 3; limits and the
+// newer files: audits/data-freshness-2026-12-29.md).
 // Used twice: by the Worker cron (handler.js) and by the GitHub Action
 // (.github/workflows/data-freshness.yml via scripts/data-freshness.mjs).
 // It only reads. `fetchImpl` and `now` are parameters, so tests need no network.
@@ -8,8 +9,9 @@
 //  - notes: informative lines, never an alert on their own.
 //
 // What it compares:
-//  1. the five daily data files on GitHub main (the source the pages read first)
-//     must not be older than SOURCE_MAX_AGE_DAYS;
+//  1. every daily data file on GitHub main (the source the pages read first) must not be
+//     older than its limit in DAILY_FILES. This list is the one place for the limits; a
+//     test fails when a workflow publishes a data file that is not here or in NOT_DAILY;
 //  2. the copy on virtuse.com/data/ against main. Ras chose option C (2026-11-26): nothing
 //     reads that copy any more except a page's last-resort fallback, so it is only "last
 //     deployed" and a lag is a note. With checkProdCopy (CHECK_PROD_COPY) a lag over
@@ -19,11 +21,20 @@
 //     on a Pulse that arrived on time;
 //  4. the Pulse fallback news/news-pulse.json on virtuse.com: a note when older
 //     than PULSE_FALLBACK_NOTE_DAYS;
-//  5. funds-vs-bitcoin.json (manual file): a note with its age only.
+//  5. funds-vs-bitcoin.json (built by hand from the weekly ADSS report): a problem above
+//     FUNDS_MAX_AGE_DAYS. Its page reads the server copy, so a copy behind main is a note.
 
 import { pulseProblems } from '../brief-health/checks.js';
 
 export const SOURCE_MAX_AGE_DAYS = 2;
+// US market series: closes stop for weekends and holidays, and scheduled Actions run hours late.
+export const MARKET_MAX_AGE_DAYS = 5;
+// US M2 is dated by the first day of its month. The Federal Reserve publishes month M on the
+// fourth Tuesday of month M+1 (H.6; federalreserve.gov/newsevents/2027-september.htm and the
+// other 2027 months), so just before a release the newest value is up to 89 days old (1 July
+// on 28 September 2027). 92 leaves three days for a late Action.
+export const M2_MAX_AGE_DAYS = 92;
+export const FUNDS_MAX_AGE_DAYS = 14;
 export const PROD_LAG_MAX_DAYS = 2;
 export const PULSE_FALLBACK_NOTE_DAYS = 7;
 
@@ -34,13 +45,24 @@ export const PULSE_FALLBACK_URL = 'https://virtuse.com/news/news-pulse.json';
 
 // The daily files written by asset-returns.yml and commodities.yml, and the date field
 // each page shows as "Data as of". macro.json has no asOf: its generated date is used.
+//   max      alert above this many days (default SOURCE_MAX_AGE_DAYS)
+//   closed   market data that may stand still while the Action works: `generated` must be
+//            fresh (SOURCE_MAX_AGE_DAYS); the date above that is a note up to `closed` days
+//   nested   a second series in the same file with its own date and limit
+// Page notices (VBFresh in data-freshness.js): 3 days; 5 for the ETF and equities charts; 14 for funds.
 export const DAILY_FILES = [
   { file: 'asset-returns.json', fields: ['asOf'] },
-  { file: 'bitcoin-vs-commodities.json', fields: ['asOf'] },
+  { file: 'bitcoin-vs-commodities.json', fields: ['asOf'], closed: MARKET_MAX_AGE_DAYS },
   { file: 'btc-monthly-returns.json', fields: ['asOf'] },
   { file: 'btc-treasuries.json', fields: ['as_of', 'asOf'] },
   { file: 'macro.json', fields: ['generated'] },
+  { file: 'realized-price.json', fields: ['asOf'] },
+  { file: 'btc-mvrv.json', fields: ['asOf'] },
+  { file: 'btc-m2-equities.json', fields: ['asOf'], max: MARKET_MAX_AGE_DAYS, nested: { key: 'm2', label: 'US M2', max: M2_MAX_AGE_DAYS } },
+  { file: 'btc-etf.json', fields: ['asOf'], max: MARKET_MAX_AGE_DAYS },
 ];
+// Files in data/ that a workflow may publish without an age check: { 'file.json': 'reason' }.
+export const NOT_DAILY = {};
 const FUNDS = { file: 'funds-vs-bitcoin.json', fields: ['asOf'] };
 
 const DAY = 864e5;
@@ -82,9 +104,37 @@ async function readDay(fetchImpl, base, spec) {
     const d = await getJson(fetchImpl, base + spec.file);
     const got = dataDay(d, spec.fields);
     if (!got) return { error: `has no readable "${spec.fields[0]}" date` };
-    return got;
+    return { ...got, doc: d };
   } catch (e) {
     return { error: `could not be read (${e.message})` };
+  }
+}
+
+// One daily file on GitHub main against its limit.
+function sourceAge(spec, src, today, problems, notes) {
+  const age = daysBetween(src.day, today);
+  const max = spec.max ?? SOURCE_MAX_AGE_DAYS;
+  const built = dataDay(src.doc, ['generated']);
+  const builtAge = built ? daysBetween(built.day, today) : null;
+  const is = `Source: ${spec.file} on GitHub main is from ${src.day} (${age} days old, limit`;
+  const why = builtAge !== null && builtAge <= SOURCE_MAX_AGE_DAYS
+    ? `the file was written on ${built.day}, but its source has no newer data`
+    : 'the daily data Action is not updating it';
+  if (spec.closed) {
+    if (!built) problems.push(`Source: ${spec.file} on GitHub main has no readable "generated" date.`);
+    else if (builtAge > SOURCE_MAX_AGE_DAYS) problems.push(`Source: ${spec.file} on GitHub main was last written on ${built.day} (${builtAge} days ago, limit ${SOURCE_MAX_AGE_DAYS}); the daily data Action is not updating it.`);
+    else if (age > spec.closed) problems.push(`${is} ${spec.closed}); ${why}.`);
+    else if (age > max) notes.push(`Source: ${spec.file} was written on ${built.day} with market data from ${src.day} (${age} days old): normal over a weekend or a market holiday, an alert above ${spec.closed} days.`);
+  } else if (age > max) problems.push(`${is} ${max}); ${why}.`);
+
+  if (spec.nested) {
+    const { key, label, max: limit } = spec.nested;
+    const inner = dataDay(src.doc[key], ['asOf']);
+    if (!inner) problems.push(`Source: ${label} in ${spec.file} on GitHub main has no readable "${key}.asOf" date.`);
+    else {
+      const old = daysBetween(inner.day, today);
+      if (old > limit) problems.push(`Source: ${label} in ${spec.file} on GitHub main is from ${inner.day} (${old} days old, limit ${limit}); the monthly update did not arrive.`);
+    }
   }
 }
 
@@ -101,10 +151,7 @@ export async function dataFreshnessProblems({ fetchImpl, now, checkProdCopy = fa
       problems.push(`Source: ${spec.file} on GitHub main ${src.error}.`);
       continue;
     }
-    const age = daysBetween(src.day, today);
-    if (age > SOURCE_MAX_AGE_DAYS) {
-      problems.push(`Source: ${spec.file} on GitHub main is from ${src.day} (${age} days old, limit ${SOURCE_MAX_AGE_DAYS}); the daily data Action is not updating it.`);
-    }
+    sourceAge(spec, src, today, problems, notes);
     const prod = await readDay(fetchImpl, PROD, spec);
     if (prod.error) {
       if (checkProdCopy) problems.push(`Production copy: virtuse.com/data/${spec.file} ${prod.error}.`);
@@ -157,10 +204,18 @@ export async function dataFreshnessProblems({ fetchImpl, now, checkProdCopy = fa
     notes.push(`Pulse fallback: news/news-pulse.json could not be read (${e.message}).`);
   }
 
-  // 5: funds-vs-bitcoin.json, built by hand (funds-build/build.py); threshold is open question 5.
+  // 5: funds-vs-bitcoin.json, built by hand (funds-build/build.py) and deployed with its two pages.
   const funds = await readDay(fetchImpl, RAW, FUNDS);
-  if (funds.error) notes.push(`Funds: ${FUNDS.file} ${funds.error}.`);
-  else notes.push(`Funds: ${FUNDS.file} data as of ${funds.day} (${daysBetween(funds.day, today)} days old); built by hand from the weekly ADSS report, no threshold set yet.`);
+  if (funds.error) problems.push(`Funds: ${FUNDS.file} on GitHub main ${funds.error}.`);
+  else {
+    const age = daysBetween(funds.day, today);
+    const text = `Funds: ${FUNDS.file} on GitHub main has data as of ${funds.day} (${age} days old, limit ${FUNDS_MAX_AGE_DAYS})`;
+    if (age > FUNDS_MAX_AGE_DAYS) problems.push(`${text}; rebuild it by hand from the weekly ADSS report (funds-build/build.py) and deploy it with its two pages.`);
+    else notes.push(`${text}; built by hand from the weekly ADSS report.`);
+    const live = await readDay(fetchImpl, PROD, FUNDS);
+    if (live.error) notes.push(`Funds: the copy the page reads, virtuse.com/data/${FUNDS.file}, ${live.error}.`);
+    else if (live.day < funds.day) notes.push(`Funds: the page reads virtuse.com/data/${FUNDS.file}, which is still from ${live.day}; the newer file on GitHub main is waiting for a deploy.`);
+  }
 
   return { problems, notes };
 }
