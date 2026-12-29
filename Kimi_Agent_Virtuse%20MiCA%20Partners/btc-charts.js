@@ -458,6 +458,9 @@
     var key = q('#bcKey'); if (key && def.lines.length > 1) key.innerHTML = def.lines.slice().reverse().map(function (l) { return '<span><i style="--c:' + l.color + '"></i>' + esc(l.label) + '</span>'; }).join('');
   }
 
+  // US market series (weekends, holidays, late runs): 5 days before the note; the daily Bitcoin series keep the default 3
+  function fresh(asOf) { if (window.VBFresh) VBFresh.show(q('#bcAsOf').parentNode, asOf, { days: { etf: 5, corr: 5 }[CFG.chart] }); }
+
   function render() {
     view = VIEW[CFG.chart](data);
     view.tiles.forEach(function (t, k) { var e = q('[data-k="t' + (k + 1) + '"]'); if (!e) return; q('.bd-v', e).innerHTML = t[0]; q('.bd-s', e).innerHTML = t[1]; });
@@ -465,14 +468,14 @@
     draw();
     var asOf = view.asOf || data.asOf;
     q('#bcAsOf').textContent = I.c_asof.replace('{d}', dateStr(asOf));
-    if (window.VBFresh) VBFresh.show(q('#bcAsOf').parentNode, asOf);
+    fresh(asOf);
   }
   qa('#bcRange .seg-btn').forEach(function (b) { b.addEventListener('click', function () {
     range = +b.getAttribute('data-r'); qa('#bcRange .seg-btn').forEach(function (x) { x.classList.toggle('on', x === b); }); if (data) draw();
   }); });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (data) draw(); }, 150); });
 
-  function fail() { q('#bcAsOf').textContent = I.c_unavailable; if (window.VBFresh) VBFresh.show(q('#bcAsOf').parentNode, CFG.asOf || null); }
+  function fail() { q('#bcAsOf').textContent = I.c_unavailable; fresh(CFG.asOf || null); }
   function getJSON(src, i, test, done) {
     if (i >= src.length) { fail(); return; }
     fetch(src[i], { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

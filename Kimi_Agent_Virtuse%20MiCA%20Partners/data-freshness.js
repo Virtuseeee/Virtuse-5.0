@@ -1,5 +1,5 @@
 /* data-freshness.js: one visible line above data that is older than it should be.
-   audits/data-freshness-2026-11-26.md (bod 2a). Load it before the page code that
+   audits/data-freshness-2026-11-26.md (bod 2a), thresholds: audits/data-freshness-2026-12-29.md. Load it before the page code that
    renders the data; every call is guarded with `window.VBFresh &&`.
 
    VBFresh.show(anchor, asOf, opts)
@@ -8,7 +8,8 @@
      asOf    "YYYY-MM-DD..." of the data shown; missing or unreadable = note too
      opts    { days: threshold in days (default VBFresh.DAYS), lang: page language
                (default <html lang>), compact: true for embeds on other sites: no new block, so
-               the iframe keeps its layout }
+               the iframe keeps its layout, kind: 'funds' for data that is updated by hand from
+               weekly reports (own wording: no daily update is promised there) }
      returns true when the note is shown
 
    Today is the calendar day in Europe/Bratislava (as news.js), not the browser's
@@ -21,12 +22,18 @@
     en: {
       old: 'These figures are from {date}. The daily update has not arrived, so the numbers may be out of date.',
       none: 'These figures have no date. The daily update may not have arrived, so the numbers may be out of date.',
-      locale: 'en-GB'
+      funds: {
+        old: 'The date of these figures is {date}. A newer update has not been added, so the numbers may be out of date.',
+        none: 'These figures have no date. A newer update may not have been added, so the numbers may be out of date.'
+      }
     },
     sk: {
       old: 'Tieto údaje sú z {date}. Denná aktualizácia neprišla, preto čísla nemusia byť aktuálne.',
       none: 'Pri týchto údajoch chýba dátum. Denná aktualizácia možno neprišla, preto čísla nemusia byť aktuálne.',
-      locale: 'sk-SK'
+      funds: {
+        old: 'Dátum týchto údajov: {date}. Novšia aktualizácia zatiaľ nepribudla, preto čísla nemusia byť aktuálne.',
+        none: 'Pri týchto údajoch chýba dátum. Novšia aktualizácia možno nepribudla, preto čísla nemusia byť aktuálne.'
+      }
     }
   };
 
@@ -52,8 +59,15 @@
     var d = day(asOf);
     return d === null ? null : Math.round((Date.parse(today() + 'T00:00:00Z') - Date.parse(d + 'T00:00:00Z')) / 864e5);
   }
-  function fmt(d, locale) {
-    return new Date(d + 'T00:00:00Z').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // SK dates are written in words ("šiesteho novembra 2026"): house rule, no dotted ordinal numbers.
+  var SK_DAY = ['', 'prvého', 'druhého', 'tretieho', 'štvrtého', 'piateho', 'šiesteho', 'siedmeho', 'ôsmeho', 'deviateho', 'desiateho',
+    'jedenásteho', 'dvanásteho', 'trinásteho', 'štrnásteho', 'pätnásteho', 'šestnásteho', 'sedemnásteho', 'osemnásteho', 'devätnásteho'];
+  var SK_MONTH = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+  function fmt(d, lang) {
+    if (lang !== 'sk') return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    var n = +d.slice(8, 10);
+    var w = n < 20 ? SK_DAY[n] : (n < 30 ? 'dvadsiateho' : 'tridsiateho') + (n % 10 ? ' ' + SK_DAY[n % 10] : '');
+    return w + ' ' + SK_MONTH[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4);
   }
 
   var styled = false;
@@ -88,10 +102,11 @@
     var p = prev || document.createElement(compact ? 'span' : 'p');
     p.className = 'vb-fresh';
     p.setAttribute('role', 'status');
-    p.textContent = age === null ? tx.none : tx.old.replace('{date}', fmt(day(asOf), tx.locale));
+    if (opts.kind && tx[opts.kind]) tx = tx[opts.kind];
+    p.textContent = age === null ? tx.none : tx.old.replace('{date}', fmt(day(asOf), lang));
     if (!prev) anchor.parentNode.insertBefore(p, compact ? anchor.nextSibling : anchor);
     return true;
   }
 
-  window.VBFresh = { DAYS: DAYS, show: show, ageDays: ageDays, today: today };
+  window.VBFresh = { DAYS: DAYS, show: show, ageDays: ageDays, today: today, fmt: fmt };
 })();

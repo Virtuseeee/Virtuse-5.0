@@ -137,7 +137,7 @@ a {{ color: #f7931a; }}
   <p id="n">{note}</p>
   <p>Source: <a href="{origin}/{page}{utm}" target="_blank" rel="noopener">Virtuse, {title}</a>. Past performance does not guarantee future results. Not investment advice.</p>
 </div>
-<script src="/data-freshness.js?v=1"></script>
+<script src="/data-freshness.js?v=2"></script>
 <script>
 {js}
 </script>
