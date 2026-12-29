@@ -449,6 +449,20 @@ if (/\d [%€]/.test(stripTags(checaEs))) fail('ES republica-checa has a plain s
   for (const t of G.terms) {
     if (['eu', 'tax', 'macro'].includes(t.cat) && !(t.sources && t.sources.length && t.checked)) fail(`glossary ${t.id}: ${t.cat} term without sources/checked`);
   }
+  // A definition that states a year, a large number or a percentage needs a source and a check date in every category.
+  const gStr = Object.fromEntries(Object.keys(G.paths).map((l) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, `data/glossary-strings/${l}.json`), 'utf8'))]));
+  for (const t of G.terms) for (const l of Object.keys(gStr)) {
+    if (/\b(19|20)\d\d\b|\d[ ,\u00a0]\d{3}|%/.test(gStr[l].terms[t.id].def) && !(t.sources && t.sources.length && t.checked)) fail(`glossary ${t.id} (${l}): factual claim without sources/checked`);
+  }
+  // Slovak: no abbreviations and no dotted ordinals in our own texts (acronyms only as headwords, in alt or in brackets).
+  if (gStr.sk) {
+    const { title, description, h1Accent, intro } = gStr.sk.page;
+    const skTexts = [title, description, h1Accent, intro, ...Object.values(gStr.sk.cats), ...Object.values(gStr.sk.terms).flatMap((t) => [t.def, ...t.linkLabels])];
+    for (const s of skTexts) {
+      if (/(^|[\s(])(napr|čl|ods|písm|mil|mld|resp|tzv|atď)\./i.test(s) || /\d\. ?[a-záčďéíľňóôšťúýž]/.test(s)) fail(`glossary sk: abbreviation or dotted ordinal in "${s.slice(0, 70)}"`);
+      if (/(^|[^(\p{L}])(EÚ|ECB|DPH|USA|SEC|AML|Kč)(?![\p{L}])/u.test(s)) fail(`glossary sk: acronym not spelled out in "${s.slice(0, 70)}"`);
+    }
+  }
   const langs = Object.keys(G.paths);
   for (const l of langs) {
     const rel = G.paths[l];
