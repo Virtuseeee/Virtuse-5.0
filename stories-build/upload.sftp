@@ -35,6 +35,7 @@
 -mkdir public_html/stories/banks-fall-to-passwords-bitcoin-falls-to-people
 -mkdir public_html/stories/be-aware-of-these-correlations-between-tesla-and-bitcoin-they-will-make-you-huge-profits
 -mkdir public_html/stories/best-10-bitcoin-trading-strategies-for-2023
+-mkdir public_html/stories/best-mica-licensed-crypto-exchanges-europe
 -mkdir public_html/stories/binance-heist-who-pulled-it-off
 -mkdir public_html/stories/bitcoin-44500-after-record-capitulation
 -mkdir public_html/stories/bitcoin-and-gold-are-outperforming
@@ -349,6 +350,7 @@
 -mkdir public_html/sk/stories/je-november-najlepsi-mesiac-pre-bitcoin
 -mkdir public_html/sk/stories/jeden-technokrat-jedna-spolocnicka-a-miliardy-zbytocnych
 -mkdir public_html/sk/stories/jpmorgan-a-jane-street-v-akcii
+-mkdir public_html/sk/stories/kde-v-europe-najvyhodnejsie-kupit-bitcoin
 -mkdir public_html/sk/stories/kolko-penazi-by-vam-dokazalo-zasadne-zmenit-zivot
 -mkdir public_html/sk/stories/korporatny-bitcoin-ako-jeden-ceo-spustil-revoluciu-v-ochrane-majetku-firiem
 -mkdir public_html/sk/stories/krvavy-kupel-na-trhu-preco-je-pad-bitcoinu-pod-67-000-obrovskou-prilezitostou
@@ -604,6 +606,7 @@ put sk/stories/je-dolezite-vediet-co-je-mena-ako-sa-rodi-a-ako-umiera/index.html
 put sk/stories/je-november-najlepsi-mesiac-pre-bitcoin/index.html public_html/sk/stories/je-november-najlepsi-mesiac-pre-bitcoin/index.html
 put sk/stories/jeden-technokrat-jedna-spolocnicka-a-miliardy-zbytocnych/index.html public_html/sk/stories/jeden-technokrat-jedna-spolocnicka-a-miliardy-zbytocnych/index.html
 put sk/stories/jpmorgan-a-jane-street-v-akcii/index.html public_html/sk/stories/jpmorgan-a-jane-street-v-akcii/index.html
+put sk/stories/kde-v-europe-najvyhodnejsie-kupit-bitcoin/index.html public_html/sk/stories/kde-v-europe-najvyhodnejsie-kupit-bitcoin/index.html
 put sk/stories/kolko-penazi-by-vam-dokazalo-zasadne-zmenit-zivot/index.html public_html/sk/stories/kolko-penazi-by-vam-dokazalo-zasadne-zmenit-zivot/index.html
 put sk/stories/korporatny-bitcoin-ako-jeden-ceo-spustil-revoluciu-v-ochrane-majetku-firiem/index.html public_html/sk/stories/korporatny-bitcoin-ako-jeden-ceo-spustil-revoluciu-v-ochrane-majetku-firiem/index.html
 put sk/stories/krvavy-kupel-na-trhu-preco-je-pad-bitcoinu-pod-67-000-obrovskou-prilezitostou/index.html public_html/sk/stories/krvavy-kupel-na-trhu-preco-je-pad-bitcoinu-pod-67-000-obrovskou-prilezitostou/index.html
@@ -762,6 +765,7 @@ put stories/banks-adopt-bitcoin-for-all-wrong-reasons/index.html public_html/sto
 put stories/banks-fall-to-passwords-bitcoin-falls-to-people/index.html public_html/stories/banks-fall-to-passwords-bitcoin-falls-to-people/index.html
 put stories/be-aware-of-these-correlations-between-tesla-and-bitcoin-they-will-make-you-huge-profits/index.html public_html/stories/be-aware-of-these-correlations-between-tesla-and-bitcoin-they-will-make-you-huge-profits/index.html
 put stories/best-10-bitcoin-trading-strategies-for-2023/index.html public_html/stories/best-10-bitcoin-trading-strategies-for-2023/index.html
+put stories/best-mica-licensed-crypto-exchanges-europe/index.html public_html/stories/best-mica-licensed-crypto-exchanges-europe/index.html
 put stories/binance-heist-who-pulled-it-off/index.html public_html/stories/binance-heist-who-pulled-it-off/index.html
 put stories/bitcoin-44500-after-record-capitulation/index.html public_html/stories/bitcoin-44500-after-record-capitulation/index.html
 put stories/bitcoin-and-gold-are-outperforming/index.html public_html/stories/bitcoin-and-gold-are-outperforming/index.html
