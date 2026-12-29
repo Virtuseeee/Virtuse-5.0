@@ -121,6 +121,13 @@ const LINKS = {
     // Internal linking, 29 Nov 2026 (the 'charts' topic below)
     asset: ['asset-returns.html', 'Asset class returns', 'Bitcoin against stocks, bonds and gold, year by year.'],
     glossary: ['bitcoin-glossary/', 'Bitcoin glossary', 'Plain definitions, EU rules, tax and macro, with sources.'],
+    // December chart pages, 29 Dec 2026 (STORY_LINKS below)
+    realizedPrice: ['realized-price.html', 'Bitcoin realized price', 'The average price at which each coin last moved, next to the market price.'],
+    bearMarkets: ['bear-markets.html', 'Bitcoin bear markets compared', 'Every fall of 50% or more since 2010, by depth and length.'],
+    mvrv: ['mvrv-z-score.html', 'Bitcoin MVRV Z-score', 'Market value next to realized value, as one daily line.'],
+    etfPrice: ['us-etf-average-price.html', 'US Bitcoin ETF average price', 'The average price of all ETF trading since January 2024.'],
+    quarterly: ['quarterly-returns.html', 'Bitcoin quarterly returns', 'Every quarter in one table, year by year.'],
+    micaGuide: ['bitcoin-glossary/#mica', 'Definition of MiCA in the Bitcoin glossary', 'What the EU regulation covers, with the official source.'],
   },
   sk: {
     taxGuide: ['sk/bitcoin-dane/', 'Dane z Bitcoinu v 13 krajinách EÚ', 'Sadzby, doba držania a podanie priznania podľa krajiny.'],
@@ -145,6 +152,12 @@ const LINKS = {
     ma200: ['sk/ma-200w.html', '200-týždňový kĺzavý priemer Bitcoinu', 'Dlhodobá priemerná cena Bitcoinu, aktualizovaná každý deň.'],
     bitcoinData: ['sk/bitcoin-data.html', 'Bitcoin dáta', 'Cena, poplatky a dáta siete naživo.'],
     glossary: ['sk/bitcoin-slovnik/', 'Bitcoin slovník', 'Pojmy zrozumiteľne, pravidlá EÚ, dane a makro, so zdrojmi.'],
+    realizedPrice: ['sk/realized-price.html', 'Realizovaná cena Bitcoinu', 'Priemerná cena, za ktorú sa mince naposledy pohli, vedľa trhovej ceny.'],
+    bearMarkets: ['sk/bear-markets.html', 'Medvedie trhy Bitcoinu v porovnaní', 'Každý prepad o 50 % a viac od roku 2010, podľa hĺbky a dĺžky.'],
+    mvrv: ['sk/mvrv-z-score.html', 'Graf pomeru trhovej a realizovanej hodnoty Bitcoinu', 'Trhová hodnota vedľa realizovanej, ako jedna denná krivka.'],
+    etfPrice: ['sk/us-etf-average-price.html', 'Priemerná cena amerických bitcoinových fondov obchodovaných na burze', 'Priemerná cena všetkých obchodov s týmito fondmi od januára 2024.'],
+    quarterly: ['sk/quarterly-returns.html', 'Štvrťročné výnosy Bitcoinu', 'Každý štvrťrok v jednej tabuľke, rok po roku.'],
+    micaGuide: ['sk/bitcoin-slovnik/#mica', 'Vysvetlenie európskeho nariadenia MiCA v Bitcoin slovníku', 'Čo nariadenie upravuje, s odkazom na oficiálny zdroj.'],
   },
   ru: {
     taxGuide: ['ru/bitcoin-nalogi/', 'Налоги на Биткоин в 13 странах ЕС', 'Ставки, срок владения и порядок подачи по странам.'],
@@ -207,6 +220,17 @@ const STORY_LINKS = {
   'sk/stories/je-november-najlepsi-mesiac-pre-bitcoin/': ['monthly', 'novemberReturns', 'rainbow'],
   'stories/binance-heist-who-pulled-it-off/': ['bitcoinData', 'custody', 'verdict'],
   'sk/stories/damoklov-mec-nad-financnymi-trhmi/': ['asset', 'ma200', 'bitcoinData'],
+  // December stories (internal linking, 29 Dec 2026)
+  'stories/five-charts-say-this-looks-like-every-bitcoin-bottom/': ['realizedPrice', 'bearMarkets', 'mvrv'],
+  'sk/stories/pat-grafov-toto-vyzera-ako-kazde-dno/': ['realizedPrice', 'bearMarkets', 'mvrv'],
+  'stories/2026-was-brutal-10-lessons-for-2027/': ['asset', 'bearMarkets', 'quarterly'],
+  'sk/stories/bitcoin-2026-10-lekcii-pre-rok-2027/': ['asset', 'bearMarkets', 'quarterly'],
+  'stories/bitcoin-etfs-record-november-outflows/': ['etfPrice', 'bitcoinData', 'glossary'],
+  'sk/stories/bitcoin-etf-rekordny-odliv-november/': ['etfPrice', 'bitcoinData', 'glossary'],
+  'stories/bitcoin-hits-47000-wall-etf-bleeding-stops/': ['etfPrice', 'realizedPrice', 'monthly'],
+  'sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/': ['etfPrice', 'realizedPrice', 'monthly'],
+  'stories/best-mica-licensed-crypto-exchanges-europe/': ['micaGuide', 'stacking', 'feeIndex', 'buy'],
+  'sk/stories/kde-v-europe-najvyhodnejsie-kupit-bitcoin/': ['micaGuide', 'stacking', 'feeIndex', 'buy'],
 };
 const DESK_TOPIC = { mining: 'mining', treasury: 'treasury', custody: 'custody', policy: 'tax', macro: 'loan', markets: 'buy' };
 const DEFAULT_LINKS = ['concierge', 'news'];

@@ -21,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
+sys.path.insert(0, TOOLS)
+import cluster_links   # EN + SK links to the older tools, the glossary and a story
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = F.LANGS   # en, de, sk, cs, pl, hu, uk, ru, fr, es (hreflang order)
 JS_V = '7'
@@ -249,7 +251,7 @@ def build(L, ch, t, pre):
     {mhead}
     <p>{m1}</p>
     <p>{msrc}</p>
-    <p class="bd-links"><a href="{data_url}">{m_link_data} →</a></p>
+    <p class="bd-links"><a href="{data_url}">{m_link_data} →</a></p>{more}
   </section>
 
   <!-- 6. BRIEF -->
@@ -272,7 +274,7 @@ def build(L, ch, t, pre):
            chead=head2(t['chart_h2_a'], t['chart_h2_b']), chart=chart, cnote=t['chart_note'], tsec=tsec,
            qhead=head2(t['faq_h2_a'], t['faq_h2_b']), faq=faq_html,
            mhead=head2(t['method_h2_a'], t['method_h2_b']), m1=t['method_p1'], msrc=t['method_src'],
-           data_url=loc + 'bitcoin-data.html', m_link_data=t['method_link_data'],
+           data_url=loc + 'bitcoin-data.html', m_link_data=t['method_link_data'], more=cluster_links.line(L, PAGE),
            brief=F.brief_card(L, t, 'bc_%s_brief' % ch), rhead=head2(t['rel_h2_a'], t['rel_h2_b']), rcards=rcards, disclaimer=t['disclaimer'], foot=foot,
            i18n=json.dumps(strings_for(t), ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(dict(cfg_for(ch, L), asOf=pre['asOf'])).replace('</', '<\\/'))
     sc = C.scripts('/')
