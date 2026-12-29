@@ -805,6 +805,8 @@
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -870,6 +872,27 @@
   </div>
   <p class="ar-note" id="arNote">Загальна прибутковість у вибраній валюті. ETF за скоригованими цінами закриття (дивіденди та виплати реінвестовано). Рядки з позначкою EU — європейські активи; облігаційні ETF у євро (EUNH, EUN5) торгуються в EUR. Перегляд у євро перераховує кожен рядок за курсом EUR/USD на кінець відповідного року, тобто те, що заробив інвестор із базовою валютою євро без хеджування. Минула прибутковість не гарантує майбутню. Це не інвестиційна рекомендація.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Дохідність класів активів щопонеділка у вашій поштовій скриньці.</h2>
+        <p class="bsu-p">Що рухає вашими грошима. Макроекономіка, ринки, інфляція, ШІ та Біткоїн.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_asset_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Електронна пошта</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Електронна пошта" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Підписатися безкоштовно</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">Переглянути останній випуск →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
 <!-- EMBED:START -->
 <section class="ar-embed"><style>.ar-embed { max-width: 1200px; margin: 0 auto 48px; padding: 0 48px; }.ar-embed h2 { font-size: 22px; margin: 0 0 8px; }.ar-embed pre { white-space: pre-wrap; word-break: break-all; background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #e6edf3; }@media (max-width: 768px) { .ar-embed { padding: 0 24px; } }</style><h2>Код для вбудовування</h2><p class="ar-note">Скопіюйте та вставте код нижче, зберігши рядок із джерелом.</p><pre>&lt;iframe src=&quot;https://virtuse.com/asset-returns/embed/&quot; title=&quot;Virtuse: Asset class returns&quot; width=&quot;100%&quot; height=&quot;975&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer-when-downgrade&quot; style=&quot;border:0&quot;&gt;&lt;/iframe&gt;</pre><p class="ar-note"><a href="/asset-returns/embed/">Відкрити таблицю для вбудовування →</a></p></section>
@@ -877,7 +900,7 @@
   </div>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Лише Біткоїн, щопонеділка.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Що рухає вашими грошима.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="../" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Кур'єр Virtuse Brief на скутері доставляє випуск від 5 жовтня 2026" loading="lazy">
@@ -893,16 +916,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 дн.</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Отримайте Brief. <span>Безкоштовно.</span></h3>
-        <p>Ринок, регулювання, майнінг. Жодних токенів. Жодного PR. Один лист щопонеділка.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_asset_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Електронна пошта</label>
-          <input id="email" name="email" type="email" placeholder="Електронна пошта" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Отримати Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Відписатися можна будь-коли. Не є порадою. <a href="../news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">Усі випуски та блог →</a></div>
+        <p>Макроекономіка, ринки, інфляція, ШІ та Біткоїн.</p>
+        <div class="fine"><a href="../news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">Усі випуски та блог →</a></div>
       </div>
     </div>
   </section>

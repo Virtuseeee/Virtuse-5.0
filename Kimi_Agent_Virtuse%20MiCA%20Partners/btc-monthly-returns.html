@@ -1007,6 +1007,8 @@
 @media (max-width:900px){.vbr-tiles,.vbr-hub .vbr-tiles{grid-template-columns:1fr 1fr}.vbr-cards{grid-template-columns:repeat(3,1fr)}.vbr-cards.vbr-years{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:600px){.vbr-chart .ax,.vbr-chart .cut{font-size:21px}.vbr-tiles .bd-v{font-size:20px}.vbr-obs{font-size:16px}.vbr-h{font-size:23px}.vbr-table{font-size:13px}.vbr-table th,.vbr-table td{padding:8px 9px}.vbr-cards{grid-template-columns:1fr 1fr}.vbr-cards.vbr-years{grid-template-columns:repeat(3,1fr)}}
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -1071,6 +1073,27 @@
   <div class="hm-legend" aria-hidden="true"><span>−30%</span><i class="hm-scale"></i><span>+30%</span></div>
   <p class="ar-note">Return from the last close of the previous month (or quarter) to the last close of the month, using CoinMetrics' daily Bitcoin reference rate. The current month uses the latest price and is excluded from the average, median and positive-share rows. 2010 starts with August (the first full month of price data). The EUR view converts with the ECB EUR/USD rate at each month end. Past performance does not guarantee future results. Not investment advice.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Bitcoin monthly returns, in your inbox every Monday.</h2>
+        <p class="bsu-p">What moves your money. Macro, markets, inflation, AI and Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Email address</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Subscribe for free</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Free. Unsubscribe with one click. Not investment advice.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">See the latest issue →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
   </div>
 
   <section id="by-month" class="vbr-hub">
@@ -1101,7 +1124,7 @@
   <script src="/btc-returns.js?v=4" defer></script>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Bitcoin-only, every Monday.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>What moves your money.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Virtuse Brief courier on a scooter delivering the 5 Oct 2026 issue" loading="lazy">
@@ -1117,25 +1140,10 @@
           <div class="btc-top"><span>BTC / EUR · 90 d</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Get the Brief. <span>Free.</span></h3>
-        <p>Market, policy, mining. No tokens. No PR. One email, every Monday.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Get the Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Unsubscribe anytime. Not advice. <a href="news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">All issues and the blog →</a></div>
+        <p>Macro, markets, inflation, AI and Bitcoin.</p>
+        <div class="fine"><a href="news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">All issues and the blog →</a></div>
       </div>
     </div>
-    <!-- brief-d-cta:start -->
-    <aside class="brief-d-cta" aria-label="Virtuse Brief" style="margin:8px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)">
-      <p style="margin:0 0 6px;font-weight:700">Get the Brief</p>
-      <p style="margin:0 0 14px;color:var(--muted)">Bitcoin-only, every Monday. No tokens. No PR.</p>
-      <a class="btn btn-ghost" href="news.html?utm_source=btc-monthly-returns&amp;utm_medium=cta&amp;utm_campaign=brief_d">Get the Brief</a>
-    </aside>
-    <!-- brief-d-cta:end -->
   </section>
 </main>
 

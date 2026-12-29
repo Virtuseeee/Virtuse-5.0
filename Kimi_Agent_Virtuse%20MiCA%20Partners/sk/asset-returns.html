@@ -805,6 +805,8 @@
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -871,6 +873,27 @@
   </div>
   <p class="ar-note" id="arNote">Celkový výnos vo zvolenej mene. ETF podľa upravených záverečných cien (dividendy a výplaty reinvestované). Riadky označené EU sú európske aktíva; eurové dlhopisové ETF (EUNH, EUN5) sa obchodujú v EUR. Zobrazenie v EUR prepočíta každý riadok kurzom EUR/USD na konci príslušného roka, teda to, čo zarobil investor s eurovým základom bez zabezpečenia. Minulý výnos nezaručuje budúci. Nie je to investičné odporúčanie.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Porovnanie výnosov tried aktív vám pošleme každý pondelok.</h2>
+        <p class="bsu-p">Čo hýbe vašimi peniazmi. Makro, trhy, inflácia, AI aj Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_asset_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">E-mailová adresa</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="E-mailová adresa" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Odoberať zadarmo</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Zadarmo. Odhlásenie jedným klikom. Nie je to investičné poradenstvo.</p>
+        <a class="bsu-more" href="/sk/news.html?utm_source=brief&amp;utm_medium=landing">Pozrite si posledné vydanie →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
 <!-- EMBED:START -->
 <section class="ar-embed"><style>.ar-embed { max-width: 1200px; margin: 0 auto 48px; padding: 0 48px; }.ar-embed h2 { font-size: 22px; margin: 0 0 8px; }.ar-embed pre { white-space: pre-wrap; word-break: break-all; background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #e6edf3; }@media (max-width: 768px) { .ar-embed { padding: 0 24px; } }</style><h2>Kód na vloženie</h2><p class="ar-note">Skopírujte a vložte kód nižšie a ponechajte riadok so zdrojom.</p><pre>&lt;iframe src=&quot;https://virtuse.com/asset-returns/embed/&quot; title=&quot;Virtuse: Asset class returns&quot; width=&quot;100%&quot; height=&quot;975&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer-when-downgrade&quot; style=&quot;border:0&quot;&gt;&lt;/iframe&gt;</pre><p class="ar-note"><a href="/asset-returns/embed/">Otvoriť tabuľku na vloženie →</a></p></section>
@@ -883,7 +906,7 @@
   </section>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Iba Bitcoin, každý pondelok.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Čo hýbe vašimi peniazmi.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="../" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Kuriér Virtuse Brief na skútri doručuje vydanie z 5. 10. 2026" loading="lazy">
@@ -899,16 +922,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 dní</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Získajte Brief. <span>Zadarmo.</span></h3>
-        <p>Trh, regulácia, ťažba. Žiadne tokeny. Žiadne PR. Jeden e-mail každý pondelok.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_asset_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">E-mailová adresa</label>
-          <input id="email" name="email" type="email" placeholder="E-mailová adresa" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Získať Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Odhlásiť sa môžete kedykoľvek. Nie je to poradenstvo. <a href="../sk/news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">Všetky vydania a blog →</a></div>
+        <p>Makro, trhy, inflácia, AI aj Bitcoin.</p>
+        <div class="fine"><a href="../sk/news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">Všetky vydania a blog →</a></div>
       </div>
     </div>
   </section>

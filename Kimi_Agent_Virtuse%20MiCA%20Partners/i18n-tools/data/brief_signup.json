@@ -1,0 +1,152 @@
+{
+  "en": {
+    "claim": "What moves your money.", "topics": "Macro, markets, inflation, AI and Bitcoin.",
+    "email": "Email address", "btn": "Subscribe for free", "fine": "Free. Unsubscribe with one click. Not investment advice.", "more": "See the latest issue →",
+    "h": {
+      "fear-greed": "We will send you this chart every Monday.",
+      "ma-200w": "The 200-week moving average, in your inbox every Monday.",
+      "btc-monthly-returns": "Bitcoin monthly returns, in your inbox every Monday.",
+      "asset-returns": "Asset class returns, in your inbox every Monday.",
+      "bitcoin-vs-gold": "Bitcoin versus gold, in your inbox every Monday.",
+      "retirement-calculator": "Fresh numbers and context on Bitcoin, in your inbox every Monday.",
+      "concierge": "Context on Bitcoin and the markets, in your inbox every Monday.",
+      "tax": "What moved in the markets and in policy, in your inbox every Monday.",
+      "generic": "Get Virtuse Brief every Monday, in your inbox."
+    }
+  },
+  "sk": {
+    "claim": "Čo hýbe vašimi peniazmi.", "topics": "Makro, trhy, inflácia, AI aj Bitcoin.",
+    "email": "E-mailová adresa", "btn": "Odoberať zadarmo", "fine": "Zadarmo. Odhlásenie jedným klikom. Nie je to investičné poradenstvo.", "more": "Pozrite si posledné vydanie →",
+    "h": {
+      "fear-greed": "Tento graf vám každý pondelok pošleme do schránky.",
+      "ma-200w": "Graf 200-týždňového kĺzavého priemeru vám pošleme každý pondelok.",
+      "btc-monthly-returns": "Mesačné výnosy Bitcoinu vám pošleme každý pondelok.",
+      "asset-returns": "Porovnanie výnosov tried aktív vám pošleme každý pondelok.",
+      "bitcoin-vs-gold": "Porovnanie Bitcoinu a zlata vám pošleme každý pondelok.",
+      "retirement-calculator": "Nové čísla a súvislosti k Bitcoinu vám pošleme každý pondelok.",
+      "concierge": "Súvislosti k Bitcoinu a trhu vám pošleme každý pondelok.",
+      "tax": "Čo sa za týždeň zmenilo na trhoch a v regulácii, každý pondelok vo vašej schránke.",
+      "generic": "Nové vydanie Virtuse Brief vám každý pondelok pošleme do schránky."
+    }
+  },
+  "cs": {
+    "claim": "Co hýbe vašimi penězi.", "topics": "Makro, trhy, inflace, AI i Bitcoin.",
+    "email": "E-mailová adresa", "btn": "Odebírat zdarma", "fine": "Zdarma. Odhlášení jedním kliknutím. Nejde o investiční poradenství.", "more": "Podívejte se na poslední vydání →",
+    "h": {
+      "fear-greed": "Tento graf vám každé pondělí pošleme do schránky.",
+      "ma-200w": "Graf 200týdenního klouzavého průměru vám pošleme každé pondělí.",
+      "btc-monthly-returns": "Měsíční výnosy Bitcoinu vám pošleme každé pondělí.",
+      "asset-returns": "Srovnání výnosů tříd aktiv vám pošleme každé pondělí.",
+      "bitcoin-vs-gold": "Srovnání Bitcoinu a zlata vám pošleme každé pondělí.",
+      "retirement-calculator": "Nová čísla a souvislosti k Bitcoinu vám pošleme každé pondělí.",
+      "concierge": "Souvislosti k Bitcoinu a trhům vám pošleme každé pondělí.",
+      "tax": "Co se za týden změnilo na trzích a v regulaci, každé pondělí ve vaší schránce.",
+      "generic": "Nové vydání Virtuse Brief vám každé pondělí pošleme do schránky."
+    }
+  },
+  "de": {
+    "claim": "Was Ihr Geld bewegt.", "topics": "Makro, Märkte, Inflation, KI und Bitcoin.",
+    "email": "E-Mail-Adresse", "btn": "Kostenlos abonnieren", "fine": "Kostenlos. Abmeldung mit einem Klick. Keine Anlageberatung.", "more": "Zur aktuellen Ausgabe →",
+    "h": {
+      "fear-greed": "Diese Grafik schicken wir Ihnen jeden Montag.",
+      "ma-200w": "Der gleitende 200-Wochen-Durchschnitt, jeden Montag in Ihrem Postfach.",
+      "btc-monthly-returns": "Die Monatsrenditen von Bitcoin, jeden Montag in Ihrem Postfach.",
+      "asset-returns": "Die Renditen der Anlageklassen, jeden Montag in Ihrem Postfach.",
+      "bitcoin-vs-gold": "Bitcoin im Vergleich zu Gold, jeden Montag in Ihrem Postfach.",
+      "retirement-calculator": "Neue Zahlen und Hintergründe zu Bitcoin, jeden Montag in Ihrem Postfach.",
+      "concierge": "Hintergründe zu Bitcoin und den Märkten, jeden Montag in Ihrem Postfach.",
+      "tax": "Was sich an den Märkten und in der Regulierung bewegt hat, jeden Montag in Ihrem Postfach.",
+      "generic": "Virtuse Brief, jeden Montag in Ihrem Postfach."
+    }
+  },
+  "fr": {
+    "claim": "Ce qui fait bouger votre argent.", "topics": "Macro, marchés, inflation, IA et Bitcoin.",
+    "email": "Adresse e-mail", "btn": "S’abonner gratuitement", "fine": "Gratuit. Désabonnement en un clic. Ceci n’est pas un conseil en investissement.", "more": "Voir le dernier numéro →",
+    "h": {
+      "fear-greed": "Nous vous enverrons ce graphique chaque lundi.",
+      "ma-200w": "La moyenne mobile sur 200 semaines, chaque lundi dans votre boîte mail.",
+      "btc-monthly-returns": "Les rendements mensuels du Bitcoin, chaque lundi dans votre boîte mail.",
+      "asset-returns": "Les rendements des classes d’actifs, chaque lundi dans votre boîte mail.",
+      "bitcoin-vs-gold": "Le Bitcoin face à l’or, chaque lundi dans votre boîte mail.",
+      "retirement-calculator": "De nouveaux chiffres et des repères sur le Bitcoin, chaque lundi dans votre boîte mail.",
+      "concierge": "Des repères sur le Bitcoin et les marchés, chaque lundi dans votre boîte mail.",
+      "tax": "Ce qui a bougé sur les marchés et dans la réglementation, chaque lundi dans votre boîte mail.",
+      "generic": "Recevez Virtuse Brief chaque lundi dans votre boîte mail."
+    }
+  },
+  "es": {
+    "claim": "Lo que mueve su dinero.", "topics": "Macro, mercados, inflación, IA y Bitcoin.",
+    "email": "Correo electrónico", "btn": "Suscribirse gratis", "fine": "Gratis. Baja con un solo clic. No es asesoramiento de inversión.", "more": "Ver el último número →",
+    "h": {
+      "fear-greed": "Le enviaremos este gráfico todos los lunes.",
+      "ma-200w": "La media móvil de 200 semanas, todos los lunes en su correo.",
+      "btc-monthly-returns": "Los rendimientos mensuales de Bitcoin, todos los lunes en su correo.",
+      "asset-returns": "Los rendimientos por clase de activo, todos los lunes en su correo.",
+      "bitcoin-vs-gold": "Bitcoin frente al oro, todos los lunes en su correo.",
+      "retirement-calculator": "Nuevas cifras y contexto sobre Bitcoin, todos los lunes en su correo.",
+      "concierge": "Contexto sobre Bitcoin y los mercados, todos los lunes en su correo.",
+      "tax": "Lo que ha cambiado en los mercados y en la regulación, todos los lunes en su correo.",
+      "generic": "Reciba Virtuse Brief todos los lunes en su correo."
+    }
+  },
+  "pl": {
+    "claim": "Co wpływa na Państwa pieniądze.", "topics": "Makro, rynki, inflacja, AI i Bitcoin.",
+    "email": "Adres e-mail", "btn": "Zapisuję się za darmo", "fine": "Za darmo. Rezygnacja jednym kliknięciem. To nie jest doradztwo inwestycyjne.", "more": "Zobacz najnowsze wydanie →",
+    "h": {
+      "fear-greed": "Ten wykres wyślemy Państwu w każdy poniedziałek.",
+      "ma-200w": "200-tygodniowa średnia krocząca, w każdy poniedziałek w Państwa skrzynce.",
+      "btc-monthly-returns": "Miesięczne stopy zwrotu z Bitcoina, w każdy poniedziałek w Państwa skrzynce.",
+      "asset-returns": "Stopy zwrotu klas aktywów, w każdy poniedziałek w Państwa skrzynce.",
+      "bitcoin-vs-gold": "Bitcoin a złoto, w każdy poniedziałek w Państwa skrzynce.",
+      "retirement-calculator": "Nowe liczby i kontekst dotyczący Bitcoina, w każdy poniedziałek w Państwa skrzynce.",
+      "concierge": "Kontekst dotyczący Bitcoina i rynków, w każdy poniedziałek w Państwa skrzynce.",
+      "tax": "Co zmieniło się na rynkach i w regulacjach, w każdy poniedziałek w Państwa skrzynce.",
+      "generic": "Nowe wydanie Virtuse Brief w każdy poniedziałek w Państwa skrzynce."
+    }
+  },
+  "hu": {
+    "claim": "Ami a pénzét mozgatja.", "topics": "Makrogazdaság, piacok, infláció, AI és Bitcoin.",
+    "email": "E-mail-cím", "btn": "Ingyenes feliratkozás", "fine": "Ingyenes. Leiratkozás egy kattintással. Nem befektetési tanácsadás.", "more": "A legfrissebb szám megtekintése →",
+    "h": {
+      "fear-greed": "Ezt a grafikont minden hétfőn elküldjük Önnek.",
+      "ma-200w": "A 200 hetes mozgóátlag, minden hétfőn a postafiókjában.",
+      "btc-monthly-returns": "A Bitcoin havi hozamai, minden hétfőn a postafiókjában.",
+      "asset-returns": "Az eszközosztályok hozamai, minden hétfőn a postafiókjában.",
+      "bitcoin-vs-gold": "A Bitcoin és az arany összehasonlítása, minden hétfőn a postafiókjában.",
+      "retirement-calculator": "Friss számok és háttér a Bitcoinról, minden hétfőn a postafiókjában.",
+      "concierge": "Háttér a Bitcoinról és a piacokról, minden hétfőn a postafiókjában.",
+      "tax": "Mi változott a piacokon és a szabályozásban, minden hétfőn a postafiókjában.",
+      "generic": "A Virtuse Brief új száma minden hétfőn a postafiókjában."
+    }
+  },
+  "uk": {
+    "claim": "Що рухає вашими грошима.", "topics": "Макроекономіка, ринки, інфляція, ШІ та Біткоїн.",
+    "email": "Електронна пошта", "btn": "Підписатися безкоштовно", "fine": "Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.", "more": "Переглянути останній випуск →",
+    "h": {
+      "fear-greed": "Щопонеділка надсилатимемо вам цей графік.",
+      "ma-200w": "200-тижнева ковзна середня щопонеділка у вашій поштовій скриньці.",
+      "btc-monthly-returns": "Місячна дохідність Біткоїна щопонеділка у вашій поштовій скриньці.",
+      "asset-returns": "Дохідність класів активів щопонеділка у вашій поштовій скриньці.",
+      "bitcoin-vs-gold": "Порівняння Біткоїна та золота щопонеділка у вашій поштовій скриньці.",
+      "retirement-calculator": "Нові цифри та контекст щодо Біткоїна щопонеділка у вашій поштовій скриньці.",
+      "concierge": "Контекст щодо Біткоїна та ринків щопонеділка у вашій поштовій скриньці.",
+      "tax": "Що змінилося на ринках і в регулюванні, щопонеділка у вашій поштовій скриньці.",
+      "generic": "Новий випуск Virtuse Brief щопонеділка у вашій поштовій скриньці."
+    }
+  },
+  "ru": {
+    "claim": "Что движет вашими деньгами.", "topics": "Макроэкономика, рынки, инфляция, ИИ и Биткоин.",
+    "email": "Электронная почта", "btn": "Подписаться бесплатно", "fine": "Бесплатно. Отписка одним кликом. Это не инвестиционная рекомендация.", "more": "Посмотреть последний выпуск →",
+    "h": {
+      "fear-greed": "Каждый понедельник мы будем присылать вам этот график.",
+      "ma-200w": "200-недельная скользящая средняя каждый понедельник у вас на почте.",
+      "btc-monthly-returns": "Месячная доходность Биткоина каждый понедельник у вас на почте.",
+      "asset-returns": "Доходность классов активов каждый понедельник у вас на почте.",
+      "bitcoin-vs-gold": "Сравнение Биткоина и золота каждый понедельник у вас на почте.",
+      "retirement-calculator": "Новые цифры и контекст по Биткоину каждый понедельник у вас на почте.",
+      "concierge": "Контекст по Биткоину и рынкам каждый понедельник у вас на почте.",
+      "tax": "Что изменилось на рынках и в регулировании, каждый понедельник у вас на почте.",
+      "generic": "Новый выпуск Virtuse Brief каждый понедельник у вас на почте."
+    }
+  }
+}
