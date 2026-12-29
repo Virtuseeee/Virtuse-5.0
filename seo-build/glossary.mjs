@@ -121,7 +121,9 @@ function chrome(l) {
     nav = nav.replace(`<a href="${here}">`, `<a href="${here}" aria-current="page">`)
       .replace('<div class="nav-group" id="ng-learn">', '<div class="nav-group current" id="ng-learn">');
   }
-  const brief = v2.brief.replace('data-source="seo_page"', 'data-source="glossary"').replace(/utm_medium=seo_page/g, 'utm_medium=glossary');
+  let brief = v2.brief.replace('data-source="seo_page"', 'data-source="glossary"').replace(/utm_medium=seo_page/g, 'utm_medium=glossary');
+  // chrome-v2.json sends the Slovak card to the English Brief; corrected here only, other pages share that file.
+  if (l === 'sk') brief = brief.replace(/href="\/news\.html/g, 'href="/sk/news.html');
   return { nav: sub(nav), foot: sub(v2.foot), brief };
 }
 
