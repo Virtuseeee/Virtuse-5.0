@@ -255,7 +255,7 @@ def build(L):
            brief=F.brief_card(L, t, 'rp_brief'), relh2a=t['rel_h2_a'], relh2b=t['rel_h2_b'], rcards=rcards, disclaimer=t['disclaimer'], foot=foot,
            i18n=json.dumps(strings, ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(cfg).replace('</', '<\\/'))
     sc = C.scripts('/')
-    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=1" defer></script>\n<script src="/realized-price.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
+    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=2" defer></script>\n<script src="/realized-price.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
     F.check_text(out, L)
     open(shell, 'w').write(C.finalize(out, shell))
     print('%-34s %6d bytes' % (page, len(out)))

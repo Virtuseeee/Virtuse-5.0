@@ -3,7 +3,8 @@ name: Worker tests
 # Read-only check, deploys nothing. Runs the Cloudflare Worker test suite
 # (including the architecture rules in cloudflare-worker/test/) and fails if
 # the committed generated data (src/generated/checklists.js, tax-facts.js,
-# waitlist-strings.js) is out of date with its sources. deploy_worker.sh runs
+# waitlist-strings.js) is out of date with its sources. Also runs the offline tests of
+# btc-charts-build. deploy_worker.sh runs
 # the same tests again before every deploy.
 
 on:
@@ -16,6 +17,9 @@ on:
       - 'seo-build/data/footer-operator.json'
       - 'Kimi_Agent_Virtuse%20MiCA%20Partners/data/partner-checklists.json'
       - 'Kimi_Agent_Virtuse%20MiCA%20Partners/data/partners.json'
+      - 'btc-charts-build/**'
+      - '.github/workflows/asset-returns.yml'
+      - '.github/workflows/commodities.yml'
       - '.github/workflows/worker-test.yml'
   pull_request:
     paths:
@@ -26,6 +30,9 @@ on:
       - 'seo-build/data/footer-operator.json'
       - 'Kimi_Agent_Virtuse%20MiCA%20Partners/data/partner-checklists.json'
       - 'Kimi_Agent_Virtuse%20MiCA%20Partners/data/partners.json'
+      - 'btc-charts-build/**'
+      - '.github/workflows/asset-returns.yml'
+      - '.github/workflows/commodities.yml'
   workflow_dispatch:
 
 permissions:
@@ -51,6 +58,8 @@ jobs:
       - name: Test (builds src/generated/ first)
         working-directory: cloudflare-worker
         run: npm test
+      - name: Test the chart data builder (offline)
+        run: node --test btc-charts-build/build.test.mjs
       - name: Fail if committed generated data is out of date
         run: |
           changed=$(git status --porcelain -- cloudflare-worker/src/generated || true)

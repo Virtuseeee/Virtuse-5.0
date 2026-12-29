@@ -25,7 +25,7 @@ sys.path.insert(0, TOOLS)
 import cluster_links   # EN + SK links to the older tools, the glossary and a story
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = F.LANGS   # en, de, sk, cs, pl, hu, uk, ru, fr, es (hreflang order)
-JS_V = '6'
+JS_V = '7'
 RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/realized-price.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'realized-price.json')))
 # charts that load a second data file -> (file in data/, what the Dataset measures besides the Bitcoin price)
@@ -276,9 +276,9 @@ def build(L, ch, t, pre):
            mhead=head2(t['method_h2_a'], t['method_h2_b']), m1=t['method_p1'], msrc=t['method_src'],
            data_url=loc + 'bitcoin-data.html', m_link_data=t['method_link_data'], more=cluster_links.line(L, PAGE),
            brief=F.brief_card(L, t, 'bc_%s_brief' % ch), rhead=head2(t['rel_h2_a'], t['rel_h2_b']), rcards=rcards, disclaimer=t['disclaimer'], foot=foot,
-           i18n=json.dumps(strings_for(t), ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(cfg_for(ch, L)).replace('</', '<\\/'))
+           i18n=json.dumps(strings_for(t), ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(dict(cfg_for(ch, L), asOf=pre['asOf'])).replace('</', '<\\/'))
     sc = C.scripts('/')
-    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=1" defer></script>\n<script src="/btc-charts.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
+    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=2" defer></script>\n<script src="/btc-charts.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
     F.check_text(out, '%s %s' % (L, PAGE))
     open(shell, 'w').write(C.finalize(out, shell))
     print('%-34s %6d bytes' % (page, len(out)))

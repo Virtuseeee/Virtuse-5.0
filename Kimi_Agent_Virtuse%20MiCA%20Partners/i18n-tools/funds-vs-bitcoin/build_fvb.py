@@ -24,7 +24,8 @@ LANGS = ['en', 'sk']
 PAGES = {'en': '/funds-vs-bitcoin.html', 'sk': '/sk/fondy-vs-bitcoin.html'}
 FILES = {'en': 'funds-vs-bitcoin.html', 'sk': os.path.join('sk', 'fondy-vs-bitcoin.html')}
 FEE_INDEX = {'en': '/bitcoin-fee-index/', 'sk': '/sk/bitcoin-index-poplatkov/'}
-JS_V = '10'
+JS_V = '11'
+FRESH_DAYS = 14   # notice above the figures when the data is older (audits/data-freshness-2026-12-29.md)
 DATA_URL = '/data/funds-vs-bitcoin.json'
 DATA = json.load(open(os.path.join(SITE, 'data', 'funds-vs-bitcoin.json')))
 P2 = DATA['investmentFunds']
@@ -215,13 +216,38 @@ def eur(v, L):
 
 EN_M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 SK_GEN = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra']
+SK_DAY = ['', 'prvého', 'druhého', 'tretieho', 'štvrtého', 'piateho', 'šiesteho', 'siedmeho', 'ôsmeho', 'deviateho', 'desiateho',
+          'jedenásteho', 'dvanásteho', 'trinásteho', 'štrnásteho', 'pätnásteho', 'šestnásteho', 'sedemnásteho', 'osemnásteho', 'devätnásteho']
+
+
+def sk_day(d):
+    """6 -> 'šiesteho', 24 -> 'dvadsiateho štvrtého'"""
+    return SK_DAY[d] if d < 20 else ' '.join(x for x in ('dvadsiateho' if d < 30 else 'tridsiateho', SK_DAY[d % 10]) if x)
+
+
 SK_NOM = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december']
 
 
 def date_str(iso, L):
-    """'6 November 2026' / '6 novembra 2026' (house rule: no dotted ordinals)"""
+    """'6 November 2026' / 'šiesteho novembra 2026' (house rule: no dotted ordinals, SK dates in words)"""
     y, m, d = (int(x) for x in iso.split('-'))
-    return '%d %s %d' % (d, (EN_M if L == 'en' else SK_GEN)[m - 1], y)
+    return '%d %s %d' % (d, EN_M[m - 1], y) if L == 'en' else '%s %s %d' % (sk_day(d), SK_GEN[m - 1], y)
+
+
+def report_months(L):
+    """months of the manager reports in use: 'September or November 2026' / 'septembra alebo novembra 2026'"""
+    ms = sorted({f['asOf'][:7] for f in P2['funds']})
+    names = EN_M if L == 'en' else SK_GEN
+    one_year = len({m[:4] for m in ms}) == 1
+    parts = [names[int(m[5:]) - 1] + ('' if one_year else ' ' + m[:4]) for m in ms]
+    word = ' or ' if L == 'en' else ' alebo '
+    return (', '.join(parts[:-1]) + word if len(parts) > 1 else '') + parts[-1] + (' ' + ms[0][:4] if one_year else '')
+
+
+def stale_note(t):
+    """the notice as static HTML when the data is already old at build time; data-freshness.js updates or removes it"""
+    age = (datetime.date.today() - datetime.date.fromisoformat(DATA['asOf'])).days
+    return '<p class="vb-fresh" role="status">%s</p>\n    ' % t['fresh_old'].replace('{date}', date_str(DATA['asOf'], t['_L'])) if age > FRESH_DAYS else ''
 
 
 def month_str(ym, L):
@@ -344,7 +370,7 @@ def date_line(g, L, t):
     b, d = btc_for(g)
     if g == 'pillar':
         return t['date_pillar'].replace('{d}', date_str(d, L)).replace('{p}', eur(b['price']['value'], L))
-    return t['date_p2'].replace('{d}', date_str(d, L)).replace('{p}', eur(b['price']['value'], L))
+    return t['date_p2'].replace('{d}', date_str(d, L)).replace('{d1}', date_str(DATA['asOf'], L)).replace('{p}', eur(b['price']['value'], L))
 
 
 # ---------------- full tables ("all numbers") ----------------
@@ -469,7 +495,7 @@ def na_list(L, t):
             o = f[k]
             if o.get('status') == 'n/a':
                 r = reason(o, L)
-                r = re.sub(r'(started on|vznikol) \d+ \S+ \d{4}', r'\1 ' + ('later' if L == 'en' else 'neskôr'), r)
+                r = re.sub(r'(started on|vznikol) [^,;.]*? \d{4}', r'\1 ' + ('later' if L == 'en' else 'neskôr'), r).replace('started on later', 'started later')
                 groups.setdefault((r, LAB[k]), []).append(f['id'])
     merged = {}
     for (r, lab), ids in groups.items():
@@ -486,11 +512,11 @@ def sources(L, t):
     out = []
     for s in DATA['sources']:
         lab = s.get('labelEn') if L == 'en' else s['label']
-        when = date_str(s['asOf'], L) if len(s['asOf']) == 10 else month_str(s['asOf'], L)
+        when = t['src_asof'].replace('{d}', date_str(s['asOf'], L)) if len(s['asOf']) == 10 else t['src_month'].replace('{d}', month_str(s['asOf'], L))
         if s['url'].startswith('#'):
-            out.append('<li><a href="#all">%s</a>, %s</li>' % (esc(lab), t['src_asof'].replace('{d}', when)))
+            out.append('<li><a href="#all">%s</a>, %s</li>' % (esc(lab), when))
         else:
-            out.append('<li><a href="%s" target="_blank" rel="noopener">%s</a>, %s</li>' % (esc(s['url']), esc(lab), t['src_asof'].replace('{d}', when)))
+            out.append('<li><a href="%s" target="_blank" rel="noopener">%s</a>, %s</li>' % (esc(s['url']), esc(lab), when))
     return '<ul>%s</ul>' % ''.join(out)
 
 
@@ -502,6 +528,9 @@ def only_langs(seg):
 def build(L):
     t = {k: v for k, v in json.load(open(os.path.join(TOOLS, 'bitcoin-data', L + '.json'))).items() if k.startswith('b_') or k == 'email'}
     t.update(json.load(open(os.path.join(HERE, L + '.json'))))
+    t['_L'] = L
+    t['m2'] = t['m2'].replace('{d1}', date_str(DATA['asOf'], L))
+    t['m7'] = t['m7'].replace('{months}', report_months(L))
     assert len(t['title']) <= 60, (L, len(t['title']))
     assert 140 <= len(t['description']) <= 155, (L, len(t['description']))   # 155 = sitewide cap in F.head
     loc = '/' if L == 'en' else '/%s/' % L
@@ -549,7 +578,7 @@ def build(L):
                or k in ('cc_short', 'cc_more', 'miss', 'usd_only', 'btc_fee', 'btc_fee_short', 'btc_ref', 'range', 'asof_short', 'src_adss', 'src_kid', 'src_report',
                         'company_all', 'type_bitcoin', 'count')}
     cfg = {'data': DATA_URL, 'lang': L, 'locale': 'en-GB' if L == 'en' else 'sk-SK', 'pctSpace': L in C.PCT_SPACE,
-           'amount': 10000, 'monthly': 100, 'types': TYPE_ORDER}
+           'amount': 10000, 'monthly': 100, 'types': TYPE_ORDER, 'asOf': DATA['asOf'], 'freshDays': FRESH_DAYS}
     legal = esc(DATA['legalNotice']['text'])
     b0, _ = btc_for('pillar')
 
@@ -562,7 +591,7 @@ def build(L):
     <div class="eyebrow"><i></i>{eyebrow}</div>
     <h1>{h1} <span class="h1-grey">{h1g}</span></h1>
     <p class="sp-lead">{lead}</p>
-    <div class="fvb-nums" aria-live="polite">{nums}</div>
+    {stale}<div class="fvb-nums" id="fvbNums" aria-live="polite">{nums}</div>
     <p class="fvb-notice" role="note"><b>{notice}</b> <a href="#notice">{notice_more} →</a></p>
   </div>
   <noscript><p class="pf-noscript">{noscript}</p></noscript>
@@ -663,7 +692,7 @@ def build(L):
 
 <script type="application/json" id="fvb-i18n">{i18n}</script>
 <script type="application/json" id="fvb-cfg">{cfg}</script>
-'''.format(nav=nav, eyebrow=t['eyebrow'], h1=t['h1'], h1g=t['h1_grey'], lead=t['lead'], nums=nums('pillar', L, t),
+'''.format(nav=nav, eyebrow=t['eyebrow'], h1=t['h1'], h1g=t['h1_grey'], lead=t['lead'], stale=stale_note(t), nums=nums('pillar', L, t),
            notice=t['notice'], notice_more=t['notice_more'], noscript=t['noscript'], steps_aria=t['steps_aria'],
            s1=t['s1'], s2=t['s2'], s3=t['s3'], gchips=gchips, hchips=hchips, amt0=eur(10000, L), amt_once=t['amt_once'],
            m_once=t['m_once'], m_monthly=t['m_monthly'], date0=date_line('pillar', L, t),
@@ -684,7 +713,7 @@ def build(L):
            brief=F.brief_card(L, t, 'fvb_brief'), relh2a=t['rel_h2a'], relh2b=t['rel_h2b'], rcards=rcards, foot=foot,
            i18n=json.dumps(strings, ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(cfg).replace('</', '<\\/'))
     sc = C.scripts('/')
-    out += sc.replace('<script src="/site-v2.js', '<script src="/funds-vs-bitcoin.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
+    out += sc.replace('<script src="/site-v2.js', '<script src="/data-freshness.js?v=2" defer></script>\n<script src="/funds-vs-bitcoin.js?v=%s" defer></script>\n<script src="/site-v2.js' % JS_V, 1)
     F.check_text(out, L)
     open(shell, 'w').write(C.finalize(out, shell))
     print('%-34s %6d bytes' % (FILES[L], len(out)))
