@@ -784,6 +784,8 @@
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -850,6 +852,27 @@
   </div>
   <p class="ar-note" id="arNote">Total return in the selected currency. ETFs via adjusted closing prices (dividends and distributions reinvested). Rows marked EU are European assets; the euro bond ETFs (EUNH, EUN5) trade in EUR. The EUR view converts every row with the EUR/USD rate at each year end, i.e. what a euro-based investor earned holding the asset unhedged. Past performance does not guarantee future results. Not investment advice.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Asset class returns, in your inbox every Monday.</h2>
+        <p class="bsu-p">What moves your money. Macro, markets, inflation, AI and Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_asset_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Email address</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Subscribe for free</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Free. Unsubscribe with one click. Not investment advice.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">See the latest issue →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
 <!-- EMBED:START -->
 <section class="ar-embed"><style>.ar-embed { max-width: 1200px; margin: 0 auto 48px; padding: 0 48px; }.ar-embed h2 { font-size: 22px; margin: 0 0 8px; }.ar-embed pre { white-space: pre-wrap; word-break: break-all; background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #e6edf3; }@media (max-width: 768px) { .ar-embed { padding: 0 24px; } }</style><h2>Embed code</h2><p class="ar-note">Copy and paste the code below and keep the source line.</p><pre>&lt;iframe src=&quot;https://virtuse.com/asset-returns/embed/&quot; title=&quot;Virtuse: Asset class returns&quot; width=&quot;100%&quot; height=&quot;975&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer-when-downgrade&quot; style=&quot;border:0&quot;&gt;&lt;/iframe&gt;</pre><p class="ar-note"><a href="/asset-returns/embed/">Open the embeddable table →</a></p></section>
@@ -862,7 +885,7 @@
   </section>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Bitcoin-only, every Monday.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>What moves your money.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Virtuse Brief courier on a scooter delivering the 5 Oct 2026 issue" loading="lazy">
@@ -878,16 +901,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 d</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Get the Brief. <span>Free.</span></h3>
-        <p>Market, policy, mining. No tokens. No PR. One email, every Monday.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_asset_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Get the Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Unsubscribe anytime. Not advice. <a href="news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">All issues and the blog →</a></div>
+        <p>Macro, markets, inflation, AI and Bitcoin.</p>
+        <div class="fine"><a href="news.html?utm_source=brief&amp;utm_medium=legacy_asset_returns" style="color:var(--muted)">All issues and the blog →</a></div>
       </div>
     </div>
   </section>

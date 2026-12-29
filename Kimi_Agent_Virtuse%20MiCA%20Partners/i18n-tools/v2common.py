@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, 'home'))
 import build_lang as B
 sys.path.insert(0, HERE)
 import csp_tight
+import brief_signup
 import cf_analytics
 
 ARROW = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -159,8 +160,9 @@ def fix_links(L, out):
 
 
 def finalize(out, page_path):
-    """Last step before writing a page: CSP lists only the origins the page uses."""
-    return csp_tight.tighten(out, page_path)
+    """Last step before writing a page: the Brief form goes under the chart or tool (in-scope pages only,
+    brief_signup.py), then the CSP lists only the origins the page uses."""
+    return csp_tight.tighten(brief_signup.place(out, page_path), page_path)
 
 
 def scripts(root, js_version=csp_tight.speed.SITE_JS_V):

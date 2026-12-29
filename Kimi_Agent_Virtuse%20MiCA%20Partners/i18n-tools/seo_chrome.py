@@ -19,8 +19,10 @@ Re-run after a homepage nav/footer change or a new Brief issue, then run
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'fee-index'))
 import build_fee_index as F
+import brief_signup
 
 OUT = os.path.join(F.DATA, 'chrome-v2.json')
 
@@ -65,6 +67,7 @@ def main():
         print('chrome-v2.json up to date')
         return
     open(OUT, 'w').write(out)
+    brief_signup.export()   # the tax guides' form and card are derived from this file
     print('wrote', os.path.relpath(OUT, F.REPO), len(out), 'bytes')
 
 

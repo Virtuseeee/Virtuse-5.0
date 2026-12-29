@@ -807,6 +807,8 @@
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -871,10 +873,31 @@
   <div class="hm-legend" aria-hidden="true"><span>−30%</span><i class="hm-scale"></i><span>+30%</span></div>
   <p class="ar-note">Прибуток від останнього закриття попереднього місяця (або кварталу) до останнього закриття місяця за денним еталонним курсом Біткоїна від CoinMetrics. Поточний місяць використовує останню ціну та не враховується у рядках середнього, медіани й частки позитивних. 2010 рік починається з серпня (перший повний місяць цінових даних). Перегляд у євро перераховується за курсом EUR/USD ЄЦБ на кінець кожного місяця. Минула прибутковість не гарантує майбутню. Це не інвестиційна рекомендація.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Місячна дохідність Біткоїна щопонеділка у вашій поштовій скриньці.</h2>
+        <p class="bsu-p">Що рухає вашими грошима. Макроекономіка, ринки, інфляція, ШІ та Біткоїн.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Електронна пошта</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Електронна пошта" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Підписатися безкоштовно</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">Переглянути останній випуск →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
   </div>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Лише Біткоїн, щопонеділка.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Що рухає вашими грошима.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="../" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Кур'єр Virtuse Brief на скутері доставляє випуск від 5 жовтня 2026" loading="lazy">
@@ -890,16 +913,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 дн.</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Отримайте Brief. <span>Безкоштовно.</span></h3>
-        <p>Ринок, регулювання, майнінг. Жодних токенів. Жодного PR. Один лист щопонеділка.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Електронна пошта</label>
-          <input id="email" name="email" type="email" placeholder="Електронна пошта" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Отримати Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Відписатися можна будь-коли. Не є порадою. <a href="../news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">Усі випуски та блог →</a></div>
+        <p>Макроекономіка, ринки, інфляція, ШІ та Біткоїн.</p>
+        <div class="fine"><a href="../news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">Усі випуски та блог →</a></div>
       </div>
     </div>
   </section>
