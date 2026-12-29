@@ -155,6 +155,8 @@
 <script type="module" crossorigin src="../concierge-assets/shield-check-CkZDexWe.js"></script>
 <script type="module" crossorigin src="../concierge-assets/main-rABqiOle.js"></script>
 <link rel="stylesheet" crossorigin href="../concierge-assets/utils-DPPE1H67.css">
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body class="page-buy page-fee page-pf no-split">
 <header class="nav">
@@ -204,6 +206,27 @@
     <div id="root"><noscript><p class="pf-noscript">Partner Finder wymaga JavaScriptu. Partnerów można też porównać na stronach kategorii, na przykład Kup Bitcoin.</p></noscript></div>
     <p class="pf-disc">Virtuse może otrzymać prowizję polecającą. Nie zmienia ona wyników.</p>
   </div>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Kontekst dotyczący Bitcoina i rynków, w każdy poniedziałek w Państwa skrzynce.</h2>
+        <p class="bsu-p">Co wpływa na Państwa pieniądze. Makro, rynki, inflacja, AI i Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="partner_finder_brief" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Adres e-mail</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Adres e-mail" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Zapisuję się za darmo</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Za darmo. Rezygnacja jednym kliknięciem. To nie jest doradztwo inwestycyjne.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">Zobacz najnowsze wydanie →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
   <!-- 2. HOW IT WORKS -->
   <section id="how">
@@ -253,7 +276,7 @@
 
   <!-- 5. BRIEF -->
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Tylko Bitcoin, w każdy poniedziałek.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Co wpływa na Państwa pieniądze.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="/" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="/news/og/brief-20261019.jpg" alt="Kurier Virtuse Brief na skuterze dostarcza wydanie z 5 października 2026" loading="lazy">
@@ -269,16 +292,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 dni</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Brief w każdy poniedziałek. <span>Bezpłatnie.</span></h3>
-        <p>Rynek, regulacje, kopanie. Bez tokenów. Bez PR-u. Jeden e-mail w każdy poniedziałek.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="partner_finder_brief" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Adres e-mail</label>
-          <input id="email" name="email" type="email" placeholder="Adres e-mail" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Zapisuję się</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Rezygnacja w dowolnym momencie. To nie jest porada inwestycyjna. <a href="/news.html?utm_source=brief&amp;utm_medium=partner_finder_brief" style="color:var(--muted)">Wszystkie wydania i blog →</a></div>
+        <p>Makro, rynki, inflacja, AI i Bitcoin.</p>
+        <div class="fine"><a href="/news.html?utm_source=brief&amp;utm_medium=partner_finder_brief" style="color:var(--muted)">Wszystkie wydania i blog →</a></div>
       </div>
     </div>
   </section>

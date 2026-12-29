@@ -818,6 +818,8 @@
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 .legacy .chart-panel h2{margin-top:0;line-height:1.55;letter-spacing:normal;color:var(--text);text-transform:none}
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -885,6 +887,27 @@
     </div>
   </div>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">We will send you this chart every Monday.</h2>
+        <p class="bsu-p">What moves your money. Macro, markets, inflation, AI and Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_fear_greed" novalidate>
+          <label class="bsu-sr" for="bsuEmail">Email address</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Subscribe for free</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Free. Unsubscribe with one click. Not investment advice.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">See the latest issue →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
 <section class="legend-section">
   <div class="sec-label">The Five Zones</div>
@@ -902,7 +925,7 @@
   </section>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Bitcoin-only, every Monday.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>What moves your money.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="Virtuse Brief courier on a scooter delivering the 5 Oct 2026 issue" loading="lazy">
@@ -918,16 +941,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 d</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Get the Brief. <span>Free.</span></h3>
-        <p>Market, policy, mining. No tokens. No PR. One email, every Monday.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_fear_greed" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Get the Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Unsubscribe anytime. Not advice. <a href="news.html?utm_source=brief&amp;utm_medium=legacy_fear_greed" style="color:var(--muted)">All issues and the blog →</a></div>
+        <p>Macro, markets, inflation, AI and Bitcoin.</p>
+        <div class="fine"><a href="news.html?utm_source=brief&amp;utm_medium=legacy_fear_greed" style="color:var(--muted)">All issues and the blog →</a></div>
       </div>
     </div>
   </section>
