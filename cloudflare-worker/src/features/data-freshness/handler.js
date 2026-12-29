@@ -10,7 +10,7 @@
 import { dataFreshnessProblems } from './checks.js';
 
 export const ALERT_TO = 'vasilisin@virtuse.com';
-const LINKS = ['https://virtuse.com/asset-returns.html', 'audits/data-freshness-2026-11-26.md (Virtuse-5.0 repo)'];
+const LINKS = ['https://virtuse.com/asset-returns.html', 'audits/data-freshness-2026-12-29.md (Virtuse-5.0 repo)'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const on = (v) => v === '1' || v === 'true' || v === true;
