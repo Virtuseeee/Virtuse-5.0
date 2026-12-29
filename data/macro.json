@@ -1,38 +1,6 @@
 {
- "generated": "2026-12-29T04:21:20.518Z",
+ "generated": "2026-12-29T13:41:14.394Z",
  "quotes": {
-  "us10y": {
-   "value": 5.036,
-   "prev": 5.028,
-   "change_pct": 0.16,
-   "date": "2026-12-28",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
-  "eurusd": {
-   "value": 1.0669,
-   "prev": 1.0698,
-   "change_pct": -0.28,
-   "date": "2026-12-29",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
-  },
-  "gold": {
-   "value": 3626.6,
-   "prev": 3603.1,
-   "change_pct": 0.65,
-   "date": "2026-12-29",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "brent": {
-   "value": 89.07,
-   "prev": 90.15,
-   "change_pct": -1.2,
-   "date": "2026-12-29",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
-  },
   "spx": {
    "value": 7418.97,
    "prev": 7430.93,
@@ -40,6 +8,38 @@
    "date": "2026-12-28",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
+  },
+  "brent": {
+   "value": 87.8,
+   "prev": 90.15,
+   "change_pct": -2.61,
+   "date": "2026-12-29",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+  },
+  "us10y": {
+   "value": 5.056,
+   "prev": 5.036,
+   "change_pct": 0.4,
+   "date": "2026-12-29",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
+  "eurusd": {
+   "value": 1.067,
+   "prev": 1.0698,
+   "change_pct": -0.26,
+   "date": "2026-12-29",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "gold": {
+   "value": 3608.1,
+   "prev": 3603.1,
+   "change_pct": 0.14,
+   "date": "2026-12-29",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
   }
  },
  "inflation": {
@@ -94,7 +94,7 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 89,
+    "prob": 87,
     "meeting": "2027-01-27",
     "as_of": "2026-12-29",
     "source": "Kalshi prediction market",
@@ -105,7 +105,7 @@
    "rate": "4.00%",
    "low": 4,
    "high": 4,
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "last_move": {
     "dir": "up",
     "bp": 25,
