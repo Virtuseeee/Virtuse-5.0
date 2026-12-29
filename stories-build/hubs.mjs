@@ -321,8 +321,6 @@ export function applyStoryExtras(html, info, template) {
     h = must(h, /<div class="story-end">/, () => `${block}\n\n        <div class="story-end">`, 'story-end');
   }
   h = syncChrome(h, template, root);
-  const ctaHref = `${root}news.html?utm_source=${briefCampaignSource(storyPath)}&amp;utm_medium=cta&amp;utm_campaign=brief_d`;
-  h = must(h, /(<a\b[^>]*\bid="briefCtaLink"[^>]*\bhref=")[^"]*/, (m, a) => a + ctaHref, 'briefCtaLink');
   // Only pages without any author-links row (old template). EN/SK boxes from
   // patchAuthorBox have no LinkedIn link, so testing for it duplicated their row.
   if (!h.includes('class="author-links"')) {
@@ -481,12 +479,15 @@ export function localizeStatic(html, lang, root, deskId) {
   const { R, CT } = chromeData();
   const L = R[lang] || R.en;
   const ui = { ...CT.en, ...(CT[lang] || {}), ...L.ui };
-  if (ui.briefCtaBtn == null) ui.briefCtaBtn = ui.capBtn;
-  if (ui.briefCtaDek == null) ui.briefCtaDek = ui.capDek;
   if (ui.followVirtuse == null) ui.followVirtuse = 'LinkedIn';
   let h = html.replace(/(<([a-z]+)\b[^>]*\bdata-ui="(\w+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, t, close) =>
     (ui[key] != null ? open + esc(ui[key]) + close : m));
   h = h.replace(/href="[^"]*"([^>]*?)\sdata-hub="([^"]+)"/g, (m, mid, v) => `href="${root}${L.dir}${L.dir ? v.replace(/^sophie-cfo\.html/, 'cfo.html') : v}"${mid} data-hub="${v}"`); // Virtuse CFO: English at /sophie-cfo.html, other languages at <lang>/cfo.html (same rule in article.js)
+  h = h.replace(/<input\b[^>]*\bdata-ui-ph="(\w+)"[^>]*>/g, (m, key) => (ui[key] != null ? m.replace(/placeholder="[^"]*"/, () => `placeholder="${esc(ui[key])}"`) : m));
+  // Latest issue and signup page: Slovak has its own, every other language uses the English ones (same rule in article.js).
+  const briefDir = root + (lang === 'sk' ? 'sk/' : '');
+  h = h.replace(/(<a\b[^>]*\bid="briefCtaLink" href=")[^"]*/, (m, a) => `${a}${briefDir}news.html?utm_source=brief&amp;utm_medium=landing`);
+  h = h.replace(/<a href="[^"]*" id="footBrief">/, () => `<a href="${briefDir}brief.html" id="footBrief">`);
   h = h.replace(/href="[^"]*"(\s+id="(?:navBlog|footBlog)")/g, (m, id) => `href="${root}${L.listPage}"${id}`);
   h = h.replace(/(<button class="theme-toggle" id="themeToggle"[^>]*?)aria-label="[^"]*" title="[^"]*"/,
     (m, a) => `${a}aria-label="${esc(ui.toLight)}" title="${esc(ui.toLight)}"`);
@@ -537,12 +538,24 @@ function syncChrome(h, template, root) {
   } else {
     h = must(h, /\n( *)<div class="share-row"><span/, (m, sp) => `\n${sp}${cfo}\n\n${sp}<div class="share-row"><span`, 'end share-row');
   }
+  // Brief signup (brief-signup.js): between the sources and the author box, once. Any earlier copy
+  // (before 2026-12-29 it sat below the share row) is removed first, so a rebuild cannot double or move it.
   const cta = pick(/<!-- brief-cta:start -->[\s\S]*?<!-- brief-cta:end -->/, 'brief-cta');
-  if (h.includes('<!-- brief-cta:start -->')) {
-    h = h.replace(/<!-- brief-cta:start -->[\s\S]*?<!-- brief-cta:end -->/, () => cta);
-  } else {
-    h = must(h, /\n( *)<p class="back-row">/, (m, sp) => `\n${sp}${cta}\n\n${sp}<p class="back-row">`, 'brief-cta');
+  h = h.replace(/\n *<!-- brief-cta:start -->[\s\S]*?<!-- brief-cta:end -->(?:\n(?=\n))?/g, '');
+  h = must(h, /\n( *)<div class="author-box">/, (m, sp) => `\n${sp}${cta}\n\n${sp}<div class="author-box">`, 'brief-cta');
+  // Rail and footer forms: the second pattern is the markup of pages built before the shared form.
+  for (const [name, old] of [
+    ['brief-rail', /<div class="brief-capture atlantic" id="subscribe">[\s\S]*?<\/form>\s*<\/div>/],
+    ['brief-foot', /<p class="footer-tagline">[\s\S]*?<\/form>\s*<\/div>/],
+  ]) {
+    const re = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`);
+    const block = pick(re, name);
+    h = must(h, re.test(h) ? re : old, () => block, name);
   }
+  h = h.replace(/(<nav class="footer-links"[^>]*>\s*)<a href="[^"]*"(?: id="footBrief")?>Virtuse Brief<\/a>/, (m, a) => `${a}<a href="${root}brief.html" id="footBrief">Virtuse Brief</a>`);
+  const assets = pick(/<link rel="stylesheet" href="\/brief-signup\.css[^>]*>\n<script src="\/brief-signup\.js[^>]*><\/script>\n/, 'brief-signup assets');
+  h = h.replace(/<link rel="stylesheet" href="\/brief-signup\.css[^>]*>\n<script src="\/brief-signup\.js[^>]*><\/script>\n/, '');
+  h = must(h, /<link rel="stylesheet" href="[^"]*article\.css[^"]*">\n/, (m) => m + assets, 'article.css');
   return h;
 }
 
@@ -591,13 +604,6 @@ const AUTHOR_OLD = '"author":{"@type":"Person","name":"Ras Vasilisin","url":"htt
 const AUTHOR_LI_ONLY = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}"]}`;
 const AUTHOR_NEW = `"author":{"@type":"Person","name":"Ras Vasilisin","url":"https://virtuse.com/about.html","sameAs":["${PROFILE_LI}","${PROFILE_HN}"]}`;
 
-function briefCampaignSource(storyPath) {
-  const parts = storyPath.split('/').filter(Boolean);
-  const slug = parts[parts.length - 1] || 'story';
-  const prefix = parts[0] === 'sk' || parts[0] === 'ru' ? parts[0] + '-' : '';
-  return prefix + slug;
-}
-
 const hubPagePath = (lang, n) => `${HUB_LANGS[lang].dir}stories/${n > 1 ? `page/${n}/` : ''}`;
 function fmtDate(iso, lang) {
   const c = HUB_LANGS[lang];
@@ -631,17 +637,11 @@ const HUB_CSS = `<style>
 .cap-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 48px;align-items:center}
 .cap-inner .capture-kicker{font-size:1.6rem;font-weight:700}
 .cap-inner .capture-dek{margin:4px 0 0;font-size:1rem}
-.cap-form{display:flex;flex-wrap:wrap;gap:0}
-.cap-form input[type="email"]{flex:1 1 200px;min-width:0;background:var(--bg);border:1px solid var(--line-strong);border-right:0;color:var(--text);font-family:var(--font-ui);padding:10px 12px;font-size:var(--t-deck);border-radius:0;outline:none}
-.cap-form input[type="email"]:focus{border-color:var(--accent);outline:1px solid var(--accent);outline-offset:0}
-.cap-form .subscribe-msg{flex:1 0 100%;margin-top:6px}
 .site-footer .footer-links a{color:var(--text-faint)}
 @media (max-width:1020px){.cap-inner{grid-template-columns:1fr}}
 @media (max-width:720px){
   .arch-head{grid-template-columns:1fr;align-items:start;padding:16px 0}
   .arch-meta{align-items:flex-start}
-  .cap-form input[type="email"]{border-right:1px solid var(--line-strong)}
-  .cap-form .btn{width:100%;margin-top:8px}
 }
 </style>`;
 
@@ -758,13 +758,16 @@ ${pager.length ? `      <nav class="hub-pager" aria-label="${esc(S.pager)}">
         <p class="capture-kicker">${esc(L.ui.capKicker)}</p>
         <p class="capture-dek">${esc(L.ui.capDek)}</p>
       </div>
-      <form class="cap-form" id="subscribeForm" novalidate>
-        <label class="sr-only" for="capEmail">Email</label>
-        <input id="capEmail" type="email" name="email" placeholder="${esc(S.email)}" required autocomplete="email">
-        <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
-        <button class="btn" type="submit">${esc(L.ui.capBtn)}</button>
-        <p class="subscribe-msg" id="subscribeMsg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="bsu bsu-plain">
+        <form class="bsu-form" data-brief-form data-source="stories_list_brief" novalidate>
+          <label class="bsu-sr" for="capEmail">${esc(L.ui.bsuEmail)}</label>
+          <input id="capEmail" type="email" name="email" placeholder="${esc(L.ui.bsuEmail)}" autocomplete="email" required aria-describedby="capMsg">
+          <input class="bsu-hp" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button class="bsu-btn" type="submit">${esc(L.ui.bsuBtn)}</button>
+          <p class="bsu-msg" id="capMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">${esc(L.ui.bsuFine)}</p>
+      </div>
     </div>
   </section>
 </main>`;

@@ -17,9 +17,11 @@
         nostrCopied: 'Copied. Paste it into your Nostr app.', openPrimal: 'Open Primal', back: '← All stories',
         inStory: 'In this story', onVirtuse: 'On Virtuse', ovAlt: 'Not sure? Compare partners in 60 seconds →',
         ovNote: 'Partner services. Not financial advice.',
-        capKicker: 'Get the Brief', capDek: 'Every Monday. Bitcoin-only. No tokens. No PR.', capBtn: 'Get the Brief',
-        briefCtaBtn: 'Get the Brief', briefCtaDek: 'Bitcoin-only, every Monday. No tokens. No PR.', followVirtuse: 'Follow Virtuse',
-        subscribe: 'Subscribe', more: 'More from the desk', moreAll: 'All stories', readMore: 'Read',
+        capKicker: 'Virtuse Brief', capDek: 'What moves your money. Every Monday.',
+        bsuStory: 'Get Virtuse Brief every Monday, in your inbox.', bsuClaim: 'What moves your money.', bsuTopics: 'Macro, markets, inflation, AI and Bitcoin.',
+        bsuEmail: 'Email address', bsuBtn: 'Subscribe for free', bsuFine: 'Free. Unsubscribe with one click. Not investment advice.', bsuMore: 'See the latest issue →',
+        followVirtuse: 'Follow Virtuse',
+        more: 'More from the desk', moreAll: 'All stories', readMore: 'Read',
         emailReq: 'Email is required.', sending: 'Sending', subOk: 'You are on the list. Check your inbox.',
         subErr: 'Could not join the list. Try again.', netErr: 'Network error. Try again.',
         footAbout: 'About', footTerms: 'Terms', footPrivacy: 'Privacy', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. All rights reserved. Not financial advice.', footOpLabel: 'Operator', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Slovakia · Company ID (IČO) 36 709 042 · VAT ID SK2022293042 · Commercial Register of the Municipal Court Bratislava III, section Sa, file No. 4452/B · info@virtuse.com',
@@ -47,9 +49,11 @@
         nostrCopied: 'Skopírované. Vložte to do svojej Nostr aplikácie.', openPrimal: 'Otvoriť Primal', back: '← Všetky články',
         inStory: 'V tomto článku', onVirtuse: 'Na Virtuse', ovAlt: 'Neviete si rady? Porovnajte partnerov za 60 sekúnd →',
         ovNote: 'Služby partnerov. Nie je to finančné poradenstvo.',
-        capKicker: 'Získaj Brief', capDek: 'Každý pondelok. Iba Bitcoin. Žiadne tokeny. Žiadne PR.', capBtn: 'Získať Brief',
-        briefCtaBtn: 'Odoberaj Brief', briefCtaDek: 'Iba Bitcoin, každý pondelok. Žiadne tokeny. Žiadne PR.', followVirtuse: 'Sledujte Virtuse',
-        subscribe: 'Odoberať', more: 'Ďalšie články', moreAll: 'Všetky články', readMore: 'Čítať',
+        capKicker: 'Virtuse Brief', capDek: 'Čo hýbe vašimi peniazmi. Každý pondelok.',
+        bsuStory: 'Nové vydanie Virtuse Brief vám každý pondelok pošleme do schránky.', bsuClaim: 'Čo hýbe vašimi peniazmi.', bsuTopics: 'Makro, trhy, inflácia, AI aj Bitcoin.',
+        bsuEmail: 'E-mailová adresa', bsuBtn: 'Odoberať zadarmo', bsuFine: 'Zadarmo. Odhlásenie jedným klikom. Nie je to investičné poradenstvo.', bsuMore: 'Pozrite si posledné vydanie →',
+        followVirtuse: 'Sledujte Virtuse',
+        more: 'Ďalšie články', moreAll: 'Všetky články', readMore: 'Čítať',
         emailReq: 'Zadajte e-mail.', sending: 'Odosielam', subOk: 'Hotovo. Skontrolujte si schránku.',
         subErr: 'Prihlásenie sa nepodarilo. Skúste to znova.', netErr: 'Chyba siete. Skúste to znova.',
         footAbout: 'O nás', footTerms: 'Obchodné podmienky', footPrivacy: 'Ochrana osobných údajov', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Všetky práva vyhradené.', footOpLabel: 'Prevádzkovateľ', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka · IČO 36 709 042 · IČ DPH SK2022293042 · zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel Sa, vložka č. 4452/B · info@virtuse.com',
@@ -79,8 +83,10 @@
         nostrCopied: 'Скопировано. Вставьте в своё Nostr-приложение.', openPrimal: 'Открыть Primal', back: '← Все статьи',
         inStory: 'В этой статье', onVirtuse: 'На Virtuse', ovAlt: 'Не уверены? Сравните партнёров за 60 секунд →',
         ovNote: 'Услуги партнёров. Не является финансовой рекомендацией.',
-        capKicker: 'Получите Brief', capDek: 'Каждый понедельник. Только Биткоин. Без токенов. Без пиара.', capBtn: 'Получить Brief',
-        subscribe: 'Подписаться', more: 'Ещё статьи', moreAll: 'Все статьи', readMore: 'Читать',
+        capKicker: 'Virtuse Brief', capDek: 'Что движет вашими деньгами. Каждый понедельник.',
+        bsuStory: 'Новый выпуск Virtuse Brief каждый понедельник у вас на почте.', bsuClaim: 'Что движет вашими деньгами.', bsuTopics: 'Макроэкономика, рынки, инфляция, ИИ и Биткоин.',
+        bsuEmail: 'Электронная почта', bsuBtn: 'Подписаться бесплатно', bsuFine: 'Бесплатно. Отписка одним кликом. Это не инвестиционная рекомендация.', bsuMore: 'Посмотреть последний выпуск →',
+        more: 'Ещё статьи', moreAll: 'Все статьи', readMore: 'Читать',
         emailReq: 'Укажите e-mail.', sending: 'Отправка', subOk: 'Готово. Проверьте почту.',
         subErr: 'Не удалось подписаться. Попробуйте ещё раз.', netErr: 'Ошибка сети. Попробуйте ещё раз.',
         footAbout: 'О нас', footTerms: 'Условия использования', footPrivacy: 'Политика конфиденциальности', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Все права защищены.', footOpLabel: 'Оператор', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Словакия · Идентификационный номер (IČO) 36 709 042 · Номер плательщика НДС SK2022293042 · зарегистрирована в Торговом реестре Городского суда Братислава III, раздел Sa, № 4452/B · info@virtuse.com',
@@ -112,8 +118,10 @@
         nostrCopied: 'Скопійовано. Вставте у свій Nostr-застосунок.', openPrimal: 'Відкрити Primal', back: '← Усі статті',
         inStory: 'У цій статті', onVirtuse: 'На Virtuse', ovAlt: 'Не впевнені? Порівняйте партнерів за 60 секунд →',
         ovNote: 'Послуги партнерів. Не є фінансовою порадою.',
-        capKicker: 'Отримайте Brief', capDek: 'Virtuse Brief. Лише Біткоїн. Жодних токенів. Жодного PR.', capBtn: 'Отримати Brief',
-        subscribe: 'Отримати Brief', more: 'Ще статті', moreAll: 'Усі статті', readMore: 'Читати',
+        capKicker: 'Virtuse Brief', capDek: 'Що рухає вашими грошима. Щопонеділка.',
+        bsuStory: 'Новий випуск Virtuse Brief щопонеділка у вашій поштовій скриньці.', bsuClaim: 'Що рухає вашими грошима.', bsuTopics: 'Макроекономіка, ринки, інфляція, ШІ та Біткоїн.',
+        bsuEmail: 'Електронна пошта', bsuBtn: 'Підписатися безкоштовно', bsuFine: 'Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.', bsuMore: 'Переглянути останній випуск →',
+        more: 'Ще статті', moreAll: 'Усі статті', readMore: 'Читати',
         emailReq: 'Вкажіть e-mail.', sending: 'Надсилання', subOk: 'Готово. Перевірте пошту.',
         subErr: 'Не вдалося підписатися. Спробуйте ще раз.', netErr: 'Помилка мережі. Спробуйте ще раз.',
         footAbout: 'Про нас', footTerms: 'Умови використання', footPrivacy: 'Політика конфіденційності', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Усі права захищені.', footOpLabel: 'Оператор', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Словаччина · Ідентифікаційний номер (IČO) 36 709 042 · Номер платника ПДВ SK2022293042 · зареєстрована в Торговому реєстрі Міського суду Братислава III, розділ Sa, № 4452/B · info@virtuse.com',
@@ -142,8 +150,10 @@
         nostrCopied: 'Kopiert. Fügen Sie es in Ihre Nostr-App ein.', openPrimal: 'Primal öffnen', back: '← Alle Artikel',
         inStory: 'In diesem Artikel', onVirtuse: 'Auf Virtuse', ovAlt: 'Unsicher? Partner in 60 Sekunden vergleichen →',
         ovNote: 'Partnerleistungen. Keine Anlageberatung.',
-        capKicker: 'Holen Sie sich den Brief', capDek: 'Virtuse Brief. Nur Bitcoin. Keine Token. Keine PR.', capBtn: 'Brief erhalten',
-        subscribe: 'Brief erhalten', more: 'Weitere Artikel', moreAll: 'Alle Artikel', readMore: 'Lesen',
+        capKicker: 'Virtuse Brief', capDek: 'Was Ihr Geld bewegt. Jeden Montag.',
+        bsuStory: 'Virtuse Brief, jeden Montag in Ihrem Postfach.', bsuClaim: 'Was Ihr Geld bewegt.', bsuTopics: 'Makro, Märkte, Inflation, KI und Bitcoin.',
+        bsuEmail: 'E-Mail-Adresse', bsuBtn: 'Kostenlos abonnieren', bsuFine: 'Kostenlos. Abmeldung mit einem Klick. Keine Anlageberatung.', bsuMore: 'Zur aktuellen Ausgabe →',
+        more: 'Weitere Artikel', moreAll: 'Alle Artikel', readMore: 'Lesen',
         emailReq: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', sending: 'Wird gesendet', subOk: 'Geschafft. Bitte prüfen Sie Ihr Postfach.',
         subErr: 'Anmeldung fehlgeschlagen. Bitte erneut versuchen.', netErr: 'Netzwerkfehler. Bitte erneut versuchen.',
         footAbout: 'Über uns', footTerms: 'AGB', footPrivacy: 'Datenschutzerklärung', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Alle Rechte vorbehalten.', footOpLabel: 'Betreiber', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Slowakei · Firmennummer (IČO) 36 709 042 · USt-IdNr. SK2022293042 · eingetragen im Handelsregister des Stadtgerichts Bratislava III, Abteilung Sa, Einlage Nr. 4452/B · info@virtuse.com',
@@ -172,8 +182,10 @@
         nostrCopied: 'Copié. Collez-le dans votre application Nostr.', openPrimal: 'Ouvrir Primal', back: '← Tous les articles',
         inStory: 'Dans cet article', onVirtuse: 'Sur Virtuse', ovAlt: 'Vous hésitez ? Comparez les partenaires en 60 secondes →',
         ovNote: 'Services de partenaires. Pas un conseil financier.',
-        capKicker: 'Recevez le Brief', capDek: 'Virtuse Brief. 100 % Bitcoin. Pas de tokens. Pas de RP.', capBtn: 'Recevoir le Brief',
-        subscribe: 'Recevoir le Brief', more: 'Autres articles', moreAll: 'Tous les articles', readMore: 'Lire',
+        capKicker: 'Virtuse Brief', capDek: 'Ce qui fait bouger votre argent. Chaque lundi.',
+        bsuStory: 'Recevez Virtuse Brief chaque lundi dans votre boîte mail.', bsuClaim: 'Ce qui fait bouger votre argent.', bsuTopics: 'Macro, marchés, inflation, IA et Bitcoin.',
+        bsuEmail: 'Adresse e-mail', bsuBtn: 'S’abonner gratuitement', bsuFine: 'Gratuit. Désabonnement en un clic. Ceci n’est pas un conseil en investissement.', bsuMore: 'Voir le dernier numéro →',
+        more: 'Autres articles', moreAll: 'Tous les articles', readMore: 'Lire',
         emailReq: 'Adresse e-mail requise.', sending: 'Envoi', subOk: 'C’est fait. Vérifiez votre boîte de réception.',
         subErr: 'Inscription impossible. Réessayez.', netErr: 'Erreur réseau. Réessayez.',
         footAbout: 'À propos', footTerms: 'CGU', footPrivacy: 'Politique de confidentialité', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Tous droits réservés.', footOpLabel: 'Exploitant', footOpText: ' : Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Slovaquie · N° d’identification (IČO) 36 709 042 · N° TVA SK2022293042 · immatriculée au registre du commerce du tribunal municipal de Bratislava III, section Sa, n° 4452/B · info@virtuse.com',
@@ -202,8 +214,10 @@
         nostrCopied: 'Copiado. Péguelo en su aplicación de Nostr.', openPrimal: 'Abrir Primal', back: '← Todos los artículos',
         inStory: 'En este artículo', onVirtuse: 'En Virtuse', ovAlt: '¿No está seguro? Compare partners en 60 segundos →',
         ovNote: 'Servicios de partners. No es asesoramiento financiero.',
-        capKicker: 'Reciba el Brief', capDek: 'Virtuse Brief. Solo Bitcoin. Sin tokens. Sin publirreportajes.', capBtn: 'Recibir el Brief',
-        subscribe: 'Recibir el Brief', more: 'Más artículos', moreAll: 'Todos los artículos', readMore: 'Leer',
+        capKicker: 'Virtuse Brief', capDek: 'Lo que mueve su dinero. Todos los lunes.',
+        bsuStory: 'Reciba Virtuse Brief todos los lunes en su correo.', bsuClaim: 'Lo que mueve su dinero.', bsuTopics: 'Macro, mercados, inflación, IA y Bitcoin.',
+        bsuEmail: 'Correo electrónico', bsuBtn: 'Suscribirse gratis', bsuFine: 'Gratis. Baja con un solo clic. No es asesoramiento de inversión.', bsuMore: 'Ver el último número →',
+        more: 'Más artículos', moreAll: 'Todos los artículos', readMore: 'Leer',
         emailReq: 'Indique su correo electrónico.', sending: 'Enviando', subOk: 'Listo. Revise su correo.',
         subErr: 'No se pudo completar la suscripción. Inténtelo de nuevo.', netErr: 'Error de red. Inténtelo de nuevo.',
         footAbout: 'Sobre nosotros', footTerms: 'Términos y condiciones', footPrivacy: 'Política de privacidad', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Todos los derechos reservados.', footOpLabel: 'Titular', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Eslovaquia · N.º de identificación (IČO) 36 709 042 · NIF-IVA SK2022293042 · inscrita en el Registro Mercantil del Tribunal Municipal de Bratislava III, sección Sa, n.º 4452/B · info@virtuse.com',
@@ -232,8 +246,10 @@
         nostrCopied: 'Skopiowano. Można wkleić w aplikacji Nostr.', openPrimal: 'Otwórz Primal', back: '← Wszystkie artykuły',
         inStory: 'W tym artykule', onVirtuse: 'Na Virtuse', ovAlt: 'Trudno wybrać? Porównanie partnerów w 60 sekund →',
         ovNote: 'Usługi partnerów. To nie jest porada finansowa.',
-        capKicker: 'Zapisz się na Brief', capDek: 'Virtuse Brief. Tylko Bitcoin. Bez tokenów. Bez PR-u.', capBtn: 'Zapisz się',
-        subscribe: 'Zapisz się', more: 'Więcej artykułów', moreAll: 'Wszystkie artykuły', readMore: 'Czytaj',
+        capKicker: 'Virtuse Brief', capDek: 'Co wpływa na Państwa pieniądze. W każdy poniedziałek.',
+        bsuStory: 'Nowe wydanie Virtuse Brief w każdy poniedziałek w Państwa skrzynce.', bsuClaim: 'Co wpływa na Państwa pieniądze.', bsuTopics: 'Makro, rynki, inflacja, AI i Bitcoin.',
+        bsuEmail: 'Adres e-mail', bsuBtn: 'Zapisuję się za darmo', bsuFine: 'Za darmo. Rezygnacja jednym kliknięciem. To nie jest doradztwo inwestycyjne.', bsuMore: 'Zobacz najnowsze wydanie →',
+        more: 'Więcej artykułów', moreAll: 'Wszystkie artykuły', readMore: 'Czytaj',
         emailReq: 'Proszę podać adres e-mail.', sending: 'Wysyłanie', subOk: 'Gotowe. Proszę sprawdzić skrzynkę.',
         subErr: 'Nie udało się zapisać. Proszę spróbować ponownie.', netErr: 'Błąd sieci. Proszę spróbować ponownie.',
         footAbout: 'O nas', footTerms: 'Regulamin', footPrivacy: 'Polityka prywatności', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Wszelkie prawa zastrzeżone.', footOpLabel: 'Operator', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Słowacja · Nr identyfikacyjny (IČO) 36 709 042 · NIP UE SK2022293042 · wpisana do rejestru handlowego Sądu Miejskiego Bratysława III, sekcja Sa, nr 4452/B · info@virtuse.com',
@@ -262,8 +278,10 @@
         nostrCopied: 'Zkopírováno. Vložte do své aplikace Nostr.', openPrimal: 'Otevřít Primal', back: '← Všechny články',
         inStory: 'V tomto článku', onVirtuse: 'Na Virtuse', ovAlt: 'Nevíte si rady? Porovnejte partnery za 60 sekund →',
         ovNote: 'Služby partnerů. Nejde o finanční poradenství.',
-        capKicker: 'Odebírat Brief', capDek: 'Virtuse Brief. Jen Bitcoin. Žádné tokeny. Žádné PR.', capBtn: 'Odebírat',
-        subscribe: 'Odebírat', more: 'Další články', moreAll: 'Všechny články', readMore: 'Číst',
+        capKicker: 'Virtuse Brief', capDek: 'Co hýbe vašimi penězi. Každé pondělí.',
+        bsuStory: 'Nové vydání Virtuse Brief vám každé pondělí pošleme do schránky.', bsuClaim: 'Co hýbe vašimi penězi.', bsuTopics: 'Makro, trhy, inflace, AI i Bitcoin.',
+        bsuEmail: 'E-mailová adresa', bsuBtn: 'Odebírat zdarma', bsuFine: 'Zdarma. Odhlášení jedním kliknutím. Nejde o investiční poradenství.', bsuMore: 'Podívejte se na poslední vydání →',
+        more: 'Další články', moreAll: 'Všechny články', readMore: 'Číst',
         emailReq: 'Zadejte e-mailovou adresu.', sending: 'Odesílání', subOk: 'Hotovo. Zkontrolujte svou schránku.',
         subErr: 'Přihlášení se nezdařilo. Zkuste to znovu.', netErr: 'Chyba sítě. Zkuste to znovu.',
         footAbout: 'O nás', footTerms: 'Obchodní podmínky', footPrivacy: 'Ochrana osobních údajů', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Všechna práva vyhrazena.', footOpLabel: 'Provozovatel', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Slovensko · IČO 36 709 042 · DIČ pro DPH SK2022293042 · zapsaná v obchodním rejstříku Městského soudu Bratislava III, oddíl Sa, vložka č. 4452/B · info@virtuse.com',
@@ -292,8 +310,10 @@
         nostrCopied: 'Kimásolva. Illessze be Nostr-alkalmazásába.', openPrimal: 'Primal megnyitása', back: '← Összes cikk',
         inStory: 'Ebben a cikkben', onVirtuse: 'A Virtuse-on', ovAlt: 'Bizonytalan? Partnerek összevetése 60 másodperc alatt →',
         ovNote: 'Partnerszolgáltatások. Nem befektetési tanácsadás.',
-        capKicker: 'Iratkozzon fel a Briefre', capDek: 'Virtuse Brief. Csak Bitcoin. Tokenek nélkül. PR nélkül.', capBtn: 'Feliratkozás',
-        subscribe: 'Feliratkozás', more: 'További cikkek', moreAll: 'Összes cikk', readMore: 'Elolvasom',
+        capKicker: 'Virtuse Brief', capDek: 'Ami a pénzét mozgatja. Minden hétfőn.',
+        bsuStory: 'A Virtuse Brief új száma minden hétfőn a postafiókjában.', bsuClaim: 'Ami a pénzét mozgatja.', bsuTopics: 'Makrogazdaság, piacok, infláció, AI és Bitcoin.',
+        bsuEmail: 'E-mail-cím', bsuBtn: 'Ingyenes feliratkozás', bsuFine: 'Ingyenes. Leiratkozás egy kattintással. Nem befektetési tanácsadás.', bsuMore: 'A legfrissebb szám megtekintése →',
+        more: 'További cikkek', moreAll: 'Összes cikk', readMore: 'Elolvasom',
         emailReq: 'Adja meg e-mail-címét.', sending: 'Küldés', subOk: 'Kész. Nézze meg a postafiókját.',
         subErr: 'A feliratkozás nem sikerült. Próbálja újra.', netErr: 'Hálózati hiba. Próbálja újra.',
         footAbout: 'Rólunk', footTerms: 'Felhasználási feltételek', footPrivacy: 'Adatvédelmi tájékoztató', footCopy: '© 2018–2026 Virtuse Wealth Management, a.s. Minden jog fenntartva.', footOpLabel: 'Üzemeltető', footOpText: ': Virtuse Wealth Management, a.s., Borinka 65, 900 32 Borinka, Szlovákia · Cégazonosító (IČO) 36 709 042 · Közösségi adószám SK2022293042 · bejegyezve a Pozsonyi III. Városi Bíróság cégjegyzékébe, Sa szakasz, 4452/B szám · info@virtuse.com',
@@ -333,23 +353,12 @@
   for (var ck in CTL) if (L.ui[ck] == null) L.ui[ck] = CTL[ck];
   window.VB_CHROME_T = CTL;
 
-  function briefCampaignSource() {
-    var story = HTML.getAttribute('data-story') || '';
-    var parts = story.split('/').filter(Boolean);
-    if (parts.length) {
-      var slug = parts[parts.length - 1];
-      var prefix = parts[0] === 'sk' || parts[0] === 'ru' ? parts[0] + '-' : '';
-      return prefix + slug;
-    }
-    var s = HTML.getAttribute('data-slug') || new URLSearchParams(location.search).get('slug') || 'article';
-    s = String(s).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'article';
-    if (langCode === 'sk' || langCode === 'ru') s = langCode + '-' + s;
-    return s;
-  }
+  // Latest issue and signup page: Slovak has its own, every other language uses the English ones.
   function applyBriefCta() {
-    var a = $('briefCtaLink');
-    if (!a) return;
-    a.href = (ROOT || '') + 'news.html?utm_source=' + encodeURIComponent(briefCampaignSource()) + '&utm_medium=cta&utm_campaign=brief_d';
+    var dir = langCode === 'sk' ? 'sk/' : '';
+    var a = $('briefCtaLink'), f = $('footBrief');
+    if (a) a.href = ROOT + dir + 'news.html?utm_source=brief&utm_medium=landing';
+    if (f) f.href = ROOT + dir + 'brief.html';
   }
 
   // Visible author box. EN and SK (approved 2026-12-02): name, role, profile row.
@@ -409,14 +418,16 @@
   }
   function localizeChrome() {
     document.documentElement.lang = langCode;
-    if (L.ui.briefCtaBtn == null) L.ui.briefCtaBtn = L.ui.capBtn;
-    if (L.ui.briefCtaDek == null) L.ui.briefCtaDek = L.ui.capDek;
     if (L.ui.followVirtuse == null) L.ui.followVirtuse = 'LinkedIn';
     window.VB_UI = L.ui;
     window.VB_LANG = L.worker;
     [].forEach.call(document.querySelectorAll('[data-ui]'), function (n) {
       var v = L.ui[n.getAttribute('data-ui')];
       if (v != null) n.textContent = v;
+    });
+    [].forEach.call(document.querySelectorAll('[data-ui-ph]'), function (n) {
+      var v = L.ui[n.getAttribute('data-ui-ph')];
+      if (v != null) n.placeholder = v;
     });
     $('authorBio').textContent = L.ui.authorBio;
     applyAuthorCredential();
