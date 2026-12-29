@@ -209,6 +209,8 @@
 @media (max-width:900px){.bc-tiles{grid-template-columns:1fr 1fr}.bc-chart{height:320px}}
 @media (max-width:600px){.bc-tiles .bd-v{font-size:22px}.bc-chart{height:270px}.bc-table{font-size:13px}.bc-table th,.bc-table td{padding:8px 9px}.bc-t-qr th,.bc-t-qr td{padding:8px 5px;font-size:12px}}
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body class="page-buy page-data page-bc no-split">
 <header class="nav">
@@ -265,6 +267,27 @@
     <div class="bc-chartbox"><svg class="bc-chart" id="bcChart" role="img" aria-label="Graf: počet dní od historického maxima Bitcoinu, denne od roku 2010"></svg><div class="bc-tip" id="bcTip"></div></div>
     <p class="bc-note">Čiara každý deň stúpne o jedna a pri novom rekordnom závere klesne na nulu. Stránka používa denné záverečné ceny, takže maximá počas dňa sa nepočítajú.</p>
   </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">Nové vydanie Virtuse Brief vám každý pondelok pošleme do schránky.</h2>
+        <p class="bsu-p">Čo hýbe vašimi peniazmi. Makro, trhy, inflácia, AI aj Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="bc_dsa_brief" novalidate>
+          <label class="bsu-sr" for="bsuEmail">E-mailová adresa</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="E-mailová adresa" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Odoberať zadarmo</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Zadarmo. Odhlásenie jedným klikom. Nie je to investičné poradenstvo.</p>
+        <a class="bsu-more" href="/sk/news.html?utm_source=brief&amp;utm_medium=landing">Pozrite si posledné vydanie →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
 
   <!-- 3. TABLE -->
   <section id="table">
@@ -293,7 +316,7 @@
 
   <!-- 6. BRIEF -->
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Iba Bitcoin, každý pondelok.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Čo hýbe vašimi peniazmi.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="/" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="/news/og/brief-20261123.jpg" alt="Kuriér Virtuse Brief na skútri doručuje vydanie z 5. 10. 2026" loading="lazy">
@@ -309,25 +332,10 @@
           <div class="btc-top"><span>BTC / EUR · 90 dní</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Získajte Brief. <span>Zadarmo.</span></h3>
-        <p>Trh, regulácia, ťažba. Žiadne tokeny. Žiadne PR. Jeden e-mail každý pondelok.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="bc_dsa_brief" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">E-mailová adresa</label>
-          <input id="email" name="email" type="email" placeholder="E-mailová adresa" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Získať Brief</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Odhlásiť sa môžete kedykoľvek. Nie je to poradenstvo. <a href="/sk/news.html?utm_source=brief&amp;utm_medium=bc_dsa_brief" style="color:var(--muted)">Všetky vydania a blog →</a></div>
+        <p>Makro, trhy, inflácia, AI aj Bitcoin.</p>
+        <div class="fine"><a href="/sk/news.html?utm_source=brief&amp;utm_medium=bc_dsa_brief" style="color:var(--muted)">Všetky vydania a blog →</a></div>
       </div>
     </div>
-    <!-- brief-d-cta:start -->
-    <aside class="brief-d-cta" aria-label="Virtuse Brief" style="margin:8px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08)">
-      <p style="margin:0 0 6px;font-weight:700">Odoberaj Brief</p>
-      <p style="margin:0 0 14px;color:var(--muted)">Iba Bitcoin, každý pondelok. Žiadne tokeny. Žiadne PR.</p>
-      <a class="btn btn-ghost" href="/sk/news.html?utm_source=sk-bc-dsa&amp;utm_medium=cta&amp;utm_campaign=brief_d">Odoberaj Brief</a>
-    </aside>
-    <!-- brief-d-cta:end -->
   </section>
 
   <!-- 7. RELATED -->

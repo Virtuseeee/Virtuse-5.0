@@ -36,7 +36,9 @@ MAIN = {
     'concierge.html': r'<div class="pf-app" id="finder">.*?<p class="pf-disc">.*?</p>\s*</div>',
     'bitcoin-vs-gold.html': r'<section id="returns">.*?</section>',
 }
-DECEMBER = {}
+DECEMBER = {p + '.html': CHART_V2 for p in (
+    'realized-price', 'bear-markets', 'quarterly-returns', 'mvrv-z-score', 'us-etf-average-price', 'days-since-ath',
+    'equities-correlation', 'ma-50-200d', 'ma-50w', 'rsi', 'sharpe-ratio', 'us-m2')}
 ANCHOR = {**MAIN, **DECEMBER}
 
 START, END = '<!-- brief-signup:start -->', '<!-- brief-signup:end -->'
