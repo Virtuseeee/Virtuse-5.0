@@ -2386,10 +2386,17 @@ function skHome(relFile) { return { ...SK_HOME, href: toRoot(relFile, 'sk/index.
   const relFile = 'sk/bitcoin-dane/index.html';
   const enFile = 'bitcoin-tax/index.html';
   const deFile = 'de/bitcoin-steuern/index.html';
+  // The Slovak DAC8 page where it exists, else the English one (said above the table).
+  const dac8Link = (c) => {
+    const d = DAC8.countries.find((x) => x.id === c.id);
+    const target = d && (d.paths.sk || d.paths.en);
+    return target ? `<a href="${esc(toRoot(relFile, target.replace(/index\.html$/, '')))}"${d.paths.sk ? '' : ' hreflang="en"'}>DAC8 ${esc(inSk(c.id))}</a>` : '–';
+  };
   const rows = COUNTRIES.map((c) => [
     `${c.flag} <a href="${esc(toRoot(relFile, `sk/bitcoin-dane/${slugSk(c.id)}/`))}">${esc(nameSk(c.id))}</a>`,
     esc(gainFull(meta.taxSk[c.id])),
-    esc(meta.taxSk[c.id].exemption)
+    esc(meta.taxSk[c.id].exemption),
+    dac8Link(c)
   ]);
   const faqs = [
     { q: 'Ktoré krajiny tento prehľad pokrýva?', a: `${N} krajín EÚ: ${COUNTRIES.map((c) => nameSk(c.id)).join(', ')}. ${guideText('sk', 'hubFaq')}` },
@@ -2421,7 +2428,8 @@ function skHome(relFile) { return { ...SK_HOME, href: toRoot(relFile, 'sk/index.
     bodyHtml: `
 <p>Každá stránka krajiny uvádza daň zo ziskov, prípadné oslobodenie podľa doby držby a daňové priznanie, stav ${esc(asOfSk)}. Modul Tax & Inheritance Agent používa rovnaké údaje a pridáva skóre pripravenosti na dedičstvo.</p>
 <h2>Porovnanie krajín</h2>
-${tableHtml(['Krajina', 'Daň zo ziskov', 'Oslobodenie'], rows)}
+<p>Odkazy v poslednom stĺpci vysvetľujú, ako daná krajina uplatňuje smernicu DAC8 a čo kryptoburzy hlásia daňovým úradom. Stránka pre Slovensko je v slovenčine, ostatné sú v angličtine.</p>
+${tableHtml(['Krajina', 'Daň zo ziskov', 'Oslobodenie', 'Hlásenie podľa DAC8'], rows)}
 ${faqHtml(faqs, 'Časté otázky')}
 `
   });
