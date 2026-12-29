@@ -103,7 +103,7 @@
     p.className = 'vb-fresh';
     p.setAttribute('role', 'status');
     if (opts.kind && tx[opts.kind]) tx = tx[opts.kind];
-    p.textContent = age === null ? tx.none : tx.old.replace('{date}', fmt(day(asOf), lang));
+    p.textContent = age === null ? tx.none : tx.old.replace('{date}', fmt(day(asOf), lang)).replace(/ z (?=[sšzž])/, ' zo '); // SK: "zo štrnásteho"
     if (!prev) anchor.parentNode.insertBefore(p, compact ? anchor.nextSibling : anchor);
     return true;
   }
