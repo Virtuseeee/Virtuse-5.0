@@ -1077,59 +1077,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 <section class="ar-embed"><style>.ar-embed { max-width: 1200px; margin: 0 auto 48px; padding: 0 48px; }.ar-embed h2 { font-size: 22px; margin: 0 0 8px; }.ar-embed pre { white-space: pre-wrap; word-break: break-all; background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #e6edf3; }@media (max-width: 768px) { .ar-embed { padding: 0 24px; } }</style><h2>Код для встраивания</h2><p class="ar-note">Скопируйте и вставьте код ниже, сохранив строку с источником.</p><pre>&lt;iframe src=&quot;https://virtuse.com/asset-returns/embed/&quot; title=&quot;Virtuse: Asset class returns&quot; width=&quot;100%&quot; height=&quot;975&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer-when-downgrade&quot; style=&quot;border:0&quot;&gt;&lt;/iframe&gt;</pre><p class="ar-note"><a href="/asset-returns/embed/">Открыть таблицу для встраивания →</a></p></section>
 <!-- EMBED:END -->
 <!-- ===== NEWSLETTER ===== -->
-<section class="newsletter">
-  <div class="brief-card brief-card-poster">
-  <h2>Получите <span>Brief</span></h2>
-  <p>Virtuse Brief. Только Биткоин. Без токенов. Без пиара.</p>
-  <form class="newsletter-form newsletter-form-stacked" id="newsletterForm" novalidate>
-    <input type="email" name="email" placeholder="Электронная почта" required>
-    <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
-    <button type="submit">Получить Brief</button>
-  </form>
-  <p id="newsletterMsg" role="status" aria-live="polite" class="brief-form-msg"></p>
-  <p class="brief-fineprint">Каждый понедельник. Отписаться можно в любой момент.</p>
-  </div>
-  <script>
-  (function () {
-    var form = document.getElementById('newsletterForm');
-    if (!form) return;
-    var msg = document.getElementById('newsletterMsg');
-    var btn = form.querySelector('button[type="submit"]');
-    var btnLabel = btn.textContent;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = form.elements['email'].value.trim();
-      var hp = form.elements['website'].value;
-      msg.textContent = '';
-      msg.style.color = 'var(--text-muted)';
-      btn.disabled = true;
-      btn.textContent = 'ОТПРАВКА...';
-      fetch('https://virtuse-newsletter.virtuse-ai.workers.dev/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, hp: hp })
-      }).then(function (res) {
-        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-      }).then(function (result) {
-        if (result.ok) {
-          form.reset();
-          msg.textContent = "Готово! Проверьте почту, вас ждёт приветственное письмо.";
-          msg.style.color = 'var(--green, #3fb950)';
-        } else {
-          msg.textContent = (result.data && result.data.error) || 'Что-то пошло не так. Попробуйте ещё раз.';
-          msg.style.color = '#f85149';
-        }
-      }).catch(function () {
-        msg.textContent = 'Ошибка сети. Попробуйте ещё раз.';
-        msg.style.color = '#f85149';
-      }).then(function () {
-        btn.disabled = false;
-        btn.textContent = btnLabel;
-      });
-    });
-  })();
-  </script>
-</section>
+<section class="newsletter"><!-- end of the page content for build_legacy.py; the signup form comes from i18n-tools/brief_signup.py --></section>
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer-main">

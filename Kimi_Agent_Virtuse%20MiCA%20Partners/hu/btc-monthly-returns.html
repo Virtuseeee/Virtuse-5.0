@@ -807,6 +807,8 @@
 @media (max-width:600px){.legacy .credit-link{white-space:normal;max-width:100%}}
 @media (max-width:700px){.wrap .legacy.legacy > section,.wrap .legacy.legacy > div{padding-left:0;padding-right:0}}  /* main.wrap already pads the sides */
 </style>
+<link rel="stylesheet" href="/brief-signup.css?v=1">
+<script src="/brief-signup.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -871,10 +873,31 @@
   <div class="hm-legend" aria-hidden="true"><span>−30%</span><i class="hm-scale"></i><span>+30%</span></div>
   <p class="ar-note">Hozam az előző hónap (vagy negyedév) utolsó zárásától a hónap utolsó zárásáig, a CoinMetrics napi Bitcoin referenciaárfolyama alapján. Az aktuális hónap a legfrissebb árat használja, és ki van zárva az átlag, a medián és a pozitív arány sorokból. A 2010-es év augusztussal kezdődik (az első hónap, amelyre teljes árfolyamadat van). Az EUR-nézet az EKB hó végi EUR/USD árfolyamával számol át. A múltbeli hozamok nem garantálják a jövőbelieket. Nem minősül befektetési tanácsadásnak.</p>
 </section>
+  <!-- brief-signup:start -->
+  <aside class="bsu" aria-labelledby="bsuTitle">
+    <div class="bsu-in">
+      <div>
+        <h2 class="bsu-h" id="bsuTitle">A Bitcoin havi hozamai, minden hétfőn a postafiókjában.</h2>
+        <p class="bsu-p">Ami a pénzét mozgatja. Makrogazdaság, piacok, infláció, AI és Bitcoin.</p>
+      </div>
+      <div>
+        <form class="bsu-form" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
+          <label class="bsu-sr" for="bsuEmail">E-mail-cím</label>
+          <input id="bsuEmail" name="email" type="email" placeholder="E-mail-cím" autocomplete="email" required aria-describedby="bsuMsg">
+          <input class="bsu-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bsu-btn" type="submit">Ingyenes feliratkozás</button>
+          <p class="bsu-msg" id="bsuMsg" data-brief-msg aria-live="polite"></p>
+        </form>
+        <p class="bsu-fine">Ingyenes. Leiratkozás egy kattintással. Nem befektetési tanácsadás.</p>
+        <a class="bsu-more" href="/news.html?utm_source=brief&amp;utm_medium=landing">A legfrissebb szám megtekintése →</a>
+      </div>
+    </div>
+  </aside>
+  <!-- brief-signup:end -->
   </div>
 
   <section id="brief">
-    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Csak Bitcoin, minden hétfőn.</span></h2></div></div>
+    <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Ami a pénzét mozgatja.</span></h2></div></div>
     <div class="brief brief-slim">
       <a class="issue" id="briefIssue" data-root="../" href="/stories/bitcoin-beat-the-war-november-still-gets-a-vote/">
         <img id="briefImg" src="https://blog.virtuse.com/wp-content/uploads/2026/10/virtuse-brief-en-2026-10-05-hero.jpg" alt="A Virtuse Brief futára robogón hozza a 2026. okt. 5-i számot" loading="lazy">
@@ -890,16 +913,8 @@
           <div class="btc-top"><span>BTC / EUR · 90 nap</span><b id="btcLast"></b><em id="btcChg"></em></div>
           <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="btcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".35"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs><path id="btcArea" fill="url(#btcFill)"/><path id="btcLine" fill="none" stroke="#f7931a" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </div>
-        <h3>Iratkozzon fel a Briefre. <span>Ingyenes.</span></h3>
-        <p>Piac, szabályozás, bányászat. Tokenek nélkül. PR nélkül. Egy e-mail minden hétfőn.</p>
-        <form class="brief-form" id="briefForm" data-brief-form data-source="legacy_btc_monthly_returns" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">E-mail-cím</label>
-          <input id="email" name="email" type="email" placeholder="E-mail-cím" autocomplete="email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-ghost" type="submit">Feliratkozás</button>
-        </form>
-        <div class="brief-msg" id="briefMsg" aria-live="polite"></div>
-        <div class="fine">Bármikor leiratkozhat. Nem befektetési tanács. <a href="../news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">Minden szám és a blog →</a></div>
+        <p>Makrogazdaság, piacok, infláció, AI és Bitcoin.</p>
+        <div class="fine"><a href="../news.html?utm_source=brief&amp;utm_medium=legacy_btc_monthly_returns" style="color:var(--muted)">Minden szám és a blog →</a></div>
       </div>
     </div>
   </section>

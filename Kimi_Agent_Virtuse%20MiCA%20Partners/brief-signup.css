@@ -1,0 +1,54 @@
+/* Virtuse Brief signup form (brief-signup.js). Self-contained: the pages that load it use three
+   different token sets (site-v2.css, the .legacy charts, news/news.css), so it brings its own colours. */
+.bsu {
+  --bsu-bg: #141414; --bsu-field: #08090a; --bsu-line: rgba(255,255,255,.1); --bsu-field-line: rgba(255,255,255,.32);
+  --bsu-text: #e6edf3; --bsu-muted: #9aa3ad; --bsu-btn: #ffffff; --bsu-btn-text: #0d0d0d; --bsu-err: #ff8f87; --bsu-ok: #56d364;
+  container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; margin: 28px 0; padding: 24px;
+  background: var(--bsu-bg); border: 1px solid var(--bsu-line); border-radius: 16px; color: var(--bsu-text); text-align: left;
+}
+html[data-theme="light"] .bsu {
+  --bsu-bg: #ffffff; --bsu-field: #ffffff; --bsu-line: #e2e0da; --bsu-field-line: #85827a;
+  --bsu-text: #0d0d0d; --bsu-muted: #5c5c5c; --bsu-btn: #0d0d0d; --bsu-btn-text: #ffffff; --bsu-err: #b3261e; --bsu-ok: #1a7f37;
+}
+.bsu *, .bsu *::before { box-sizing: border-box; }
+.bsu .bsu-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.bsu .bsu-h { margin: 0; padding: 0; border: 0; color: var(--bsu-text); font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
+.acc .seo .bsu .bsu-h, .seo .bsu .bsu-h { display: block; }
+.acc .seo .bsu .bsu-h::before { content: none; display: none; }   /* no section marker inside the card */
+.rc-res .bsu { margin: 0; }
+.bsu .bsu-p { margin: 8px 0 0; color: var(--bsu-muted); font-size: 15px; line-height: 1.5; }
+.bsu .bsu-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; position: relative; max-width: none; }
+.bsu .bsu-form input[type="email"] {
+  flex: 1 1 220px; min-width: 0; width: auto; height: 48px; margin: 0; padding: 0 14px; background: var(--bsu-field); color: var(--bsu-text);
+  border: 1px solid var(--bsu-field-line); border-radius: 10px; font-family: inherit; font-size: 16px; line-height: 1.2;
+}
+.bsu .bsu-form input[type="email"]::placeholder { color: var(--bsu-muted); opacity: 1; }
+.bsu .bsu-form input[type="email"]:focus-visible, .bsu .bsu-btn:focus-visible, .bsu .bsu-more:focus-visible { outline: 2px solid var(--bsu-text); outline-offset: 2px; }
+.bsu .bsu-form input[aria-invalid="true"] { border-color: var(--bsu-err); }
+.bsu .bsu-btn {
+  flex: 0 0 auto; min-height: 48px; margin: 0; padding: 0 20px; background: var(--bsu-btn); color: var(--bsu-btn-text); border: 0; border-radius: 10px;
+  font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+.bsu .bsu-btn:hover { opacity: .88; }
+.bsu .bsu-btn:disabled { opacity: .6; cursor: default; }
+.bsu .bsu-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.bsu .bsu-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.bsu .bsu-msg { flex: 1 0 100%; margin: 0; color: var(--bsu-text); font-size: 14px; line-height: 1.45; }
+.bsu .bsu-msg:empty { display: none; }
+.bsu .bsu-msg.err { color: var(--bsu-err); }
+.bsu .bsu-msg.ok { color: var(--bsu-ok); }
+.bsu .bsu-fine { margin: 10px 0 0; color: var(--bsu-muted); font-size: 13px; line-height: 1.45; }
+.bsu .bsu-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--bsu-text); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+@container (min-width: 820px) {
+  .bsu .bsu-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+}
+@container (max-width: 420px) {
+  .bsu .bsu-form { flex-direction: column; }
+  .bsu .bsu-form input[type="email"] { flex: 0 0 48px; width: 100%; }
+  .bsu .bsu-btn { width: 100%; }
+}
+/* story rail and footer: the form without its own card */
+.bsu.bsu-plain { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+/* the Partner Finder bubble shows only the chat */
+html.vc-embed .bsu { display: none !important; }
+@media print { .bsu { display: none !important; } }
