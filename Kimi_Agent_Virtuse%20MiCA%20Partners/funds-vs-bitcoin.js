@@ -66,7 +66,13 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var EN_M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var SK_GEN = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
-  function dateStr(iso) { var p = iso.split('-'); return (+p[2]) + ' ' + (EN ? EN_M : SK_GEN)[+p[1] - 1] + ' ' + p[0]; }
+  // SK dates in words ("šiesteho novembra 2026"), as build_fvb.py
+  var SK_DAY = ['', 'prvého', 'druhého', 'tretieho', 'štvrtého', 'piateho', 'šiesteho', 'siedmeho', 'ôsmeho', 'deviateho', 'desiateho',
+    'jedenásteho', 'dvanásteho', 'trinásteho', 'štrnásteho', 'pätnásteho', 'šestnásteho', 'sedemnásteho', 'osemnásteho', 'devätnásteho'];
+  function skDay(n) { return n < 20 ? SK_DAY[n] : (n < 30 ? 'dvadsiateho' : 'tridsiateho') + (n % 10 ? ' ' + SK_DAY[n % 10] : ''); }
+  function dateStr(iso) { var p = iso.split('-'); return (EN ? +p[2] : skDay(+p[2])) + ' ' + (EN ? EN_M : SK_GEN)[+p[1] - 1] + ' ' + p[0]; }
+  // weekly source updated by hand: a visible notice above the figures when it is older than CFG.freshDays
+  function fresh(asOf) { if (window.VBFresh) VBFresh.show($('fvbNums'), asOf, { days: CFG.freshDays, kind: 'funds' }); }
   function val(o) { return o && o.value != null ? o.value : null; }
   function reason(o) { o = o || {}; return (EN ? o.reasonEn : o.reason) || ''; }
   function miss(o) { return '<span class="miss" title="' + esc(reason(o)) + '">' + T.miss + '</span>'; }
@@ -128,7 +134,7 @@
     $('fvbNumI').textContent = pct(inflFor(S.g, y));
     $('fvbNumIs').textContent = T['num_infl_s_' + y];
     var p = bd.b.price.value;
-    $('fvbDate').innerHTML = T[S.g === 'pillar' ? 'date_pillar' : 'date_p2'].replace('{d}', dateStr(bd.d)).replace('{p}', eur(p));
+    $('fvbDate').innerHTML = T[S.g === 'pillar' ? 'date_pillar' : 'date_p2'].replace('{d}', dateStr(bd.d)).replace('{d1}', dateStr(D.asOf)).replace('{p}', eur(p));
   }
 
   /* ---------- cards ---------- */
@@ -478,6 +484,6 @@
   }
 
   fetch(CFG.data, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { D = d; setAmount(); wire(); renderFilters(); render(); })
-    .catch(function () { var n = $('fvbChartNote'); if (n) n.textContent = T.c_err; });
+    .then(function (d) { D = d; fresh(d.asOf); setAmount(); wire(); renderFilters(); render(); })
+    .catch(function () { fresh((D && D.asOf) || CFG.asOf); var n = $('fvbChartNote'); if (n) n.textContent = T.c_err; });
 })();

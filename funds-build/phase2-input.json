@@ -2,7 +2,7 @@
  "scope": "Podielové fondy predávané bežným klientom na Slovensku a veľké svetové ETF, triedy podielov v eurách (ETF aj v dolároch, ak je to ich základná mena).",
  "selection": "Oficiálne údaje o predanosti fondov na Slovensku sme nemali (štatistiky asociácie správcovských spoločností sa nám nepodarilo stiahnuť), preto priehľadný náhradný ukazovateľ: (1) slovenské fondy štyroch najväčších retailových správcov (Erste, Tatra, Eurizon, IAD), najväčšie podľa majetku fondu zo správ správcov; (2) zahraničné fondy veľkých správcov, ktorých trieda v eurách má kľúčový informačný dokument v slovenčine; (3) najväčšie široké ETF podľa majetku podľa emitenta. Hviezdičky, ratingy ani poradie EIC sme nepoužili.",
  "eicNote": "Zoznam EIC Fund Ratings 2024 slúžil len ako zoznam názvov zahraničných fondov, ktoré sa v regióne predávajú. Žiadna hodnota z neho nie je v tomto súbore ani na stránke.",
- "collected": "2026-11-17",
+ "collected": "2026-12-29",
  "funds": [
   {
    "id": "erste-fond-maximalizovanych-vynosov",
@@ -14,10 +14,10 @@
    "inception": "2007-04-03",
    "sri": 4,
    "netAssets": {
-    "value": 1231040000,
+    "value": 1224110000,
     "unit": "EUR",
-    "asOf": "2026-10-30",
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/ed84dd0d-9af2-479d-8668-e28970d4c6c8"
+    "asOf": "2026-11-30",
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/aa6e4450-f756-49a9-b256-e77e0a2d5060"
    },
    "kid": {
     "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/e74f26d1-ce2a-49ae-97e0-e97fbe557d7a",
@@ -30,16 +30,16 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/ed84dd0d-9af2-479d-8668-e28970d4c6c8",
-    "asOf": "2026-10-30",
-    "return1y": 7.6,
-    "return5yPa": 3.4,
-    "return10yPa": 9.3,
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/aa6e4450-f756-49a9-b256-e77e0a2d5060",
+    "asOf": "2026-11-30",
+    "return1y": 6.8,
+    "return5yPa": 3.5,
+    "return10yPa": 8.6,
     "return5yCum": null,
     "return10yCum": null
    },
    "nulls": {},
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "erste-aktivne-portfolio",
@@ -51,10 +51,10 @@
    "inception": "2002-09-02",
    "sri": 2,
    "netAssets": {
-    "value": 516980000,
+    "value": 519250000,
     "unit": "EUR",
-    "asOf": "2026-10-30",
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/54f00965-d11d-407f-92b3-c92787f1a12b"
+    "asOf": "2026-11-30",
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/48ba1b13-8e79-4828-adb9-2989411b1d9c"
    },
    "kid": {
     "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/0d0821fb-390c-412b-a559-229736c72c42",
@@ -67,16 +67,16 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/54f00965-d11d-407f-92b3-c92787f1a12b",
-    "asOf": "2026-10-30",
-    "return1y": 6.5,
-    "return5yPa": 3.1,
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/48ba1b13-8e79-4828-adb9-2989411b1d9c",
+    "asOf": "2026-11-30",
+    "return1y": 4.8,
+    "return5yPa": 2.7,
     "return10yPa": 2.8,
     "return5yCum": null,
     "return10yCum": null
    },
    "nulls": {},
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "erste-eurovy-dlhopisovy-fond",
@@ -88,10 +88,10 @@
    "inception": "2001-10-24",
    "sri": 2,
    "netAssets": {
-    "value": 240220000,
+    "value": 233540000,
     "unit": "EUR",
-    "asOf": "2026-10-30",
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/fc0933d1-6536-4a9c-bf3c-e500f3c61691"
+    "asOf": "2026-11-30",
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/43a112b2-d737-423c-9a3b-01b5a87aaaa1"
    },
    "kid": {
     "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/1883b7da-f017-41c1-98fb-be6f5257d9e1",
@@ -104,16 +104,16 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/fc0933d1-6536-4a9c-bf3c-e500f3c61691",
-    "asOf": "2026-10-30",
-    "return1y": -0.6,
+    "url": "https://data.erste-am.com/gem/erste-am/getDocumentContent/43a112b2-d737-423c-9a3b-01b5a87aaaa1",
+    "asOf": "2026-11-30",
+    "return1y": -0.1,
     "return5yPa": -0.2,
-    "return10yPa": -0.2,
+    "return10yPa": -0.1,
     "return5yCum": null,
     "return10yCum": null
    },
    "nulls": {},
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "tam-dlhopisovy-fond",
@@ -125,9 +125,9 @@
    "inception": "1998-05-04",
    "sri": 2,
    "netAssets": {
-    "value": 332104161,
+    "value": 308720433,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-dpf_mr.pdf"
    },
    "kid": {
@@ -142,15 +142,15 @@
    },
    "factsheet": {
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-dpf_mr.pdf",
-    "asOf": "2026-10-30",
-    "return1y": -0.5,
-    "return5yPa": 1.0,
-    "return10yPa": 0.2,
-    "return5yCum": 5.1,
-    "return10yCum": 1.9
+    "asOf": "2026-11-30",
+    "return1y": -0.1,
+    "return5yPa": 1.1,
+    "return10yPa": 0.3,
+    "return5yCum": 5.8,
+    "return10yCum": 2.9
    },
    "nulls": {},
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "tam-globalny-akciovy-fond",
@@ -162,9 +162,9 @@
    "inception": "2020-02-03",
    "sri": 4,
    "netAssets": {
-    "value": 293744307,
+    "value": 297438974,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-gaf_mr.pdf"
    },
    "kid": {
@@ -179,17 +179,17 @@
    },
    "factsheet": {
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-gaf_mr.pdf",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "return1y": 15.0,
-    "return5yPa": 9.6,
+    "return5yPa": 9.4,
     "return10yPa": null,
-    "return5yCum": 57.9,
+    "return5yCum": 56.6,
     "return10yCum": null
    },
    "nulls": {
     "return10y": "Fond (trieda podielov) vznikol 3 februára 2020, 10-ročný výnos správca neuvádza."
    },
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "tam-investicna-strategia-harmoniq",
@@ -201,9 +201,9 @@
    "inception": "2005-09-02",
    "sri": 2,
    "netAssets": {
-    "value": 134181474,
+    "value": 134332260,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-ish_mr.pdf"
    },
    "kid": {
@@ -218,15 +218,15 @@
    },
    "factsheet": {
     "url": "https://www.tatrabanka.sk/files/archiv/tam/dokumenty/mesacne-reporty/tam-ish_mr.pdf",
-    "asOf": "2026-10-30",
-    "return1y": 0.8,
-    "return5yPa": 1.9,
+    "asOf": "2026-11-30",
+    "return1y": 1.2,
+    "return5yPa": 2.1,
     "return10yPa": 1.9,
-    "return5yCum": 9.9,
-    "return10yCum": 20.6
+    "return5yCum": 10.9,
+    "return10yCum": 21.3
    },
    "nulls": {},
-   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu k 30 októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
+   "selectionNote": "Traja najväčší retailoví správcovia podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026; tretí fond vybraný kvôli mixu typov (akciový, zmiešaný, dlhopisový). Vynechané: fondy peňažného trhu, špeciálne realitné fondy, privátne a uzavreté fondy."
   },
   {
    "id": "eurizon-akciove-portfolio",
@@ -238,9 +238,9 @@
    "inception": "2019-07-11",
    "sri": 5,
    "netAssets": {
-    "value": 1250451407,
+    "value": 1254301577,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001311/FP_APO.pdf"
    },
    "kid": {
@@ -255,18 +255,18 @@
    },
    "factsheet": {
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001311/FP_APO.pdf",
-    "asOf": "2026-10-30",
-    "return1y": 12.91,
-    "return5yPa": 9.77,
+    "asOf": "2026-11-30",
+    "return1y": 12.58,
+    "return5yPa": 9.48,
     "return10yPa": null,
-    "return5yCum": 59.49,
+    "return5yCum": 57.35,
     "return10yCum": null
    },
    "nulls": {
     "return10y": "Fond (trieda podielov) vznikol 11 júla 2019, 10-ročný výnos správca neuvádza.",
     "performanceFee": "Kľúčový informačný dokument pri poplatku za výkonnosť uvádza len sumu 0 € bez percenta, percento nedopĺňame."
    },
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "eurizon-dynamicke-portfolio",
@@ -278,9 +278,9 @@
    "inception": "2006-02-09",
    "sri": 3,
    "netAssets": {
-    "value": 709748204,
+    "value": 703197064,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001329/FP_DOP.pdf"
    },
    "kid": {
@@ -295,17 +295,17 @@
    },
    "factsheet": {
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001329/FP_DOP.pdf",
-    "asOf": "2026-10-30",
-    "return1y": 3.38,
-    "return5yPa": 3.8,
-    "return10yPa": 4.5,
-    "return5yCum": 20.55,
-    "return10yCum": 55.29
+    "asOf": "2026-11-30",
+    "return1y": 2.72,
+    "return5yPa": 3.78,
+    "return10yPa": 4.31,
+    "return5yCum": 20.4,
+    "return10yCum": 52.5
    },
    "nulls": {
     "performanceFee": "Kľúčový informačný dokument pri poplatku za výkonnosť uvádza len sumu 0 € bez percenta, percento nedopĺňame."
    },
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "eurizon-svetove-portfolio",
@@ -317,9 +317,9 @@
    "inception": "2023-10-12",
    "sri": 4,
    "netAssets": {
-    "value": 381285120,
+    "value": 389698670,
     "unit": "EUR",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001691/FP_STO.pdf"
    },
    "kid": {
@@ -334,8 +334,8 @@
    },
    "factsheet": {
     "url": "https://www.eurizonslovakia.com/-/media/Project/Eurizon/EurizonPortals/Eurizon-Slovakia/Files/Products-Documents/SK3000001691/FP_STO.pdf",
-    "asOf": "2026-10-30",
-    "return1y": 13.58,
+    "asOf": "2026-11-30",
+    "return1y": 12.53,
     "return5yPa": null,
     "return10yPa": null,
     "return5yCum": null,
@@ -346,7 +346,7 @@
     "return10y": "Fond (trieda podielov) vznikol 12 októbra 2023, 10-ročný výnos správca neuvádza.",
     "performanceFee": "Kľúčový informačný dokument pri poplatku za výkonnosť uvádza len sumu 0 € bez percenta, percento nedopĺňame."
    },
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho októbra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "iad-prvy-realitny-fond",
@@ -364,8 +364,8 @@
     "url": "https://iad.sk/wp-content/uploads/2026/10/PRF_3Q_2026.pdf"
    },
    "kid": {
-    "url": "https://iad.sk/wp-content/uploads/2026/03/KID_PRF_2026_03_03.pdf",
-    "date": "2026-03-03",
+    "url": "https://iad.sk/wp-content/uploads/2026/11/KID_PRF_2026_11_25.pdf",
+    "date": "2026-11-25",
     "language": "sk",
     "entryCostMax": 3.0,
     "exitCost": 0,
@@ -383,7 +383,7 @@
     "return10yCum": 50.04
    },
    "nulls": {},
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "iad-global-index",
@@ -395,14 +395,14 @@
    "inception": "2001-02-14",
    "sri": 4,
    "netAssets": {
-    "value": 177947314.65,
+    "value": 175618997.28,
     "unit": "EUR",
-    "asOf": "2026-09-30",
-    "url": "https://iad.sk/wp-content/uploads/2026/10/GI_09_2026.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://iad.sk/wp-content/uploads/2026/12/GI_11_2026.pdf"
    },
    "kid": {
-    "url": "https://iad.sk/wp-content/uploads/2026/03/KID_GI_2026_03_03.pdf",
-    "date": "2026-03-03",
+    "url": "https://iad.sk/wp-content/uploads/2026/11/KID_GI_2026_11_25.pdf",
+    "date": "2026-11-25",
     "language": "sk",
     "entryCostMax": 2.0,
     "exitCost": 0,
@@ -411,16 +411,16 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://iad.sk/wp-content/uploads/2026/10/GI_09_2026.pdf",
-    "asOf": "2026-09-30",
-    "return1y": 14.89,
-    "return5yPa": 8.42,
-    "return10yPa": 8.89,
-    "return5yCum": 49.82,
-    "return10yCum": 134.56
+    "url": "https://iad.sk/wp-content/uploads/2026/12/GI_11_2026.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 9.82,
+    "return5yPa": 6.86,
+    "return10yPa": 8.32,
+    "return5yCum": 39.38,
+    "return10yCum": 122.47
    },
    "nulls": {},
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "iad-ce-bond",
@@ -432,14 +432,14 @@
    "inception": "2004-03-31",
    "sri": 2,
    "netAssets": {
-    "value": 33349406.84,
+    "value": 33469549.55,
     "unit": "EUR",
-    "asOf": "2026-09-30",
-    "url": "https://iad.sk/wp-content/uploads/2026/10/CB_09_2026.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://iad.sk/wp-content/uploads/2026/12/CB_11_2026.pdf"
    },
    "kid": {
-    "url": "https://iad.sk/wp-content/uploads/2026/03/KID_CB_2026_03_03.pdf",
-    "date": "2026-03-03",
+    "url": "https://iad.sk/wp-content/uploads/2026/11/KID_CB_2026_11_25.pdf",
+    "date": "2026-11-25",
     "language": "sk",
     "entryCostMax": 1.5,
     "exitCost": 0,
@@ -448,16 +448,16 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://iad.sk/wp-content/uploads/2026/10/CB_09_2026.pdf",
-    "asOf": "2026-09-30",
-    "return1y": -0.13,
-    "return5yPa": 1.36,
-    "return10yPa": 0.79,
-    "return5yCum": 6.97,
-    "return10yCum": 8.16
+    "url": "https://iad.sk/wp-content/uploads/2026/12/CB_11_2026.pdf",
+    "asOf": "2026-11-30",
+    "return1y": -1.1,
+    "return5yPa": 1.85,
+    "return10yPa": 1.0,
+    "return5yCum": 9.62,
+    "return10yCum": 10.52
    },
    "nulls": {},
-   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu k 30 septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
+   "selectionNote": "Najväčšie retailové fondy správcu podľa majetku fondu zo správ správcu zo dňa tridsiateho septembra 2026. Vynechané: fondy krátkodobých investícií, fondy pre kvalifikovaných investorov."
   },
   {
    "id": "templeton-growth-euro-a-acc-eur",
@@ -469,10 +469,10 @@
    "inception": "2000-08-09",
    "sri": 4,
    "netAssets": {
-    "value": 8.05,
+    "value": 8.01,
     "unit": "EUR billion (fund-level portfolio size, not share class)",
-    "asOf": "2026-10-31",
-    "url": "https://api.fundinfo.com/document/2564bd50234827892357d64808e28beb_103650/MR_SK_sk_LU0114760746_YES_2026-10-31.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/ad725255cb3396e4bac5af781bef3fa1_99465/MR_SK_sk_LU0114760746_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/dfb8c07c7e6ea84367fc69a3ac409792_178897/PRP_SK_sk_LU0114760746_YES_2026-02-19.pdf",
@@ -485,12 +485,12 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/2564bd50234827892357d64808e28beb_103650/MR_SK_sk_LU0114760746_YES_2026-10-31.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 4.51,
-    "return5yPa": 6.4,
+    "url": "https://api.fundinfo.com/document/ad725255cb3396e4bac5af781bef3fa1_99465/MR_SK_sk_LU0114760746_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 5.07,
+    "return5yPa": 7.09,
     "return10yPa": null,
-    "return5yCum": 36.36,
+    "return5yCum": 40.81,
     "return10yCum": null
    },
    "nulls": {
@@ -508,28 +508,28 @@
    "inception": "2007-05-02",
    "sri": 4,
    "netAssets": {
-    "value": 7573,
+    "value": 7697,
     "unit": "EUR million (fund-level 'Veľkosť fondu', not share class)",
-    "asOf": "2026-10-31",
-    "url": "https://api.fundinfo.com/document/0d188c2d0b3e58a481c0f96bff9833b0_235081/MR_SK_sk_LU0296857971_YES_2026-10-31.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/d75a6007314295a18588f73370c69740_237110/MR_SK_sk_LU0296857971_YES_2026-11-30.pdf"
    },
    "kid": {
-    "url": "https://api.fundinfo.com/document/de89429f6367ab8040921bd73ff1bdf0_331816/PRP_SK_sk_LU0296857971_YES_2026-10-16.pdf",
-    "date": "2026-10-16",
+    "url": "https://api.fundinfo.com/document/043c52f19a4f17f488dab24b6e9f24d9_331833/PRP_SK_sk_LU0296857971_YES_2026-12-11.pdf",
+    "date": "2026-12-11",
     "language": "sk",
     "entryCostMax": 5.3,
     "exitCost": 0,
     "managementAndOtherCosts": 1.9,
-    "transactionCosts": 0.3,
+    "transactionCosts": 0.4,
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/0d188c2d0b3e58a481c0f96bff9833b0_235081/MR_SK_sk_LU0296857971_YES_2026-10-31.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 8.9,
-    "return5yPa": 6.4,
+    "url": "https://api.fundinfo.com/document/d75a6007314295a18588f73370c69740_237110/MR_SK_sk_LU0296857971_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 11.3,
+    "return5yPa": 7.5,
     "return10yPa": null,
-    "return5yCum": 36.3,
+    "return5yCum": 43.5,
     "return10yCum": null
    },
    "nulls": {
@@ -547,10 +547,10 @@
    "inception": "2018-07-11",
    "sri": 4,
    "netAssets": {
-    "value": 33951,
+    "value": 33632,
     "unit": "EUR million (fund-level 'Veľkosť fondu', not share class)",
-    "asOf": "2026-10-31",
-    "url": "https://api.fundinfo.com/document/c21276aca0dc37a6d57d8a65a4991bcf_228071/MR_SK_sk_LU1841614867_YES_2026-10-31.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/4273878fe41d189a14e5fe734e48794e_227908/MR_SK_sk_LU1841614867_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/dd7c304b830145604cc0ff7a37abf422_327445/PRP_SK_sk_LU1841614867_YES_2026-10-16.pdf",
@@ -563,12 +563,12 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/c21276aca0dc37a6d57d8a65a4991bcf_228071/MR_SK_sk_LU1841614867_YES_2026-10-31.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 12.2,
-    "return5yPa": 12.1,
+    "url": "https://api.fundinfo.com/document/4273878fe41d189a14e5fe734e48794e_227908/MR_SK_sk_LU1841614867_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 12.4,
+    "return5yPa": 11.7,
     "return10yPa": null,
-    "return5yCum": 76.9,
+    "return5yCum": 73.7,
     "return10yCum": null
    },
    "nulls": {
@@ -586,29 +586,29 @@
    "inception": "2014-09-03",
    "sri": 3,
    "netAssets": {
-    "value": 1061.79,
-    "unit": "EUR million (share class AT (EUR); fund total 4 504,65 M EUR)",
-    "asOf": "2026-10-31",
-    "url": "https://api.fundinfo.com/document/d3fad336446b02a21e30d60cd3b3c608_254320/MR_SK_sk_LU1093406186_YES_2026-10-31.pdf"
+    "value": 1077.85,
+    "unit": "EUR million (share class AT (EUR); fund total 4 517,02 M EUR)",
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/de486a5130a5c6b3976dedbc43d730d9_472467/MR_SK_sk_LU1093406186_YES_2026-11-30.pdf"
    },
    "kid": {
-    "url": "https://api.fundinfo.com/document/fc72f04335e6fe3526834d96341c64e3_264197/PRP_SK_sk_LU1093406186_YES_2026-04-16.pdf",
-    "date": "2026-04-16",
+    "url": "https://api.fundinfo.com/document/da7c9f5b1f1f6e1a65db22f5f0958577_84688/PRP_SK_sk_LU1093406186_YES_2026-12-18.pdf",
+    "date": "2026-12-18",
     "language": "sk",
     "entryCostMax": 4.0,
     "exitCost": 0,
-    "managementAndOtherCosts": 1.82,
-    "transactionCosts": 0.21,
+    "managementAndOtherCosts": 1.81,
+    "transactionCosts": 0.19,
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/d3fad336446b02a21e30d60cd3b3c608_254320/MR_SK_sk_LU1093406186_YES_2026-10-31.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 8.99,
-    "return5yPa": 4.64,
-    "return10yPa": 5.79,
-    "return5yCum": 25.45,
-    "return10yCum": 75.64
+    "url": "https://api.fundinfo.com/document/de486a5130a5c6b3976dedbc43d730d9_472467/MR_SK_sk_LU1093406186_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 6.06,
+    "return5yPa": 4.14,
+    "return10yPa": 5.42,
+    "return5yCum": 22.48,
+    "return10yCum": 69.55
    },
    "nulls": {},
    "selectionNote": "Trieda podielov v eurách s kľúčovým informačným dokumentom v slovenčine (dôkaz, že sa na Slovensku ponúka), široko distribuovaný fond veľkého správcu; zoznam fondov EIC použitý len ako zoznam názvov."
@@ -623,10 +623,10 @@
    "inception": "2014-10-08",
    "sri": 3,
    "netAssets": {
-    "value": 2992,
+    "value": 2879,
     "unit": "EUR million (fund-level 'Veľkosť fondu', not share class)",
-    "asOf": "2026-09-30",
-    "url": "https://api.fundinfo.com/document/f2f83143655c9e6cec7726d249e9868f_182739/MR_SK_sk_LU1116430247_YES_2026-09-30.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/158cb22ee40efd9c3135702946923696_182745/MR_SK_sk_LU1116430247_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/d1a3edccbbb47e8c99fbec25287f6416_338407/PRP_SK_sk_LU1116430247_YES_2026-10-16.pdf",
@@ -639,12 +639,12 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/f2f83143655c9e6cec7726d249e9868f_182739/MR_SK_sk_LU1116430247_YES_2026-09-30.pdf",
-    "asOf": "2026-09-30",
-    "return1y": 10.0,
-    "return5yPa": 2.1,
+    "url": "https://api.fundinfo.com/document/158cb22ee40efd9c3135702946923696_182745/MR_SK_sk_LU1116430247_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 9.0,
+    "return5yPa": 2.2,
     "return10yPa": null,
-    "return5yCum": 10.9,
+    "return5yCum": 11.7,
     "return10yCum": null
    },
    "nulls": {
@@ -662,10 +662,10 @@
    "inception": "2015-02-13",
    "sri": 3,
    "netAssets": {
-    "value": 467.51,
+    "value": 461.37,
     "unit": "EUR million (AUM as printed; appears fund-level)",
-    "asOf": "2026-10-30",
-    "url": "https://api.fundinfo.com/document/f54ee6701efc3bb95ee697f70b8342f6_783036/MR_SK_sk_LU1121646779_YES_2026-10-31.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/26956d7ec1ca41cb5cb059749267a7d7_782386/MR_SK_sk_LU1121646779_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/0b8237309111d69dbf4293097f445c50_215629/PRP_SK_sk_LU1121646779_YES_2026-03-10.pdf",
@@ -678,10 +678,10 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/f54ee6701efc3bb95ee697f70b8342f6_783036/MR_SK_sk_LU1121646779_YES_2026-10-31.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 6.45,
-    "return5yPa": 2.39,
+    "url": "https://api.fundinfo.com/document/26956d7ec1ca41cb5cb059749267a7d7_782386/MR_SK_sk_LU1121646779_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 5.37,
+    "return5yPa": 2.09,
     "return10yPa": null,
     "return5yCum": null,
     "return10yCum": null
@@ -701,10 +701,10 @@
    "inception": "1995-10-16",
    "sri": 3,
    "netAssets": {
-    "value": 369.16,
-    "unit": "EUR million (share-class net assets; fund total EUR 587.81 m)",
-    "asOf": "2026-09-30",
-    "url": "https://api.fundinfo.com/document/5026e877db31b21bf94783d066daa48e_234756/MR_SK_sk_LU0119197159_YES_2026-09-30.pdf"
+    "value": 375.57,
+    "unit": "EUR million (share-class net assets; fund total EUR 589.79 m)",
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/7d4d8360968a463a2681bb8c12d5185b_234702/MR_SK_sk_LU0119197159_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/4762eaf4ef2dc86e906cecf722df38b4_164087/PRP_SK_sk_LU0119197159_YES_2026-03-03.pdf",
@@ -717,11 +717,11 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/5026e877db31b21bf94783d066daa48e_234756/MR_SK_sk_LU0119197159_YES_2026-09-30.pdf",
-    "asOf": "2026-09-30",
-    "return1y": 2.37,
-    "return5yPa": 1.14,
-    "return10yPa": 3.69,
+    "url": "https://api.fundinfo.com/document/7d4d8360968a463a2681bb8c12d5185b_234702/MR_SK_sk_LU0119197159_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 2.53,
+    "return5yPa": 1.09,
+    "return10yPa": 3.87,
     "return5yCum": null,
     "return10yCum": null
    },
@@ -738,10 +738,10 @@
    "inception": "2001-07-17",
    "sri": 2,
    "netAssets": {
-    "value": 2031.94,
+    "value": 2076,
     "unit": "EUR million (fund-level 'Veľkosť Fondu')",
-    "asOf": "2026-10-30",
-    "url": "https://api.fundinfo.com/document/fcd236051f7cdb102571465c5983a25b_238409/MR_SK_sk_LU0131210360_YES_2026-10-30.pdf"
+    "asOf": "2026-11-30",
+    "url": "https://api.fundinfo.com/document/2c165369f5f51d6d6638a12904643754_238535/MR_SK_sk_LU0131210360_YES_2026-11-30.pdf"
    },
    "kid": {
     "url": "https://api.fundinfo.com/document/b27aa312c1f0da1aa4b1c26d17f54225_141278/PRP_SK_sk_LU0131210360_YES_2026-04-30.pdf",
@@ -754,12 +754,12 @@
     "performanceFee": 0
    },
    "factsheet": {
-    "url": "https://api.fundinfo.com/document/fcd236051f7cdb102571465c5983a25b_238409/MR_SK_sk_LU0131210360_YES_2026-10-30.pdf",
-    "asOf": "2026-10-30",
-    "return1y": -2.21,
+    "url": "https://api.fundinfo.com/document/2c165369f5f51d6d6638a12904643754_238535/MR_SK_sk_LU0131210360_YES_2026-11-30.pdf",
+    "asOf": "2026-11-30",
+    "return1y": 1.33,
     "return5yPa": null,
     "return10yPa": null,
-    "return5yCum": -2.27,
+    "return5yCum": -1.01,
     "return10yCum": null
    },
    "nulls": {
@@ -777,14 +777,14 @@
    "inception": "2009-09-25",
    "sri": 4,
    "netAssets": {
-    "value": 146648.56,
+    "value": 145069.09,
     "unit": "USD million",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-de-de.pdf"
    },
    "kid": {
     "url": "https://www.ishares.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-world-ucits-etf-ie00b4l5y983-sk.pdf",
-    "date": "2026-09-03",
+    "date": "2026-12-15",
     "language": "sk",
     "entryCostMax": 0,
     "exitCost": 0,
@@ -794,7 +794,7 @@
    },
    "factsheet": {
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-de-de.pdf",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "return1y": null,
     "return5yPa": null,
     "return10yPa": null,
@@ -818,14 +818,14 @@
    "inception": "2010-05-19",
    "sri": 4,
    "netAssets": {
-    "value": 153792.74,
+    "value": 154982.45,
     "unit": "USD million",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/cspx-ishares-core-s-p-500-ucits-etf-fund-fact-sheet-de-de.pdf"
    },
    "kid": {
     "url": "https://www.ishares.com/gls-download/literature/kiid/eu-priips-ishares-core-sp-500-ucits-etf-usd-acc-ie00b5bmr087-sk.pdf",
-    "date": "2026-09-03",
+    "date": "2026-12-15",
     "language": "sk",
     "entryCostMax": 0,
     "exitCost": 0,
@@ -835,7 +835,7 @@
    },
    "factsheet": {
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/cspx-ishares-core-s-p-500-ucits-etf-fund-fact-sheet-de-de.pdf",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "return1y": null,
     "return5yPa": null,
     "return10yPa": null,
@@ -859,14 +859,14 @@
    "inception": "2014-05-30",
    "sri": 4,
    "netAssets": {
-    "value": 41768.87,
+    "value": 42458.61,
     "unit": "USD million",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/eimi-ishares-core-msci-em-imi-ucits-etf-fund-fact-sheet-de-de.pdf"
    },
    "kid": {
     "url": "https://www.ishares.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-em-imi-ucits-etf-usd-acc-ie00bkm4gz66-sk.pdf",
-    "date": "2026-09-03",
+    "date": "2026-12-15",
     "language": "sk",
     "entryCostMax": 0,
     "exitCost": 0,
@@ -876,7 +876,7 @@
    },
    "factsheet": {
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/eimi-ishares-core-msci-em-imi-ucits-etf-fund-fact-sheet-de-de.pdf",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "return1y": null,
     "return5yPa": null,
     "return10yPa": null,
@@ -900,14 +900,14 @@
    "inception": "2010-01-26",
    "sri": 4,
    "netAssets": {
-    "value": 7524.05,
+    "value": 7491.5,
     "unit": "EUR million",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/cssx5e-ishares-core-euro-stoxx-50-ucits-etf-fund-fact-sheet-de-de.pdf"
    },
    "kid": {
     "url": "https://www.ishares.com/gls-download/literature/kiid/eu-priips-ishares-core-euro-stoxx-50-ucits-etf-eur-acc-ie00b53l3w79-sk.pdf",
-    "date": "2026-09-03",
+    "date": "2026-12-15",
     "language": "sk",
     "entryCostMax": 0,
     "exitCost": 0,
@@ -917,9 +917,9 @@
    },
    "factsheet": {
     "url": "https://www.ishares.com/gls-download/literature/fact-sheet/cssx5e-ishares-core-euro-stoxx-50-ucits-etf-fund-fact-sheet-de-de.pdf",
-    "asOf": "2026-10-31",
-    "return1y": 11.18,
-    "return5yPa": 10.73,
+    "asOf": "2026-11-30",
+    "return1y": 10.38,
+    "return5yPa": 11.62,
     "return10yPa": null,
     "return5yCum": null,
     "return10yCum": null
@@ -939,9 +939,9 @@
    "inception": "2019-07-23",
    "sri": 4,
    "netAssets": {
-    "value": 62185,
+    "value": 64476,
     "unit": "USD million",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "url": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_CH_RET_EN.pdf"
    },
    "kid": {
@@ -956,7 +956,7 @@
    },
    "factsheet": {
     "url": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_CH_RET_EN.pdf",
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-30",
     "return1y": null,
     "return5yPa": null,
     "return10yPa": null,
@@ -980,9 +980,9 @@
    "inception": "2014-07-22",
    "sri": 4,
    "netAssets": {
-    "value": 30.97,
+    "value": 30.49,
     "unit": "USD billion",
-    "asOf": "2026-09-30",
+    "asOf": "2026-11-30",
     "url": "https://etf.dws.com/Download/Factsheet/IE00BJ0KDQ92/DE/DE"
    },
    "kid": {
@@ -997,7 +997,7 @@
    },
    "factsheet": {
     "url": "https://etf.dws.com/Download/Factsheet/IE00BJ0KDQ92/DE/DE",
-    "asOf": "2026-09-30",
+    "asOf": "2026-11-30",
     "return1y": null,
     "return5yPa": null,
     "return10yPa": null,
@@ -1021,9 +1021,9 @@
    "inception": "2018-04-18",
    "sri": 4,
    "netAssets": {
-    "value": 7385.96,
+    "value": 7466.11,
     "unit": "EUR million",
-    "asOf": "2026-10-30",
+    "asOf": "2026-11-30",
     "url": "https://www.amundietf.de/pdfDocuments/monthly-factsheet/LU1681043599/DEU/DEU/RETAIL/ETF"
    },
    "kid": {
@@ -1038,11 +1038,11 @@
    },
    "factsheet": {
     "url": "https://www.amundietf.de/pdfDocuments/monthly-factsheet/LU1681043599/DEU/DEU/RETAIL/ETF",
-    "asOf": "2026-10-31",
-    "return1y": 15.51,
+    "asOf": "2026-11-30",
+    "return1y": 15.11,
     "return5yPa": null,
     "return10yPa": null,
-    "return5yCum": 68.89,
+    "return5yCum": 66.9,
     "return10yCum": null
    },
    "nulls": {
