@@ -63,6 +63,8 @@ TEXT = {
     "Bitcoin 200-week moving average": "200-týždňový kĺzavý priemer Bitcoinu",
     "Bitcoin Rainbow Chart": "Dúhový graf Bitcoinu",
     "Bitcoin glossary": "Bitcoin slovník",
+    "Bitcoin realized price": "Realizovaná cena Bitcoinu",
+    "Bitcoin bear markets compared": "Medvedie trhy Bitcoinu v porovnaní",
     "Install the Brief": "Nainštalovať Brief",
     "Bitcoin returns 2026 so far": "Výnosy Bitcoinu v roku 2026 (v angličtine)",
     "Bitcoin returns 2025": "Výnosy Bitcoinu v roku 2025 (v angličtine)",
@@ -163,7 +165,8 @@ HEAD = [
 SK_PAGES = {"news.html", "cfo.html", "how-we-earn.html", "lending.html", "operator.html", "privacy-policy.html",
             "terms-and-conditions.html", "bitcoin-data.html", "retirement-calculator.html", "verdict.html",
             "asset-returns.html", "tax-agent.html", "fear-greed.html", "btc-dominance.html",
-            "btc-monthly-returns.html", "ma-200w.html", "rainbow-chart.html"}
+            "btc-monthly-returns.html", "ma-200w.html", "rainbow-chart.html",
+            "realized-price.html", "bear-markets.html"}
 
 def norm(t): return " ".join(t.split())
 

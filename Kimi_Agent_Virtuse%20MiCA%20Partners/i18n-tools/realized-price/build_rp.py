@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(TOOLS, 'fee-index'))
 import build_fee_index as F
+sys.path.insert(0, TOOLS)
+import cluster_links   # EN + SK links to the older tools, the glossary and a story
 C, B, SITE, ORIGIN = F.C, F.B, F.SITE, F.ORIGIN
 LANGS = ['en', 'de', 'sk', 'cs', 'pl', 'hu', 'uk', 'ru', 'fr', 'es']   # hreflang order as fee-index
 # historical DCA calculator (seo-build page, own folder per language), as on bitcoin-data.html
@@ -223,7 +225,7 @@ def build(L):
     <p>{m1}</p>
     <p>{m2}</p>
     <p>{m3}</p>
-    <p class="bd-links"><a href="{wma_url}">{m_link_wma} →</a> · <a href="{data_url}">{m_link_data} →</a></p>
+    <p class="bd-links"><a href="{wma_url}">{m_link_wma} →</a> · <a href="{data_url}">{m_link_data} →</a></p>{more}
   </section>
 
   <!-- 6. BRIEF -->
@@ -249,7 +251,7 @@ def build(L):
            bh2a=t['below_h2_a'], bh2b=t['below_h2_b'], blead=t['below_lead'].replace('{p}', pct(share_below(), L, 0)), table=table, bnote=t['below_note'],
            qh2a=t['faq_h2_a'], qh2b=t['faq_h2_b'], faq=faq_html,
            mh2a=t['method_h2_a'], mh2b=t['method_h2_b'], m1=t['method_p1'], m2=t['method_p2'], m3=t['method_p3'],
-           wma_url=page_url('ma-200w.html'), m_link_wma=t['method_link_wma'], data_url=page_url('bitcoin-data.html'), m_link_data=t['method_link_data'],
+           wma_url=page_url('ma-200w.html'), m_link_wma=t['method_link_wma'], data_url=page_url('bitcoin-data.html'), m_link_data=t['method_link_data'], more=cluster_links.line(L, PAGE),
            brief=F.brief_card(L, t, 'rp_brief'), relh2a=t['rel_h2_a'], relh2b=t['rel_h2_b'], rcards=rcards, disclaimer=t['disclaimer'], foot=foot,
            i18n=json.dumps(strings, ensure_ascii=False).replace('</', '<\\/'), cfg=json.dumps(cfg).replace('</', '<\\/'))
     sc = C.scripts('/')
