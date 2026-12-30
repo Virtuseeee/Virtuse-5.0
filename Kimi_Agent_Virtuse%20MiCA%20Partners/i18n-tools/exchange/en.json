@@ -1,0 +1,83 @@
+{
+ "title": "Virtuse Exchange is closed: what Virtuse does today",
+ "og_title": "What happened to Virtuse Exchange",
+ "description": "Virtuse Exchange no longer operates. Since 2024 Virtuse has been an independent comparison hub for Bitcoin services and does not hold client funds or keys.",
+ "home": "Home",
+ "crumb": "Virtuse Exchange",
+ "eyebrow": "Virtuse Exchange",
+ "h1": "The exchange",
+ "h1_grey": "no longer operates.",
+ "lead": "Virtuse Exchange is closed. Since 2024 Virtuse has been an independent comparison hub for Bitcoin services. Virtuse no longer operates an exchange and does not hold client funds or keys.",
+ "h_time": [
+  "From exchange",
+  "to hub"
+ ],
+ "timeline": [
+  [
+   "2018",
+   "Virtuse started as a digital asset and commodity platform."
+  ],
+  [
+   "2022",
+   "Virtuse dropped everything except Bitcoin and became a Bitcoin-only exchange."
+  ],
+  [
+   "2024",
+   "Virtuse became an independent comparison hub for Bitcoin services."
+  ],
+  [
+   "Today",
+   "We compare partners for buying, custody, loans, mining, tax and more. You buy, store and borrow on the partner's own platform."
+  ]
+ ],
+ "h_faq": [
+  "Questions",
+  "and answers"
+ ],
+ "faq": [
+  [
+   "Is Virtuse still an exchange?",
+   "No. Virtuse no longer operates an exchange. You cannot deposit, trade or withdraw Bitcoin on virtuse.com."
+  ],
+  [
+   "Does Virtuse hold client funds?",
+   "No. Virtuse does not hold client funds or keys and does not execute orders."
+  ],
+  [
+   "I had an account at Virtuse Exchange. Whom do I contact?",
+   "Write to info@virtuse.com. Never send a password, a private key or a recovery phrase."
+  ],
+  [
+   "Someone asks me to send money to Virtuse Exchange. Is it you?",
+   "No. Virtuse does not accept deposits for trading. Do not send anything and tell us at info@virtuse.com."
+  ],
+  [
+   "Another website still lists Virtuse Exchange. Is that current?",
+   "No. Those profiles describe the former exchange, including its fees, licences and custody. This page is the current information."
+  ]
+ ],
+ "h_more": [
+  "More",
+  "about Virtuse"
+ ],
+ "links": [
+  [
+   "about.html",
+   "About us"
+  ],
+  [
+   "operator.html",
+   "Who operates Virtuse"
+  ],
+  [
+   "buy-bitcoin.html",
+   "Compare where to buy Bitcoin"
+  ],
+  [
+   "concierge.html",
+   "Partner Finder"
+  ]
+ ],
+ "updated": "Updated 30 December 2026",
+ "date": "2026-12-30"
+}

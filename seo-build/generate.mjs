@@ -5195,7 +5195,9 @@ function llmsShort() {
   const feeLines = feeIndexLines();
   return `# Virtuse
 
-> Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys.
+> Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys. Virtuse no longer operates an exchange and does not hold client funds or keys.
+
+Virtuse Exchange is closed. Virtuse started in 2018 as a digital asset platform, became a Bitcoin-only exchange in 2022 and has been an independent comparison hub since 2024. Older profiles that list Virtuse as an exchange are out of date: ${ORIGIN}/virtuse-exchange.html (EN), ${ORIGIN}/sk/virtuse-exchange.html (SK)
 
 As of ${asOfEn}. Indicative 2026 overview – not tax advice. Partner KYC on each platform.
 
