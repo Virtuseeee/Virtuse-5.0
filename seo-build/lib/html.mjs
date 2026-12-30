@@ -15,6 +15,10 @@ const CHROME_V2 = JSON.parse(fs.readFileSync(new URL('../data/chrome-v2.json', i
 // Tax guides (hub, country, DAC8): the signup form under the rules table and the Brief card without a form,
 // written by i18n-tools/brief_signup.py --export. Every other page keeps v2.brief as it is.
 const BRIEF_SIGNUP = JSON.parse(fs.readFileSync(new URL('../data/brief-signup.json', import.meta.url), 'utf8'));
+// One line with a link to Virtuse CFO below that form: the tax hubs and the Slovak country guide
+// (i18n-tools/cfo_link.py --export).
+const CFO_LINK = JSON.parse(fs.readFileSync(new URL('../data/cfo-link.json', import.meta.url), 'utf8'));
+const CFO_LINK_RE = /^((bitcoin-tax|[a-z]{2}\/bitcoin-(steuern|dane|podatki|adozas|podatky|nalogi|fiscalite|impuestos))|sk\/bitcoin-dane\/slovensko)\/index\.html$/;
 const SIGNUP_RE = /^(bitcoin-tax|de\/bitcoin-steuern|sk\/bitcoin-dane|cs\/bitcoin-dane|pl\/bitcoin-podatki|hu\/bitcoin-adozas|uk\/bitcoin-podatky|ru\/bitcoin-nalogi|fr\/bitcoin-fiscalite|es\/bitcoin-impuestos)\//;
 /** The form right after the first table (the main rules table). */
 function withSignup(bodyHtml, form, relFile) {
@@ -304,7 +308,7 @@ ${tool ? `${bdBack(relFile, lang)}<div class="dcap">
   <h1>${esc(h1)}</h1>
 ${updated ? `  <p class="asof updated">${esc(updated.label)} <time datetime="${esc(updated.iso)}">${esc(updated.text)}</time></p>
 ` : ''}  <div class="answer"><p>${answerHtml}</p></div>
-  ${signup ? withSignup(bodyHtml, signup.form, relFile) : bodyHtml}
+  ${signup ? withSignup(bodyHtml, signup.form + (CFO_LINK_RE.test(relFile) ? '\n  ' + CFO_LINK[lang] : ''), relFile) : bodyHtml}
   ${ctaHtml}
   ${toolsHtml ? toolsHtml + '\n  ' : ''}${relatedHtml}
   <aside class="disclaimers">

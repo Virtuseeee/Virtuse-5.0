@@ -66,7 +66,7 @@ function wma(s, L) {
   s = sub(s, /(id="statusWma"[^>]*>)[^<]*/, (x, a) => a + money(last.wma), 1, 'average');
   s = sub(s, /(<div class="band-chip" id="bandChip"[^>]*>)[^<]*/, (x, a) => a + mult(m, L) + ' · ' + zone, 1, 'chip');
   s = sub(s, /<div class="status-note">[\s\S]*?<\/div>/, () =>
-    `<div class="status-note">${t.note} ${t.asof} <time id="wmaAsOf" datetime="${data.asOf}">${date(Date.parse(data.asOf + 'T00:00:00Z'), L)}</time>.</div>`, 1, 'note');
+    `<div class="status-note">${t.note} ${t.asof} <time id="wmaAsOf" datetime="${data.asOf}">${date(Date.parse(data.asOf + 'T00:00:00Z'), L)}</time>${/\.$/.test(date(0, L)) ? '' : '.'}</div>`, 1, 'note');
   const src = `<!-- wma-src:start -->${t.src}<!-- wma-src:end -->`;
   s = s.includes('<!-- wma-src:start -->')
     ? s.replace(/<!-- wma-src:start -->[\s\S]*?<!-- wma-src:end -->/, () => src)
