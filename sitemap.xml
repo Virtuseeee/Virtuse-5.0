@@ -2248,7 +2248,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/about.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/about.html"/>
@@ -2265,7 +2265,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/about.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/about.html"/>
@@ -2418,7 +2418,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/faq.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/faq.html"/>
@@ -2435,7 +2435,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/faq.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/faq.html"/>
@@ -3867,24 +3867,6 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://virtuse.com/uk/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/fear-greed.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/fear-greed.html"/>
-  </url>
-<url>
-    <loc>https://virtuse.com/virtuse-exchange.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/virtuse-exchange.html"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/virtuse-exchange.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/virtuse-exchange.html"/>
-  </url>
-<url>
-    <loc>https://virtuse.com/sk/virtuse-exchange.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/virtuse-exchange.html"/>
-    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/virtuse-exchange.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/virtuse-exchange.html"/>
   </url>
 <url>
     <loc>https://virtuse.com/operator.html</loc>
@@ -14965,7 +14947,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/stop-guessing-with-your-bitcoin-heres-the-one-hub-i-built-so-you-never-have-to-again/</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/take-back-control/</loc>
