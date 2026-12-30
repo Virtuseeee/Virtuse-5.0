@@ -22,7 +22,10 @@
 //  4. the Pulse fallback news/news-pulse.json on virtuse.com: a note when older
 //     than PULSE_FALLBACK_NOTE_DAYS;
 //  5. funds-vs-bitcoin.json (built by hand from the weekly ADSS report): a problem above
-//     FUNDS_MAX_AGE_DAYS. Its page reads the server copy, so a copy behind main is a note.
+//     FUNDS_MAX_AGE_DAYS. Its page reads the server copy, so a copy behind main is a note;
+//  6. the Virtuse CFO prices (cfo-app/public/prices.json, written by cfo-prices.yml): the ECB
+//     rates and every instrument by its own date. `builtAt` says nothing: the builder keeps
+//     the last known price when Yahoo fails and still writes a new builtAt.
 
 import { pulseProblems } from '../brief-health/checks.js';
 
@@ -41,6 +44,7 @@ export const PULSE_FALLBACK_NOTE_DAYS = 7;
 export const RAW = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/Kimi_Agent_Virtuse%2520MiCA%2520Partners/data/';
 export const PROD = 'https://virtuse.com/data/';
 export const PULSE_URL = 'https://virtuse-newsletter.virtuse-ai.workers.dev/pulse.json';
+export const CFO_PRICES_URL = 'https://raw.githubusercontent.com/Virtuseeee/Virtuse-5.0/main/cfo-app/public/prices.json';
 export const PULSE_FALLBACK_URL = 'https://virtuse.com/news/news-pulse.json';
 
 // The daily files written by asset-returns.yml and commodities.yml, and the date field
@@ -63,6 +67,8 @@ export const DAILY_FILES = [
 ];
 // Files in data/ that a workflow may publish without an age check: { 'file.json': 'reason' }.
 export const NOT_DAILY = {};
+// The CFO app's price file: not in data/ and with its own shape, checked by cfoPrices().
+export const CFO_PRICES_FILE = 'prices.json';
 const FUNDS = { file: 'funds-vs-bitcoin.json', fields: ['asOf'] };
 
 const DAY = 864e5;
@@ -136,6 +142,36 @@ function sourceAge(spec, src, today, problems, notes) {
       if (old > limit) problems.push(`Source: ${label} in ${spec.file} on GitHub main is from ${inner.day} (${old} days old, limit ${limit}); the monthly update did not arrive.`);
     }
   }
+}
+
+// The CFO price file: one problem for the ECB rates, one for all instruments that are too old.
+async function cfoPrices(fetchImpl, today, problems) {
+  const name = `CFO prices: ${CFO_PRICES_FILE} on GitHub main`;
+  let doc;
+  try {
+    doc = await getJson(fetchImpl, CFO_PRICES_URL);
+  } catch (e) {
+    problems.push(`${name} could not be read (${e.message}).`);
+    return;
+  }
+  const fx = dataDay(doc?.fx, ['date']);
+  if (!fx) problems.push(`${name} has no readable "fx.date".`);
+  else {
+    const age = daysBetween(fx.day, today);
+    if (age > MARKET_MAX_AGE_DAYS) problems.push(`${name} has ECB rates from ${fx.day} (${age} days old, limit ${MARKET_MAX_AGE_DAYS}).`);
+  }
+  const list = doc?.prices?.instruments;
+  if (!Array.isArray(list) || !list.length) {
+    problems.push(`${name} has no instruments.`);
+    return;
+  }
+  const old = [];
+  for (const i of list) {
+    const got = dataDay(i, ['date']);
+    if (!got) old.push(`${i?.id} (no date)`);
+    else if (daysBetween(got.day, today) > MARKET_MAX_AGE_DAYS) old.push(`${i.id} (${got.day})`);
+  }
+  if (old.length) problems.push(`${name} has ${old.length} of ${list.length} prices older than ${MARKET_MAX_AGE_DAYS} days: ${old.join(', ')}; the CFO app still counts with them.`);
 }
 
 export async function dataFreshnessProblems({ fetchImpl, now, checkProdCopy = false, pulseRaw } = {}) {
@@ -216,6 +252,9 @@ export async function dataFreshnessProblems({ fetchImpl, now, checkProdCopy = fa
     if (live.error) notes.push(`Funds: the copy the page reads, virtuse.com/data/${FUNDS.file}, ${live.error}.`);
     else if (live.day < funds.day) notes.push(`Funds: the page reads virtuse.com/data/${FUNDS.file}, which is still from ${live.day}; the newer file on GitHub main is waiting for a deploy.`);
   }
+
+  // 6: Virtuse CFO prices.
+  await cfoPrices(fetchImpl, today, problems);
 
   return { problems, notes };
 }

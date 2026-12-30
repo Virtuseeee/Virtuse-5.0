@@ -42,6 +42,7 @@ The one place for the alert limits is `DAILY_FILES` in `cloudflare-worker/src/fe
 | btc-etf | 5 days | 5 days |
 | bitcoin-vs-commodities | `generated` 2 days, `asOf` 5 days; 3 to 5 days is a note | 3 days |
 | funds-vs-bitcoin | 14 days | 14 days, or no date |
+| Virtuse CFO `cfo-app/public/prices.json` (added 30 December) | ECB rates or any single price 5 days | none; the app's Radar warns on ECB rates above 3 days |
 
 **M2: 92 days instead of the proposed 75.** The Federal Reserve publishes a month on the fourth Tuesday of the
 following month ([February](https://www.federalreserve.gov/newsevents/2027-february.htm) 23,
@@ -50,7 +51,10 @@ following month ([February](https://www.federalreserve.gov/newsevents/2027-febru
 newest value is up to 89 days old. The file's own history agrees: on 22 December the newest month was still
 October, 82 days old. A limit of 75 would raise a false alarm nearly every month.
 
-A test fails when `asset-returns.yml` or `commodities.yml` publishes a data file without a limit. Alerts still go
+**CFO prices.** When Yahoo fails, `build-prices.mjs` keeps the last known price, writes a new `builtAt` and the run
+stays green. The check therefore reads the date of each price and of the ECB rates, never `builtAt`.
+
+A test fails when `asset-returns.yml`, `commodities.yml` or `cfo-prices.yml` publishes a data file without a limit. Alerts still go
 only to `vasilisin@virtuse.com`; production-copy lag stays a note (`CHECK_PROD_COPY="0"`).
 
 Run against live `main` on 29 December: 2 problems (ETF 15 days, funds 53 days), 1 note. Both disappear once
