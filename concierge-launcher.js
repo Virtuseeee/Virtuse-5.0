@@ -230,7 +230,8 @@
     });
 
     var iframe = document.createElement('iframe');
-    iframe.src = resolveConciergeUrl() + '?utm_source=concierge&utm_medium=launcher';
+    // no utm_*: GTM runs inside the iframe too and would start a new campaign for the visit
+    iframe.src = resolveConciergeUrl() + '?embed=launcher';
     iframe.title = COPY.iframeTitle;
     iframe.loading = 'lazy';
 
