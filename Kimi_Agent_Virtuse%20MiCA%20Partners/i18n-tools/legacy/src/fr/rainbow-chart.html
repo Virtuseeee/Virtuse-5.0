@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.virtuse.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.virtuse.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://api.binance.com https://mempool.space https://virtuse-newsletter.virtuse-ai.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.virtuse.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://raw.githubusercontent.com https://www.virtuse.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://mempool.space https://virtuse-newsletter.virtuse-ai.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Dark-only, matching the homepage's own redesign. -->
 <meta name="color-scheme" content="dark">
@@ -1113,7 +1113,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
       <div class="tooltip" id="tooltip"></div>
     </div>
     <div class="chart-note">
-      Les bandes suivent la régression logarithmique originale «&nbsp;Trolololo&nbsp;» (2014). Prix hebdomadaires de Binance (à partir de 2017) associés aux clôtures mensuelles historiques (2011–2017). L'arc-en-ciel n'est pas un conseil en investissement&nbsp;: c'est un mème d'ajustement de courbe vieux de dix ans qui a étonnamment bien vieilli.
+      Les bandes suivent la régression logarithmique originale «&nbsp;Trolololo&nbsp;» (2014). Les prix hebdomadaires sont les clôtures du dimanche issues des données quotidiennes de CoinMetrics. L'arc-en-ciel n'est pas un conseil en investissement&nbsp;: c'est un mème d'ajustement de courbe vieux de dix ans qui a étonnamment bien vieilli.
     </div>
   </div>
 </section>
@@ -1243,6 +1243,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   </div>
 </footer>
 
+<script src="/btc-weekly.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -1281,27 +1282,8 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     return Math.max(0, Math.min(BAND_COUNT - 1, idx));
   }
 
-  // ----- Historical monthly closes 2011-01 .. 2017-07 (approx, USD) -----
-  var EARLY = [
-    ['2011-01',0.42],['2011-02',0.86],['2011-03',0.79],['2011-04',3.5],['2011-05',8.7],['2011-06',16.1],
-    ['2011-07',13.5],['2011-08',8.2],['2011-09',5.1],['2011-10',3.2],['2011-11',3.0],['2011-12',4.7],
-    ['2012-01',5.3],['2012-02',4.9],['2012-03',4.9],['2012-04',4.9],['2012-05',5.2],['2012-06',6.7],
-    ['2012-07',9.4],['2012-08',10.2],['2012-09',12.4],['2012-10',11.2],['2012-11',12.6],['2012-12',13.4],
-    ['2013-01',20.4],['2013-02',33.4],['2013-03',93],['2013-04',139],['2013-05',128],['2013-06',97],
-    ['2013-07',106],['2013-08',141],['2013-09',141],['2013-10',204],['2013-11',1130],['2013-12',754],
-    ['2014-01',800],['2014-02',550],['2014-03',458],['2014-04',446],['2014-05',627],['2014-06',640],
-    ['2014-07',583],['2014-08',478],['2014-09',387],['2014-10',338],['2014-11',378],['2014-12',320],
-    ['2015-01',217],['2015-02',254],['2015-03',244],['2015-04',236],['2015-05',230],['2015-06',263],
-    ['2015-07',284],['2015-08',230],['2015-09',236],['2015-10',314],['2015-11',377],['2015-12',430],
-    ['2016-01',369],['2016-02',437],['2016-03',416],['2016-04',448],['2016-05',531],['2016-06',673],
-    ['2016-07',624],['2016-08',575],['2016-09',610],['2016-10',700],['2016-11',745],['2016-12',963],
-    ['2017-01',970],['2017-02',1180],['2017-03',1080],['2017-04',1350],['2017-05',2300],['2017-06',2480],['2017-07',2875]
-  ].map(function (r) {
-    var p = r[0].split('-');
-    return { ts: Date.UTC(+p[0], +p[1] - 1, 28), price: r[1] };
-  });
 
-  var series = EARLY.slice();
+  var series = [];
   var currentPrice = null;
 
   var canvas = document.getElementById('chart');
@@ -1449,12 +1431,11 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
     chip.style.background = BANDS[bi].color;
   }
 
-  // Weekly candles since 2017 from Binance (public, CORS-enabled)
-  fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1w&limit=1000')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (rows) {
-      var recent = rows.map(function (c) { return { ts: c[0], price: parseFloat(c[4]) }; });
-      series = EARLY.concat(recent);
+  // Weekly closes from our own daily file (btc-weekly.js); the axis starts in 2011
+  VBWeekly.load()
+    .then(function (d) {
+      series = VBWeekly.weekly(d).filter(function (s) { return s.ts >= Date.UTC(2011, 0, 1); });
+      if (currentPrice) series.push({ ts: Date.now(), price: currentPrice });
       draw();
     })
     .catch(function () { draw(); });

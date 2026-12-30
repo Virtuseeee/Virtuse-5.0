@@ -227,8 +227,8 @@ def build(L, page):
     for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', tail, re.S):
         src = re.search(r'\bsrc="([^"]*)"', m.group(1))
         if src:
-            # external scripts are shell scripts (re-added by C.scripts) except the stale-data helper
-            if 'data-freshness.js' in src.group(1):
+            # external scripts are shell scripts (re-added by C.scripts) except the stale-data helper and the weekly price data
+            if 'data-freshness.js' in src.group(1) or 'btc-weekly.js' in src.group(1):
                 page_js.append(m.group(0))
             continue
         if 'json' in m.group(1) or any(k in m.group(2) for k in SHELL_JS):

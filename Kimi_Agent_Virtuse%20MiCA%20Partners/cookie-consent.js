@@ -10,6 +10,36 @@
  * [data-cookie-settings] reopens the settings dialog; a "Cookie settings" link
  * is added to the page footer automatically.
  */
+/* Internal links keep the visit's real source.
+ *
+ * Many links between our own pages carry utm_* (menu, footer, story blocks, the React tools). GA4
+ * reads those as a new campaign, so a visitor from Google who opened the menu became
+ * "brief / nav" (a third of all sessions was "Unassigned", 2-29 December 2026). On a click the
+ * utm_* are taken off links to this same host and handed to the dataLayer as "internal_click"
+ * (link_source, link_medium, link_campaign, link_content, link_path), so the position of the
+ * click stays measurable. Links to partners, to other hosts and shared links are not touched.
+ * This runs on every page that loads GTM, because each of them loads this file.
+ */
+(function () {
+  'use strict';
+  if (window.__vbInternalLinks) return;
+  window.__vbInternalLinks = true;
+  function clean(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="utm_"]') : null;
+    if (!a || a.host !== location.host || !/^https?:$/.test(a.protocol)) return;
+    var u = new URL(a.href), info = { event: 'internal_click', link_path: u.pathname };
+    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) {
+      var v = u.searchParams.get('utm_' + k);
+      if (k !== 'term') info['link_' + k] = v || undefined; // undefined clears the value of an earlier click
+      u.searchParams.delete('utm_' + k);
+    });
+    a.href = u.pathname + u.search + u.hash;
+    if (e.type !== 'contextmenu') (window.dataLayer = window.dataLayer || []).push(info);
+  }
+  // capture phase: before the browser follows the link and before GTM's own click listener
+  ['click', 'auxclick', 'contextmenu'].forEach(function (t) { document.addEventListener(t, clean, true); });
+})();
+
 (function () {
   'use strict';
   if (window.top !== window.self) return; // inside the Concierge bubble iframe: the parent page asks
