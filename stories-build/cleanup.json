@@ -1,12 +1,17 @@
 {
- "_note": "Story cleanup decided 2026-10-16 (seo-ops/dash2-urls-2026-10-14.csv + sk-duplicates-2026-10-13.csv, \"as proposed\"). redirect: story page not built, 301 in .htaccess (build_redirects.py), its WP original canonical -> target. noindex: page built with robots noindex, left out of sitemap and hubs; its WP original (id) goes to the WP noindex list. The 9 WordPress copies in the CSVs (empty or duplicate blog posts) were already noindex since 2026-10-08 (seo-ops/blog-leftover-posts.csv), so nothing more is needed there.",
+ "_note": "Story cleanup decided 2026-10-16 (seo-ops/dash2-urls-2026-10-14.csv + sk-duplicates-2026-10-13.csv, \"as proposed\"). redirect: story page not built, 301 in .htaccess (build_redirects.py), its WP original canonical -> target. noindex: page built with robots noindex, left out of sitemap and hubs; its WP original (id) goes to the WP noindex list. The 9 WordPress copies in the CSVs (empty or duplicate blog posts) were already noindex since 2026-10-08 (seo-ops/blog-leftover-posts.csv), so nothing more is needed there. 2026-12-30: five EN posts taken down (WP drafts 12684, 12686, 12688, 12690, 13785), old news posts, not original Virtuse articles; redirect to a related story or the hub.",
  "redirect": {
   "sk/stories/sedem-vzorcov-exponencialneho-zisku/": "sk/stories/7-vzorcov-exponencialneho-zisku/",
   "stories/half-of-the-worlds-wealth-is-about-to-lose-most-of-its-value-ras-vasilisin/": "stories/half-of-the-worlds-wealth-is-about-to-lose-most-of-its-value/",
   "stories/how-to-prepare-for-recession/": "stories/how-to-prepare-for-a-recession/",
   "stories/nasdaq-bitcoin-futures-dont-get-your-hopes-up-2/": "stories/nasdaq-bitcoin-futures-dont-get-your-hopes-up/",
   "stories/three-ways-how-media-downplays-inflation/": "stories/three-ways-how-media-downplays-inflation-ras-vasilisin/",
-  "sk/stories/14013-2/": "sk/stories/4-dovody-preco-su-fiat-peniaze-v-stadiu-zaniku/"
+  "sk/stories/14013-2/": "sk/stories/4-dovody-preco-su-fiat-peniaze-v-stadiu-zaniku/",
+  "stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022/": "stories/five-charts-say-this-looks-like-every-bitcoin-bottom/",
+  "stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/": "stories/five-charts-say-this-looks-like-every-bitcoin-bottom/",
+  "stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/": "stories/",
+  "stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him/": "stories/",
+  "stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment/": "stories/"
  },
  "noindex": {
   "sk/stories/4216/": 4216,

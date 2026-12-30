@@ -7,8 +7,6 @@
 -mkdir public_html/stories/10-predictions-for-gloomy-2023
 -mkdir public_html/stories/10-rules-of-investing-from-legends-that-will-change-your-perspective-on-investing
 -mkdir public_html/stories/10-shared-beliefs-of-bitcoin-maximalist
--mkdir public_html/stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment
--mkdir public_html/stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him
 -mkdir public_html/stories/15-investment-strategies-for-surviving-the-corona-recession
 -mkdir public_html/stories/15-wall-street-institutions-bullish-on-bitcoin-2
 -mkdir public_html/stories/18-hard-truths-about-corona-recession
@@ -23,7 +21,6 @@
 -mkdir public_html/stories/7-new-crypto-billionaires-on-forbes-400-ras-vasilisin
 -mkdir public_html/stories/8-investment-strategies-to-embrace-right-now
 -mkdir public_html/stories/a-billion-out-bitcoin-holds-80k
--mkdir public_html/stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022
 -mkdir public_html/stories/after-this-war-is-over-money-will-never-be-the-same
 -mkdir public_html/stories/americas-poorest-state-is-now-richer-than-france
 -mkdir public_html/stories/are-bitcoin-sellers-exhausted
@@ -42,7 +39,6 @@
 -mkdir public_html/stories/bitcoin-beat-the-war-november-still-gets-a-vote
 -mkdir public_html/stories/bitcoin-below-56000-nsa-quantum-warning
 -mkdir public_html/stories/bitcoin-best-month-down-16-percent
--mkdir public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013
 -mkdir public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin
 -mkdir public_html/stories/bitcoin-etfs-record-november-outflows
 -mkdir public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms
@@ -60,7 +56,6 @@
 -mkdir public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts
 -mkdir public_html/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds
 -mkdir public_html/stories/bitcoin-patience-is-a-virtue
--mkdir public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m
 -mkdir public_html/stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency
 -mkdir public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears
 -mkdir public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike
@@ -737,8 +732,6 @@ put stories/10-predictions-for-bitcoin-stocks-and-commodities-in-2020/index.html
 put stories/10-predictions-for-gloomy-2023/index.html public_html/stories/10-predictions-for-gloomy-2023/index.html
 put stories/10-rules-of-investing-from-legends-that-will-change-your-perspective-on-investing/index.html public_html/stories/10-rules-of-investing-from-legends-that-will-change-your-perspective-on-investing/index.html
 put stories/10-shared-beliefs-of-bitcoin-maximalist/index.html public_html/stories/10-shared-beliefs-of-bitcoin-maximalist/index.html
-put stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment/index.html public_html/stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment/index.html
-put stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him/index.html public_html/stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him/index.html
 put stories/15-investment-strategies-for-surviving-the-corona-recession/index.html public_html/stories/15-investment-strategies-for-surviving-the-corona-recession/index.html
 put stories/15-wall-street-institutions-bullish-on-bitcoin-2/index.html public_html/stories/15-wall-street-institutions-bullish-on-bitcoin-2/index.html
 put stories/18-hard-truths-about-corona-recession/index.html public_html/stories/18-hard-truths-about-corona-recession/index.html
@@ -753,7 +746,6 @@ put stories/6-things-you-need-to-know-about-ftx-and-sam-bankman-fried/index.html
 put stories/7-new-crypto-billionaires-on-forbes-400-ras-vasilisin/index.html public_html/stories/7-new-crypto-billionaires-on-forbes-400-ras-vasilisin/index.html
 put stories/8-investment-strategies-to-embrace-right-now/index.html public_html/stories/8-investment-strategies-to-embrace-right-now/index.html
 put stories/a-billion-out-bitcoin-holds-80k/index.html public_html/stories/a-billion-out-bitcoin-holds-80k/index.html
-put stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022/index.html public_html/stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022/index.html
 put stories/after-this-war-is-over-money-will-never-be-the-same/index.html public_html/stories/after-this-war-is-over-money-will-never-be-the-same/index.html
 put stories/americas-poorest-state-is-now-richer-than-france/index.html public_html/stories/americas-poorest-state-is-now-richer-than-france/index.html
 put stories/are-bitcoin-sellers-exhausted/index.html public_html/stories/are-bitcoin-sellers-exhausted/index.html
@@ -772,7 +764,6 @@ put stories/bitcoin-and-gold-are-outperforming/index.html public_html/stories/bi
 put stories/bitcoin-beat-the-war-november-still-gets-a-vote/index.html public_html/stories/bitcoin-beat-the-war-november-still-gets-a-vote/index.html
 put stories/bitcoin-below-56000-nsa-quantum-warning/index.html public_html/stories/bitcoin-below-56000-nsa-quantum-warning/index.html
 put stories/bitcoin-best-month-down-16-percent/index.html public_html/stories/bitcoin-best-month-down-16-percent/index.html
-put stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/index.html
 put stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html public_html/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/index.html
 put stories/bitcoin-etfs-record-november-outflows/index.html public_html/stories/bitcoin-etfs-record-november-outflows/index.html
 put stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html public_html/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/index.html
@@ -790,7 +781,6 @@ put stories/bitcoin-lost-10000-to-a-briefing-nobody-will-explain/index.html publ
 put stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html public_html/stories/bitcoin-ordinals-about-to-flip-ethereum-nfts/index.html
 put stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html public_html/stories/bitcoin-over-bonds-dalio-prefers-bitcoin-to-bonds/index.html
 put stories/bitcoin-patience-is-a-virtue/index.html public_html/stories/bitcoin-patience-is-a-virtue/index.html
-put stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/index.html public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/index.html
 put stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency/index.html public_html/stories/bitcoin-price-could-hit-4-8m-if-btc-becomes-the-global-reserve-currency/index.html
 put stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html public_html/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/index.html
 put stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html public_html/stories/bitcoin-reclaimed-80000-after-the-fed-hike/index.html
@@ -960,7 +950,6 @@ put stories/youll-know-why-bitcoin-lost-80000-and-what-friday-actually-tests/ind
 -mkdir public_html/stories/page/7
 -mkdir public_html/stories/page/8
 -mkdir public_html/stories/page/9
--mkdir public_html/stories/page/10
 -mkdir public_html/sk/stories/page/2
 -mkdir public_html/sk/stories/page/3
 -mkdir public_html/sk/stories/page/4
@@ -979,7 +968,6 @@ put stories/page/6/index.html public_html/stories/page/6/index.html
 put stories/page/7/index.html public_html/stories/page/7/index.html
 put stories/page/8/index.html public_html/stories/page/8/index.html
 put stories/page/9/index.html public_html/stories/page/9/index.html
-put stories/page/10/index.html public_html/stories/page/10/index.html
 put sk/stories/index.html public_html/sk/stories/index.html
 put sk/stories/page/2/index.html public_html/sk/stories/page/2/index.html
 put sk/stories/page/3/index.html public_html/sk/stories/page/3/index.html
@@ -991,7 +979,13 @@ put sk/stories/page/8/index.html public_html/sk/stories/page/8/index.html
 put sk/stories/page/9/index.html public_html/sk/stories/page/9/index.html
 put sk/stories/page/10/index.html public_html/sk/stories/page/10/index.html
 put ru/stories/index.html public_html/ru/stories/index.html
+# removed hub page, delete on the server: public_html/stories/page/10/index.html
 # hubs:end
 put sitemap.xml public_html/sitemap.xml
 put stories/wp-canonical.json /_sub/blog/wp-content/mu-plugins/virtuse-story-canonical.json
+# removed from WordPress, delete on the server: public_html/stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment/
+# removed from WordPress, delete on the server: public_html/stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him/
+# removed from WordPress, delete on the server: public_html/stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022/
+# removed from WordPress, delete on the server: public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/
+# removed from WordPress, delete on the server: public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/
 bye
