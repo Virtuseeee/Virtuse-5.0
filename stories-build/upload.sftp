@@ -979,13 +979,7 @@ put sk/stories/page/8/index.html public_html/sk/stories/page/8/index.html
 put sk/stories/page/9/index.html public_html/sk/stories/page/9/index.html
 put sk/stories/page/10/index.html public_html/sk/stories/page/10/index.html
 put ru/stories/index.html public_html/ru/stories/index.html
-# removed hub page, delete on the server: public_html/stories/page/10/index.html
 # hubs:end
 put sitemap.xml public_html/sitemap.xml
 put stories/wp-canonical.json /_sub/blog/wp-content/mu-plugins/virtuse-story-canonical.json
-# removed from WordPress, delete on the server: public_html/stories/142000-bitcoin-could-be-dumped-as-creditors-eye-mt-gox-repayment/
-# removed from WordPress, delete on the server: public_html/stories/15-hours-ago-bitcoin-skeptic-peter-schiff-will-sell-troubled-euro-pacific-bank-for-btc-if-regulators-let-him/
-# removed from WordPress, delete on the server: public_html/stories/a-brief-history-of-bitcoin-crashes-and-bear-markets-2009-2022/
-# removed from WordPress, delete on the server: public_html/stories/bitcoin-cheap-at-20k-as-btc-price-to-wallet-ratio-mimics-2013/
-# removed from WordPress, delete on the server: public_html/stories/bitcoin-price-blasts-past-21k-as-3-day-short-liquidations-near-300m/
 bye
