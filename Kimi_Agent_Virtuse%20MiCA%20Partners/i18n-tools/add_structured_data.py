@@ -54,7 +54,7 @@ def organization():
         "logo": {"@type": "ImageObject", "url": BASE + "email-virtuse-v-mark.png",
                  "width": 736, "height": 483},
         "image": BASE + "og-cover.jpg",
-        "description": "Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys.",
+        "description": "Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys. Virtuse no longer operates an exchange and does not hold client funds or keys.",
         "foundingDate": "2018",
         "email": "info@virtuse.com",
         "address": {"@type": "PostalAddress", "streetAddress": "Borinka 65", "postalCode": "900 32", "addressLocality": "Borinka", "addressCountry": "SK"},

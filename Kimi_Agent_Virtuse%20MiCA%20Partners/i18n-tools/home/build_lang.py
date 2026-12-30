@@ -39,15 +39,15 @@ IN_EN = {'de': 'auf Englisch', 'fr': 'en anglais', 'es': 'en inglés', 'pl': 'po
 BRIEF_EN = {'sk': 'v angličtine', 'cs': 'v angličtině', 'de': 'auf Englisch', 'fr': 'en anglais', 'es': 'en inglés',
             'pl': 'po angielsku', 'hu': 'angol nyelven', 'uk': 'англійською', 'ru': 'на английском'}
 LD_DESC = {  # JSON-LD Organization/WebSite description
-    'sk': 'Nekustodiálny hub pre služby zamerané výhradne na Bitcoin. Virtuse nikdy nedrží vaše kľúče.',
-    'cs': 'Nekustodiální hub pro služby zaměřené výhradně na Bitcoin. Virtuse nikdy nedrží vaše klíče.',
-    'pl': 'Niepowierniczy hub usług wyłącznie dla Bitcoina. Virtuse nigdy nie przechowuje Państwa kluczy.',
-    'de': 'Non-Custodial-Hub für reine Bitcoin-Dienste. Virtuse verwahrt nie Ihre Schlüssel.',
-    'fr': 'Hub non dépositaire de services 100 % Bitcoin. Virtuse ne détient jamais vos clés.',
-    'es': 'Hub no custodial de servicios solo para Bitcoin. Virtuse nunca custodia sus claves.',
-    'hu': 'Nem letétkezelő hub kizárólag Bitcoin-szolgáltatásokhoz. A Virtuse soha nem őrzi a kulcsait.',
-    'uk': 'Некастодіальний хаб сервісів лише для Біткоїна. Virtuse ніколи не зберігає ваші ключі.',
-    'ru': 'Некастодиальный хаб сервисов только для Биткоина. Virtuse никогда не хранит ваши ключи.',
+    'sk': 'Nekustodiálny hub pre služby zamerané výhradne na Bitcoin. Virtuse nikdy nedrží vaše kľúče. Virtuse už neprevádzkuje burzu a nedrží prostriedky ani kľúče klientov.',
+    'cs': 'Nekustodiální hub pro služby zaměřené výhradně na Bitcoin. Virtuse nikdy nedrží vaše klíče. Virtuse už neprovozuje burzu a nedrží prostředky ani klíče klientů.',
+    'pl': 'Niepowierniczy hub usług wyłącznie dla Bitcoina. Virtuse nigdy nie przechowuje Państwa kluczy. Virtuse nie prowadzi już giełdy i nie przechowuje środków ani kluczy klientów.',
+    'de': 'Non-Custodial-Hub für reine Bitcoin-Dienste. Virtuse verwahrt nie Ihre Schlüssel. Virtuse betreibt keine Börse mehr und hält keine Kundengelder oder Schlüssel.',
+    'fr': "Hub non dépositaire de services 100 % Bitcoin. Virtuse ne détient jamais vos clés. Virtuse n'exploite plus de plateforme d'échange et ne détient ni les fonds ni les clés de ses clients.",
+    'es': 'Hub no custodial de servicios solo para Bitcoin. Virtuse nunca custodia sus claves. Virtuse ya no opera un exchange y no custodia fondos ni claves de clientes.',
+    'hu': 'Nem letétkezelő hub kizárólag Bitcoin-szolgáltatásokhoz. A Virtuse soha nem őrzi a kulcsait. A Virtuse már nem üzemeltet tőzsdét, és nem őriz ügyfélpénzt vagy kulcsokat.',
+    'uk': 'Некастодіальний хаб сервісів лише для Біткоїна. Virtuse ніколи не зберігає ваші ключі. Virtuse більше не керує біржею і не зберігає кошти чи ключі клієнтів.',
+    'ru': 'Некастодиальный хаб сервисов только для Биткоина. Virtuse никогда не хранит ваши ключи. Virtuse больше не управляет биржей и не хранит средства или ключи клиентов.',
 }
 HEAD_FIX = {'pl': [('Kupuj, kop, pożyczaj i zabezpieczaj Bitcoin przez 24 sprawdzonych partnerów.', 'Zakup, kopanie, pożyczki i zabezpieczenie Bitcoina u 24 sprawdzonych partnerów.')],
             'hu': [('Bitcoin hub:', 'Bitcoin-hub:'), ('Bitcoin vásárlás', 'Bitcoin-vásárlás')]}
@@ -220,7 +220,7 @@ def build(L):
                 "var sk = iss.lang !== 'en', title = iss.title.replace(/ \\(EN\\)$/, '');\n"
                 "    document.getElementById('briefIssue').href = sk ? '/sk/stories/' + encodeURIComponent(iss.slug) + '/' : (iss.url || '/stories/' + encodeURIComponent(iss.slug) + '/');\n"
                 "    document.getElementById('briefTitle').textContent = title + (sk ? '' : ' (v angličtine)');")
-    h = h.replace('"description": "Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys."',
+    h = h.replace('"description": "Non-custodial hub for Bitcoin-only services. Virtuse never holds your keys. Virtuse no longer operates an exchange and does not hold client funds or keys."',
                   '"description": ' + json.dumps(LD_DESC[L], ensure_ascii=False))
     for a, b2 in HEAD_FIX.get(L, []):
         h = h.replace(a, b2)

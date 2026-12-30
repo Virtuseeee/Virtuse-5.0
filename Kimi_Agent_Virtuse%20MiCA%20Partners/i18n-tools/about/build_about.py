@@ -140,10 +140,13 @@ def build(L):
         <div class="how-log-body">
           <span class="how-log-num">{y}</span>
           <h3>{tt}</h3>
-          <p>{pp}</p>
+          <p>{pp}{link}</p>
         </div>
       </div>
-'''.format(y=t['t%d_year' % i], tt=t['t%d_t' % i], pp=t['t%d_p' % i]) for i in range(1, 5))
+'''.format(y=t['t%d_year' % i], tt=t['t%d_t' % i], pp=t['t%d_p' % i],
+           # EN + SK only: link to the page about the closed exchange (i18n-tools/exchange)
+           link=' <a href="virtuse-exchange.html" style="color:var(--text)">%s</a>' % t['t4_link'] if i == 4 and t.get('t4_link') else '')
+        for i in range(1, 5))
 
     links = ''.join('<a href="%s" rel="me noopener" target="_blank">%s</a>' % (u, t[k]) for k, u in SAME_AS)
     founder = '''<div class="ab-founder acc-indigo glow">

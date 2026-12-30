@@ -27,7 +27,7 @@ GROUPS = {
                 r'|retirement-calculator|asset-returns|btc-monthly-returns|bitcoin-vs-gold)\.html' + END,
     'stories': P + r'stories/',
     'tools': P + r'(?:concierge|stacking|loan|tax-agent)\.html' + END,
-    'info': P + r'(?:about|faq|privacy-policy|terms-and-conditions|aml-compliance|operator|how-we-earn|blog|blog-sk|news|article)\.html' + END,
+    'info': P + r'(?:about|faq|privacy-policy|terms-and-conditions|aml-compliance|operator|virtuse-exchange|how-we-earn|blog|blog-sk|news|article)\.html' + END,
 }
 NEW_SITE = '|'.join(f'(?:{r})' for r in GROUPS.values())
 

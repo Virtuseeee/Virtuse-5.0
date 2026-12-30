@@ -1,0 +1,83 @@
+{
+ "title": "Virtuse Exchange skončila: čo robí Virtuse dnes",
+ "og_title": "Čo sa stalo s Virtuse Exchange",
+ "description": "Burza Virtuse Exchange už nefunguje. Od roku 2024 je Virtuse nezávislý porovnávací hub pre bitcoinové služby a nedrží prostriedky ani kľúče klientov.",
+ "home": "Domov",
+ "crumb": "Virtuse Exchange",
+ "eyebrow": "Virtuse Exchange",
+ "h1": "Burza",
+ "h1_grey": "už nefunguje.",
+ "lead": "Burza Virtuse Exchange skončila. Od roku 2024 je Virtuse nezávislý porovnávací hub pre bitcoinové služby. Virtuse už neprevádzkuje burzu a nedrží prostriedky ani kľúče klientov.",
+ "h_time": [
+  "Od burzy",
+  "k hubu"
+ ],
+ "timeline": [
+  [
+   "2018",
+   "Virtuse začínalo ako platforma pre digitálne aktíva a komodity."
+  ],
+  [
+   "2022",
+   "Virtuse opustilo všetko okrem Bitcoinu a stalo sa burzou len pre Bitcoin."
+  ],
+  [
+   "2024",
+   "Virtuse sa stalo nezávislým porovnávacím hubom pre bitcoinové služby."
+  ],
+  [
+   "Dnes",
+   "Porovnávame partnerov pre nákup, úschovu, pôžičky, ťažbu, dane a ďalšie. Kupujete, uschovávate a požičiavate si priamo na platforme partnera."
+  ]
+ ],
+ "h_faq": [
+  "Otázky",
+  "a odpovede"
+ ],
+ "faq": [
+  [
+   "Je Virtuse ešte burza?",
+   "Nie. Virtuse už neprevádzkuje burzu. Na virtuse.com nemôžete vkladať, obchodovať ani vyberať Bitcoin."
+  ],
+  [
+   "Drží Virtuse prostriedky klientov?",
+   "Nie. Virtuse nedrží prostriedky ani kľúče klientov a nevykonáva pokyny."
+  ],
+  [
+   "Mal som účet na Virtuse Exchange. Komu mám napísať?",
+   "Napíšte na info@virtuse.com. Nikdy neposielajte heslo, súkromný kľúč ani obnovovaciu frázu."
+  ],
+  [
+   "Niekto odo mňa žiada peniaze na účet Virtuse Exchange. Ste to vy?",
+   "Nie. Virtuse neprijíma vklady na obchodovanie. Nič neposielajte a dajte nám vedieť na info@virtuse.com."
+  ],
+  [
+   "Iný web stále uvádza Virtuse Exchange. Je to aktuálne?",
+   "Nie. Tieto profily opisujú bývalú burzu vrátane jej poplatkov, licencií a úschovy. Aktuálne informácie sú na tejto stránke."
+  ]
+ ],
+ "h_more": [
+  "Viac",
+  "o Virtuse"
+ ],
+ "links": [
+  [
+   "about.html",
+   "O nás"
+  ],
+  [
+   "operator.html",
+   "Kto prevádzkuje Virtuse"
+  ],
+  [
+   "buy-bitcoin.html",
+   "Porovnať, kde kúpiť Bitcoin"
+  ],
+  [
+   "concierge.html",
+   "Partner Finder"
+  ]
+ ],
+ "updated": "Aktualizované 30. 12. 2026",
+ "date": "2026-12-30"
+}
