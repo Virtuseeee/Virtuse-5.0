@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createWorker } from '../src/app.js';
-import { dataFreshnessProblems, bratislavaDay, DAILY_FILES, NOT_DAILY } from '../src/features/data-freshness/checks.js';
+import { dataFreshnessProblems, bratislavaDay, DAILY_FILES, NOT_DAILY, CFO_PRICES_FILE, CFO_PRICES_URL } from '../src/features/data-freshness/checks.js';
 import { runDataFreshness, ALERT_TO } from '../src/features/data-freshness/handler.js';
 import { createResendClient } from '../src/infra/resend.js';
 const createServices = (e, f) => ({ resend: createResendClient(e.RESEND_API_KEY, f) });
@@ -13,7 +13,7 @@ const NOW = Date.parse('2026-11-26T06:40:00Z'); // 07:40 in Bratislava
 const PULSE_OK = JSON.stringify({ updated: '2026-11-26T05:51:21Z', items: [{ title: 'a', excerpt: 'b', title_sk: 'a', excerpt_sk: 'b' }] });
 
 // One fake site. `src` / `prod` = data date per file on GitHub main / virtuse.com.
-function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE_OK, pulseStatus = 200, fallback = '2026-11-10T05:32:50Z', funds = '2026-11-13', liveFunds = funds, generated = {}, m2 = '2026-10-01', today = '2026-11-26' } = {}) {
+function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE_OK, pulseStatus = 200, fallback = '2026-11-10T05:32:50Z', funds = '2026-11-13', liveFunds = funds, generated = {}, m2 = '2026-10-01', today = '2026-11-26', cfo = {}, cfoStatus = 200 } = {}) {
   const calls = [];
   const doc = (file, day) => {
     if (file === 'macro.json') return { generated: `${day}T04:17:57Z` };
@@ -27,6 +27,10 @@ function site({ src = {}, prod = {}, missing = [], httpError = [], pulse = PULSE
     if (u === 'https://api.resend.com/emails') return new Response('{"id":"e"}', { status: 200 });
     if (u.endsWith('/pulse.json')) return new Response(pulse, { status: pulseStatus });
     if (u.endsWith('news-pulse.json')) return new Response(JSON.stringify({ updated: fallback }), { status: 200 });
+    if (u === CFO_PRICES_URL) {
+      const doc = { builtAt: `${today}T02:59Z`, fx: { date: today }, prices: { instruments: [{ id: 'VWCE', date: today }, { id: 'BTC', date: today }] }, ...cfo };
+      return new Response(JSON.stringify(doc), { status: cfoStatus });
+    }
     const file = u.split('/').pop();
     const isRaw = u.includes('raw.githubusercontent.com');
     if (httpError.includes(file) && isRaw) return new Response('x', { status: 503 });
@@ -226,11 +230,31 @@ test('stale ETF and funds data: one email, to vasilisin@virtuse.com only', async
   assert.deepEqual(mails(calls)[0].body.to, ['vasilisin@virtuse.com']);
 });
 
+const cfoCheck = (day, cfo, cfoStatus) => check(day, { cfo, cfoStatus });
+const CFO = 'CFO prices: prices.json on GitHub main';
+
+test('CFO prices: one old price is a problem even when builtAt is new; 5 days is fine', async () => {
+  const at = (date) => ({ prices: { instruments: [{ id: 'VWCE', date }, { id: 'BTC', date: '2026-12-29' }] } });
+  assert.deepEqual((await cfoCheck('2026-12-29', at('2026-12-24'))).problems, []);
+  assert.deepEqual((await cfoCheck('2026-12-29', at('2026-12-23'))).problems, [`${CFO} has 1 of 2 prices older than 5 days: VWCE (2026-12-23); the CFO app still counts with them.`]);
+  assert.deepEqual((await cfoCheck('2026-12-29', at(undefined))).problems, [`${CFO} has 1 of 2 prices older than 5 days: VWCE (no date); the CFO app still counts with them.`]);
+});
+
+test('CFO prices: old ECB rates are a problem', async () => {
+  assert.deepEqual((await cfoCheck('2026-12-29', { fx: { date: '2026-12-24' } })).problems, []);
+  assert.deepEqual((await cfoCheck('2026-12-29', { fx: { date: '2026-12-23' } })).problems, [`${CFO} has ECB rates from 2026-12-23 (6 days old, limit 5).`]);
+});
+
+test('CFO prices: an unreadable or empty file is a problem', async () => {
+  assert.deepEqual((await cfoCheck('2026-12-29', {}, 503)).problems, [`${CFO} could not be read (HTTP 503).`]);
+  assert.deepEqual((await cfoCheck('2026-12-29', { fx: null, prices: null })).problems, [`${CFO} has no readable "fx.date".`, `${CFO} has no instruments.`]);
+});
+
 test('every data file a daily workflow publishes is monitored or listed in NOT_DAILY', () => {
-  const known = new Set([...DAILY_FILES.map((f) => f.file), ...Object.keys(NOT_DAILY)]);
-  for (const wf of ['asset-returns.yml', 'commodities.yml']) {
+  const known = new Set([...DAILY_FILES.map((f) => f.file), ...Object.keys(NOT_DAILY), CFO_PRICES_FILE]);
+  for (const wf of ['asset-returns.yml', 'commodities.yml', 'cfo-prices.yml']) {
     const yml = readFileSync(new URL(`../../.github/workflows/${wf}`, import.meta.url), 'utf8').replace(/^\s*#.*$/gm, '');
-    const files = [...new Set([...yml.matchAll(/\bdata\/([\w-]+\.json)\b/g)].map((m) => m[1]))];
+    const files = [...new Set([...yml.matchAll(/\b(?:data|public)\/([\w-]+\.json)\b/g)].map((m) => m[1]))];
     assert.ok(files.length, `${wf}: no data files found`);
     assert.deepEqual(files.filter((f) => !known.has(f)), [], `${wf} publishes a file without an age limit: add it to DAILY_FILES in checks.js`);
   }
