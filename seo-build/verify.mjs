@@ -94,8 +94,12 @@ const KEYS = {
   es: 'Virtuse nunca guarda sus claves'
 };
 const FIELDS_CHECKED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tax-sources.json'), 'utf8')).fieldsChecked;
-function checkedLabel(lang) {
-  const [y, m, d] = FIELDS_CHECKED.split('-').map(Number);
+// The main Slovak tax page is checked on its own date (data/sk-tax-guide.json).
+const SK_GUIDE = 'sk/bitcoin-dane/slovensko/index.html';
+const SK_CHECKED = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sk-tax-guide.json'), 'utf8')).checked;
+const checkedOf = (rel) => (rel === SK_GUIDE ? SK_CHECKED : FIELDS_CHECKED);
+function checkedLabel(lang, iso = FIELDS_CHECKED) {
+  const [y, m, d] = iso.split('-').map(Number);
   const mm = String(m).padStart(2, '0');
   const dd = String(d).padStart(2, '0');
   if (lang === 'en') return `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;
@@ -139,7 +143,8 @@ for (const rel of htmlFiles) {
   const lang = attr(html, /<html lang="([^"]+)"/);
   // Slovakia's guide (every language) shows the health insurance row with its own official source.
   if (/^(bitcoin-tax\/slovakia|de\/bitcoin-steuern\/slowakei|sk\/bitcoin-dane\/slovensko|cs\/bitcoin-dane\/slovensko|pl\/bitcoin-podatki\/slowacja|hu\/bitcoin-adozas\/szlovakia|uk\/bitcoin-podatky\/slovachchyna|ru\/bitcoin-nalogi\/slovakiya|fr\/bitcoin-fiscalite\/slovaquie|es\/bitcoin-impuestos\/eslovaquia)\/index\.html$/.test(rel)) {
-    if ((html.match(/https:\/\/www\.vszp\.sk\//g) || []).length < 2) fail(`${rel}: health insurance row or its JSON-LD citation (vszp.sk) missing`);
+    const health = rel === SK_GUIDE ? /slov-lex\.sk\/static\/SK\/ZZ\/2004\/580\//g : /https:\/\/www\.vszp\.sk\//g;
+    if ((html.match(health) || []).length < 2) fail(`${rel}: health insurance row or its JSON-LD citation missing`);
   }
   if (lang === 'en') en += 1;
   if (lang === 'de') de += 1;
@@ -189,7 +194,7 @@ for (const rel of htmlFiles) {
   const noindex = robots.includes('noindex');
 
   const guidePage = GUIDE_RE.test(rel);
-  const dis = guidePage ? [NOT_ADVICE[lang], KEYS[lang], 'KYC', checkedLabel(lang)] : lang === 'de' ? DISCLAIMERS_DE : lang === 'sk' ? DISCLAIMERS_SK : lang === 'cs' ? DISCLAIMERS_CS : lang === 'pl' ? DISCLAIMERS_PL : lang === 'hu' ? DISCLAIMERS_HU : lang === 'uk' ? DISCLAIMERS_UK : lang === 'ru' ? DISCLAIMERS_RU : lang === 'fr' ? DISCLAIMERS_FR : lang === 'es' ? DISCLAIMERS_ES : DISCLAIMERS_EN;
+  const dis = guidePage ? [NOT_ADVICE[lang], KEYS[lang], 'KYC', checkedLabel(lang, checkedOf(rel))] : lang === 'de' ? DISCLAIMERS_DE : lang === 'sk' ? DISCLAIMERS_SK : lang === 'cs' ? DISCLAIMERS_CS : lang === 'pl' ? DISCLAIMERS_PL : lang === 'hu' ? DISCLAIMERS_HU : lang === 'uk' ? DISCLAIMERS_UK : lang === 'ru' ? DISCLAIMERS_RU : lang === 'fr' ? DISCLAIMERS_FR : lang === 'es' ? DISCLAIMERS_ES : DISCLAIMERS_EN;
   for (const d of dis) {
     if (!html.includes(d)) fail(`${rel} missing disclaimer snippet: ${d}`);
   }
@@ -226,7 +231,7 @@ for (const rel of htmlFiles) {
     else {
       if (art.headline !== h1) fail(`${rel} Article headline != H1`);
       if (!art.author || art.author['@type'] !== 'Person' || art.author.url !== 'https://virtuse.com/about.html#founder') fail(`${rel} Article author/url missing or wrong`);
-      if (art.dateModified !== FIELDS_CHECKED) fail(`${rel} Article dateModified ${art.dateModified} != fieldsChecked ${FIELDS_CHECKED}`);
+      if (art.dateModified !== checkedOf(rel)) fail(`${rel} Article dateModified ${art.dateModified} != ${checkedOf(rel)}`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(art.datePublished || '') || art.datePublished > art.dateModified) fail(`${rel} Article datePublished invalid`);
       if (!art.publisher || !/\/#org$/.test(art.publisher['@id'] || '')) fail(`${rel} Article publisher is not the #org node`);
       if (!ogImg || art.image !== ogImg) fail(`${rel} Article image != og:image`);
@@ -238,7 +243,7 @@ for (const rel of htmlFiles) {
     if (!graph.some((n) => n['@type'] === 'BreadcrumbList')) fail(`${rel} missing BreadcrumbList`);
     if (!graph.some((n) => n['@type'] === 'FAQPage')) fail(`${rel} missing FAQPage`);
     const upd = html.match(/<p class="asof updated">[^<]*<time datetime="([^"]+)">([^<]+)<\/time><\/p>/);
-    if (!upd || upd[1] !== FIELDS_CHECKED || upd[2] !== checkedLabel(lang)) fail(`${rel} missing visible "Updated ${checkedLabel(lang)}" line under the H1`);
+    if (!upd || upd[1] !== checkedOf(rel) || upd[2] !== checkedLabel(lang, checkedOf(rel))) fail(`${rel} missing visible "Updated ${checkedLabel(lang, checkedOf(rel))}" line under the H1`);
     // "Related tools" block: Tax Agent (?country= on country pages), Loan Copilot, Partner Finder
     // and a buy page, all in the page's own language and all existing files.
     const toolsBlock = (html.match(/<div class="seo-tools">([\s\S]*?)<\/div>/) || [, ''])[1];

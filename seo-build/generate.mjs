@@ -41,6 +41,7 @@ import {
 } from './lib/util.mjs';
 import { rankRoutes, cheapest, breakEvenBotsVsManual, DEFAULT_CONTRIBUTIONS, routeCost } from './lib/fees.mjs';
 import { renderPage, CHROME, affNote } from './lib/html.mjs';
+import { skTaxGuide } from './lib/sk-tax-guide.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.dirname(ROOT);
@@ -1104,7 +1105,7 @@ function guideArticle(spec) {
     headline: spec.h1,
     inLanguage: spec.lang,
     datePublished: guidePublished(spec),
-    dateModified: CHECKED,
+    dateModified: spec.checked || CHECKED,
     author: GUIDE_AUTHOR,
     publisher: { '@id': `${ORIGIN}/#org` },
     image: GUIDE_IMAGE(),
@@ -1114,7 +1115,7 @@ function guideArticle(spec) {
   return {
     ...spec,
     ogImage: GUIDE_IMAGE(),
-    updated: { label: GUIDE_UPDATED[spec.lang], text: formatChecked(CHECKED, spec.lang), iso: CHECKED },
+    updated: { label: GUIDE_UPDATED[spec.lang], text: formatChecked(spec.checked || CHECKED, spec.lang), iso: spec.checked || CHECKED },
     schemas: [...spec.schemas.filter((x) => x !== web), article]
   };
 }
@@ -2451,6 +2452,41 @@ for (const c of COUNTRIES) {
     { q: `Ako sa ${inN} podáva daňové priznanie?`, a: `${filing}. ${t.note}` },
     { q: 'Drží Virtuse môj Bitcoin alebo podáva moje daňové priznanie?', a: `Nie. Virtuse nikdy nedrží vaše kľúče. KYC a registrácia prebiehajú u partnera. V Tax Agentovi porovnáte prehľad ${N} krajín; daňové priznanie podajte s kvalifikovaným daňovým poradcom.` }
   ];
+  if (c.id === 'sk') {
+    const facts = JSON.parse(fs.readFileSync(path.join(DATA, 'sk-tax-guide.json'), 'utf8'));
+    const rules = JSON.parse(fs.readFileSync(path.join(DATA, 'tax-rules.json'), 'utf8'));
+    // The main Slovak tax page has its own body and check date (lib/sk-tax-guide.mjs, data/sk-tax-guide.json).
+    const g = skTaxGuide(facts, rules.countries.sk);
+    const calcHref = toRoot(relFile, 'sk/bitcoin-tax-calculator.html?country=sk');
+    pushPage({
+      relFile, lang: 'sk', guide: true, checked: g.checked, asOfLabel: formatAsOf(facts.asOf, 'sk'),
+      chrome: { disclaimerTax: g.disclaimer },
+      title: assertTitle(g.title),
+      description: assertDescription(g.description),
+      h1: `Dane z Bitcoinu ${inN}`,
+      answerHtml: esc(g.answer),
+      breadcrumbs: [
+        skHome(relFile),
+        { name: 'Dane z Bitcoinu', href: toRoot(relFile, 'sk/bitcoin-dane/'), abs: abs('sk/bitcoin-dane/index.html') },
+        { name: nameSk(c.id), abs: abs(relFile) }
+      ],
+      hreflang: hrefLangPair(enRel, deRel),
+      related: [
+        { href: toRoot(relFile, 'sk/bitcoin-dane/'), label: `Dane z Bitcoinu v ${N} krajinách` },
+        { href: toRoot(relFile, 'sk/bitcoin-predat-alebo-pozicat/'), label: 'Bitcoin: predať, alebo si požičať' },
+        { href: toRoot(relFile, 'sk/bitcoin-dedicstvo/'), label: 'Bitcoin a dedičstvo' },
+        ...buyCountryLink('sk', c.id, relFile)
+      ],
+      moduleCta: { href: calcHref, label: 'Vypočítať daň z predaja →' },
+      schemas: [faqLd(g.faqs), { '@type': 'WebPage', citation: g.citation }],
+      bodyHtml: g.body({
+        tableHtml, calcHref, dac8Box: dac8Box(c.id, 'sk', relFile),
+        neighborsHtml: `<ul>${nbs.map((n) => `<li><a href="${esc(toRoot(relFile, `sk/bitcoin-dane/${slugSk(n.id)}/`))}">Dane z Bitcoinu ${esc(inSk(n.id))}</a></li>`).join('')}</ul>`,
+        faqHtml: faqHtml(g.faqs, 'Časté otázky')
+      })
+    });
+    continue;
+  }
   const answer = finalizeAnswer([
     `Dane z Bitcoinu ${inN}, stav ${asOfSk}: ${lcSk(gainFull(t))}.`,
     /^(Bez |Oslobodenie)/.test(t.exemption) ? `${t.exemption}.` : `Oslobodenie: ${lcSk(t.exemption)}.`,

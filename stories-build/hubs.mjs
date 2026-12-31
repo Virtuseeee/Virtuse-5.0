@@ -130,7 +130,7 @@ const LINKS = {
     micaGuide: ['bitcoin-glossary/#mica', 'Definition of MiCA in the Bitcoin glossary', 'What the EU regulation covers, with the official source.'],
   },
   sk: {
-    taxGuide: ['sk/bitcoin-dane/', 'Dane z Bitcoinu v 13 krajinách EÚ', 'Sadzby, doba držania a podanie priznania podľa krajiny.'],
+    taxGuide: ['sk/bitcoin-dane/slovensko/', 'Dane z Bitcoinu na Slovensku', 'Sadzby, zdravotné odvody, príklad výpočtu a riadok v priznaní.'],
     taxAgent: ['sk/tax-agent.html', 'Tax & Inheritance Agent', 'Pravidlá vašej krajiny a pripravenosť vašich dedičov.'],
     loan: ['sk/loan.html', 'Loan & Liquidity Copilot', 'Porovnajte predaj s pôžičkou so zábezpekou v Bitcoine.'],
     sellVsBorrow: ['sk/bitcoin-predat-alebo-pozicat/', 'Bitcoin: predať, alebo si požičať?', 'Koľko stojí každá možnosť na daniach a úrokoch.'],

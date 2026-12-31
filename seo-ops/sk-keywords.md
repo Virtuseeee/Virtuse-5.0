@@ -15,7 +15,7 @@ cannot confirm them; Keyword Planner has to.
 | index strachu a chamtivosti | 20 | 0 | 6.6 | sk/fear-greed.html | Title already starts with the query; recheck CTR after 4 weeks |
 | kryptomeny 2021 | 19 | 0 | 32.3 | old story page | None (dated query) |
 | obchodovanie so striebrom | 3 | 0 | 3.7 | — | None |
-| zdaňovanie kryptomien | 1 | 0 | 13.0 | sk/bitcoin-dane/slovensko/ | Use in that page's first sentence when it is next edited |
+| zdaňovanie kryptomien | 1 | 0 | 13.0 | sk/bitcoin-dane/slovensko/ | Done 2026-12-31: opens the answer and the description |
 
 ## Candidates still to check in Keyword Planner (Slovakia, Slovak)
 

@@ -200,8 +200,8 @@ def table(L, t, sources, meta, rules):
         more = ''.join(', <a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(x['url']), esc(x[L])) for x in r.get('moreSources', []))
         rows.append('''<details class="tc-rule" data-c="{id}"><summary><b>{name}</b><span class="r">{rate}</span><span class="tc-rev {cls}">{rv}</span></summary>
       <dl><dt>{le}</dt><dd>{ex}</dd><dt>{lf}</dt><dd>{fi}</dd>
-      <dt>{ls}</dt><dd><a href="{src}" target="_blank" rel="noopener">{st}</a>{more}</dd><dt>{lg}</dt><dd><a href="{guide}">{name}</a></dd></dl></details>'''.format(
-            id=cid, more=more, name=esc(names[cid]), guide=guide, le=t['rule_exempt'], lf=t['rule_filing'], ls=t['rule_source'], lg=t['rule_guide'],
+      <dt>{ls}</dt><dd><a href="{src}" target="_blank" rel="noopener">{st}</a>{more}</dd><dt>{lg}</dt><dd><a href="{guide}">{gname}</a></dd></dl></details>'''.format(
+            id=cid, more=more, name=esc(names[cid]), gname='Dane z Bitcoinu na Slovensku' if (L, cid) == ('sk', 'sk') else esc(names[cid]), guide=guide, le=t['rule_exempt'], lf=t['rule_filing'], ls=t['rule_source'], lg=t['rule_guide'],
             rate=esc(nbsp(f['gainTax'], L)), ex=esc(nbsp(f['exemption'], L)), fi=esc(nbsp(f['filing'], L)), src=esc(g['source']),
             st=esc(re.split(r':| \(| – ', g['sourceTitle'])[0] + (': ' + t['rule_rates'] if more else '')), cls='y' if r['reviewed'] else 'n',
             rv=t['review_yes'] if r['reviewed'] else t['review_no']))
