@@ -64,6 +64,46 @@
   ]
 }
 </script>
+<script type="application/ld+json" id="chart-faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Co to jest wykres tęczowy Bitcoina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Długoterminowy wykres ceny Bitcoina w skali logarytmicznej. Dziewięć kolorowych pasm pokazuje, jak daleko cena jest powyżej lub poniżej krzywej trendu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "W którym paśmie jest dziś Bitcoin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aktualne pasmo widać na górze tej strony, pod ceną Bitcoina, i jest liczone na żywo. Przy zamknięciu tygodnia 27 grudnia 2026 cena była poniżej najniższej granicy tęczy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Co oznaczają kolory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Niebieski i zielony to ceny poniżej krzywej trendu, żółty to środek, a pomarańczowy i czerwony to ceny wyraźnie powyżej."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy wykres tęczowy jest wiarygodny?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Opisuje przeszłość i nie jest modelem prognostycznym. Krzywa pochodzi z 2014 roku, a w 2026 Bitcoin przez kilka tygodni zamykał się poniżej najniższego pasma. To nie jest porada inwestycyjna."
+      }
+    }
+  ]
+}
+</script>
 <meta name="vb-cfo-stage" content="wait">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -816,7 +856,7 @@
 
 <main class="wrap bd-v3 bd-sub bd-acc-indigo" id="top">
 <!-- BD-BACK:START --><p class="bd-back" style="margin:8px 0 0;font-size:14px;line-height:1.4"><a href="bitcoin-data.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none">← Wróć do: Dane Bitcoina</a></p><!-- BD-BACK:END -->
-  <div class="buy-hero2 lg-hero"><div class="eyebrow"><i></i>Dane o Bitcoinie</div><h1>Wykres <span>tęczowy</span></h1>
+  <div class="buy-hero2 lg-hero"><div class="eyebrow"><i></i>Dane o Bitcoinie</div><h1>Wykres tęczowy <span>Bitcoina</span></h1>
   <p class="sp-lead">Klasyczna tęcza Bitcoina: historia ceny w skali logarytmicznej, otoczona dziewięcioma kolorowymi pasmami wyprowadzonymi z oryginalnej regresji logarytmicznej z 2014 roku. Żartobliwy długoterminowy kompas: niebieski oznacza strach, czerwony euforię.</p></div>
   <nav class="bd-links lg-sub" aria-label="Strony z danymi o Bitcoinie"><a href="bitcoin-data.html">◆ Dashboard</a> · <a href="retirement-calculator.html">◆ Kalkulator emerytalny</a> · <a href="btc-dominance.html">◆ Dominacja BTC</a> · <a href="ma-200w.html">◆ 200 WMA</a> · <a href="rainbow-chart.html" aria-current="page">◆ Wykres tęczowy</a> · <a href="root-cycles.html">◆ Cykle w skali pierwiastkowej</a> · <a href="trading-volume.html">◆ Wolumen obrotu</a> · <a href="fear-greed.html">◆ Strach i chciwość</a> · <a href="asset-returns.html">Zwroty aktywów</a> · <a href="btc-monthly-returns.html">Miesięczne zwroty</a> · <a href="bitcoin-vs-gold.html">Bitcoin vs złoto</a></nav>
   <div class="legacy">
@@ -854,6 +894,51 @@
   <div class="legend-grid" id="legend"></div>
 </section>
   </div>
+
+<!-- chart-texts:start -->
+<style>.ct p{color:var(--muted);font-size:16px;line-height:1.7;max-width:760px;margin:0 0 16px}.ct p a{color:var(--text);text-decoration:underline;text-underline-offset:3px}.ct-t{overflow-x:auto;margin:8px 0 20px}.ct-t table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.ct-t caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:0 0 8px}.ct-t th,.ct-t td{padding:10px 16px 10px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);color:var(--text)}.ct-t th{font-weight:600;color:var(--muted);font-size:13px}.ct-t.wide table{min-width:640px}</style>
+  <section id="jak-powstaje" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Jak powstaje <span>wykres tęczowy</span></h2></div></div>
+    <p>Podstawą jest regresja logarytmiczna: krzywa trendu, która zależy tylko od wieku sieci, liczonego w dniach od 9 stycznia 2009 roku. Na początku rośnie stromo, a z biegiem lat coraz wolniej. Opublikował ją w 2014 roku użytkownik forum o nazwie Trolololo, kolory dodano później.</p>
+    <p>Wokół krzywej leży dziewięć pasm równej szerokości. Oś ceny jest logarytmiczna, dlatego każde pasmo oznacza ten sam odstęp procentowy: od jednej granicy pasma do następnej cena rośnie o około 43%. Pasma niebieskie i zielone leżą poniżej krzywej trendu, czerwone powyżej. Nazwy pasm to żart społeczności Bitcoina, a nie zalecenie.</p>
+  </section>
+
+  <section id="historia" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>W którym paśmie <span>był dotąd Bitcoin?</span></h2></div></div>
+    <p>Z 835 tygodniowych zamknięć od stycznia 2011 do 27 grudnia 2026 najwięcej przypadło na trzecie i drugie pasmo od dołu. Do dwóch najwyższych pasm cena dotarła w 7,2% tygodni.</p>
+    <div class="ct-t" tabindex="0" role="region" aria-label="Tygodniowe zamknięcia w poszczególnych pasmach od stycznia 2011, od góry do dołu"><table>
+      <caption>Tygodniowe zamknięcia w poszczególnych pasmach od stycznia 2011, od góry do dołu</caption>
+      <thead><tr><th scope="col">Pasmo</th><th scope="col">Tygodnie</th><th scope="col">Udział</th></tr></thead>
+      <tbody>
+        <tr><td>Strefa maksymalnej bańki</td><td>34</td><td>4,1%</td></tr>
+        <tr><td>Sprzedawaj. Serio, SPRZEDAWAJ!</td><td>26</td><td>3,1%</td></tr>
+        <tr><td>FOMO narasta</td><td>42</td><td>5,0%</td></tr>
+        <tr><td>Czy to bańka?</td><td>71</td><td>8,5%</td></tr>
+        <tr><td>HODL!</td><td>93</td><td>11,1%</td></tr>
+        <tr><td>Wciąż tanio</td><td>94</td><td>11,3%</td></tr>
+        <tr><td>Akumuluj</td><td>229</td><td>27,4%</td></tr>
+        <tr><td>KUPUJ!</td><td>185</td><td>22,2%</td></tr>
+        <tr><td>Praktycznie wyprzedaż</td><td>61</td><td>7,3%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Każdy kolejny cykl sięgał niżej. W 2011 i 2013 roku cena wyszła ponad tęczę, a w grudniu 2017 dotarła do najwyższego pasma. W 2021 roku zatrzymała się na paśmie „FOMO narasta”, siódmym od dołu, a w 2025 na „Wciąż tanio”, czwartym od dołu.</p>
+    <p>Ostatnio Bitcoin znalazł się nawet poniżej najniższej granicy. 27 grudnia 2026 tydzień zamknął się ceną 49 161 USD, a dolna krawędź tęczy wynosiła około 66 800 USD. Takich tygodni od 2011 roku było tylko 6, pierwszy zakończył się 22 listopada 2026. Wykres zalicza je do najniższego pasma.</p>
+  </section>
+
+  <section id="ograniczenia" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Czego ten wykres <span>nie potrafi</span></h2></div></div>
+    <p>Krzywą dopasowano do cen do 2014 roku przy założeniu, że wzrost będzie przebiegał według tego samego wzoru. Poza przeszłością nic za tym nie stoi. Tęcza nie uwzględnia stóp procentowych, regulacji ani popytu, a rok 2026 pokazał, że cena może wypaść z pasm.</p>
+    <p>Do porównania nadaje się <a href="/pl/ma-200w.html">200-tygodniowa średnia krocząca</a>: liczy się ją z rzeczywistych cen zamknięcia i nie zawiera założeń o przyszłości.</p>
+  </section>
+
+  <section id="faq" class="qa">
+    <div class="sec-head one"><div class="sec-copy"><h2>Pytania <span>i odpowiedzi</span></h2></div></div>
+    <details open><summary>Co to jest wykres tęczowy Bitcoina?</summary><p>Długoterminowy wykres ceny Bitcoina w skali logarytmicznej. Dziewięć kolorowych pasm pokazuje, jak daleko cena jest powyżej lub poniżej krzywej trendu.</p></details>
+    <details><summary>W którym paśmie jest dziś Bitcoin?</summary><p>Aktualne pasmo widać na górze tej strony, pod ceną Bitcoina, i jest liczone na żywo. Przy zamknięciu tygodnia 27 grudnia 2026 cena była poniżej najniższej granicy tęczy.</p></details>
+    <details><summary>Co oznaczają kolory?</summary><p>Niebieski i zielony to ceny poniżej krzywej trendu, żółty to środek, a pomarańczowy i czerwony to ceny wyraźnie powyżej.</p></details>
+    <details><summary>Czy wykres tęczowy jest wiarygodny?</summary><p>Opisuje przeszłość i nie jest modelem prognostycznym. Krzywa pochodzi z 2014 roku, a w 2026 Bitcoin przez kilka tygodni zamykał się poniżej najniższego pasma. To nie jest porada inwestycyjna.</p></details>
+  </section>
+<!-- chart-texts:end -->
 
   <section id="brief">
     <div class="sec-head one"><div class="sec-copy"><h2>Virtuse Brief. <span>Tylko Bitcoin, w każdy poniedziałek.</span></h2></div></div>
