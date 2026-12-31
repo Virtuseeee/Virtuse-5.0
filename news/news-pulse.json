@@ -1,86 +1,86 @@
 {
-  "updated": "2026-12-29T05:43:18Z",
+  "updated": "2026-12-30T05:48:40Z",
   "feed": null,
   "items": [
     {
-      "title": "Mt. Gox moves $1.6 billion in BTC, ending six months of inactivity",
+      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
       "source": "CoinDesk",
-      "tag": "Security",
-      "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
-      "published": "2026-12-28T08:35:00Z",
-      "excerpt": "Wallets linked to the defunct exchange moved 34,358 BTC, about $1.66 billion, to new unlabeled addresses on Monday in two transactions. The estate has not said why. Past moves have sometimes come before creditor repayments and sometimes were just internal transfers.",
-      "title_sk": "Peňaženky skrachovanej burzy Mt. Gox presunuli bitcoiny za 1,6 miliardy dolárov",
-      "excerpt_sk": "V pondelok odišlo v dvoch transakciách 34 358 bitcoinov na nové adresy. Správca burzy nepovedal prečo. V minulosti takéto presuny niekedy predchádzali vyplácaniu veriteľov, inokedy išlo len o interné prevody. Burzu vykradli ešte v roku 2014."
-    },
-    {
-      "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
-      "source": "The Block",
       "tag": "World",
-      "url": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
-      "published": "2026-12-28T15:58:00Z",
-      "excerpt": "Strategy raised $300 million selling common shares between 21 and 27 December but bought no bitcoin, so its holdings stay at 855,000 BTC. It used $242.6 million to buy back its STRC preferred stock and kept the rest as cash. Strive added 94 BTC, bringing it to 44,444 BTC.",
-      "title_sk": "Strategy minulý týždeň nekúpila ani jeden bitcoin, peniaze dala na spätný odkup akcií",
-      "excerpt_sk": "Firma Michaela Saylora získala predajom akcií 300 miliónov dolárov. Takmer 243 miliónov použila na spätný odkup svojich prioritných akcií a zvyšok si nechala v hotovosti. Naďalej drží 855 tisíc bitcoinov. Konkurenčná firma Strive za ten istý čas pridala 94 bitcoinov."
+      "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
+      "published": "2026-12-29T12:58:00Z",
+      "excerpt": "Deputy Prime Minister Zhaslan Madiyev said on Tuesday that part of the bitcoin from the country's first strategic mining project is now going into the state crypto reserve. Miners who join get capped power prices for up to 10 years and hand over 10% of the coins left after electricity costs. No amounts were disclosed.",
+      "title_sk": "Kazachstan začal ukladať vyťažené bitcoiny do štátnej rezervy",
+      "excerpt_sk": "Podpredseda vlády Žaslan Madijev v utorok oznámil, že časť bitcoinov z prvého štátneho ťažobného projektu ide do kryptorezervy. Ťažiari dostanú elektrinu za regulované ceny až na desať rokov a odovzdajú desatinu bitcoinov, ktoré im zostanú po zaplatení elektriny. Koľko mincí štát získal, nepovedal."
     },
     {
-      "title": "Asian shares advance despite losses in U.S. technology stocks after strikes on Cuba",
+      "title": "Bitcoin breaks historic milestone with 1 million daily transactions",
+      "source": "U.Today",
+      "tag": "World",
+      "url": "https://www.tradingview.com/news/u_today:26797ffd5094b:0-bitcoin-breaks-historic-milestone-with-1-million-daily-transactions/",
+      "published": "2026-12-29T16:11:08Z",
+      "excerpt": "Bitcoin processed 1,007,961 transactions on 28 December, according to Coin Metrics, 4.3% above the previous record from 15 November. The average fee stayed around 10 cents. A BitKE sample suggests about three in four of the transactions were Runes token activity rather than ordinary payments.",
+      "title_sk": "Bitcoinová sieť prvýkrát spracovala za jeden deň viac ako milión transakcií",
+      "excerpt_sk": "V pondelok prešlo sieťou 1 007 961 transakcií, o 4,3 percenta viac ako pri doterajšom rekorde z polovice novembra. Priemerný poplatok bol okolo desiatich centov. Podľa vzorky, ktorú analyzoval BitKE, asi tri štvrtiny transakcií súviseli s tokenmi Runes, nie s bežnými platbami."
+    },
+    {
+      "title": "Asian shares are mixed after a pullback in major tech stocks drags Wall St lower",
       "source": "AP",
       "tag": "Macro",
-      "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-cuba-8073a570b4d5bb0bf674b10c9cfafad6",
-      "published": "2026-12-29T04:18:00Z",
-      "excerpt": "Asian markets rose on Tuesday after US strikes on Cuba's drone and missile program pushed Wall Street tech shares lower. Japan's Nikkei 225 gained 0.7%, Korea's Kospi 1.2% and Hong Kong's Hang Seng 1.1%. US futures were little changed and oil rose more than 1%.",
-      "title_sk": "Ázijské akcie rastú napriek americkým útokom na Kubu",
-      "excerpt_sk": "Ázijské burzy v utorok stúpli, hoci americké technologické akcie po útokoch na kubánsky program dronov a rakiet oslabili. Japonský index Nikkei 225 pridal 0,7 percenta, kórejský Kospi 1,2 percenta a hongkonský Hang Seng 1,1 percenta. Ropa zdražela o viac ako percento."
+      "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad",
+      "published": "2026-12-30T04:00:00Z",
+      "excerpt": "Asian shares were mixed on Wednesday after another pullback in big tech stocks pulled Wall Street lower. Japan's Nikkei 225 added 0.4% and Hong Kong's Hang Seng 1.1%, while Korea's Kospi fell 1.6% as SK Hynix and Samsung slid. US futures edged higher and oil prices fell.",
+      "title_sk": "Ázijské burzy sú zmiešané po ďalšom poklese technologických akcií",
+      "excerpt_sk": "Japonský index Nikkei 225 v stredu pridal 0,4 percenta a hongkonský Hang Seng 1,1 percenta. Kórejský Kospi naopak stratil 1,6 percenta, keď oslabili výrobcovia čipov SK Hynix a Samsung. Termínové kontrakty na americké akcie mierne rástli a ropa zlacnela."
     }
   ],
   "archive": {
     "label": "Yesterday",
-    "from": "2026-12-28T05:42:34Z",
+    "from": "2026-12-29T05:43:18Z",
     "items": [
       {
-        "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
-        "source": "The Block",
-        "tag": "Mining",
-        "url": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
-        "published": "2026-12-27T21:20:00Z",
-        "excerpt": "Difficulty fell 5.94% to 126.67 trillion on Sunday, 14.6% below where it started the year. That makes 2026 the first year on record in which Bitcoin's mining difficulty ends lower, with 14 of 26 adjustments this year being drops. Hashrate is about 20% lower than a year ago.",
-        "title_sk": "Náročnosť ťažby bitcoinu klesla o 5,9 percenta, rok 2026 bude prvým rokom poklesu",
-        "excerpt_sk": "Náročnosť ťažby v nedeľu klesla na 126,67 bilióna, čo je o 14,6 percenta menej ako na začiatku roka. Ešte nikdy sa rok neskončil nižšie, než začal. Zo všetkých 26 tohtoročných úprav bolo 14 poklesov. Výpočtový výkon siete je približne o pätinu nižší ako pred rokom."
+        "title": "Mt. Gox moves $1.6 billion in BTC, ending six months of inactivity",
+        "source": "CoinDesk",
+        "tag": "Security",
+        "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
+        "published": "2026-12-28T08:35:00Z",
+        "excerpt": "Wallets linked to the defunct exchange moved 34,358 BTC, about $1.66 billion, to new unlabeled addresses on Monday in two transactions. The estate has not said why. Past moves have sometimes come before creditor repayments and sometimes were just internal transfers.",
+        "title_sk": "Peňaženky skrachovanej burzy Mt. Gox presunuli bitcoiny za 1,6 miliardy dolárov",
+        "excerpt_sk": "V pondelok odišlo v dvoch transakciách 34 358 bitcoinov na nové adresy. Správca burzy nepovedal prečo. V minulosti takéto presuny niekedy predchádzali vyplácaniu veriteľov, inokedy išlo len o interné prevody. Burzu vykradli ešte v roku 2014."
       },
       {
-        "title": "Bybit froze 604K USDC tied to Coinbase exploit, investigator says",
-        "source": "Cryptonews",
-        "tag": "Security",
-        "url": "https://cryptonews.com/news/bybit-freezes-coinbase-exploit-usdc/",
-        "published": "2026-12-27T20:22:00Z",
-        "excerpt": "An onchain investigator at Salus says Bybit froze about 604,095 USDC that the Christmas Day Coinbase attackers sent to six deposit addresses. That is less than 1% of the estimated haul, which was mostly USDC plus some cbBTC, Coinbase's wrapped bitcoin, and was largely swapped into ETH and DAI. Neither Bybit nor Coinbase has confirmed the freeze.",
-        "title_sk": "Burza Bybit podľa vyšetrovateľa zmrazila 604 tisíc dolárov z útoku na Coinbase",
-        "excerpt_sk": "Vyšetrovateľ z firmy Salus tvrdí, že Bybit zablokoval asi 604 tisíc dolárov v stablecoinoch, ktoré útočníci poslali na šesť adries. Je to menej ako jedno percento škody. Korisť tvorili hlavne stablecoiny a trochu zabaleného bitcoinu. Bybit ani Coinbase zmrazenie nepotvrdili."
+        "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
+        "source": "The Block",
+        "tag": "World",
+        "url": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
+        "published": "2026-12-28T15:58:00Z",
+        "excerpt": "Strategy raised $300 million selling common shares between 21 and 27 December but bought no bitcoin, so its holdings stay at 855,000 BTC. It used $242.6 million to buy back its STRC preferred stock and kept the rest as cash. Strive added 94 BTC, bringing it to 44,444 BTC.",
+        "title_sk": "Strategy minulý týždeň nekúpila ani jeden bitcoin, peniaze dala na spätný odkup akcií",
+        "excerpt_sk": "Firma Michaela Saylora získala predajom akcií 300 miliónov dolárov. Takmer 243 miliónov použila na spätný odkup svojich prioritných akcií a zvyšok si nechala v hotovosti. Naďalej drží 855 tisíc bitcoinov. Konkurenčná firma Strive za ten istý čas pridala 94 bitcoinov."
       }
     ]
   },
-  "what_moved": "BTC ~$49.2K (+1.9% 24h on Bitstamp, range ~$47.6K–$49.3K). It briefly dipped under $48K after the US strikes on Cuba, then recovered as Asian stocks rose. Mt. Gox wallets moved 34,358 BTC to new addresses; Strategy bought no BTC last week. Fear & Greed 12; fees ~1 sat/vB.",
+  "what_moved": "BTC ~$48.6K (−1.1% 24h on Bitstamp, range ~$47.6K–$49.1K). Kazakhstan started adding state-mined BTC to its reserve, and the network topped 1 million daily transactions for the first time, mostly Runes. Asian stocks ended the year mixed. Fear & Greed 10; fees ~1 sat/vB.",
   "quick_media": {
     "title": "Simply Bitcoin — Why Bitcoin and Gold Are Crashing Into the Biggest IPO Ever",
     "url": "https://www.youtube.com/watch?v=c2eQZWCEsWU",
     "note": "Latest episode, published 19 November — the crash, gold and the Anthropic IPO."
   },
   "fear_greed": {
-    "value": 12,
+    "value": 10,
     "label": "Extreme Fear",
     "source": "alternative.me"
   },
   "dominance": {
-    "btc_pct": 55.45,
+    "btc_pct": 55.21,
     "source": "CoinLore global"
   },
   "market": {
-    "btc_usd": 49190,
-    "change_24h_pct": 1.92,
+    "btc_usd": 48572,
+    "change_24h_pct": -1.05,
     "fees": "low",
     "fee_sat_vb": 1,
-    "sources": "Bitstamp $49,190 (+1.92% 24h, high $49,258, low $47,644); EUR €46,121 (+2.05%); Kraken $49,184; mempool.space fastest 1 sat/vB, half hour 1, hour 1 = low; CoinLore dominance 55.45%."
+    "sources": "Bitstamp $48,572 (−1.05% 24h, high $49,122, low $47,641); EUR €45,726 (−0.64%); Kraken $48,565; mempool.space fastest 1 sat/vB, half hour 1, hour 1 = low; CoinLore dominance 55.21%."
   },
-  "what_moved_sk": "Bitcoin sa obchoduje okolo 49,2 tisíca dolárov, v eurách 46,1 tisíca eur, za 24 hodín pridal 1,9 percenta. Po amerických útokoch na Kubu krátko klesol pod 48 tisíc dolárov, potom sa zotavil spolu s ázijskými akciami. Index strachu a chamtivosti je na 12 bodoch.",
-  "stamp": "Updated today · 06:43"
+  "what_moved_sk": "Bitcoin sa obchoduje okolo 48,6 tisíca dolárov, v eurách 45,7 tisíca eur, za 24 hodín stratil približne jedno percento. Kazachstan začal ukladať vyťažené bitcoiny do štátnej rezervy a sieť prvýkrát spracovala za deň viac ako milión transakcií. Index strachu a chamtivosti je na 10 bodoch.",
+  "stamp": "Updated today · 06:48"
 }
