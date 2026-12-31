@@ -923,6 +923,46 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   ]
 }
 </script>
+<script type="application/ld+json" id="chart-faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist der Bitcoin-Regenbogen-Chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein langfristiger Chart des Bitcoin-Preises auf logarithmischer Skala. Neun Farbbänder zeigen, wie weit der Preis über oder unter einer Trendkurve liegt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In welchem Band liegt Bitcoin heute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das aktuelle Band steht oben auf dieser Seite unter dem Bitcoin-Preis und wird live berechnet. Beim Wochenschluss am 27. Dezember 2026 lag der Kurs unter der untersten Grenze des Regenbogens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeuten die Farben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blau und Grün stehen für Preise unter der Trendkurve, Gelb für die Mitte, Orange und Rot für Preise deutlich darüber."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist der Regenbogen-Chart zuverlässig?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Er beschreibt die Vergangenheit und ist kein Prognosemodell. Die Kurve stammt von 2014, und 2026 schloss Bitcoin mehrere Wochen unter dem untersten Band. Das ist keine Anlageberatung."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -1034,7 +1074,7 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <h1>Regenbogen-<span class="highlight">Chart</span></h1>
+  <h1>Bitcoin-Regenbogen-<span class="highlight">Chart</span></h1>
   <p class="hero-desc">Der klassische Bitcoin-Regenbogen: Preisverlauf auf logarithmischer Skala, eingehüllt in neun Farbbänder, die aus der ursprünglichen Log-Regression von 2014 abgeleitet sind. Ein spielerischer Langzeit-Kompass: Blau steht für Angst, Rot für Euphorie.</p>
 </section>
 
@@ -1089,6 +1129,53 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
   <div class="sec-label">Die neun Bänder</div>
   <div class="legend-grid" id="legend"></div>
 </section>
+
+<!-- V2:AFTER-LEGACY -->
+<!-- chart-texts:start -->
+<style>.ct p{color:var(--muted);font-size:16px;line-height:1.7;max-width:760px;margin:0 0 16px}.ct p a{color:var(--text);text-decoration:underline;text-underline-offset:3px}.ct-t{overflow-x:auto;margin:8px 0 20px}.ct-t table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.ct-t caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:0 0 8px}.ct-t th,.ct-t td{padding:10px 16px 10px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);color:var(--text)}.ct-t th{font-weight:600;color:var(--muted);font-size:13px}.ct-t.wide table{min-width:640px}</style>
+  <section id="berechnung" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Wie der Regenbogen <span>berechnet wird</span></h2></div></div>
+    <p>Grundlage ist eine logarithmische Regression: eine Trendkurve, die nur vom Alter des Netzwerks abhängt, gezählt in Tagen seit dem 9. Januar 2009. Sie steigt anfangs steil und wird mit den Jahren flacher. Ein Forennutzer mit dem Namen Trolololo veröffentlichte sie 2014, später kamen die Farben hinzu.</p>
+    <p>Um diese Kurve liegen neun gleich breite Bänder. Weil die Preisachse logarithmisch ist, entspricht jedes Band demselben prozentualen Abstand: Von einer Bandgrenze zur nächsten steigt der Preis um rund 43 %. Blaue und grüne Bänder liegen unter der Trendkurve, rote darüber. Die Namen der Bänder sind ein Scherz aus der Bitcoin-Szene und keine Handlungsempfehlung.</p>
+  </section>
+
+  <section id="historie" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>In welchem Band <span>lag Bitcoin bisher?</span></h2></div></div>
+    <p>Von 835 Wochenschlusskursen zwischen Januar 2011 und dem 27. Dezember 2026 entfielen die meisten auf das dritte und zweite Band von unten. Die beiden obersten Bänder erreichte der Kurs in 7,2 % der Wochen.</p>
+    <div class="ct-t" tabindex="0" role="region" aria-label="Wochenschlusskurse je Band seit Januar 2011, von oben nach unten"><table>
+      <caption>Wochenschlusskurse je Band seit Januar 2011, von oben nach unten</caption>
+      <thead><tr><th scope="col">Band</th><th scope="col">Wochen</th><th scope="col">Anteil</th></tr></thead>
+      <tbody>
+        <tr><td>Maximale Blasenzone</td><td>34</td><td>4,1 %</td></tr>
+        <tr><td>Verkaufen. Im Ernst, VERKAUFEN!</td><td>26</td><td>3,1 %</td></tr>
+        <tr><td>FOMO nimmt zu</td><td>42</td><td>5,0 %</td></tr>
+        <tr><td>Ist das eine Blase?</td><td>71</td><td>8,5 %</td></tr>
+        <tr><td>HODL!</td><td>93</td><td>11,1 %</td></tr>
+        <tr><td>Noch günstig</td><td>94</td><td>11,3 %</td></tr>
+        <tr><td>Akkumulieren</td><td>229</td><td>27,4 %</td></tr>
+        <tr><td>KAUFEN!</td><td>185</td><td>22,2 %</td></tr>
+        <tr><td>Praktisch ein Ausverkauf</td><td>61</td><td>7,3 %</td></tr>
+      </tbody>
+    </table></div>
+    <p>Jeder Zyklus kam weniger hoch hinaus. 2011 und 2013 schoss der Kurs über den Regenbogen hinaus, im Dezember 2017 reichte es bis in das oberste Band. 2021 war bei „FOMO nimmt zu“ Schluss, dem siebten Band von unten, und 2025 bei „Noch günstig“, dem vierten.</p>
+    <p>Zuletzt lag Bitcoin sogar unter der untersten Grenze. Am 27. Dezember 2026 schloss die Woche bei 49.161 US-Dollar, die Unterkante des Regenbogens lag bei rund 66.800 US-Dollar. Solche Wochen gab es seit 2011 nur 6, die erste am 22. November 2026. Der Chart zählt sie zum untersten Band.</p>
+  </section>
+
+  <section id="grenzen" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Was der Chart <span>nicht kann</span></h2></div></div>
+    <p>Die Kurve wurde an Kursen bis 2014 angepasst und unterstellt, dass sich das Wachstum nach demselben Muster fortsetzt. Dafür gibt es keinen Grund außer der Vergangenheit. Der Regenbogen kennt weder Zinsen noch Regulierung oder Nachfrage, und dass der Kurs aus den Bändern fallen kann, zeigt das Jahr 2026.</p>
+    <p>Als Vergleich eignet sich der <a href="/de/ma-200w.html">200-Wochen-Durchschnitt</a>: Er wird aus tatsächlichen Schlusskursen berechnet und enthält keine Annahme über die Zukunft.</p>
+  </section>
+
+  <section id="faq" class="qa">
+    <div class="sec-head one"><div class="sec-copy"><h2>Fragen <span>und Antworten</span></h2></div></div>
+    <details open><summary>Was ist der Bitcoin-Regenbogen-Chart?</summary><p>Ein langfristiger Chart des Bitcoin-Preises auf logarithmischer Skala. Neun Farbbänder zeigen, wie weit der Preis über oder unter einer Trendkurve liegt.</p></details>
+    <details><summary>In welchem Band liegt Bitcoin heute?</summary><p>Das aktuelle Band steht oben auf dieser Seite unter dem Bitcoin-Preis und wird live berechnet. Beim Wochenschluss am 27. Dezember 2026 lag der Kurs unter der untersten Grenze des Regenbogens.</p></details>
+    <details><summary>Was bedeuten die Farben?</summary><p>Blau und Grün stehen für Preise unter der Trendkurve, Gelb für die Mitte, Orange und Rot für Preise deutlich darüber.</p></details>
+    <details><summary>Ist der Regenbogen-Chart zuverlässig?</summary><p>Er beschreibt die Vergangenheit und ist kein Prognosemodell. Die Kurve stammt von 2014, und 2026 schloss Bitcoin mehrere Wochen unter dem untersten Band. Das ist keine Anlageberatung.</p></details>
+  </section>
+<!-- chart-texts:end -->
+<!-- /V2:AFTER-LEGACY -->
 
 <!-- ===== NEWSLETTER ===== -->
 <section class="newsletter">
