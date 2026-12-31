@@ -1,0 +1,55 @@
+{
+  "about": "Facts for the Slovak country page sk/bitcoin-dane/slovensko/ only (lib/sk-tax-guide.mjs). Read on 'checked' in the sources below. The bands come from tax-rules.json; the build stops if they differ from the law's multiples of the subsistence minimum. The other nine languages keep tax-sources.json and its fieldsChecked. podpora.financnasprava.sk and vszp.sk did not answer on 2026-12-31 (announced outage 22 Dec 2026 to 4 Jan 2027), so this page cites the acts on Slov-Lex and documents on financnasprava.sk that were read that day.",
+  "checked": "2026-12-31",
+  "asOf": "2026-Q4",
+  "taxYear": 2026,
+  "subsistenceMinimum": 284.13,
+  "bandMultiples": [154.8, 212.4, 264],
+  "filingThreshold": 2983.37,
+  "example": { "otherBase": 40000, "gain": 10000 },
+  "sources": {
+    "act595": {
+      "url": "https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html",
+      "title": "Zákon č. 595/2003 Z. z. o dani z príjmov, znenie od 1. 1. 2026",
+      "facts": {
+        "§ 2 písm. ai)": "predajom kryptoaktíva výmena kryptoaktíva za majetok, výmena kryptoaktíva za iné kryptoaktívum, výmena kryptoaktíva za poskytnutie služby alebo odplatný prevod kryptoaktíva",
+        "§ 8 ods. 2": "Ak sú výdavky spojené s jednotlivým druhom príjmu uvedeným v odseku 1 vyššie ako príjem, na rozdiel sa neprihliada.",
+        "§ 8 ods. 12": "sa za výdavky považuje aj povinne platené poistné z týchto príjmov",
+        "§ 8 ods. 17": "mined coins enter the tax base in the year they are sold",
+        "§ 11 ods. 1": "allowances reduce only the base from § 5 and § 6 ods. 1 a 2",
+        "§ 15 písm. a) bod 1": "19 % up to 154.8x, 25 % up to 212.4x, 30 % up to 264x the subsistence minimum valid on 1 January, 35 % above",
+        "§ 25b": "entry price = purchase price; for a coin received in a swap, its fair value",
+        "§ 31 ods. 2": "exchange rates a private person may use",
+        "§ 32 ods. 1": "return due when taxable income exceeds 50 % of § 11 ods. 2 písm. a)",
+        "§ 49 ods. 2 a 3": "three months after the year; extension up to three months, up to six with foreign income"
+      }
+    },
+    "act580": {
+      "url": "https://static.slov-lex.sk/static/SK/ZZ/2004/580/20261231.html",
+      "title": "Zákon č. 580/2004 Z. z. o zdravotnom poistení, znenie od 31. 12. 2026",
+      "facts": {
+        "§ 13 ods. 7": "health insurance is also due on other income; base = income tax base",
+        "§ 38ezk": "16 % (8 % with a disability) from 1 January 2026 to 31 December 2027",
+        "§ 19 ods. 2": "annual settlement by 30 September of the next year, by 31 October with an extended tax return"
+      }
+    },
+    "filing": {
+      "url": "https://www.financnasprava.sk/sk/obcania/dane/dan-z-prijmov/informovanie-dan-prijem",
+      "title": "Finančná správa: Informovanie o dani z príjmov",
+      "facts": { "threshold": "presiahli sumu 2 983,37 eura" }
+    },
+    "instructions": {
+      "url": "https://pfseform.financnasprava.sk/Formulare/Poucenia/DPFOBv25-poucenie.pdf",
+      "title": "Finančná správa: poučenie k priznaniu typu B (za rok 2025)",
+      "facts": {
+        "row": "Na riadku 16 sa uvádzajú príjmy z predaja kryptoaktíva.",
+        "health": "premium paid after the annual settlement counts as a cost in the year it is paid, or through a supplementary return"
+      }
+    },
+    "changes2026": {
+      "url": "https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Dane/Novinky_leg/Priame_dane_uct/2026/2026.10.22_014_DZPaU_2026_I.pdf",
+      "title": "Finančná správa: zmeny v tlačivách priznaní za rok 2026",
+      "facts": { "table3": "in section VIII only row 13 changed for 2026, so row 16 stays" }
+    }
+  }
+}
