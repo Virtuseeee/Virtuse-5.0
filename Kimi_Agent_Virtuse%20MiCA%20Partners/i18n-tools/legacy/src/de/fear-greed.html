@@ -1119,6 +1119,48 @@ body.nav-open .ham-line-2 { transform: translateY(-4px) rotate(-45deg); }
 </section>
 
 <!-- V2:AFTER-LEGACY -->
+<!-- chart-texts:start -->
+<style>.ct p{color:var(--muted);font-size:16px;line-height:1.7;max-width:760px;margin:0 0 16px}.ct p a{color:var(--text);text-decoration:underline;text-underline-offset:3px}.ct-t{overflow-x:auto;margin:8px 0 20px}.ct-t table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.ct-t caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding:0 0 8px}.ct-t th,.ct-t td{padding:10px 16px 10px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);color:var(--text)}.ct-t th{font-weight:600;color:var(--muted);font-size:13px}.ct-t.wide table{min-width:640px}</style>
+  <section id="berechnung" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Wie der Angst-und-Gier-Index <span>berechnet wird</span></h2></div></div>
+    <p>Der Index stammt von Alternative.me und gilt nur für Bitcoin. Nach Angaben des Anbieters fließen sechs Quellen mit festen Gewichten ein. Die Umfragen sind derzeit ausgesetzt.</p>
+    <div class="ct-t" tabindex="0" role="region" aria-label="Bestandteile des Index laut Alternative.me"><table>
+      <caption>Bestandteile des Index laut Alternative.me</caption>
+      <thead><tr><th scope="col">Quelle</th><th scope="col">Gewicht</th><th scope="col">Was gemessen wird</th></tr></thead>
+      <tbody>
+        <tr><td>Volatilität</td><td>25 %</td><td>Schwankung und größter Rückgang im Vergleich zu den letzten 30 und 90 Tagen</td></tr>
+        <tr><td>Momentum und Volumen</td><td>25 %</td><td>Handelsvolumen und Kursdynamik im Vergleich zu 30 und 90 Tagen</td></tr>
+        <tr><td>Soziale Medien</td><td>15 %</td><td>Zahl und Tempo der Reaktionen auf Beiträge zu Bitcoin</td></tr>
+        <tr><td>Umfragen</td><td>15 %</td><td>wöchentliche Umfragen, derzeit ausgesetzt</td></tr>
+        <tr><td>Bitcoin-Dominanz</td><td>10 %</td><td>steigender Marktanteil zählt als Angst, fallender als Gier</td></tr>
+        <tr><td>Google Trends</td><td>10 %</td><td>Veränderung der Suchanfragen rund um Bitcoin</td></tr>
+      </tbody>
+    </table></div>
+    <p>Rund die Hälfte des Index hängt also direkt am Kurs und am Handel. Er reagiert auf Bewegungen, die schon stattgefunden haben. Den Marktanteil, der ebenfalls einfließt, zeigt unser Chart zur <a href="/de/btc-dominance.html">Bitcoin-Dominanz</a>.</p>
+  </section>
+
+  <section id="historie" class="ct">
+    <div class="sec-head one"><div class="sec-copy"><h2>Der Index <span>seit 2018</span></h2></div></div>
+    <p>Wir haben alle Tageswerte vom 1. Februar 2018 bis zum 31. Dezember 2026 ausgewertet, zusammen 3.252 Tage. Am häufigsten zeigte der Index Angst (27,4 %), Gier (24,8 %) und extreme Angst (24,3 %). Extreme Gier war mit 8,7 % am seltensten, 14,9 % der Tage waren neutral.</p>
+    <p>Der tiefste Wert der Reihe ist 5. Er wurde im August 2019, im Februar 2026 und zuletzt am 15. Dezember 2026 erreicht. Der höchste Wert ist 95, gemessen im Juni 2019 und an mehreren Tagen zwischen Dezember 2020 und Februar 2021.</p>
+    <div class="ct-t" tabindex="0" role="region" aria-label="Angst-und-Gier-Index nach Jahren, Tageswerte von Alternative.me (2018 ab 1. Februar)"><table>
+      <caption>Angst-und-Gier-Index nach Jahren, Tageswerte von Alternative.me (2018 ab 1. Februar)</caption>
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Durchschnitt</th><th scope="col">Tiefster Wert</th><th scope="col">Höchster Wert</th></tr></thead>
+      <tbody>
+        <tr><td>2018</td><td>31</td><td>8</td><td>74</td></tr>
+        <tr><td>2019</td><td>45</td><td>5</td><td>95</td></tr>
+        <tr><td>2020</td><td>53</td><td>8</td><td>95</td></tr>
+        <tr><td>2021</td><td>55</td><td>10</td><td>95</td></tr>
+        <tr><td>2022</td><td>25</td><td>6</td><td>60</td></tr>
+        <tr><td>2023</td><td>55</td><td>25</td><td>75</td></tr>
+        <tr><td>2024</td><td>63</td><td>17</td><td>94</td></tr>
+        <tr><td>2025</td><td>49</td><td>10</td><td>84</td></tr>
+        <tr><td>2026</td><td>30</td><td>5</td><td>78</td></tr>
+      </tbody>
+    </table></div>
+    <p>Extreme Werte können lange anhalten. Ein niedriger Stand sagt nicht, dass der Kurs seinen Tiefpunkt erreicht hat, und ein hoher nicht, dass er fallen wird. Wie sich der Kurs in einzelnen Monaten entwickelt hat, zeigen die <a href="/de/btc-monthly-returns.html">monatlichen Bitcoin-Renditen</a>.</p>
+  </section>
+<!-- chart-texts:end -->
   <section id="faq" class="qa">
     <div class="sec-head one"><div class="sec-copy"><h2>Fragen <span>und Antworten</span></h2></div></div>
     <details open><summary>Wie hoch ist der Angst-und-Gier-Index für Bitcoin heute?</summary><p>Den heutigen Wert sehen Sie oben auf dieser Seite unter „Index heute“. Er wird live von Alternative.me geladen, reicht von 0 bis 100, und die Kachel daneben zeigt, in welche der fünf Zonen er fällt.</p></details>
