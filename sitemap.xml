@@ -13222,7 +13222,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13262,7 +13262,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13606,6 +13606,10 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-tento-indikator-signalizuje-zaciatok-noveho-bycieho-trhu/</loc>
     <lastmod>2026-10-08</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/sk/stories/bitcoin-v-noci-vyskocil-nad-51-000-dolarov/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/</loc>
@@ -14529,6 +14533,10 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-just-bottomed/</loc>
