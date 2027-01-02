@@ -11,7 +11,7 @@ import { demoInEnglish } from '../data/demo-en'
 import type { BankAccount } from '../core/bank'
 import { claimKey, readSubReturn, saveSub, subEndpoint } from '../core/subscription'
 import { subText, type SubText } from './strings-sub'
-import { accountData, bankEndpoint, isEur, mergeBanks, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
+import { accountData, bankEndpoint, isEur, mergeBanks, needsResync, openConnection, openSession, readReturn, takePending, toBankAccount } from '../core/bank-link'
 import { AskPage, DataPage, RadarPage, ResearchPage } from './pages'
 import { TaxPage } from './tax'
 import { GoalsPage } from './goals'
@@ -229,7 +229,8 @@ export function App() {
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // Back from the bank (Enable Banking redirect): ?code=…&state=… or ?error=…&state=…
+  // Back from the bank. Enable Banking: ?code=…&state=… or ?error=…&state=…
+  // Igdrasil: ?connection_id=…&status=connected (or failed, expired …).
   useEffect(() => {
     const ret = readReturn(location.search)
     if (!ret) return
@@ -239,18 +240,24 @@ export function App() {
     setSection('bank-connect')
     const base = bankEndpoint(location.hostname)
     const pending = ret.state ? takePending(ret.state) : null
-    if (ret.error) return setBankNote((t) => (ret.error === 'access_denied' ? t.bankCancelled : t.bankFail))
-    if (!pending || !ret.code || !base) return setBankNote((t) => t.bankStale)
-    const code = ret.code
+    if (ret.error) return setBankNote((t) => (ret.error === 'access_denied' || ret.error === 'cancelled' ? t.bankCancelled : t.bankFail))
+    const igdrasil = ret.provider === 'igdrasil'
+    if (!pending || !base || (!igdrasil && !ret.code)) return setBankNote((t) => t.bankStale)
     setBankNote((t) => t.bankReturning)
     void (async () => {
-      const s = await openSession(base, code)
+      const s = igdrasil ? await openConnection(base, ret.state!) : await openSession(base, ret.code!)
       if (!s.ok) return setBankNote((t) => (s.reason === 'limit' ? t.bankLimit : t.bankFail))
       const eur = s.value.accounts.filter(isEur)
       const accs: BankAccount[] = []
       for (const acc of eur) {
-        const d = await accountData(base, s.value.session_id, acc.uid, undefined)
-        if (d.ok) accs.push(toBankAccount(s.value, acc, d.value))
+        let d = await accountData(base, s.value.session_id, acc.uid, undefined)
+        // Igdrasil: the first fetch from the bank may still run; ask again a few times.
+        for (let i = 0; igdrasil && i < 4 && d.ok && needsResync(acc, d.value); i++) {
+          setBankNote((t) => t.bankSyncing)
+          await new Promise((r) => setTimeout(r, 15_000))
+          d = await accountData(base, s.value.session_id, acc.uid, undefined)
+        }
+        if (d.ok) accs.push(toBankAccount(s.value, acc, d.value, undefined, ret.provider))
       }
       if (!accs.length) return setBankNote((t) => t.bankFail)
       linkedRef.current = mergeBanks(linkedRef.current, accs)

@@ -10,14 +10,18 @@
 // pass through in memory on their way to the device.
 //
 // Vars: CFO_BANK_ENABLED = "1" opens it; CFO_BANK_PER_IP_DAY (default 120);
-// CFO_BANK_REDIRECT_URL (default: /cfo/ on the calling site).
-// Secrets: EB_APP_ID, EB_PRIVATE_KEY.
+// CFO_BANK_REDIRECT_URL (default: /cfo/ on the calling site);
+// CFO_BANK_PROVIDER = "igdrasil" switches to Igdrasil (igdrasil-handler.js),
+// anything else keeps Enable Banking.
+// Enable Banking: EB_APP_ID (var), EB_PRIVATE_KEY (secret).
+// Igdrasil: IGD_CLIENT_ID (var), IGD_CLIENT_SECRET (secret), CFO_KEY_SECRET.
 
 import { clientIp, readJson } from '../../http/request.js';
 import { json } from '../../http/responses.js';
 import { ipHash } from '../../shared/crypto.js';
 import { createEnableBanking } from '../../infra/enable-banking.js';
 import { requireSub } from '../cfo-sub/handler.js';
+import { handleIgdrasil, igdrasilReady } from './igdrasil-handler.js';
 import { MAX_TX_PAGES, bankList, cleanCode, cleanCountry, cleanDate, cleanId, cleanStart, ebError, pickBalance, sessionView, txList } from './domain.js';
 
 export const BANK_PREFIX = '/cfo/bank/';
@@ -27,7 +31,9 @@ const upstream = (origin, res) => json(502, { error: 'bank', code: ebError(res) 
 
 export async function handleCfoBank(ctx) {
   const { request, env, origin, now, path, fetch: fetchImpl, services } = ctx;
-  if (env.CFO_BANK_ENABLED !== '1' || !env.EB_APP_ID || !env.EB_PRIVATE_KEY) return json(503, { error: 'closed' }, origin);
+  const igdrasil = env.CFO_BANK_PROVIDER === 'igdrasil';
+  const ready = igdrasil ? igdrasilReady(env) : Boolean(env.EB_APP_ID && env.EB_PRIVATE_KEY);
+  if (env.CFO_BANK_ENABLED !== '1' || !ready) return json(503, { error: 'closed' }, origin);
   const parsed = await readJson(request);
   if (!parsed.ok) return json(400, { error: 'Invalid JSON body' }, origin);
   const body = parsed.value || {};
@@ -41,6 +47,15 @@ export async function handleCfoBank(ctx) {
   if (path.slice(BANK_PREFIX.length) !== 'end') {
     const gate = await requireSub(ctx, body.key, body.lang);
     if (gate) return gate;
+  }
+
+  if (igdrasil) {
+    try {
+      return await handleIgdrasil(ctx, path.slice(BANK_PREFIX.length), body);
+    } catch (e) {
+      console.error('cfo-bank igdrasil: ' + (e?.name || 'error'));
+      return json(502, { error: 'bank', code: e?.name === 'IgdrasilAuthError' ? 'AUTH' : 'NETWORK' }, origin);
+    }
   }
 
   const eb = createEnableBanking({ appId: env.EB_APP_ID, privateKey: env.EB_PRIVATE_KEY, fetchImpl, now });

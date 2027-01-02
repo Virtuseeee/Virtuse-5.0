@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { accountData, bankEndpoint, isEur, listBanks, mergeBanks, readReturn, takePending, toBankAccount, type AccountData, type SessionInfo } from '../src/core/bank-link'
+import { accountData, bankEndpoint, endSession, isEur, listBanks, mergeBanks, needsResync, openConnection, readReturn, startHosted, takePending, toBankAccount, type AccountData, type SessionInfo } from '../src/core/bank-link'
 
 const session: SessionInfo = {
   session_id: 'sess-0001-aaaa',
@@ -29,7 +29,7 @@ describe('bank link', () => {
   })
 
   it('reads the redirect back from the bank', () => {
-    expect(readReturn('?code=abc&state=s1')).toEqual({ code: 'abc', state: 's1', error: null })
+    expect(readReturn('?code=abc&state=s1')).toEqual({ provider: 'enablebanking', code: 'abc', state: 's1', error: null })
     expect(readReturn('?error=access_denied&state=s1')?.error).toBe('access_denied')
     expect(readReturn('?foo=1')).toBeNull()
     expect(readReturn('?code=abc')).toBeNull()
@@ -74,5 +74,47 @@ describe('bank link', () => {
     const ok = await listBanks('https://w/', 'SK', fakeFetch(200, { banks: [] }))
     expect(ok).toEqual({ ok: true, value: { banks: [] } })
     expect(isEur({ uid: 'u', key: 'k', name: '', iban_tail: null, currency: 'CZK' })).toBe(false)
+  })
+
+  it('Igdrasil: return with connection_id, status other than connected is an error', () => {
+    const id = '8F34E95D-CF4E-48C5-A785-97076C5937D6'
+    expect(readReturn(`?connection_id=${id}&status=connected`)).toEqual({ provider: 'igdrasil', code: null, state: id.toLowerCase(), error: null })
+    expect(readReturn(`?connection_id=${id}&status=failed`)?.error).toBe('failed')
+    expect(readReturn(`?connection_id=${id}`)?.error).toBe('failed')
+    expect(readReturn('?connection_id=../x&status=connected')).toBeNull()
+  })
+
+  it('Igdrasil: hosted start, session by connection id, erase on end', async () => {
+    const seen: { url: string; body: Record<string, unknown> }[] = []
+    const rec = (status: number, body: unknown) => (async (url: string, init: RequestInit) => {
+      seen.push({ url, body: JSON.parse(String(init.body)) })
+      return new Response(JSON.stringify(body), { status })
+    }) as unknown as typeof fetch
+    const hosted = await listBanks('https://w/cfo/bank/', 'SK', rec(200, { banks: [], hosted: true }))
+    expect(hosted.ok && hosted.value.hosted).toBe(true)
+    const st = await startHosted('https://w/cfo/bank/', 'sk', rec(200, { url: 'https://connect.igdrasil.se/bank-connect/x', connection_id: 'c1' }))
+    expect(st.ok && st.value.connection_id).toBe('c1')
+    expect(seen[1].body).toMatchObject({ lang: 'sk' })
+    expect(seen[1].body.aspsp).toBeUndefined()
+    await openConnection('https://w/cfo/bank/', 'c1', rec(200, session))
+    expect(seen[2]).toMatchObject({ url: 'https://w/cfo/bank/session', body: { connection_id: 'c1' } })
+    await endSession('https://w/cfo/bank/', 'c1', rec(200, { ok: true }), true)
+    expect(seen[3].body).toMatchObject({ session_id: 'c1', erase: true })
+    await endSession('https://w/cfo/bank/', 'c1', rec(200, { ok: true }))
+    expect(seen[4].body.erase).toBeUndefined()
+  })
+
+  it('Igdrasil: account id and link carry the provider; resync only before the first fetch', () => {
+    const acc = { ...session.accounts[0], synced_at: null }
+    const ig = toBankAccount(session, acc, data, undefined, 'igdrasil')
+    expect(ig.id).toBe('ig:hash1')
+    expect(ig.link?.provider).toBe('igdrasil')
+    // A refresh keeps the provider of the stored account.
+    expect(toBankAccount(session, acc, data, ig).link?.provider).toBe('igdrasil')
+    expect(toBankAccount(session, acc, data).id).toBe('eb:hash1')
+    const empty = { ...data, balance: null }
+    expect(needsResync(acc, empty)).toBe(true)
+    expect(needsResync({ ...acc, synced_at: '2026-12-11T11:22:21Z' }, empty)).toBe(false)
+    expect(needsResync(acc, data)).toBe(false)
   })
 })

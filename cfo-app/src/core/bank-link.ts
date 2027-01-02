@@ -1,4 +1,8 @@
-// Bank accounts read through Enable Banking (PSD2 account information, read-only).
+// Bank accounts read through Enable Banking (PSD2 account information, read-only),
+// either directly or through Igdrasil, depending on the Worker (CFO_BANK_PROVIDER).
+// With Igdrasil the Worker answers `banks` with { hosted: true }: Igdrasil shows
+// its own bank picker, and the bank sends the person back with
+// ?connection_id=…&status=… instead of ?code=…&state=….
 //
 // The Virtuse Worker only signs the calls and passes the answers through; it
 // stores nothing. The session id that lets the app refresh an account lives in
@@ -38,7 +42,11 @@ export interface LinkedAccountInfo {
   name: string
   iban_tail: string | null
   currency: string | null
+  /** Igdrasil only: null until the first fetch from the bank has finished. */
+  synced_at?: string | null
 }
+
+export type BankProvider = 'enablebanking' | 'igdrasil'
 
 export interface SessionInfo {
   session_id: string
@@ -80,7 +88,13 @@ async function post<T>(base: string, action: string, body: unknown, fetcher: typ
 }
 
 export const listBanks = (base: string, country: string, f: typeof fetch = fetch) =>
-  post<{ banks: BankInfo[] }>(base, 'banks', { country }, f)
+  post<{ banks: BankInfo[]; hosted?: boolean }>(base, 'banks', { country }, f)
+
+/** Igdrasil: a link to its own bank picker. The connection id comes back on the return. */
+export const startHosted = (base: string, lang: string, f: typeof fetch = fetch) =>
+  post<{ url: string; connection_id: string }>(base, 'start', { lang }, f)
+
+export const openConnection = (base: string, connectionId: string, f: typeof fetch = fetch) => post<SessionInfo>(base, 'session', { connection_id: connectionId }, f)
 
 export const startAuth = (base: string, bank: BankInfo, psuType: 'personal' | 'business', state: string, lang: string, f: typeof fetch = fetch) =>
   post<{ url: string }>(base, 'start', { aspsp: { name: bank.name, country: bank.country }, psu_type: psuType, state, max_consent_s: bank.max_consent_s ?? undefined, lang }, f)
@@ -90,7 +104,9 @@ export const openSession = (base: string, code: string, f: typeof fetch = fetch)
 export const accountData = (base: string, sessionId: string, account: string, dateFrom: string | undefined, f: typeof fetch = fetch) =>
   post<AccountData>(base, 'data', { session_id: sessionId, account, date_from: dateFrom }, f, 60_000)
 
-export const endSession = (base: string, sessionId: string, f: typeof fetch = fetch) => post<{ ok: boolean }>(base, 'end', { session_id: sessionId }, f)
+/** erase (Igdrasil): also deletes everything Igdrasil holds for this subscriber. */
+export const endSession = (base: string, sessionId: string, f: typeof fetch = fetch, erase = false) =>
+  post<{ ok: boolean }>(base, 'end', erase ? { session_id: sessionId, erase: true } : { session_id: sessionId }, f)
 
 /* ------------------------------------------------- the trip to the bank and back */
 
@@ -127,20 +143,32 @@ export function takePending(state: string, now = Date.now(), store: Pick<Storage
 }
 
 export interface BankReturn {
+  provider: BankProvider
   code: string | null
+  /** Enable Banking: our random state. Igdrasil: the connection id. */
   state: string | null
   error: string | null
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export function readReturn(search: string): BankReturn | null {
   const q = new URLSearchParams(search)
+  const conn = q.get('connection_id')
+  if (conn && UUID.test(conn)) {
+    const status = q.get('status') || ''
+    return { provider: 'igdrasil', code: null, state: conn.toLowerCase(), error: status === 'connected' ? null : status || 'failed' }
+  }
   if (!q.has('state') || (!q.has('code') && !q.has('error'))) return null
-  return { code: q.get('code'), state: q.get('state'), error: q.get('error') }
+  return { provider: 'enablebanking', code: q.get('code'), state: q.get('state'), error: q.get('error') }
 }
+
+/** Igdrasil fetches from the bank right after the connection; the balance can take a minute. */
+export const needsResync = (acc: LinkedAccountInfo, data: AccountData) => data.balance === null && !acc.synced_at
 
 /* ------------------------------------------------------------- into the profile */
 
-export function toBankAccount(session: SessionInfo, acc: LinkedAccountInfo, data: AccountData, previous?: BankAccount): BankAccount {
+export function toBankAccount(session: SessionInfo, acc: LinkedAccountInfo, data: AccountData, previous?: BankAccount, provider: BankProvider = previous?.link?.provider ?? 'enablebanking'): BankAccount {
   const fresh: BankTx[] = data.txs
     .filter((t) => !t.currency || t.currency === 'EUR')
     .map((t) => ({ date: t.date, amountEur: t.amount, description: t.description, category: categorize(t.description, t.amount) }))
@@ -149,13 +177,13 @@ export function toBankAccount(session: SessionInfo, acc: LinkedAccountInfo, data
   const label = acc.name || (acc.iban_tail ? `•••• ${acc.iban_tail}` : '')
   const dates = txs.map((t) => t.date)
   return {
-    id: `eb:${acc.key}`,
+    id: `${provider === 'igdrasil' ? 'ig' : 'eb'}:${acc.key}`,
     name: [session.aspsp.name, label].filter(Boolean).join(' · '),
     txs,
     balanceEur: data.balance && data.balance.currency === 'EUR' ? data.balance.amount : previous?.balanceEur,
     period: dates.length ? `${dates[0]} – ${dates[dates.length - 1]}` : undefined,
     link: {
-      provider: 'enablebanking',
+      provider,
       sessionId: session.session_id,
       accountUid: acc.uid,
       bank: session.aspsp.name,

@@ -13,9 +13,9 @@ export interface BankTx {
   category: Category
 }
 
-/** Account read through PSD2 (Enable Banking). The session id lets the app refresh it. */
+/** Account read through PSD2 (Enable Banking, directly or through Igdrasil). The session id lets the app refresh it. */
 export interface BankLink {
-  provider: 'enablebanking'
+  provider: 'enablebanking' | 'igdrasil'
   sessionId: string
   accountUid: string
   bank: string
