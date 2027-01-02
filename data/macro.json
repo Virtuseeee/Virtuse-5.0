@@ -1,21 +1,13 @@
 {
- "generated": "2027-01-01T03:03:00.292Z",
+ "generated": "2027-01-02T02:50:35.375Z",
  "quotes": {
-  "gold": {
-   "value": 3588.9,
-   "prev": 3533.6,
-   "change_pct": 1.56,
+  "brent": {
+   "value": 90.33,
+   "prev": 87.03,
+   "change_pct": 3.79,
    "date": "2026-12-31",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "eurusd": {
-   "value": 1.0597,
-   "prev": 1.0629,
-   "change_pct": -0.3,
-   "date": "2026-12-31",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   },
   "spx": {
    "value": 7265.61,
@@ -25,6 +17,22 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
+  "eurusd": {
+   "value": 1.0597,
+   "prev": 1.0629,
+   "change_pct": -0.3,
+   "date": "2026-12-31",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
+  },
+  "gold": {
+   "value": 3596.7,
+   "prev": 3533.6,
+   "change_pct": 1.79,
+   "date": "2026-12-31",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
+  },
   "us10y": {
    "value": 5.2,
    "prev": 5.056,
@@ -32,14 +40,6 @@
    "date": "2026-12-31",
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5ETNX"
-  },
-  "brent": {
-   "value": 90.26,
-   "prev": 87.03,
-   "change_pct": 3.71,
-   "date": "2026-12-31",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   }
  },
  "inflation": {
@@ -96,7 +96,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 90,
     "meeting": "2027-01-27",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
@@ -123,7 +123,7 @@
     "scenario_sk": "Zvýšenie o 25 bp",
     "prob": 77,
     "meeting": "2027-02-04",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
    }
@@ -151,7 +151,7 @@
    "rate": "2.75%",
    "low": 2.75,
    "high": 2.75,
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "last_move": {
     "dir": "up",
     "bp": 25,
@@ -167,9 +167,9 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 89,
+    "prob": 92,
     "meeting": "2027-02-04",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisioneu"
    }
