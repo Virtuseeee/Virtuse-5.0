@@ -72,19 +72,24 @@ def story_og_image(story):
     return html.unescape(m.group(1)) if m else ""
 
 
-def build():
-    issues = json.loads(ISSUES.read_text(encoding="utf-8")).get("issues", [])
-    editions = [i for i in issues if i.get("slug") and i.get("title") and not i.get("essay")]
+def build(lang="en"):
+    # sk: called by i18n-tools/build_brief_sk.py for sk/news.html (issues without a Slovak story are left out)
+    sk = lang == "sk"
+    source = SITE / "news" / "issues-sk.json" if sk else ISSUES
+    folder = "sk/stories" if sk else "stories"
+    page = BASE + ("/sk/news.html" if sk else "/news.html")
+    issues = json.loads(source.read_text(encoding="utf-8")).get("issues", [])
+    editions = [i for i in issues if i.get("slug") and i.get("title") and not i.get("essay") and not (sk and i.get("lang"))]
     editions.sort(key=lambda i: i.get("date", ""), reverse=True)
     items = []
     for pos, i in enumerate(editions, 1):
         slug = i["slug"]
-        story = SITE / "stories" / slug / "index.html"
+        story = SITE / folder / slug / "index.html"
         if story.is_file():
-            url = f"{BASE}/stories/{slug}/"
+            url = f"{BASE}/{folder}/{slug}/"
             image = story_og_image(story)
         else:
-            url = f"{BASE}/stories/"
+            url = f"{BASE}/{folder}/"
             image = ""
         image = image or absolute(i.get("og_image") or i.get("image") or "")
         art = {
@@ -94,7 +99,7 @@ def build():
             "dateModified": i.get("modified") or i["date"],
             "url": url,
             "mainEntityOfPage": url,
-            "inLanguage": "en",
+            "inLanguage": lang,
             "author": AUTHOR,
             "publisher": {"@id": ORG_ID},
         }
@@ -117,17 +122,17 @@ def build():
             },
             {
                 "@type": "CollectionPage",
-                "@id": BASE + "/news.html#page",
-                "url": BASE + "/news.html",
-                "name": "Virtuse Brief: everything that moves Bitcoin. Free.",
-                "inLanguage": "en",
+                "@id": page + "#page",
+                "url": page,
+                "name": "Virtuse Brief: všetko, čo hýbe Bitcoinom. Zadarmo." if sk else "Virtuse Brief: everything that moves Bitcoin. Free.",
+                "inLanguage": lang,
                 "publisher": {"@id": ORG_ID},
-                "mainEntity": {"@id": BASE + "/news.html#editions"},
+                "mainEntity": {"@id": page + "#editions"},
             },
             {
                 "@type": "ItemList",
-                "@id": BASE + "/news.html#editions",
-                "name": "Virtuse Brief editions",
+                "@id": page + "#editions",
+                "name": "Vydania Virtuse Brief" if sk else "Virtuse Brief editions",
                 "itemListOrder": "https://schema.org/ItemListOrderDescending",
                 "numberOfItems": len(items),
                 "itemListElement": items,

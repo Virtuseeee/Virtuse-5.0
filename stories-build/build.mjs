@@ -416,6 +416,24 @@ const PAIRS = (() => {
   for (const p of JSON.parse(fs.readFileSync(path.join(HERE, 'pairs.json'), 'utf8')).pairs) add(p.en, p.sk);
   return m;
 })();
+// Topic of the day (EN 137, SK 138) is published in both languages at once with the same cover, so the
+// two posts are paired by that: same featured image, published within an hour, exactly one candidate.
+function pairTopics(feeds) {
+  const of = (lang, cat) => ((feeds.find((f) => f.feed.lang === lang) || {}).posts || [])
+    .filter((p) => (p.categories || []).includes(cat) && p.featured_media);
+  const sk = of('sk', 138), en = of('en', 137);
+  const near = (a, b) => a.featured_media === b.featured_media && Math.abs(Date.parse(a.date_gmt + 'Z') - Date.parse(b.date_gmt + 'Z')) <= 36e5;
+  let n = 0;
+  for (const e of en) {
+    const c = sk.filter((s) => near(e, s));
+    if (c.length !== 1 || en.filter((x) => near(x, c[0])).length !== 1) continue;
+    if (PAIRS['en:' + e.slug] || PAIRS['sk:' + c[0].slug]) continue; // listed by hand
+    PAIRS['en:' + e.slug] = `sk/stories/${storyKey(c[0])}/`;
+    PAIRS['sk:' + c[0].slug] = `stories/${storyKey(e)}/`;
+    n++;
+  }
+  console.log(`topics paired EN/SK: ${n} of ${en.length}`);
+}
 function alternates(feed, post, storyPath) {
   const other = PAIRS[feed.lang + ':' + post.slug];
   if (!other) return [[feed.lang, storyPath], ['x-default', storyPath]];
@@ -552,8 +570,11 @@ async function main() {
   const lastmods = {}, altsOf = {};
   const wpCanonical = {};
 
-  for (const feed of FEEDS) {
-    const posts = await fetchFeed(feed);
+  const feeds = [];
+  for (const feed of FEEDS) feeds.push({ feed, posts: await fetchFeed(feed) });
+  pairTopics(feeds);
+
+  for (const { feed, posts } of feeds) {
     const seen = new Set();
     for (const post of posts) {
       const { storyPath, html, lastmod, alts } = render(template, feed, post, inferDesk);
