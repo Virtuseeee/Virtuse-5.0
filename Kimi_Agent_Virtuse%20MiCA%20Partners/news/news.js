@@ -429,7 +429,7 @@
 
   /* Subscribe: existing Worker, ENG list. Same address check as the Worker (config.js EMAIL_RE). */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  function bindSubscribe(form, msg) {
+  function bindSubscribe(form, msg, source) {
     if (!form) return;
     var btn = form.querySelector('button[type="submit"]');
     if (!btn) return;
@@ -466,6 +466,8 @@
       }).then(function (result) {
         if (result.ok) {
           form.reset();
+          // same event as brief-signup.js, so the Brief's own forms are counted too
+          (window.dataLayer = window.dataLayer || []).push({ event: 'capture_submit', capture_source: source, capture_brief: true });
           if (msg) {
             msg.textContent = tr('subOk');
             msg.classList.add('ok');
@@ -487,8 +489,8 @@
       });
     });
   }
-  bindSubscribe($('subscribeStripForm'), $('subscribeStripMsg'));
-  bindSubscribe($('subscribeForm'), $('subscribeMsg'));
+  bindSubscribe($('subscribeStripForm'), $('subscribeStripMsg'), 'brief_strip');
+  bindSubscribe($('subscribeForm'), $('subscribeMsg'), 'brief_footer');
 
   /* Macro figures: data/macro.json (macro-build/build.mjs, daily via the
      Asset returns Action). Read from GitHub first so production stays fresh
