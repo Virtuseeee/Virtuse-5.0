@@ -172,6 +172,7 @@
 -mkdir public_html/stories/this-is-why-you-need-to-rethink-investing-in-crypto
 -mkdir public_html/stories/three-lessons-from-the-terra-luna-collapse
 -mkdir public_html/stories/three-most-important-reasons-why-elon-musk-bought-twitter
+-mkdir public_html/stories/three-reasons-2027-could-be-different-for-bitcoin
 -mkdir public_html/stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns
 -mkdir public_html/stories/three-ways-how-media-downplays-inflation-ras-vasilisin
 -mkdir public_html/stories/top-8-powerful-lessons-lockdown-has-taught-me
@@ -443,6 +444,7 @@
 -mkdir public_html/sk/stories/top-udalosti-minuleho-tyzdna-na-bitcoinovom-trhu
 -mkdir public_html/sk/stories/tradicne-portfolio-60-40-je-mrtve-financna-samovrazda-vyhodte-svojho-poradcu-kym-je-cas
 -mkdir public_html/sk/stories/tri-dovody-preco-elon-musk-kupil-twitter
+-mkdir public_html/sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny
 -mkdir public_html/sk/stories/tri-hlavne-prakticke-vyuzitia-bitcoinu-ktore-musite-poznat
 -mkdir public_html/sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin
 -mkdir public_html/sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna
@@ -700,6 +702,7 @@ put sk/stories/top-8-powerful-lessons-lockdown-has-taught-me/index.html public_h
 put sk/stories/top-udalosti-minuleho-tyzdna-na-bitcoinovom-trhu/index.html public_html/sk/stories/top-udalosti-minuleho-tyzdna-na-bitcoinovom-trhu/index.html
 put sk/stories/tradicne-portfolio-60-40-je-mrtve-financna-samovrazda-vyhodte-svojho-poradcu-kym-je-cas/index.html public_html/sk/stories/tradicne-portfolio-60-40-je-mrtve-financna-samovrazda-vyhodte-svojho-poradcu-kym-je-cas/index.html
 put sk/stories/tri-dovody-preco-elon-musk-kupil-twitter/index.html public_html/sk/stories/tri-dovody-preco-elon-musk-kupil-twitter/index.html
+put sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny/index.html public_html/sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny/index.html
 put sk/stories/tri-hlavne-prakticke-vyuzitia-bitcoinu-ktore-musite-poznat/index.html public_html/sk/stories/tri-hlavne-prakticke-vyuzitia-bitcoinu-ktore-musite-poznat/index.html
 put sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin/index.html public_html/sk/stories/tri-moznosti-ako-najlepsie-pouzit-bitcoin/index.html
 put sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna/index.html public_html/sk/stories/tri-najdolezitejsie-lekcie-z-krachu-kryptomeny-terra-luna/index.html
@@ -900,6 +903,7 @@ put stories/they-wont-stop-printing-money-why-bitcoins-rise-to-200000-is-unstopp
 put stories/this-is-why-you-need-to-rethink-investing-in-crypto/index.html public_html/stories/this-is-why-you-need-to-rethink-investing-in-crypto/index.html
 put stories/three-lessons-from-the-terra-luna-collapse/index.html public_html/stories/three-lessons-from-the-terra-luna-collapse/index.html
 put stories/three-most-important-reasons-why-elon-musk-bought-twitter/index.html public_html/stories/three-most-important-reasons-why-elon-musk-bought-twitter/index.html
+put stories/three-reasons-2027-could-be-different-for-bitcoin/index.html public_html/stories/three-reasons-2027-could-be-different-for-bitcoin/index.html
 put stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns/index.html public_html/stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns/index.html
 put stories/three-ways-how-media-downplays-inflation-ras-vasilisin/index.html public_html/stories/three-ways-how-media-downplays-inflation-ras-vasilisin/index.html
 put stories/top-8-powerful-lessons-lockdown-has-taught-me/index.html public_html/stories/top-8-powerful-lessons-lockdown-has-taught-me/index.html

@@ -13228,7 +13228,7 @@
 <!-- STORIES-HUBS:START -->
   <url>
     <loc>https://virtuse.com/stories/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13268,7 +13268,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://virtuse.com/ru/stories/"/>
@@ -13521,6 +13521,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-44500-po-rekordnej-kapitulacii/</loc>
     <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-44500-po-rekordnej-kapitulacii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-a-zlato-proti-krize/</loc>
@@ -13541,6 +13544,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-etf-rekordny-odliv-november/</loc>
     <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-etf-rekordny-odliv-november/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-je-mrtvy-opat-preco-bitcoin-vzdy-prezije-vlastny-nekrolog/</loc>
@@ -13561,6 +13567,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/</loc>
     <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-nekotroluje-par-jednotlivcov-ako-media-tvrdia-ras-vasilisin/</loc>
@@ -13585,6 +13594,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/</loc>
     <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-prave-nasiel-dno/</loc>
@@ -13596,6 +13608,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/</loc>
     <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-sa-prepadol-o-5-percent-kvoli-obavam-z-krachu-silvergate/</loc>
@@ -13616,6 +13631,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-v-noci-vyskocil-nad-51-000-dolarov/</loc>
     <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-v-noci-vyskocil-nad-51-000-dolarov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-vyhral-vojnu-november-este-len-rozhodne/</loc>
@@ -13624,6 +13642,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoin-za-100-milionov-fidelity-to-vidi-realne/</loc>
@@ -13639,6 +13660,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/</loc>
     <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/bitcoinovy-sok-v-blackrocku-bitcoin-je-zrazu-ich-hlavny-generator-prijmov/</loc>
@@ -13655,6 +13679,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/</loc>
     <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/byt-investicnym-skeptikom-sa-neoplati/</loc>
@@ -13941,6 +13968,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/najlepsi-mesiac-bitcoinu-v-minuse-16-percent/</loc>
     <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-best-month-down-16-percent/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/najlepsi-mesiac-bitcoinu-v-minuse-16-percent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-best-month-down-16-percent/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/najlepsi-sposob-ako-reagovat-pocas-volatilnych-trhov/</loc>
@@ -14123,6 +14153,9 @@
   <url>
     <loc>https://virtuse.com/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/</loc>
     <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/schopenhauerov-raj-blaznov-preco-si-hlupaci-myslia-ze-su-geniovia/</loc>
@@ -14204,6 +14237,13 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/three-reasons-2027-could-be-different-for-bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/three-reasons-2027-could-be-different-for-bitcoin/"/>
+  </url>
+  <url>
     <loc>https://virtuse.com/sk/stories/tri-hlavne-prakticke-vyuzitia-bitcoinu-ktore-musite-poznat/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -14222,10 +14262,16 @@
   <url>
     <loc>https://virtuse.com/sk/stories/trump-kritizuje-fed-za-dvihanie-sadzieb/</loc>
     <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/trump-kritizuje-fed-za-dvihanie-sadzieb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/"/>
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/trumpov-hasic-v-mnichove-preco-si-marco-rubio-ziskal-europu-uprimnostou-ktoru-nikto-necakal/</loc>
@@ -14237,7 +14283,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
@@ -14469,6 +14515,9 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-44500-po-rekordnej-kapitulacii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-44500-after-record-capitulation/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-and-gold-are-outperforming/</loc>
@@ -14481,10 +14530,16 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/</loc>
     <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-pod-56-tisic-varovanie-nsa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-below-56000-nsa-quantum-warning/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-best-month-down-16-percent/</loc>
     <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-best-month-down-16-percent/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/najlepsi-mesiac-bitcoinu-v-minuse-16-percent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-best-month-down-16-percent/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-etf-a-tail-wagging-the-dog-interview-with-the-founder-of-virtuse-exchange-ras-vasilisin/</loc>
@@ -14493,6 +14548,9 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/</loc>
     <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-etf-rekordny-odliv-november/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-etfs-record-november-outflows/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-fell-below-77000-etfs-sold-fed-looms/</loc>
@@ -14501,6 +14559,9 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/</loc>
     <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-narazil-na-mur-47-000-etf-prestali-krvacat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-hits-47000-wall-etf-bleeding-stops/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-in-gold-not-dollars/</loc>
@@ -14539,10 +14600,16 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-vyskocil-o-5-percent-po-poznamkach-anthropicu-korejska-firma-odchadza/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-jumps-5-percent-anthropic-cryptography-notes-korean-holder-exits/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/</loc>
     <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-v-noci-vyskocil-nad-51-000-dolarov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-jumps-above-51000-short-bets-unravel/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-just-bottomed/</loc>
@@ -14574,6 +14641,9 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/</loc>
     <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoin-sa-odrazil-na-48-500-dolarov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-rebounds-to-48500-as-ai-labs-calm-cryptography-fears/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/bitcoin-reclaimed-80000-after-the-fed-hike/</loc>
@@ -14586,6 +14656,9 @@
   <url>
     <loc>https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/</loc>
     <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/bitcoinove-firmy-sa-rozdelili-nakupuju-aj-predavaju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/bitcoin-treasury-firms-split-buyers-and-sellers/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/blackrocks-bitcoin-shock-ibit-just-became-their-top-revenue-driver/</loc>
@@ -14677,6 +14750,9 @@
   <url>
     <loc>https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/</loc>
     <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/burzy-presunuli-700-000-bitcoinov-kvantove-riziko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/exchanges-move-700000-bitcoin-quantum-exposed-addresses/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/fear-is-real/</loc>
@@ -14908,7 +14984,7 @@
   </url>
   <url>
     <loc>https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/"/>
@@ -14928,6 +15004,9 @@
   <url>
     <loc>https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/</loc>
     <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/saylor-strategy-kupuje-500-bitcoinov-napriek-strate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/saylor-strategy-buys-500-bitcoin-despite-paper-loss/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/sec-delays-decisions-on-spot-bitcoin-etfs/</loc>
@@ -15046,6 +15125,13 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://virtuse.com/stories/three-reasons-2027-could-be-different-for-bitcoin/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/three-reasons-2027-could-be-different-for-bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/tri-dovody-preco-moze-byt-rok-2027-pre-bitcoin-iny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/three-reasons-2027-could-be-different-for-bitcoin/"/>
+  </url>
+  <url>
     <loc>https://virtuse.com/stories/three-reasons-why-real-estate-prices-are-increasing-after-the-lockdowns/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
@@ -15060,10 +15146,16 @@
   <url>
     <loc>https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/</loc>
     <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/trump-kritizuje-fed-za-dvihanie-sadzieb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/trump-criticises-fed-for-raising-rates/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://virtuse.com/sk/stories/trump-media-pozicka-450-milionov-so-zabezpekou-v-bitcoine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://virtuse.com/stories/trump-media-borrows-450-million-against-bitcoin/"/>
   </url>
   <url>
     <loc>https://virtuse.com/stories/two-years-after-lockdowns-what-did-we-learn-ras-vasilisin/</loc>
