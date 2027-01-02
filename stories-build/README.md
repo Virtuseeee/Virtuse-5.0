@@ -62,6 +62,8 @@ markers, so they coexist.
 `manifest.json` lists every generated folder; stories removed from WordPress
 get their folder deleted on the next run (only folders from the manifest).
 
+Topic of the day posts are paired by themselves (2027-01-02): same cover, published within an hour.
+
 EN/SK hreflang pairs (2026-11-01): from `news/issues.json` (`slug` + `slug_sk`)
 and from `pairs.json`. WPML's translation link is not in the public REST API,
 so when an SK post is connected to its EN original in WPML, add the pair to

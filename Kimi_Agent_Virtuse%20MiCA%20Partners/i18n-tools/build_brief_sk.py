@@ -173,12 +173,18 @@ SK_PAGES = {"news.html", "cfo.html", "how-we-earn.html", "lending.html", "operat
 
 def norm(t): return " ".join(t.split())
 
+def sk_jsonld():
+    """The Slovak editions as structured data, from the same script as the English block."""
+    sys.path.insert(0, str(SITE.parent / "seo-ops"))
+    import news_jsonld
+    return news_jsonld.build("sk")
+
 def main():
     s = SRC.read_text()
     for a, b in HEAD:
         assert s.count(a) == 1, f"head: {a[:60]}"
         s = s.replace(a, b)
-    # JSON-LD lists the English editions: not on the Slovak page.
+    # The English JSON-LD is dropped here; the Slovak editions get their own block below (2027-01-02).
     s = re.sub(r"<!-- news-jsonld:start.*?<!-- news-jsonld:end -->\n?", "", s, flags=re.S)
     head, body = s.split("<body", 1)
     used = set()
@@ -280,6 +286,8 @@ def main():
     s = s.replace('<link rel="alternate" hreflang="en" href="/news.html">', '<link rel="alternate" hreflang="en" href="https://virtuse.com/news.html">')
     s = s.replace("/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe", "/sk/tax-agent.html?utm_source=brief&amp;utm_medium=europe")
     s = s.replace('<link rel="manifest" href="/news/pwa/manifest-en.json">', '<link rel="manifest" href="/news/pwa/manifest-sk.json">')  # PWA: Slovak Brief app
+    assert s.count("</head>") == 1
+    s = s.replace("</head>", sk_jsonld() + "\n</head>")
     if "--check" in sys.argv:
         sys.exit(0 if OUT.exists() and OUT.read_text() == s else 1)
     OUT.write_text(s)
