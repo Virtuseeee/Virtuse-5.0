@@ -31,7 +31,7 @@
   },
   "cs": {
     "claim": "Co hýbe vašimi penězi.", "topics": "Makro, trhy, inflace, AI i Bitcoin.",
-    "email": "E-mailová adresa", "btn": "Odebírat zdarma", "fine": "Zdarma. Odhlášení jedním kliknutím. Nejde o investiční poradenství.", "more": "Podívejte se na poslední vydání →",
+    "email": "E-mailová adresa", "btn": "Odebírat zdarma", "fine": "V angličtině. Zdarma. Odhlášení jedním kliknutím. Nejde o investiční poradenství.", "more": "Podívejte se na poslední vydání →",
     "h": {
       "fear-greed": "Tento graf vám každé pondělí pošleme do schránky.",
       "ma-200w": "Graf 200týdenního klouzavého průměru vám pošleme každé pondělí.",
@@ -46,7 +46,7 @@
   },
   "de": {
     "claim": "Was Ihr Geld bewegt.", "topics": "Makro, Märkte, Inflation, KI und Bitcoin.",
-    "email": "E-Mail-Adresse", "btn": "Kostenlos abonnieren", "fine": "Kostenlos. Abmeldung mit einem Klick. Keine Anlageberatung.", "more": "Zur aktuellen Ausgabe →",
+    "email": "E-Mail-Adresse", "btn": "Kostenlos abonnieren", "fine": "Auf Englisch. Kostenlos. Abmeldung mit einem Klick. Keine Anlageberatung.", "more": "Zur aktuellen Ausgabe →",
     "h": {
       "fear-greed": "Diese Grafik schicken wir Ihnen jeden Montag.",
       "ma-200w": "Der gleitende 200-Wochen-Durchschnitt, jeden Montag in Ihrem Postfach.",
@@ -61,7 +61,7 @@
   },
   "fr": {
     "claim": "Ce qui fait bouger votre argent.", "topics": "Macro, marchés, inflation, IA et Bitcoin.",
-    "email": "Adresse e-mail", "btn": "S’abonner gratuitement", "fine": "Gratuit. Désabonnement en un clic. Ceci n’est pas un conseil en investissement.", "more": "Voir le dernier numéro →",
+    "email": "Adresse e-mail", "btn": "S’abonner gratuitement", "fine": "En anglais. Gratuit. Désabonnement en un clic. Ceci n’est pas un conseil en investissement.", "more": "Voir le dernier numéro →",
     "h": {
       "fear-greed": "Nous vous enverrons ce graphique chaque lundi.",
       "ma-200w": "La moyenne mobile sur 200 semaines, chaque lundi dans votre boîte mail.",
@@ -76,7 +76,7 @@
   },
   "es": {
     "claim": "Lo que mueve su dinero.", "topics": "Macro, mercados, inflación, IA y Bitcoin.",
-    "email": "Correo electrónico", "btn": "Suscribirse gratis", "fine": "Gratis. Baja con un solo clic. No es asesoramiento de inversión.", "more": "Ver el último número →",
+    "email": "Correo electrónico", "btn": "Suscribirse gratis", "fine": "En inglés. Gratis. Baja con un solo clic. No es asesoramiento de inversión.", "more": "Ver el último número →",
     "h": {
       "fear-greed": "Le enviaremos este gráfico todos los lunes.",
       "ma-200w": "La media móvil de 200 semanas, todos los lunes en su correo.",
@@ -91,7 +91,7 @@
   },
   "pl": {
     "claim": "Co wpływa na Państwa pieniądze.", "topics": "Makro, rynki, inflacja, AI i Bitcoin.",
-    "email": "Adres e-mail", "btn": "Zapisuję się za darmo", "fine": "Za darmo. Rezygnacja jednym kliknięciem. To nie jest doradztwo inwestycyjne.", "more": "Zobacz najnowsze wydanie →",
+    "email": "Adres e-mail", "btn": "Zapisuję się za darmo", "fine": "Po angielsku. Za darmo. Rezygnacja jednym kliknięciem. To nie jest doradztwo inwestycyjne.", "more": "Zobacz najnowsze wydanie →",
     "h": {
       "fear-greed": "Ten wykres wyślemy Państwu w każdy poniedziałek.",
       "ma-200w": "200-tygodniowa średnia krocząca, w każdy poniedziałek w Państwa skrzynce.",
@@ -106,7 +106,7 @@
   },
   "hu": {
     "claim": "Ami a pénzét mozgatja.", "topics": "Makrogazdaság, piacok, infláció, AI és Bitcoin.",
-    "email": "E-mail-cím", "btn": "Ingyenes feliratkozás", "fine": "Ingyenes. Leiratkozás egy kattintással. Nem befektetési tanácsadás.", "more": "A legfrissebb szám megtekintése →",
+    "email": "E-mail-cím", "btn": "Ingyenes feliratkozás", "fine": "Angol nyelven. Ingyenes. Leiratkozás egy kattintással. Nem befektetési tanácsadás.", "more": "A legfrissebb szám megtekintése →",
     "h": {
       "fear-greed": "Ezt a grafikont minden hétfőn elküldjük Önnek.",
       "ma-200w": "A 200 hetes mozgóátlag, minden hétfőn a postafiókjában.",
@@ -121,7 +121,7 @@
   },
   "uk": {
     "claim": "Що рухає вашими грошима.", "topics": "Макроекономіка, ринки, інфляція, ШІ та Біткоїн.",
-    "email": "Електронна пошта", "btn": "Підписатися безкоштовно", "fine": "Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.", "more": "Переглянути останній випуск →",
+    "email": "Електронна пошта", "btn": "Підписатися безкоштовно", "fine": "Англійською мовою. Безкоштовно. Відписка одним кліком. Це не інвестиційна порада.", "more": "Переглянути останній випуск →",
     "h": {
       "fear-greed": "Щопонеділка надсилатимемо вам цей графік.",
       "ma-200w": "200-тижнева ковзна середня щопонеділка у вашій поштовій скриньці.",
@@ -136,7 +136,7 @@
   },
   "ru": {
     "claim": "Что движет вашими деньгами.", "topics": "Макроэкономика, рынки, инфляция, ИИ и Биткоин.",
-    "email": "Электронная почта", "btn": "Подписаться бесплатно", "fine": "Бесплатно. Отписка одним кликом. Это не инвестиционная рекомендация.", "more": "Посмотреть последний выпуск →",
+    "email": "Электронная почта", "btn": "Подписаться бесплатно", "fine": "На английском языке. Бесплатно. Отписка одним кликом. Это не инвестиционная рекомендация.", "more": "Посмотреть последний выпуск →",
     "h": {
       "fear-greed": "Каждый понедельник мы будем присылать вам этот график.",
       "ma-200w": "200-недельная скользящая средняя каждый понедельник у вас на почте.",
