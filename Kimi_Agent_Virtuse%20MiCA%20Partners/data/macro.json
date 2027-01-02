@@ -1,13 +1,13 @@
 {
- "generated": "2027-01-02T02:50:35.375Z",
+ "generated": "2027-01-02T17:43:10.086Z",
  "quotes": {
-  "brent": {
-   "value": 90.33,
-   "prev": 87.03,
-   "change_pct": 3.79,
+  "gold": {
+   "value": 3596.7,
+   "prev": 3533.6,
+   "change_pct": 1.79,
    "date": "2026-12-31",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
   },
   "spx": {
    "value": 7265.61,
@@ -17,6 +17,14 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/%5EGSPC"
   },
+  "us10y": {
+   "value": 5.2,
+   "prev": 5.056,
+   "change_pct": 2.85,
+   "date": "2026-12-31",
+   "source": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+  },
   "eurusd": {
    "value": 1.0597,
    "prev": 1.0629,
@@ -25,21 +33,13 @@
    "source": "Yahoo Finance",
    "source_url": "https://finance.yahoo.com/quote/EURUSD%3DX"
   },
-  "gold": {
-   "value": 3596.7,
-   "prev": 3533.6,
-   "change_pct": 1.79,
+  "brent": {
+   "value": 90.33,
+   "prev": 87.03,
+   "change_pct": 3.79,
    "date": "2026-12-31",
    "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/GC%3DF"
-  },
-  "us10y": {
-   "value": 5.2,
-   "prev": 5.056,
-   "change_pct": 2.85,
-   "date": "2026-12-31",
-   "source": "Yahoo Finance",
-   "source_url": "https://finance.yahoo.com/quote/%5ETNX"
+   "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
   }
  },
  "inflation": {
@@ -56,14 +56,6 @@
    "source": "U.S. Bureau of Labor Statistics, CPI-U",
    "source_url": "https://www.bls.gov/cpi/"
   },
-  "sk": {
-   "value": 2.2,
-   "month": "2026-11",
-   "flash": false,
-   "status_flag": null,
-   "source": "Eurostat, HICP SK",
-   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
-  },
   "ea": {
    "value": 3.7,
    "month": "2026-11",
@@ -71,36 +63,17 @@
    "status_flag": null,
    "source": "Eurostat, HICP euro area",
    "source_url": "https://ec.europa.eu/eurostat/web/hicp"
+  },
+  "sk": {
+   "value": 2.2,
+   "month": "2026-11",
+   "flash": false,
+   "status_flag": null,
+   "source": "Eurostat, HICP SK",
+   "source_url": "https://ec.europa.eu/eurostat/web/hicp"
   }
  },
  "central_banks": {
-  "fed": {
-   "rate": "4.00–4.25%",
-   "low": 4,
-   "high": 4.25,
-   "date": "2026-12-30",
-   "last_move": {
-    "dir": "up",
-    "bp": 25,
-    "date": "2026-12-10",
-    "effective": true,
-    "source_url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
-   },
-   "label": "Fed funds target",
-   "source": "Federal Reserve Bank of New York",
-   "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
-   "next_meeting": "2027-01-27",
-   "calendar_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "expects": {
-    "scenario": "Hike 25 bp",
-    "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 90,
-    "meeting": "2027-01-27",
-    "as_of": "2027-01-02",
-    "source": "Kalshi prediction market",
-    "source_url": "https://kalshi.com/markets/kxfeddecision"
-   }
-  },
   "boe": {
    "rate": "4.00%",
    "low": 4,
@@ -121,11 +94,38 @@
    "expects": {
     "scenario": "Hike 25 bp",
     "scenario_sk": "Zvýšenie o 25 bp",
-    "prob": 77,
+    "prob": 81,
     "meeting": "2027-02-04",
     "as_of": "2027-01-02",
     "source": "Kalshi prediction market",
     "source_url": "https://kalshi.com/markets/kxcbdecisionengland"
+   }
+  },
+  "fed": {
+   "rate": "4.00–4.25%",
+   "low": 4,
+   "high": 4.25,
+   "date": "2026-12-30",
+   "last_move": {
+    "dir": "up",
+    "bp": 25,
+    "date": "2026-12-10",
+    "effective": true,
+    "source_url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+   },
+   "label": "Fed funds target",
+   "source": "Federal Reserve Bank of New York",
+   "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
+   "next_meeting": "2027-01-27",
+   "calendar_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "expects": {
+    "scenario": "Hike 25 bp",
+    "scenario_sk": "Zvýšenie o 25 bp",
+    "prob": 91,
+    "meeting": "2027-01-27",
+    "as_of": "2027-01-02",
+    "source": "Kalshi prediction market",
+    "source_url": "https://kalshi.com/markets/kxfeddecision"
    }
   },
   "boj": {
@@ -167,7 +167,7 @@
    "expects": {
     "scenario": "Hold",
     "scenario_sk": "Bez zmeny",
-    "prob": 92,
+    "prob": 91,
     "meeting": "2027-02-04",
     "as_of": "2027-01-02",
     "source": "Kalshi prediction market",
