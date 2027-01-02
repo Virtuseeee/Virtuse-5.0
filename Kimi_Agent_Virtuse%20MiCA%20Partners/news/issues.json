@@ -2,6 +2,40 @@
  "sponsor": null,
  "issues": [
   {
+   "date": "2026-12-28",
+   "title": "2026 Was Brutal. 10 Lessons for 2027",
+   "excerpt": "Bitcoin fell from $87,500 to around $50,000 and nearly every short-term call missed, mine included. Ten lessons from 2026 I am taking into 2027.",
+   "slug": "2026-was-brutal-10-lessons-for-2027",
+   "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-2026-lessons-cover.jpg",
+   "read_min": 6,
+   "author": "Ras Vasilisin",
+   "facts": [
+    "Bitcoin opened 2026 near $87,500, dipped to $41,000 in early December and ended the year around $50,000",
+    "In the first 49 weeks of 2026 Bitcoin took 98% of the Nasdaq’s drawdowns and none of its gains",
+    "Binance lost roughly $6.3 billion in a late-October hack, more than Bybit’s 2025 record"
+   ],
+   "og_image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-2026-lessons-cover.jpg",
+   "slug_sk": "bitcoin-2026-10-lekcii-pre-rok-2027",
+   "alt_url": "/sk/stories/bitcoin-2026-10-lekcii-pre-rok-2027/"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Rates Up, Mortgages Under Pressure, Bitcoin Far Below Its Average. What Doesn’t Add Up?",
+   "excerpt": "Central banks keep hiking while housing cracks and Bitcoin fell as far as 37% under its 200-week average. Why I think it is a controlled demolition of the AI bubble.",
+   "slug": "rates-up-mortgages-under-pressure-bitcoin-on-sale",
+   "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/rates-up-mortgages-under-pressure-bitcoin-on-sale-cover.jpg",
+   "read_min": 6,
+   "author": "Ras Vasilisin",
+   "facts": [
+    "US spot Bitcoin funds lost $902.3 million in a single week",
+    "Lennar, America’s second-largest homebuilder, saw quarterly profit fall 97%, from $490 million to $14 million",
+    "On 5 December Bitcoin traded as much as 37% below its 200-week average, deeper than the 34% of November 2022"
+   ],
+   "og_image": "https://blog.virtuse.com/wp-content/uploads/2026/12/rates-up-mortgages-under-pressure-bitcoin-on-sale-cover.jpg",
+   "slug_sk": "uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave",
+   "alt_url": "/sk/stories/uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave/"
+  },
+  {
    "date": "2026-12-14",
    "title": "Bitcoin Is “Dead” Again. Meanwhile, $1.8 Trillion in Pensions Went Dark",
    "excerpt": "Bitcoin was declared dead again over an AI threat nobody has carried out. The same week, a US retirement giant administering $1.84 trillion locked customers out of their accounts.",

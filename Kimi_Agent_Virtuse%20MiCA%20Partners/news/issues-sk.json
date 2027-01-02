@@ -1,6 +1,28 @@
 {
   "issues": [
     {
+      "date": "2026-12-28",
+      "title": "Bitcoin 2026: 10 lekcií pre rok 2027",
+      "excerpt": "Bitcoin klesol z 87 500 na približne 50 000 dolárov a krátkodobé predpovede nevyšli takmer nikomu, ani mne. Desať lekcií z roku 2026, ktoré si beriem do roku 2027.",
+      "slug": "bitcoin-2026-10-lekcii-pre-rok-2027",
+      "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/bitcoin-2026-lessons-cover.jpg",
+      "read_min": 5,
+      "author": "Ras Vasilisin",
+      "alt_url": "/stories/2026-was-brutal-10-lessons-for-2027/",
+      "en_slug": "2026-was-brutal-10-lessons-for-2027"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Úroky hore, hypotéky pod tlakom, Bitcoin hlboko pod priemerom. Čo tu nesedí?",
+      "excerpt": "Centrálne banky dvíhajú sadzby, hoci realitný trh praská a Bitcoin klesol až 37 percent pod dvestotýždňový priemer. Prečo si myslím, že ide o riadenú demoláciu AI bubliny.",
+      "slug": "uroky-hore-hypoteky-pod-tlakom-bitcoin-v-zlave",
+      "image": "https://blog.virtuse.com/wp-content/uploads/2026/12/rates-up-mortgages-under-pressure-bitcoin-on-sale-cover.jpg",
+      "read_min": 6,
+      "author": "Ras Vasilisin",
+      "alt_url": "/stories/rates-up-mortgages-under-pressure-bitcoin-on-sale/",
+      "en_slug": "rates-up-mortgages-under-pressure-bitcoin-on-sale"
+    },
+    {
       "date": "2026-12-14",
       "title": "Bitcoinom strašia všetci. Dôchodky za bilióny medzitým na týždeň zmizli v tme",
       "excerpt": "Bitcoin je vraj znova mŕtvy pre hrozbu, ktorú nikto nepredviedol. V tom istom týždni americký správca dôchodkov s 1,84 bilióna dolárov odstrihol klientov od účtov.",
