@@ -1,65 +1,65 @@
 {
-  "updated": "2026-12-31T05:48:57Z",
+  "updated": "2027-01-01T05:42:09Z",
   "feed": null,
   "items": [
     {
-      "title": "Bitcoin briefly tops $51K as $350M in shorts liquidated",
-      "source": "Cointelegraph",
+      "title": "Bitcoin gives up earlier gains, on track for worst year since 2022 with 43% loss",
+      "source": "Investing.com",
       "tag": "World",
-      "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated",
-      "published": "2026-12-31T03:00:00Z",
-      "excerpt": "Bitcoin rallied more than 7% early on Thursday and briefly reached $51,629 before paring gains. Nearly $350 million in short positions were wiped out, 82.4% of all bitcoin liquidations in 24 hours according to CoinGlass. The move came despite hawkish Fed minutes released hours earlier.",
-      "title_sk": "Bitcoin nakrátko prekonal 51 tisíc dolárov, špekulanti na pokles prišli o 350 miliónov",
-      "excerpt_sk": "Bitcoin vo štvrtok ráno vyskočil o viac ako sedem percent a na chvíľu sa dostal až na 51 629 dolárov. Podľa CoinGlass boli nútene uzavreté stávky na pokles za takmer 350 miliónov dolárov. Rast prišiel napriek tomu, že americká centrálna banka pár hodín predtým naznačila ďalšie zvyšovanie sadzieb."
+      "url": "https://www.investing.com/news/cryptocurrency-news/bitcoin-tops-51000-as-quantumsecurity-compromise-fuels-yearend-rally-5108469",
+      "published": "2026-12-31T23:09:00Z",
+      "excerpt": "Bitcoin turned lower on Thursday after briefly topping $51,000 on progress toward a quantum-resistant upgrade, trading near $49,500 late in the US session. It ends 2026 down more than 43%, its worst year since 2022, and far below its October 2025 record above $126,000.",
+      "title_sk": "Bitcoin uzatvára najhorší rok od roku 2022, stratil viac ako 43 percent",
+      "excerpt_sk": "Vo štvrtok najprv vyskočil nad 51 tisíc dolárov vďaka pokroku v ochrane pred kvantovými počítačmi, no do večera klesol k 49 500 dolárom. Za rok 2026 stratil viac ako 43 percent, najviac od roku 2022. Od rekordu nad 126 tisíc dolárov z októbra 2025 je stále ďaleko."
     },
     {
-      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+      "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
       "source": "CoinDesk",
-      "tag": "Security",
-      "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
-      "published": "2026-12-30T21:43:00Z",
-      "excerpt": "The developers behind Waystone, a proposed upgrade to harden Bitcoin's cryptography, now allow today's secp256k1 signatures on their own, making it close to the rival Hashstone plan. The proposal would not freeze coins or block transactions, and it still has no activation date.",
-      "title_sk": "Vývojári Bitcoinu sa pri ochrane pred kvantovými počítačmi blížia k dohode",
-      "excerpt_sk": "Autori návrhu Waystone ustúpili a nová adresa bude povoľovať aj samotné dnešné podpisy secp256k1, takže sa návrh takmer zhoduje s konkurenčným Hashstone. Žiadne mince sa nezmrazia a transakcie sa neblokujú. Ide stále len o návrh bez dátumu spustenia."
+      "tag": "Macro",
+      "url": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes",
+      "published": "2026-12-31T16:02:00Z",
+      "excerpt": "President Trump signed a 15% tariff on refined copper imports effective 1 January, and reports said he is weighing new strikes on Iran, sending oil up nearly 7%. The 10-year Treasury yield jumped 14 basis points to 5.20%, its highest since mid-October, and bitcoin gave back its overnight rally to about $49,500.",
+      "title_sk": "Clá na meď a napätie okolo Iránu otriasli dlhopismi, bitcoin prišiel o ranný rast",
+      "excerpt_sk": "Prezident Trump podpísal pätnásťpercentné clo na dovoz rafinovanej medi platné od prvého januára a podľa správ zvažuje nové údery na Irán. Ropa zdražela takmer o sedem percent, výnos desaťročných amerických dlhopisov vyskočil na 5,20 percenta a bitcoin klesol späť k 49 500 dolárom."
     },
     {
-      "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+      "title": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6%",
       "source": "CNBC",
       "tag": "Macro",
-      "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-      "published": "2026-12-30T19:00:00Z",
-      "excerpt": "Minutes of the 8–9 December meeting, where the Fed unanimously raised its key rate to 4%–4.25%, show almost all officials expect further hikes and some saw merit in a half-point move. US stocks fell for a third day, with the S&P 500 down 0.8% and the Dow down 1%.",
-      "title_sk": "Americká centrálna banka počíta s ďalším zvyšovaním sadzieb, ukazuje zápisnica",
-      "excerpt_sk": "Na decembrovom zasadnutí centrálna banka jednomyseľne zvýšila sadzbu na 4 až 4,25 percenta. Zo zápisnice vyplýva, že takmer všetci členovia čakajú ďalšie zvýšenie a niektorí zvažovali aj pol percentuálneho bodu naraz. Americké akcie klesli tretí deň po sebe."
+      "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+      "published": "2027-01-01T00:28:00Z",
+      "excerpt": "The Dow fell 0.88%, the S&P 500 0.90% and the Nasdaq 0.96% on the last trading day of the year as oil jumped on reports of possible new strikes on Iran. For 2026 the S&P 500 still gained 6.1%, the Nasdaq 5.4% and the Dow 3%.",
+      "title_sk": "Americké akcie zakončili rok štyrmi dňami poklesu, za celý rok 2026 však rástli",
+      "excerpt_sk": "Na posledný obchodný deň roka akcie v New Yorku klesli zhruba o jedno percento, keď ropa zdražela po správach o možných úderoch na Irán. Za celý rok 2026 najširší americký akciový index pridal 6,1 percenta, technologický Nasdaq 5,4 percenta a Dow Jones tri percentá."
     }
   ],
   "archive": {
     "label": "Yesterday",
-    "from": "2026-12-30T05:48:40Z",
+    "from": "2026-12-31T05:48:57Z",
     "items": [
       {
-        "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
-        "source": "CoinDesk",
+        "title": "Bitcoin briefly tops $51K as $350M in shorts liquidated",
+        "source": "Cointelegraph",
         "tag": "World",
-        "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
-        "published": "2026-12-29T12:58:00Z",
-        "excerpt": "Deputy Prime Minister Zhaslan Madiyev said on Tuesday that part of the bitcoin from the country's first strategic mining project is now going into the state crypto reserve. Miners who join get capped power prices for up to 10 years and hand over 10% of the coins left after electricity costs. No amounts were disclosed.",
-        "title_sk": "Kazachstan začal ukladať vyťažené bitcoiny do štátnej rezervy",
-        "excerpt_sk": "Podpredseda vlády Žaslan Madijev v utorok oznámil, že časť bitcoinov z prvého štátneho ťažobného projektu ide do kryptorezervy. Ťažiari dostanú elektrinu za regulované ceny až na desať rokov a odovzdajú desatinu bitcoinov, ktoré im zostanú po zaplatení elektriny. Koľko mincí štát získal, nepovedal."
+        "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated",
+        "published": "2026-12-31T03:00:00Z",
+        "excerpt": "Bitcoin rallied more than 7% early on Thursday and briefly reached $51,629 before paring gains. Nearly $350 million in short positions were wiped out, 82.4% of all bitcoin liquidations in 24 hours according to CoinGlass. The move came despite hawkish Fed minutes released hours earlier.",
+        "title_sk": "Bitcoin nakrátko prekonal 51 tisíc dolárov, špekulanti na pokles prišli o 350 miliónov",
+        "excerpt_sk": "Bitcoin vo štvrtok ráno vyskočil o viac ako sedem percent a na chvíľu sa dostal až na 51 629 dolárov. Podľa CoinGlass boli nútene uzavreté stávky na pokles za takmer 350 miliónov dolárov. Rast prišiel napriek tomu, že americká centrálna banka pár hodín predtým naznačila ďalšie zvyšovanie sadzieb."
       },
       {
-        "title": "Bitcoin breaks historic milestone with 1 million daily transactions",
-        "source": "U.Today",
-        "tag": "World",
-        "url": "https://www.tradingview.com/news/u_today:26797ffd5094b:0-bitcoin-breaks-historic-milestone-with-1-million-daily-transactions/",
-        "published": "2026-12-29T16:11:08Z",
-        "excerpt": "Bitcoin processed 1,007,961 transactions on 28 December, according to Coin Metrics, 4.3% above the previous record from 15 November. The average fee stayed around 10 cents. A BitKE sample suggests about three in four of the transactions were Runes token activity rather than ordinary payments.",
-        "title_sk": "Bitcoinová sieť prvýkrát spracovala za jeden deň viac ako milión transakcií",
-        "excerpt_sk": "V pondelok prešlo sieťou 1 007 961 transakcií, o 4,3 percenta viac ako pri doterajšom rekorde z polovice novembra. Priemerný poplatok bol okolo desiatich centov. Podľa vzorky, ktorú analyzoval BitKE, asi tri štvrtiny transakcií súviseli s tokenmi Runes, nie s bežnými platbami."
+        "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+        "source": "CoinDesk",
+        "tag": "Security",
+        "url": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+        "published": "2026-12-30T21:43:00Z",
+        "excerpt": "The developers behind Waystone, a proposed upgrade to harden Bitcoin's cryptography, now allow today's secp256k1 signatures on their own, making it close to the rival Hashstone plan. The proposal would not freeze coins or block transactions, and it still has no activation date.",
+        "title_sk": "Vývojári Bitcoinu sa pri ochrane pred kvantovými počítačmi blížia k dohode",
+        "excerpt_sk": "Autori návrhu Waystone ustúpili a nová adresa bude povoľovať aj samotné dnešné podpisy secp256k1, takže sa návrh takmer zhoduje s konkurenčným Hashstone. Žiadne mince sa nezmrazia a transakcie sa neblokujú. Ide stále len o návrh bez dátumu spustenia."
       }
     ]
   },
-  "what_moved": "BTC ~$51.1K (+5.3% 24h on Bitstamp, range ~$48.1K–$51.6K) after a short squeeze of about $350M. Bitcoin developers moved closer to agreement on the Waystone quantum upgrade, while Fed minutes pointed to more rate hikes. Fear & Greed 19; fees ~3 sat/vB.",
+  "what_moved": "BTC ~$49.1K (−4.2% 24h on Bitstamp, range ~$48.8K–$51.4K) after giving back its push above $51K as copper tariffs and Iran strike reports hit bonds. Bitcoin closes 2026 down more than 43%, its worst year since 2022. Fear & Greed 19; fees ~1 sat/vB.",
   "quick_media": {
     "title": "Simply Bitcoin — Why Bitcoin and Gold Are Crashing Into the Biggest IPO Ever",
     "url": "https://www.youtube.com/watch?v=c2eQZWCEsWU",
@@ -71,16 +71,16 @@
     "source": "alternative.me"
   },
   "dominance": {
-    "btc_pct": 55.94,
+    "btc_pct": 54.73,
     "source": "CoinLore global"
   },
   "market": {
-    "btc_usd": 51148,
-    "change_24h_pct": 5.34,
+    "btc_usd": 49099,
+    "change_24h_pct": -4.15,
     "fees": "low",
-    "fee_sat_vb": 3,
-    "sources": "Bitstamp $51,148 (+5.34% 24h, high $51,648, low $48,136); EUR €48,323 (+5.73%); Kraken $51,139; mempool.space fastest 3 sat/vB, half hour 3, hour 1 = low; CoinLore dominance 55.94%."
+    "fee_sat_vb": 1,
+    "sources": "Bitstamp $49,099 (−4.15% 24h, high $51,405, low $48,820); EUR €46,678 (−3.51%); Kraken $49,110; mempool.space fastest 1 sat/vB, half hour 1, hour 1 = low; CoinLore dominance 54.73%."
   },
-  "what_moved_sk": "Bitcoin sa obchoduje okolo 51,1 tisíca dolárov, v eurách 48,3 tisíca eur, za 24 hodín pridal vyše piatich percent. Vývojári sa blížia k dohode o ochrane pred kvantovými počítačmi a americká centrálna banka naznačila ďalšie zvyšovanie sadzieb. Index strachu a chamtivosti je na 19 bodoch.",
-  "stamp": "Updated today · 06:48"
+  "what_moved_sk": "Bitcoin sa obchoduje okolo 49,1 tisíca dolárov, v eurách 46,7 tisíca eur, za 24 hodín stratil vyše štyroch percent. Ranný skok nad 51 tisíc zmazali clá na meď a správy o možných úderoch na Irán. Rok 2026 uzavrel so stratou viac ako 43 percent. Index strachu a chamtivosti je na 19 bodoch.",
+  "stamp": "Updated today · 06:42"
 }
