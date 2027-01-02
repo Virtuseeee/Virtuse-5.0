@@ -20,7 +20,7 @@
       tagNames: { ETF: 'ETF', Macro: 'Macro', World: 'World', Policy: 'Policy', Mining: 'Mining', Security: 'Security' },
       inEnglish: 'In English', source: 'Source', ecbRate: 'ECB deposit rate', btcEur: 'BTC in EUR', skInfl: 'Inflation, Slovakia', nextDecision: 'next decision',
       deskUpdated: 'Desk updated ', nextLabel: 'Next: ', latestIssue: 'Latest issue',
-      topicTag: 'Topic of the day', todayAt: 'Today · ', topicLate: 'Today\'s topic is on its way.', prevTopic: 'Previous topic', readTopic: 'Read the topic', perOz: 'per oz', perBarrel: 'per barrel', hikeOdds: 'hike odds', cutOdds: 'cut odds', holdOdds: 'hold odds',
+      topicTag: 'Topic of the day', todayAt: 'Today · ', prevTopic: 'Previous topic', readTopic: 'Read the topic', perOz: 'per oz', perBarrel: 'per barrel', hikeOdds: 'hike odds', cutOdds: 'cut odds', holdOdds: 'hold odds',
       bp: 'bp', nextShort: 'next', magazine: 'Magazine', minAgo: 'min ago', hAgo: 'h ago', dAgo: 'd ago', d30: '30d', estimate: 'estimate',
       diffSub: function (p, b, h) { return p + ' of the period done. ' + b + ' blocks to go, about ' + h + '.'; },
       feeSub: { low: 'Low. A typical payment costs a few cents.', normal: 'Normal. A typical payment costs well under a dollar.', high: 'High. Small payments can wait for a cheaper block.' },
@@ -42,7 +42,7 @@
       tagNames: { ETF: 'ETF', Macro: 'Makro', World: 'Svet', Policy: 'Regulácia', Mining: 'Ťažba', Security: 'Bezpečnosť' },
       inEnglish: 'Text v angličtine', source: 'Zdroj', ecbRate: 'Sadzba ECB (depozitná)', btcEur: 'BTC v EUR', skInfl: 'Inflácia na Slovensku', nextDecision: 'ďalšie rozhodnutie',
       deskUpdated: 'Aktualizované ', nextLabel: 'Najbližšie: ', latestIssue: 'Najnovšie vydanie',
-      topicTag: 'Téma dňa', todayAt: 'Dnes · ', topicLate: 'Dnešná téma sa pripravuje.', prevTopic: 'Predchádzajúca téma', readTopic: 'Čítať tému dňa', perOz: 'za uncu', perBarrel: 'za barel', hikeOdds: 'šanca na zvýšenie', cutOdds: 'šanca na zníženie', holdOdds: 'šanca na bez zmeny',
+      topicTag: 'Téma dňa', todayAt: 'Dnes · ', prevTopic: 'Predchádzajúca téma', readTopic: 'Čítať tému dňa', perOz: 'za uncu', perBarrel: 'za barel', hikeOdds: 'šanca na zvýšenie', cutOdds: 'šanca na zníženie', holdOdds: 'šanca na bez zmeny',
       bp: 'bázických bodov', nextShort: 'ďalej', magazine: 'Magazín', minAgo: 'min', hAgo: 'h', dAgo: 'd', d30: '30 d', estimate: 'odhad',
       diffSub: function (p, b, h) { return 'Hotových ' + p + ' obdobia. Ostáva ' + b + ' blokov, asi ' + h + '.'; },
       feeSub: { low: 'Nízky. Bežná platba stojí pár centov.', normal: 'Bežný. Platba stojí výrazne menej ako dolár.', high: 'Vysoký. Malé platby môžu počkať na lacnejší blok.' },
@@ -1467,8 +1467,9 @@
   /* Topic of the day: the newest post in the WordPress category topic-of-the-day (SK tema-dna),
      at most 48 h old. It leads the hero only while it is the newest item; a newer Magazine story
      takes the lead and the topic moves to the right column. Today's post says "Today · 06:25"; one
-     from the day before is labelled with its date and a note that today's topic is on its way. The
-     post before it is linked underneath. */
+     from an earlier day is labelled with its date. Topics come on Tuesday, Thursday and Saturday, or on
+     other days for major news, and only after approval, so the page never promises one (2027-01-02).
+     The post before it is linked underneath. */
   var TOPIC = null, TOPIC_POSTS = null, lastMag = null;
   var HERO_PIN = null; /* no pin: the newest item leads. To pin: { en: '<slug>', sk: '<slug>' } */
   var TOPIC_SLUG = LANG === 'sk' ? 'tema-dna' : 'topic-of-the-day';
@@ -1496,7 +1497,7 @@
       return j(WP + '?categories=' + cats[0].id + '&per_page=2&orderby=date&order=desc&_embed=wp:featuredmedia', 20000);
     });
   }
-  /* Topic look on the hero lead (tag, today's time, late note, "Read the topic", previous topic). */
+  /* Topic look on the hero lead (tag, today's time, "Read the topic", previous topic). */
   function decorateTopic() {
     var el = $('heroLead'), p = TOPIC_POSTS && TOPIC_POSTS[0];
     if (!el || !p) return;
@@ -1510,14 +1511,6 @@
       t.setAttribute('datetime', new Date(ms).toISOString());
       t.textContent = fresh ? tr('todayAt') + new Date(ms).toLocaleTimeString(LANG === 'sk' ? 'sk-SK' : 'en-GB', { timeZone: DESK_TZ, hour: '2-digit', minute: '2-digit' }) : fmtDate(p.date_gmt ? new Date(ms).toISOString() : p.date);
     }
-    var note = el.querySelector('.pt-today-note');
-    if (!fresh && !note) {
-      note = document.createElement('p');
-      note.className = 'pt-today-note';
-      note.textContent = tr('topicLate');
-      el.querySelector('.pt-dek').insertAdjacentElement('afterend', note);
-    }
-    if (fresh && note) note.remove();
     var more = el.querySelector('.pt-more');
     if (more) { more.textContent = tr('readTopic') + ' '; var ar = document.createElement('span'); ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→'; more.appendChild(ar); }
     var prev = $('todayPrev'), q = TOPIC_POSTS[1];
@@ -1538,8 +1531,6 @@
     if (!el) return;
     el.classList.remove('is-topic', 'is-late');
     setTag('heroLead', false);
-    var note = el.querySelector('.pt-today-note');
-    if (note) note.remove();
     var more = el.querySelector('.pt-more');
     if (more && LEAD_MORE) more.innerHTML = LEAD_MORE;
     var prev = $('todayPrev');
